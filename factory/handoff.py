@@ -13,7 +13,7 @@ import tempfile
 
 from .projects import Failure, HERE, check_revision, command, read_lock
 
-PROJECTS = ("lean-model-conversion", "lean-dlpack", "lean-deployment-audit", "lean-moe")
+PROJECTS = ("lean-mxfp4-convert", "lean-dlpack", "lean-quant-audit", "lean-moe-routing")
 ROW = 3  # Second live up row (interleaved row 3, padded row 65).
 
 

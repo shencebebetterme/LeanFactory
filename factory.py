@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List, clone and check LeanFactory projects."""
+"""List, clone and check Lean Portfolio projects."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json

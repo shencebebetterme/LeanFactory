@@ -1,1 +1,1 @@
-"""Local verification helpers for the LeanFactory repositories."""
+"""Local verification helpers for the Lean Portfolio repositories."""

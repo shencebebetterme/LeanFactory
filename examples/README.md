@@ -17,7 +17,7 @@ The paired kernel saturates the sum of the first two products **before** adding 
 Run in the root of this repository, using the pinned Lean toolchain, Bash, Git and Python 3.11+. Pick a fresh directory for the generated files.
 
 ```sh
-python3 factory.py --root ../work clone lean-model-conversion lean-dlpack lean-deployment-audit lean-moe
+python3 factory.py --root ../work clone lean-mxfp4-convert lean-dlpack lean-quant-audit lean-moe-routing
 python3 -m factory.handoff --root ../work --out ../case
 cmp evidence/handoff.json ../case/report.json
 ```

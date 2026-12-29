@@ -13,7 +13,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 cp "$records"/{Mismatch,Split,Addresses}.lean "$scratch/"
 (
-    cd -- "$root/lean-moe"
+    cd -- "$root/lean-moe-routing"
     .lake/build/bin/moe --emit-lean "$records/Unobserved.json" > "$scratch/Dispatch.lean"
     lake env lean -DwarningAsError=true "$scratch/Dispatch.lean" > "$scratch/separate.log"
 )

@@ -107,9 +107,9 @@ def modules(folder: Path) -> list[str]:
         names.add(lib["name"])
     files = command(folder, "git", "ls-files", "-z", "*.lean").split("\0")
     mods = sorted(s[:-5].replace("/", ".") for s in files if s and s[:-5].split("/")[0] in names)
-    # The eight standalone Academy entrypoints all define "main". Their own
+    # The eight standalone AI Labs entrypoints all define "main". Their own
     # package runs each as a separate Lean program, never as a library import.
-    if lake["name"] == "lean-factory-academy":
+    if lake["name"] == "lean-ai-labs":
         mods = [m for m in mods if m not in {name + ".Demo" for name in names}]
     for name in names:
         if name not in mods:

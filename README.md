@@ -1,4 +1,4 @@
-# Lean Factory
+# Lean Portfolio
 
 [中文说明](README.zh-CN.md) · [Project map](PROJECTS.md) · [Joint proof](examples/README.md) · [Recorded audit](evidence/README.md) · [Related work and priorities (中文)](DIRECTIONS.zh-CN.md)
 
@@ -14,14 +14,14 @@ This hub pins 16 independent repositories. Every name in the [project map](PROJE
 
 | Project | Try it after running `lake build` in that project |
 |---|---|
-| [Model conversion](https://github.com/shencebebetterme/lean-model-conversion) | `python3 examples/one_bit.py --out "$(mktemp -d)"` shows a byte mismatch invisible to one dot product. |
+| [Model conversion](https://github.com/shencebebetterme/lean-mxfp4-convert) | `python3 examples/one_bit.py --out "$(mktemp -d)"` shows a byte mismatch invisible to one dot product. |
 | [DLPack](https://github.com/shencebebetterme/lean-dlpack) | `.lake/build/bin/dlpack-check examples/square.json` finds an in-bounds but incorrect transpose. Expected exit 1. |
-| [Deployment audit](https://github.com/shencebebetterme/lean-deployment-audit) | `./lean-audit verify examples/fanout.json examples/fanout.repaired.json` checks the stored U8 × S8 split. |
-| [MoE](https://github.com/shencebebetterme/lean-moe) | `lake exe moe examples/tie.json` finds the minimum capacity under integer score perturbations. |
-| [Academy](https://github.com/shencebebetterme/lean-factory-academy) | `lake exe academy` runs eight independent teaching examples. Each has a theorem, a counterexample and a guided exercise. |
+| [Deployment audit](https://github.com/shencebebetterme/lean-quant-audit) | `./lean-audit verify examples/fanout.json examples/fanout.repaired.json` checks the stored U8 × S8 split. |
+| [MoE](https://github.com/shencebebetterme/lean-moe-routing) | `lake exe moe examples/tie.json` finds the minimum capacity under integer score perturbations. |
+| [AI Labs](https://github.com/shencebebetterme/lean-ai-labs) | `lake exe academy` runs eight independent teaching examples. Each has a theorem, a counterexample and a guided exercise. |
 | [Microscaling](https://github.com/shencebebetterme/lean-microscaling) | `.lake/build/bin/mx demo ggml` traces MXFP4 × Q8_0 rounding in a generic CPU kernel model. |
 | [Agent payments](https://github.com/shencebebetterme/lean-agent-payments) | `lake exe payments examples/durable.json` models a lost acknowledgement during a concurrent checkout. |
-| [Vault standards](https://github.com/shencebebetterme/lean-vault-standards) | `lake exe vault examples/cancellation.json` tracks ERC-7887 refunds and claims as cancellation races a fill. |
+| [Vault standards](https://github.com/shencebebetterme/lean-erc-vaults) | `lake exe vault examples/cancellation.json` tracks ERC-7887 refunds and claims as cancellation races a fill. |
 
 ## Reproduce from a fresh directory
 
@@ -39,8 +39,8 @@ For just the routing experiment, use the [four-project command](examples/README.
 
 ```sh
 python3 factory.py list
-python3 factory.py --root ../work clone lean-arrow lean-stablehlo
-python3 factory.py --root ../work check lean-arrow lean-stablehlo
+python3 factory.py --root ../work clone lean-apache-arrow lean-stablehlo
+python3 factory.py --root ../work check lean-apache-arrow lean-stablehlo
 ```
 
 The selectors `new`, `extended` and `existing` choose groups in [projects.json](projects.json). Omitting selectors chooses every project. The default root is the parent of this hub. Cloning leaves existing directories alone and rejects mismatched revisions. Only run checks on code you trust.

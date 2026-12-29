@@ -7,19 +7,19 @@ from .projects import HERE, Failure, read_lock
 
 # Each path is checked in the corresponding locked checkout by the full replay.
 ENTRIES = {
-    "lean-model-conversion": (
+    "lean-mxfp4-convert": (
         "ModelConversion/Activation.lean", "GPT-OSS gate/up layout and affine preservation",
         "MXFP4 权重转换与有限 BF16 输入的仿射值保持"),
     "lean-dlpack": (
         "DLPack/Exchange.lean", "CPU tensor bounds, affine view comparison and capsule ownership",
         "CPU 张量读边界、视图等价和胶囊所有权"),
-    "lean-deployment-audit": (
+    "lean-quant-audit": (
         "DeploymentAudit/Plan.lean", "All-pairing U8 × S8 repair with minimum residual mass",
         "任意配对下的量化投影修复与最小残差绝对值总和"),
-    "lean-moe": (
+    "lean-moe-routing": (
         "Moe/RobustCapacity.lean", "Top-k ties, lossless dispatch and exact capacity under perturbations",
         "并列分数、无丢弃分发和扰动下的精确容量"),
-    "lean-factory-academy": (
+    "lean-ai-labs": (
         "MiniGPU/LowerBound.lean", "Eight independent systems lessons with guided proof exercises",
         "八个独立教学实验，从 GPU 地址布局到 KV 缓存"),
     "lean-microscaling": (
@@ -28,10 +28,10 @@ ENTRIES = {
     "lean-agent-payments": (
         "docs/durable.zh-CN.md", "Offline AP2 and x402 with concurrent checkout and recovery",
         "并发预算提交、崩溃恢复和接收端去重"),
-    "lean-vault-standards": (
+    "lean-erc-vaults": (
         "docs/cancellation.md", "ERC-7887 cancellation accounting after partial fills",
         "异步金库部分履约后的撤销、领取与退款"),
-    "lean-arrow": (
+    "lean-apache-arrow": (
         "docs/proofs.md", "Record batches, nulls, zero-copy slices and inference outputs",
         "列式数据、空值位图、零拷贝切片和推理结果"),
     "lean-safetensors": (
@@ -43,16 +43,16 @@ ENTRIES = {
     "lean-stablehlo": (
         "docs/model.md", "Static rewrite validity and counterexample coordinates",
         "静态图改写与反例坐标"),
-    "lean-ethereum-requests": (
+    "lean-eth-requests": (
         "docs/electra.md", "Execution request lists, RPC validity and commitment inputs",
         "执行层请求列表、RPC 校验与承诺输入"),
     "lean-crypto-automation": (
         "docs/design.md", "Reusable register and table proof automation",
         "寄存器与查表实现的正确性证明工具"),
-    "rustcrypto-ml-dsa-codec-lean": (
+    "lean-ml-dsa-codec": (
         "docs/correspondence.md", "ML-DSA codec round trips and Rust correspondence",
         "ML-DSA 编解码往返与 Rust 实现对应"),
-    "rustcrypto-ml-kem-ntt-lean": (
+    "lean-ml-kem-ntt": (
         "docs/proof.md", "ML-KEM NTT implementation correctness",
         "ML-KEM 数论变换实现正确性"),
 }

@@ -11,7 +11,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
 export LEAN_PATH="$scratch"
-for project in lean-deployment-audit lean-moe lean-model-conversion lean-dlpack; do
+for project in lean-quant-audit lean-moe-routing lean-mxfp4-convert lean-dlpack; do
     LEAN_PATH+=":$root/$project/.lake/build/lib/lean"
 done
 

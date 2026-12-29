@@ -4,8 +4,8 @@
     {
       "dirty": false,
       "modules": 9,
-      "name": "lean-deployment-audit",
-      "revision": "59d57bb316ff5582853b1ffec333101d9c5db07b",
+      "name": "lean-quant-audit",
+      "revision": "5e2916c54c54075db0c81e67e76e8a0dfd82f538",
       "theorems": 296
     },
     {
@@ -18,22 +18,22 @@
     {
       "dirty": false,
       "modules": 27,
-      "name": "lean-factory-academy",
-      "revision": "c2f1ff711184c8dee689a93c773cf0844ea3a326",
+      "name": "lean-ai-labs",
+      "revision": "194ab20060af5ef7f81ae9cb71bbd6b4a6f11552",
       "theorems": 530
     },
     {
       "dirty": false,
       "modules": 8,
-      "name": "lean-model-conversion",
-      "revision": "847341aa1f73e7aedfd213ea00792cf3ab2d805e",
+      "name": "lean-mxfp4-convert",
+      "revision": "365f083fe3f7102a5477e7e4f02c3518abba975d",
       "theorems": 265
     },
     {
       "dirty": false,
       "modules": 10,
-      "name": "lean-moe",
-      "revision": "e8df68ac97e8abc9f973c3dc481a24631b991b7a",
+      "name": "lean-moe-routing",
+      "revision": "e45e104ff8598cbefed7cfc61754925bd7ce732d",
       "theorems": 211
     },
     {
@@ -53,36 +53,36 @@
     {
       "dirty": false,
       "modules": 24,
-      "name": "lean-vault-standards",
-      "revision": "f5ee2d2c500235f88527ce4d5e8888abc27e6eba",
+      "name": "lean-erc-vaults",
+      "revision": "595b66cbd77f0c903ee75db850f835945b6fca70",
       "theorems": 1089
     },
     {
       "dirty": false,
       "modules": 39,
-      "name": "lean-arrow",
-      "revision": "abc470088fce01f8ed8e4955ce3156ffe25e8147",
+      "name": "lean-apache-arrow",
+      "revision": "45ff323dec83add9eb54ab21891c77b05d0556fa",
       "theorems": 1485
     },
     {
       "dirty": false,
       "modules": 11,
       "name": "lean-crypto-automation",
-      "revision": "0e82705ce8290e464a0dd0150d9db05c5039050f",
+      "revision": "eca908af0d534398303a368f23ded719b04d2d5a",
       "theorems": 214
     },
     {
       "dirty": false,
       "modules": 11,
-      "name": "lean-ethereum-requests",
-      "revision": "8557c0466a494d0173d34272fed3143a10707e44",
+      "name": "lean-eth-requests",
+      "revision": "7d020d5bbf9df1ec214457e277c49e9a40d13c16",
       "theorems": 420
     },
     {
       "dirty": false,
       "modules": 78,
       "name": "lean-quantization",
-      "revision": "9afa8c0eecb7e5771281a7003e80a85df15f32ba",
+      "revision": "e3aa69aa9541e45ffa92eb8feb19159bb8eca3d5",
       "theorems": 3053
     },
     {
@@ -102,15 +102,15 @@
     {
       "dirty": false,
       "modules": 19,
-      "name": "rustcrypto-ml-dsa-codec-lean",
-      "revision": "615635d824ef5ff52520d4e34e0b5fe18fb1359f",
+      "name": "lean-ml-dsa-codec",
+      "revision": "740f28dce89ea5c093f92fbc7d83dc9cbc47f135",
       "theorems": 468
     },
     {
       "dirty": false,
       "modules": 64,
-      "name": "rustcrypto-ml-kem-ntt-lean",
-      "revision": "d3f64c004e19377ceb94b9fd884515477f9f463b",
+      "name": "lean-ml-kem-ntt",
+      "revision": "5484c04f348f4c0524f49dde051c9c7212a1ebfd",
       "theorems": 1602
     }
   ],

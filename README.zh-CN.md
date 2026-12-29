@@ -1,4 +1,4 @@
-# Lean Factory
+# Lean Portfolio
 
 [English](README.md) · [项目索引](PROJECTS.md) · [联合证明](examples/README.zh-CN.md) · [审计记录](evidence/README.md) · [方向取舍与相邻工作](DIRECTIONS.zh-CN.md)
 
@@ -14,14 +14,14 @@
 
 | 项目 | 在对应仓库运行 `lake build` 后试一试 |
 |---|---|
-| [模型转换](https://github.com/shencebebetterme/lean-model-conversion) | `python3 examples/one_bit.py --out "$(mktemp -d)"` 演示一次点积漏掉的权重字节差异。 |
+| [模型转换](https://github.com/shencebebetterme/lean-mxfp4-convert) | `python3 examples/one_bit.py --out "$(mktemp -d)"` 演示一次点积漏掉的权重字节差异。 |
 | [DLPack](https://github.com/shencebebetterme/lean-dlpack) | `.lake/build/bin/dlpack-check examples/square.json` 找出地址合法但转置错误的读操作，预期退出码为 1。 |
-| [部署审计](https://github.com/shencebebetterme/lean-deployment-audit) | `./lean-audit verify examples/fanout.json examples/fanout.repaired.json` 核对 U8 × S8 修复后的文件。 |
-| [MoE](https://github.com/shencebebetterme/lean-moe) | `lake exe moe examples/tie.json` 求出整数分数扰动下保证无丢弃的最小统一容量。 |
-| [Academy](https://github.com/shencebebetterme/lean-factory-academy) | `lake exe academy --zh` 跑八个独立实验。每课配有一般性证明、反例、练习和解答。 |
+| [部署审计](https://github.com/shencebebetterme/lean-quant-audit) | `./lean-audit verify examples/fanout.json examples/fanout.repaired.json` 核对 U8 × S8 修复后的文件。 |
+| [MoE](https://github.com/shencebebetterme/lean-moe-routing) | `lake exe moe examples/tie.json` 求出整数分数扰动下保证无丢弃的最小统一容量。 |
+| [AI Labs](https://github.com/shencebebetterme/lean-ai-labs) | `lake exe academy --zh` 跑八个独立实验。每课配有一般性证明、反例、练习和解答。 |
 | [微缩放](https://github.com/shencebebetterme/lean-microscaling) | `.lake/build/bin/mx demo ggml` 查看通用 CPU 内核模型中 MXFP4 × Q8_0 的逐块舍入。 |
 | [智能体支付](https://github.com/shencebebetterme/lean-agent-payments) | `lake exe payments examples/durable.json` 复现并发结算中确认丢失后的恢复。 |
-| [金库标准](https://github.com/shencebebetterme/lean-vault-standards) | `lake exe vault examples/cancellation.json` 查看 ERC-7887 撤销期间继续履约时的领取与退款。 |
+| [金库标准](https://github.com/shencebebetterme/lean-erc-vaults) | `lake exe vault examples/cancellation.json` 查看 ERC-7887 撤销期间继续履约时的领取与退款。 |
 
 ## 从空目录复现
 
@@ -39,8 +39,8 @@
 
 ```sh
 python3 factory.py list
-python3 factory.py --root ../work clone lean-arrow lean-stablehlo
-python3 factory.py --root ../work check lean-arrow lean-stablehlo
+python3 factory.py --root ../work clone lean-apache-arrow lean-stablehlo
+python3 factory.py --root ../work check lean-apache-arrow lean-stablehlo
 ```
 
 `new`、`extended`、`existing` 分别选中[版本锁](projects.json)里的新仓库、本批扩展和其他项目。省略名称则选择全部项目。工作目录默认是总仓库的父目录。克隆命令保留已有目录，版本不一致时会报错。请只对可信代码运行检查。

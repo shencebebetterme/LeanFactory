@@ -13,7 +13,7 @@
 从总仓库根目录执行。需要锁定版本的 Lean、Bash、Git 和 Python 3.11 以上。输出目录须为新目录。
 
 ```sh
-python3 factory.py --root ../work clone lean-model-conversion lean-dlpack lean-deployment-audit lean-moe
+python3 factory.py --root ../work clone lean-mxfp4-convert lean-dlpack lean-quant-audit lean-moe-routing
 python3 -m factory.handoff --root ../work --out ../case
 cmp evidence/handoff.json ../case/report.json
 ```
