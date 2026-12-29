@@ -1,0 +1,182 @@
+"use strict";
+// Optional UI check. Run with playwright-core and CHROMIUM pointing to a local browser.
+const {chromium} = require("playwright-core");
+const assert = require("node:assert/strict");
+const {readFileSync} = require("node:fs");
+const {join,resolve} = require("node:path");
+const {pathToFileURL} = require("node:url");
+
+const root = resolve(__dirname, "..");
+const url = pathToFileURL(join(root,"directory.html")).href;
+const examples = JSON.parse(readFileSync(join(root,"evidence/examples.json"))).projects;
+const {tables,rounding} = JSON.parse(readFileSync(join(root,"evidence/gallery.json")));
+const names = examples.map(e => e.name);
+const visible = page => page.locator(".project").evaluateAll(rows => rows.map(el => el.dataset.name));
+
+async function layouts(page) {
+  for (const width of [1400,1280,960,768,430,390,320]) {
+    await page.setViewportSize({width,height:950});
+    await page.goto(url);
+    await page.locator(".project[data-name=lean-packing] summary").press("Enter");
+    for (const lang of ["zh-Hans", "en"]) {
+      assert.equal(await page.locator("html").getAttribute("lang"),lang);
+      assert.equal(await page.locator(".project[open]").count(),1);
+      for (let tab=0;tab<5;tab++) {
+        await page.locator("#steps button").nth(tab).click();
+        const overflow = await page.evaluate(() =>
+          [...document.querySelectorAll("html, .top, .hero, .bar, .search, .topics, .project, summary, .body, .snippet, .explore, #plot, .panelbottom")]
+            .filter(el => el.scrollWidth > el.clientWidth+1).map(el => el.id || el.className || el.tagName));
+        assert.deepEqual(overflow,[],[width,lang,tab].join(", "));
+      }
+      await page.click("#language");
+    }
+  }
+}
+
+async function links(page) {
+  await page.goto(url+"?lang=en");
+  assert.deepEqual((await visible(page)).sort(),names.slice().sort());
+  const rows = await page.evaluate(() => [...document.querySelectorAll(".project")].map(d => ({
+    name:d.dataset.name, proof:d.querySelector("a.proof").href,
+    example:d.querySelector(".files a:last-child").href, repo:d.querySelector(".meta a").href,
+    codes:[...d.querySelectorAll("code")].map(el=>el.textContent),
+    bad:d.querySelector(".badlink")?.href
+  })));
+  for (const row of rows) {
+    const entry = examples.find(e => e.name === row.name);
+    const origin = "https://github.com/shencebebetterme/" + row.name;
+    const blob = origin + "/blob/" + entry.revision + "/";
+    assert.equal(row.repo,origin + "/tree/" + entry.revision);
+    assert.equal(row.proof,blob + entry.proof + "#L" + entry.line);
+    assert.equal(row.example,blob + entry.example);
+    const expected = [entry.command];
+    if (entry.counterexample) {
+      expected.push(entry.counterexample.command);
+      assert.equal(row.bad,blob + entry.counterexample.example);
+    }
+    assert.deepEqual(row.codes,expected);
+  }
+  await page.click("#lab");
+  assert.equal(await page.locator("html").getAttribute("lang"),"en");
+  await page.click("#directory");
+  assert.equal(page.url(),url+"?lang=en");
+}
+
+async function browse(page) {
+  await page.fill("#search","ERC7683");
+  assert.deepEqual(await visible(page),["lean-intents"]);
+  await page.click("summary");
+  await page.click("#language");
+  assert.equal(await page.locator(".project[open]").count(),1);
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable:true, value:{writeText: async s => {window.lastCommand=s;}}
+  }));
+  await page.locator(".copy").last().click();
+  assert.equal(await page.evaluate(() => window.lastCommand), "lake exe intents examples/wrong-recipient.json");
+  await page.fill("#search","PACKING equivalence");
+  assert.deepEqual(await visible(page),["lean-packing"]);
+  await page.fill("#search","移位");
+  assert.ok((await visible(page)).includes("lean-packing"));
+  await page.fill("#search","<img onerror=bad>");
+  assert.equal(await page.locator("img").count(),0);
+  await page.click("#clear");
+  await page.locator("[data-key=recent]").click();
+  assert.deepEqual((await visible(page)).sort(),examples.filter(e=>e.counterexample).map(e=>e.name).sort());
+  await page.selectOption("#route","finetune");
+  assert.deepEqual(await visible(page),["lean-packing","lean-lora","lean-reshard"]);
+  await page.locator("[data-key=web3]").click();
+  assert.equal(await page.inputValue("#route"),"");
+  assert.ok((await visible(page)).includes("lean-erc-vaults"));
+  const data = await page.evaluate(() => JSON.parse(document.querySelector("#data").textContent));
+  for (const [key,route] of Object.entries(data.routes)) {
+    await page.selectOption("#route",key);
+    assert.deepEqual(await visible(page),route.projects);
+  }
+}
+
+async function experiments(page) {
+  await page.goto(url+"?lang=en");
+  const settlement = JSON.parse(readFileSync(join(root,"evidence/settlement.json"))).cases;
+  const orders = await page.evaluate(() => Object.entries(JSON.parse(document.querySelector("#data").textContent).settlement));
+  assert.deepEqual(Object.fromEntries(orders),settlement);
+  assert.equal(orders.length,17);
+  const tablesToInspect=[tables.training,tables.quantized,tables.attention,tables.calls,orders];
+  const proof = name => {
+    const item=examples.find(entry => entry.name===name);
+    const base="https://github.com/shencebebetterme/" + name + "/blob/" + item.revision + "/";
+    return name==="lean-quantization" ? base + rounding.path + "#L" + rounding.line :
+      base + item.proof + "#L" + item.line;
+  };
+  const targets=[
+    "https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/TrainingCase.lean",
+    proof("lean-quantization"),proof("lean-stablehlo"),proof("lean-wallet"),
+    "https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/SettlementLink.lean"
+  ];
+  for (let i=0;i<tablesToInspect.length;i++) {
+    await page.locator("#steps button").nth(i).click();
+    assert.equal(await page.locator("#case-link").getAttribute("href"),targets[i]);
+    const rows = await page.evaluate(() => {
+      const slider = document.querySelector("#value");
+      const rows=[];
+      for (let n=Number(slider.min); n<=Number(slider.max); n++) {
+        slider.value = n;
+        slider.dispatchEvent(new Event("input"));
+        const selected=document.querySelector(".cursor");
+        rows.push([Number(document.querySelector("#out").value),document.querySelector("#result").innerText,
+          [...selected.parentElement.children].indexOf(selected),selected.classList.contains("diff")]);
+      }
+      return rows;
+    });
+    assert.equal(rows.length,tablesToInspect[i].length);
+    for (const [j,[x,text,current,diff]] of rows.entries()) {
+      const d=tablesToInspect[i][j];
+      assert.equal(x,j+(i===1?-128:0));
+      assert.equal(current,j);
+      if (i===4) {
+        const [name,obs]=d;
+        assert.ok(text.endsWith(obs.match ? " · Call " + obs.match.call : " · No link"),name);
+        assert.equal(diff,!obs.match && obs.accepted && obs.confirmed,name);
+        assert.ok(!text.includes("undefined"));
+        continue;
+      }
+      const expected = [
+        () => "Position " + d.position + "  ·  Correct " + d.good + "  /  Shifted " + d.shifted,
+        () => "ONNX ties to even " + d[0] + "  /  TOSA ties up " + d[1],
+        () => "Grouped → KV " + d[0] + "  /  Tiled → KV " + d[1],
+        () => "Call " + j + " → transaction index " + d
+      ];
+      assert.equal(text, expected[i]());
+      assert.equal(diff, i===0 ? d.good!==d.shifted : i===3 ? false : d[0]!==d[1]);
+    }
+    await page.locator("#plot span").first().click();
+    await page.locator("#value").press("ArrowRight");
+    assert.equal(await page.inputValue("#value"),i===1?"-127":"1");
+  }
+}
+
+async function main() {
+  const b=await chromium.launch({executablePath:process.env.CHROMIUM});
+  try {
+    const page=await b.newPage({offline:true});
+    const issues=[];
+    page.on("pageerror", e=>issues.push(e.message));
+    page.on("request", req=>{if(!req.url().startsWith("file:")) issues.push(req.url());});
+    page.on("console", msg=>{if(msg.type()==="error") issues.push(msg.text());});
+    await layouts(page);
+    await page.setViewportSize({width:1280,height:925});
+    await links(page);
+    await browse(page);
+    await experiments(page);
+    if (process.argv.includes("--previews")) {
+      await page.setViewportSize({width:1180,height:900});
+      for (const lang of ["zh","en"]) {
+        await page.goto(url+"?lang="+lang);
+        const {y,height}=await page.locator(".hero").boundingBox();
+        await page.screenshot({clip:{x:0,y,width:1180,height},path:join(root,"directory/preview-"+lang+".png")});
+      }
+    }
+    assert.deepEqual(issues,[]);
+    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 296 observations offline.");
+  } finally {await b.close();}
+}
+main().catch(error=>{console.error(error); process.exitCode=1;});

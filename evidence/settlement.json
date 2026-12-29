@@ -1,0 +1,148 @@
+{
+  "audit": {
+    "modules": 1,
+    "theorems": 27
+  },
+  "cases": {
+    "aborted": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "chain": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "delivery": {
+      "accepted": true,
+      "candidates": [
+        1
+      ],
+      "confirmed": true,
+      "match": {
+        "call": 1,
+        "hash": "0x4040404040404040404040404040404040404040404040404040404040404040"
+      }
+    },
+    "different-receipt": {
+      "accepted": true,
+      "candidates": [
+        2
+      ],
+      "confirmed": true,
+      "match": {
+        "call": 2,
+        "hash": "0x4141414141414141414141414141414141414141414141414141414141414141"
+      }
+    },
+    "different-receipts-twice": {
+      "accepted": true,
+      "candidates": [
+        1,
+        2
+      ],
+      "confirmed": true,
+      "match": null
+    },
+    "double-refund": {
+      "accepted": false,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "expired": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "implicit-zero": {
+      "accepted": true,
+      "candidates": [
+        1
+      ],
+      "confirmed": true,
+      "match": {
+        "call": 1,
+        "hash": "0x4040404040404040404040404040404040404040404040404040404040404040"
+      }
+    },
+    "missing-data": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "native-value": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "pending": {
+      "accepted": true,
+      "candidates": [
+        1
+      ],
+      "confirmed": false,
+      "match": null
+    },
+    "reversed-receipts": {
+      "accepted": true,
+      "candidates": [
+        1
+      ],
+      "confirmed": false,
+      "match": null
+    },
+    "same-receipt-twice": {
+      "accepted": true,
+      "candidates": [
+        0,
+        1
+      ],
+      "confirmed": true,
+      "match": null
+    },
+    "sender": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "target": {
+      "accepted": true,
+      "candidates": [],
+      "confirmed": true,
+      "match": null
+    },
+    "uppercase": {
+      "accepted": true,
+      "candidates": [
+        1
+      ],
+      "confirmed": true,
+      "match": {
+        "call": 1,
+        "hash": "0x4040404040404040404040404040404040404040404040404040404040404040"
+      }
+    },
+    "wrong-recipient": {
+      "accepted": false,
+      "candidates": [
+        1
+      ],
+      "confirmed": true,
+      "match": null
+    }
+  },
+  "rejectedCalldataMutations": 132,
+  "revisions": {
+    "lean-intents": "222207204c40b384bba2683387e1d78ae1d270a9",
+    "lean-wallet": "bae4f45a8aef89a80aba58b74dd02c41698d0629"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

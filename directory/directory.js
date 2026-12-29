@@ -1,0 +1,299 @@
+"use strict";
+// All displayed observations come from the pinned gallery and settlement replays.
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const projects = data.projects;
+const project = name => projects.find(p => p.name === name);
+const params = new URLSearchParams(location.search);
+const ui = {
+  en: params.get("lang") === "en",
+  topic: "all", route: "", text: "", active: 0,
+  selected: new Set()
+};
+const t = (en, zh) => ui.en ? en : zh;
+const lang = () => ui.en ? "en" : "zh";
+const pick = pair => pair[ui.en ? 0 : 1];
+const all = query => Array.from(document.querySelectorAll(query));
+const node = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const link = (text, href, cls) => {
+  const n = node("a", cls, text);
+  n.href = href;
+  return n;
+};
+const button = (text, cls, handler) => {
+  const b = node("button", cls, text);
+  b.type = "button";
+  b.addEventListener("click", handler);
+  return b;
+};
+
+const tables = data.tables;
+const orderLabels = {
+  delivery:["Delivery","正常交付"], "implicit-zero":["Omitted value","省略原生币金额"],
+  uppercase:["Uppercase bytes","大写十六进制"], "different-receipt":["Call moved","移到另一笔交易"],
+  "same-receipt-twice":["Twice in one receipt","同笔交易重复调用"],
+  "different-receipts-twice":["Twice across receipts","两笔交易重复调用"],
+  sender:["Other sender","发送者不同"], chain:["Other chain","链不同"], target:["Other target","合约地址不同"],
+  "native-value":["Nonzero value","附带原生币"], "missing-data":["No calldata","缺少调用数据"],
+  pending:["Pending","等待确认"], "reversed-receipts":["Receipts reversed","回执反序"],
+  "wrong-recipient":["Wrong payee","付给错误地址"], "double-refund":["Refund twice","重复退款"],
+  expired:["Expired","过期退款"], aborted:["Aborted","中止退款"]
+};
+const cases = [
+  {
+    name: ["Training", "训练"], title: ["A copied column passes the first test", "复制错了一列，首个输入却通过了测试"],
+    min: 0, initial: 1, label: ["Token index", "词元序号"], domain: tables.training,
+    key: row => row.good !== row.shifted ? "diff" : "",
+    format: d => t("Position " + d.position + "  ·  Correct " + d.good + "  /  Shifted " + d.shifted,
+                         "位置 " + d.position + "  ·  正确 " + d.good + "  /  错列 " + d.shifted),
+    mark: d => d.prefix.at(-1), description: d => d.target === -100 ?
+      t("Loss masked at the sample boundary", "样本末尾，损失已屏蔽") :
+      t("Next token " + d.target + " · First projection output", "目标 " + d.target + " · 投影的第一个输出"),
+    proof: data.base + "/blob/main/examples/TrainingCase.lean"
+  },
+  {
+    name: ["INT8", "INT8"], title: ["Which bytes round differently at ½?", "乘以 ½ 后，哪些字节的舍入结果不同？"],
+    min: -128, initial: 1, label: ["Byte", "字节"], domain: tables.quantized,
+    key: ([a,b]) => a !== b ? "diff" : "",
+    format: ([a,b]) => t("ONNX ties to even " + a + "  /  TOSA ties up " + b,
+                         "ONNX 半值取偶 " + a + "  /  TOSA 半值向上 " + b),
+    description: () => t("64 differences · Zero points both 0", "64 处分歧 · 两个零点均为 0"),
+    proof: tables.roundingUrl
+  },
+  {
+    name: ["GQA", "GQA"], title: ["Same shape, different attention heads", "形状相同，注意力读到的头却不同"],
+    min: 0, initial: 1, label: ["Query", "查询头"], domain: tables.attention,
+    key: ([a,b]) => a !== b ? "diff" : "",
+    format: ([a,b]) => t("Grouped → KV " + a + "  /  Tiled → KV " + b, "分组 → KV " + a + "  /  平铺 → KV " + b),
+    mark: (d, i) => i, description: () => t("6 of 14 queries read another KV head", "14 个查询头中有 6 个取错 KV 头"),
+    proof: project("lean-stablehlo").proofUrl
+  },
+  {
+    name: ["Wallet", "钱包"], title: ["Three calls, only two receipts", "三次调用，为什么只有两份回执？"],
+    min: 0, initial: 1, label: ["Call", "调用"], domain: tables.calls,
+    key: row => row === tables.calls[0] ? "group" : "",
+    format: (d,i) => t("Call " + i + " → transaction index " + d, "调用 " + i + " → 区块内交易序号 " + d),
+    mark: (d,i) => t("Call ", "调用 ") + i, description: () => t("Calls 0 and 1 share a journal entry", "外部日志将调用 0 和 1 归入同一交易"),
+    legend: ["Teal · Same transaction", "青色 · 同一交易"],
+    proof: project("lean-wallet").proofUrl
+  },
+  {
+    name: ["Orders", "订单"], title: ["Which wallet call delivered the order?", "钱包里的哪次调用对应这份订单？"],
+    min: 0, initial: 4, label: ["Case", "样例"], domain: Object.entries(data.settlement),
+    key: ([,d]) => d.match ? "group" : d.accepted && d.confirmed ? "diff" : "",
+    mark: ([,d]) => d.match ? "✓" : "·",
+    legend: ["Teal · Linked    /    Yellow · Both pass separately, no link", "青色 · 已匹配　/　黄色 · 两边各自通过，无法关联"],
+    format: ([name,d]) => pick(orderLabels[name]) + (d.match ?
+      t(" · Call ", " · 调用 ") + d.match.call : t(" · No link"," · 无法关联")),
+    description: ([,d]) => t("Wallet " + (d.confirmed ? "✓" : "×") + "  Order " + (d.accepted ? "✓" : "×") +
+      "  Candidates " + d.candidates.length, "钱包确认 " + (d.confirmed ? "✓" : "×") +
+      "　订单通过 " + (d.accepted ? "✓" : "×") + "　候选 " + d.candidates.length),
+    proof: data.base + "/blob/main/examples/SettlementLink.lean"
+  }
+];
+const inputs = cases.map(c => c.initial);
+
+function inspect() {
+  const c = cases[ui.active];
+  const value = inputs[ui.active];
+  const index = value - c.min;
+  const d = c.domain[index];
+  $("out").value = value;
+  $("result").textContent = c.format(d, index);
+  $("value").setAttribute("aria-valuetext", value + " · " + c.format(d,index) + " · " + c.description(d));
+  $("explain").textContent = c.description(d);
+  Array.from($("plot").children).forEach((item, i) => item.classList.toggle("cursor", index === i));
+}
+
+function renderExperiment() {
+  const c = cases[ui.active];
+  $("explore-title").textContent = pick(c.title);
+  $("case-link").textContent = t("Proof ↗", "证明 ↗");
+  $("case-link").href = c.proof;
+  Array.from($("steps").children).forEach((el,i) => {
+    el.textContent = pick(cases[i].name);
+    el.setAttribute("aria-pressed", String(i === ui.active));
+  });
+  $("plot").className = c.domain.length > 32 ? "matrix" : "";
+  $("plot").replaceChildren(...c.domain.map((row, i) => {
+    const cell = node("span", c.key(row), c.mark?.(row,i));
+    cell.title = pick(c.label) + " " + (i + c.min) + " · " + c.format(row,i);
+    cell.onclick = () => {
+      inputs[ui.active] = i + c.min;
+      $("value").value = i + c.min;
+      inspect();
+    };
+    return cell;
+  }));
+  $("legend").textContent = c.legend ? pick(c.legend) :
+    t("Yellow · Different results", "黄色 · 结果不同");
+  $("value").min = c.min;
+  $("value").max = c.min + c.domain.length - 1;
+  $("value").value = inputs[ui.active];
+  $("in-label").textContent = pick(c.label);
+  inspect();
+}
+
+function commandLine(cmd, status, signal) {
+  const pane = node("div", "command");
+  const code = node("code", "", cmd);
+  const copy = button(t("Copy", "复制"), "copy", async () => {
+    try {
+      await navigator.clipboard.writeText(cmd);
+      copy.textContent = t("Copied", "已复制");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = t("Selected", "已选中");
+    }
+    setTimeout(() => { copy.textContent = t("Copy", "复制"); }, 1800);
+  });
+  const row = node("div", "snippet");
+  row.append(code, copy);
+  const note = node("p", status ? "denied" : "");
+  note.textContent = (status ? t("Expected rejection", "预期拒绝") + " · " : "") +
+    t("Exit ", "退出码 ") + status + (signal ? "  ·  " + signal : "");
+  pane.append(row, note);
+  return pane;
+}
+
+function details(p) {
+  const d = node("details", "project");
+  d.dataset.name = p.name;
+  const summary = node("summary");
+  const title = node("div", "title");
+  title.append(node("strong", "", p.name), node("small", "", pick(data.topics[p.topic])));
+  if (p.group !== "existing") title.append(node("span", "badge " + p.group, pick(data.groups[p.group])));
+  const caption = node("p", "purpose", p[lang()]);
+  const more = node("span", "more", t("Open", "展开"));
+  const update = () => {
+    more.textContent = d.open ? t("Close", "收起") : t("Open", "展开");
+    if (d.open) ui.selected.add(p.name);
+    else ui.selected.delete(p.name);
+  };
+  d.open = ui.selected.has(p.name);
+  d.ontoggle = () => { if (d.isConnected) update(); };
+  update();
+  summary.append(title, caption, more);
+  const body = node("div", "body");
+  const meta = node("div", "meta");
+  meta.append(link(t("Project ↗", "中文说明 ↗"), ui.en ? p.url : p.zhUrl),
+    link(p.revision.slice(0,9), p.url, "mono"),
+    node("span", "", p.modules + t(" modules", " 个模块") + " · " +
+    p.theorems.toLocaleString("en-US") + t(" declarations", " 条定理声明")));
+  const run = node("div", "run");
+  const nav = node("div", "files");
+  nav.append(link(p.theorem + " ↗", p.proofUrl, "proof"), link(t("Example ↗", "样例 ↗"), p.exampleUrl));
+  run.append(nav, node("p", "hint", t("After lake build at the checked commit", "在锁定版本的仓库根目录执行 lake build 后运行")),
+    commandLine(p.command, p.status, p.signal));
+  if (p.counter) {
+    const c = p.counter;
+    run.append(link(t("Counterexample ↗", "反例 ↗"), c.url, "badlink"),
+      node("p", "hint", c[lang()]), commandLine(c.command, c.status, c.signal));
+  }
+  body.append(meta,run);
+  d.append(summary,body);
+  return d;
+}
+
+const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "");
+function matches(p) {
+  const text = normalize([p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
+    p.counter?.en,p.counter?.zh,p.counter?.example,p.topic,...data.topics[p.topic]].join("|"));
+  return ui.text.trim().split(/\s+/u).every(word => text.includes(normalize(word)));
+}
+
+function renderList() {
+  const route = data.routes[ui.route];
+  const pool = route ? route.projects.map(project) : projects;
+  const visible = pool.filter(p => (ui.topic === "all" || p.topic === ui.topic ||
+    (ui.topic === "recent" && p.group !== "existing")) && matches(p));
+  const note = $("note");
+  note.hidden = !route;
+  if (route) note.textContent = route[lang()] + "  ·  " +
+    route.projects.map(n => n.replace(/^lean-/, "")).join(" → ");
+  $("count").textContent = visible.length + " / " + projects.length;
+  $("list").replaceChildren(...visible.map(details));
+  $("empty").hidden = visible.length !== 0;
+  for (const tab of $("topics").children) tab.setAttribute("aria-pressed", String(tab.dataset.key === ui.topic));
+}
+
+function filters() {
+  const labels = {all: ["All", "全部"], recent: ["New & extended", "新建和扩展"], ...data.topics};
+  labels.implementation = ["Implementation","实现正确性"];
+  $("topics").replaceChildren(...Object.entries(labels).map(([k,names]) => {
+    const b = button(pick(names), "", () => {
+      ui.topic = k;
+      ui.route = "";
+      $("route").value = "";
+      renderList();
+    });
+    b.dataset.key = k;
+    return b;
+  }));
+  const menu = $("route");
+  menu.setAttribute("aria-label", t("Reading route", "阅读路线"));
+  menu.replaceChildren(new Option(t("Reading routes", "推荐阅读路线"), ""));
+  Object.entries(data.routes).forEach(([key,route]) => menu.add(new Option(route[lang()],key)));
+  menu.value = ui.route;
+  $("search").placeholder = t("Search a project, standard or theorem", "搜索项目、标准或定理");
+  $("search").setAttribute("aria-label",$("search").placeholder);
+  renderList();
+}
+
+function translate() {
+  document.documentElement.lang = ui.en ? "en" : "zh-Hans";
+  document.title = t("Project directory", "项目黄页") + " · Lean Portfolio";
+  all("[data-en]").forEach(n => {
+    if (!n.dataset.zh) n.dataset.zh = n.textContent;
+    n.textContent = n.dataset[lang()];
+  });
+  $("language").textContent = t("中文", "English");
+  $("language").lang = t("zh-Hans","en");
+  $("home").href = data.base;
+  $("lab").href = t("index.html?lang=en","index.html");
+  $("audit").href = data.base + "/tree/main/evidence";
+  $("joint").href = data.base + "/blob/main/examples/" + t("README.md","README.zh-CN.md");
+  $("stats").textContent = projects.length + t(" PROJECTS", " 个项目") + "   /   " +
+    Object.keys(data.topics).length + t(" TOPICS", " 个主题") + "   /   LEAN " + data.version;
+  renderExperiment();
+  filters();
+}
+
+cases.forEach((c,i) => $("steps").append(button(pick(c.name), "", () => {
+  ui.active = i;
+  renderExperiment();
+})));
+$("value").oninput = e => {
+  inputs[ui.active] = e.target.valueAsNumber;
+  inspect();
+};
+$("search").oninput = e => {
+  ui.text = e.target.value;
+  renderList();
+};
+$("route").onchange = e => {
+  ui.route = e.target.value;
+  ui.topic = "all";
+  ui.text = $("search").value = "";
+  renderList();
+};
+$("language").onclick = () => {
+  ui.en = !ui.en;
+  translate();
+};
+$("clear").onclick = () => {
+  ui.text = $("search").value = ui.route = $("route").value = "";
+  ui.topic = "all";
+  renderList();
+  $("search").focus();
+};
+translate();

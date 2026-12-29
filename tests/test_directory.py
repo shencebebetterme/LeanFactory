@@ -1,0 +1,145 @@
+"""Keep the public directory, runnable cases and locked proof links in sync."""
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from fractions import Fraction
+from pathlib import Path
+import shlex
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from factory.catalog import cards, outputs
+from factory.gallery import gallery, verify_inputs
+from factory.guide import COUNTERS, ENTRIES, ROUTES, TOPICS, select, validate_entries
+from factory.projects import HERE, Failure, command, read_lock
+from factory.tour import proof_line, record, run_example
+
+
+class Directory(unittest.TestCase):
+    def test_generated_content(self):
+        for name, text in outputs().items():
+            with self.subTest(document=name):
+                self.assertEqual((HERE / name).read_text(), text)
+        listings = cards()
+        for p in read_lock():
+            row = listings[p.name]
+            for key in ("url", "zhUrl", "proofUrl", "exampleUrl"):
+                self.assertTrue(row[key].startswith(p.url + "/"))
+                self.assertIn("/" + p.revision, row[key])
+            self.assertRegex(row["proofUrl"], r"\.lean#L[1-9]\d*$")
+            for lang in ("README.md", "README.zh-CN.md"):
+                doc = (HERE / lang).read_text()
+                self.assertEqual(doc.count(f"(PROJECTS.md#{p.name})"), 1)
+                self.assertEqual(doc.count(f"({row['proofUrl']})"), 1)
+
+    def test_routes_and_topics(self):
+        pins = read_lock()
+        validate_entries(pins)
+        for key, route in ROUTES.items():
+            self.assertEqual([p.name for p in select(pins, [key])], list(route.projects))
+        for key in TOPICS:
+            self.assertEqual({p.name for p in select(pins, [key])},
+                             {n for n, e in ENTRIES.items() if e.topic == key})
+        mix = select(pins, ["finetune", "training", "lean-packing", "extended", "new"])
+        self.assertEqual(len(mix),len(set(mix)))
+        self.assertTrue(set(select(pins, ["new", "extended"])) <= set(mix))
+        self.assertEqual({p.name for p in select(pins, ["new", "extended"])}, set(COUNTERS))
+        with self.assertRaisesRegex(Failure, "unknown selection"):
+            select(pins, ["finetune", "missing-repository"])
+        with self.assertRaisesRegex(Failure, "same repositories"):
+            validate_entries(pins[:-1])
+
+    def test_damage_to_evidence_is_rejected(self):
+        row = read_lock()[0]
+        with self.assertRaisesRegex(Failure, "invalid proof line"):
+            record(row, ENTRIES[row.name], 0)
+        original = Path.read_text
+        for field, value in [("line", -2), ("theorem", "absent"), ("revision", "a"*40),
+                             ("exit", 255), ("counterexample", {})]:
+            def edited(path):
+                text = original(path)
+                if path.name == "examples.json":
+                    doc = json.loads(text)
+                    doc["projects"][0][field] = value
+                    return json.dumps(doc)
+                return text
+            with self.subTest(field=field), patch.object(Path, "read_text", edited):
+                with self.assertRaises(Failure):
+                    cards()
+
+    def test_duplicate_theorem_and_missing_example(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            command(folder, "git", "init", "-q")
+            (folder/"lakefile.toml").write_text('name = "tiny"\n[[lean_lib]]\nname = "Tiny"\n')
+            proof = folder/"Tiny.lean"
+            proof.write_text("namespace One\ntheorem chosen : True := trivial\nend One\n")
+            (folder/"input.json").write_text("{}")
+            command(folder,"git","add","Tiny.lean","input.json")
+            e = replace(ENTRIES["lean-packing"], proof="Tiny.lean", theorem="chosen", example="input.json")
+            self.assertEqual(proof_line(folder,e),2)
+            proof.write_text(proof.read_text()+"theorem chosen : True := trivial\n")
+            with self.assertRaisesRegex(Failure,"expected one declaration"):
+                proof_line(folder,e)
+            (folder/"input.json").unlink()
+            with self.assertRaisesRegex(Failure,"missing file"):
+                proof_line(folder,e)
+
+    def test_wrong_failure_is_not_a_success(self):
+        def case(text, status):
+            cmd = shlex.join([sys.executable, "-c", f"print({text!r})\nraise SystemExit({status})"])
+            return replace(COUNTERS["lean-wallet"], command=cmd, signal="serial_fallback")
+        self.assertEqual(run_example(HERE, case("serial_fallback",1)), "serial_fallback")
+        for text, code in [("file missing",1),("serial_fallback",0),("serial_fallback",2)]:
+            with self.assertRaises(Failure):
+                run_example(HERE, case(text,code))
+
+
+class Illustrations(unittest.TestCase):
+    def test_named_positions(self):
+        tables = gallery()
+        self.assertEqual(tables["calls"], [5,5,6])
+        self.assertEqual(tables["attention"], [[q//7,q%2] for q in range(14)])
+        self.assertEqual(tables["quantized"], [[round(x/2),(x+1)//2] for x in range(-128,128)])
+        self.assertEqual(sum(a != b for a,b in tables["quantized"]),64)
+        self.assertEqual(tables["samples"], [[11,12,13],[21],[31,32]])
+        events = [(p,row[:p+1],row[p+1] if p+1 < len(row) else -100)
+                  for row in tables["samples"] for p in range(len(row))]
+        self.assertEqual([(e["position"],e["prefix"],e["target"]) for e in tables["training"]], events)
+
+    def test_project_separately_and_after_a_bad_read(self):
+        tables = gallery()
+        case = tables["conv1d"]
+        dot = lambda xs, ys: sum(Fraction(x)*Fraction(y) for x,y in zip(xs,ys,strict=True))
+        scale = Fraction(case["lora_alpha"])/case["r"]
+        self.assertEqual(scale,Fraction(case["claimed_scale"]))
+        observed = []
+        for event in tables["training"]:
+            x = [2,-1,event["position"]]
+            base = list(zip(*case["base"]))
+            down = [dot(row,x) for row in case["lora_A"]]
+            separate = [dot(w,x)+scale*dot(b,down)+Fraction(z)
+                        for w,b,z in zip(base,case["lora_B"],case["bias"],strict=True)]
+            merged = list(zip(*case["claimed_merged"]))
+            self.assertEqual(separate, [dot(w,x)+Fraction(z) for w,z in zip(merged,case["bias"],strict=True)])
+            shifted = dot([merged[0][k] for k in (0,1,1)],x)+Fraction(case["bias"][0])
+            self.assertEqual(separate[0], Fraction(event["good"]))
+            self.assertEqual(shifted, Fraction(event["shifted"]))
+            if event["target"] != -100:
+                observed.append(shifted != separate[0])
+        self.assertEqual(observed, [False, True, False])
+
+    def test_mismatched_input_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp)/"lean-lora/examples/conv1d/case.json"
+            f.parent.mkdir(parents=True)
+            f.write_text(json.dumps(dict(gallery()["conv1d"],schema="lean-lora/v1",fan_in_fan_out=False)))
+            with self.assertRaisesRegex(Failure,"PEFT projection"):
+                verify_inputs(Path(tmp),gallery())
+
+
+if __name__ == "__main__":
+    unittest.main()

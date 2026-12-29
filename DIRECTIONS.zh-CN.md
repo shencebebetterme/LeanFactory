@@ -6,25 +6,38 @@
 
 2026 年 12 月 29 日核对了上游文档、公开仓库和论文。检索词包括 DLPack、MXFP4、VPMADDUBSW、MoE routing capacity、ERC-7887、x402 和 Lean。搜索能确认有相邻工作，无法排除其他项目、未公开实现或不同命名。下表的优先级是项目判断，不代表市场份额或首创声明。
 
-## 优先做深
+## 新增的五个项目和一个扩展
+
+本轮还按 Distributed Checkpoint、cu_seqlens、PEFT、EIP-5792、ERC-7683 和 ERC-7575 检索了公开实现与 Lean 证明。建议先集中在**分片重组、序列打包和钱包回执**。这三个方向能从现有工具取得记录，错误也容易逃过只检查形状、长度或最终状态的测试。
+
+| 投入建议 | 现有工作和边界 | 已经能重放的失败 | 下一步值得取的证据 |
+|---|---|---|---|
+| 1 · [分片重组](PROJECTS.md#lean-reshard) | [PyTorch DCP](https://docs.pytorch.org/docs/2.10/distributed.checkpoint.html) 支持更换加载布局。这里逐条验证读取计划的来源坐标，涵盖多个目标进程。 | 每个目标只写一次，仍可能从相邻列读错权重。[联合实验](examples/training.zh-CN.md)中首个输入恰好没有暴露错误。 | 从独立的检查点加载器导出同一权重的读取记录，比较所有有效坐标。 |
+| 2 · [序列打包](PROJECTS.md#lean-packing) | [Transformers 的拼接器](https://huggingface.co/docs/transformers/en/main_classes/data_collator#transformers.DataCollatorWithFlattening) 生成位置、标签和可变长度参数。这里把这些字段与逐条训练事件对齐。 | 界限合法也可能把下一条样本的第一个 token 算进损失。 | 采集带有额外提示词掩码的训练批次，逐个保留或排除监督目标，再与损失和梯度对照。 |
+| 3 · [钱包批次](PROJECTS.md#lean-wallet) | [EIP-5792](https://eips.ethereum.org/EIPS/eip-5792) 定义能力和批次状态，[viem](https://viem.sh/docs/actions/wallet/sendCalls) 提供可选回退。调用归属还需要独立执行日志。 | 三次调用只有两张回执。调换回执后哈希集合相同，归属检查失败。 | 对同一批次保存第二种钱包的请求、升级记录、交易顺序与状态快照。 |
+| 与训练链一起维护 · [LoRA 合并](PROJECTS.md#lean-lora) | [Grassmann-LoRA](https://github.com/inSeas0n/grassmann-lora) 研究多适配器几何，[TVA](https://github.com/Infini-AI-Lab/TVA) 处理 Triton 内核。这里按 [PEFT](https://huggingface.co/docs/peft/en/package_reference/lora) 的存储方向和缩放规则检查一份合并结果。 | 精确输出为 6147 的输入，FP16 合并与分开计算得到 6144 和 6148。 | 记录实际导出器每一步的 dtype 和舍入位置，再选择可证明的误差界。 |
+| 跟踪接口 · [意图订单](PROJECTS.md#lean-intents) | [ERC-7683 草案](https://ercs.ethereum.org/ERCS/erc-7683) 提供 resolver 接口。本项目选用预存资金、单次交付的具体协议。 | 付款 101 加退款 9 正好用完 110，收款人仍然可能错误。 | 先取得第二种 resolver 的 ABI 记录，再判断哪些条件可以跨协议复用。 |
+| 继续扩展 · [多资产金库](PROJECTS.md#lean-erc-vaults) | [ERC-7575](https://ercs.ethereum.org/ERCS/erc-7575) 允许多个资产入口共享份额。价值等式还依赖模型额外指定的固定正价格。 | 提取时错误地向下取整，可以用价值 10 的份额取出价值 12 的资产。 | 逐步比对另一份实现的存入、铸造、取出与赎回，价格变化和费用单独建模。 |
+
+## 模型部署方向的优先级
 
 | 顺序 | 公开工作已涉及什么 | 这里可以实际验证什么 | 下一步怎样判断有价值 |
 |---|---|---|---|
-| 1 · [模型转换](https://github.com/shencebebetterme/lean-mxfp4-convert) | [Transformers](https://huggingface.co/docs/transformers/quantization/mxfp4) 已支持 GPT-OSS 的 MXFP4 专家层，[cuBLAS](https://docs.nvidia.com/cuda/cublas/index.html) 描述了 128×4 缩放布局。[已有 Lean 证明](https://github.com/BIOSxDELIRIUM/mxfp4-silicon-proof) 涉及 FP4 算术。 | 校验交错 gate/up 到拆分布局的每个有效字节和填充。对于有限 BF16 向量，精确仿射值一致。目标格式是本项目定义的转换格式。 | 找独立转换器，对同一专家导出数据。先比较还原后的逻辑索引，再对首个分歧生成 Lean 证书。若对方布局不同，明确写出地址映射。 |
-| 2 · [DLPack](https://github.com/shencebebetterme/lean-dlpack) | [Tensorlayouts](https://github.com/Nielius/Tensorlayouts) 证明视图可合并的条件。[DLPack 规范](https://dmlc.github.io/dlpack/latest/python_spec.html) 另有消费与释放义务。 | 同时核对分配范围、负步长切片和轴置换后的逐元素地址，并单独检查一个胶囊的生命周期。 | 增加第二个真实 CPU 消费者。让同一组有界视图在两套实现间往返，保留不一致时的首个坐标或事件。需由宿主提供可信容量。 |
-| 3 · [部署审计](https://github.com/shencebebetterme/lean-quant-audit) | [ONNX Runtime](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html) 说明了部分 x86 路径的 U8S8 饱和问题及缩小范围等缓解方式。[现有量化项目](https://github.com/shencebebetterme/lean-quantization) 已有模型测量与图修复。 | 证明固定整数权重对任意配对顺序是否安全。核对写回的两路操作数，并证明残差绝对值之和最小。该目标不等价于最少访存或最快执行。 | 优先比较相同输入、相同后端下的吞吐与额外内存，并检查融合之后的操作数是否仍满足证书前提。 |
-| 4 · [MoE](https://github.com/shencebebetterme/lean-moe-routing) | [moe-routing-capacity](https://github.com/KawhiQaQ/moe-routing-capacity) 已用 Lean 研究相关负载下的容量与副本分配。[CertMoE](https://arxiv.org/abs/2610.29395) 研究带路由的平滑认证。 | 对一个给定批次、确定的并列规则和逐项独立整数误差，求所有允许扰动下无丢弃所需的最小统一容量。容量不足时生成实际溢出批次。 | 从真实量化投影提取逐列误差上界。对比独立误差假设与共享输入导致的相关误差，量化过度预留的槽位。 |
+| 1 · [模型转换](https://github.com/shencebebetterme/lean-mxfp4-convert/tree/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe) | [Transformers](https://huggingface.co/docs/transformers/quantization/mxfp4) 已支持 GPT-OSS 的 MXFP4 专家层，[cuBLAS](https://docs.nvidia.com/cuda/cublas/index.html) 描述了 128×4 缩放布局。[已有 Lean 证明](https://github.com/BIOSxDELIRIUM/mxfp4-silicon-proof) 涉及 FP4 算术。 | 校验交错 gate/up 到拆分布局的每个有效字节和填充。对于有限 BF16 向量，精确仿射值一致。目标格式是本项目定义的转换格式。 | 找独立转换器，对同一专家导出数据。先比较还原后的逻辑索引，再对首个分歧生成 Lean 证书。若对方布局不同，明确写出地址映射。 |
+| 2 · [DLPack](https://github.com/shencebebetterme/lean-dlpack/tree/c742add9a1c9fc9d29d5ae0cb5897301df544469) | [Tensorlayouts](https://github.com/Nielius/Tensorlayouts) 证明视图可合并的条件。[DLPack 规范](https://dmlc.github.io/dlpack/latest/python_spec.html) 另有消费与释放义务。 | 同时核对分配范围、负步长切片和轴置换后的逐元素地址，并单独检查一个胶囊的生命周期。 | 增加第二个真实 CPU 消费者。让同一组有界视图在两套实现间往返，保留不一致时的首个坐标或事件。需由宿主提供可信容量。 |
+| 3 · [部署审计](https://github.com/shencebebetterme/lean-quant-audit/tree/6b4f5a4131ea8ff3b807cea388a33871bb00a807) | [ONNX Runtime](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html) 说明了部分 x86 路径的 U8S8 饱和问题及缩小范围等缓解方式。[现有量化项目](https://github.com/shencebebetterme/lean-quantization/tree/8344cfbba8ccc2520caba4788a80451295a5ef85) 已有模型测量与图修复。 | 证明固定整数权重对任意配对顺序是否安全。核对写回的两路操作数，并证明残差绝对值之和最小。该目标不等价于最少访存或最快执行。 | 优先比较相同输入、相同后端下的吞吐与额外内存，并检查融合之后的操作数是否仍满足证书前提。 |
+| 4 · [MoE](https://github.com/shencebebetterme/lean-moe-routing/tree/a03dabbf1db480d0878d4504c966c22efe106fdc) | [moe-routing-capacity](https://github.com/KawhiQaQ/moe-routing-capacity) 已用 Lean 研究相关负载下的容量与副本分配。[CertMoE](https://arxiv.org/abs/2610.29395) 研究带路由的平滑认证。 | 对一个给定批次、确定的并列规则和逐项独立整数误差，求所有允许扰动下无丢弃所需的最小统一容量。容量不足时生成实际溢出批次。 | 从真实量化投影提取逐列误差上界。对比独立误差假设与共享输入导致的相关误差，量化过度预留的槽位。 |
 
-**最能体现组合价值的是同一条可重放反例。** [联合证明](examples/README.zh-CN.md) 把 16 位饱和、专家选择、缩放地址和仿射输出放进同一次检查。它适合解释误差怎样越过部署接口。演示只用合成路由器，真实权重的[独立实验](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/main/examples/gpt_oss.json) 限于 GPT-OSS 20B 第 0 层的专家 0。
+**最能体现组合价值的是同一条可重放反例。** [联合证明](examples/README.zh-CN.md) 把 16 位饱和、专家选择、缩放地址和仿射输出放进同一次检查。它适合解释误差怎样越过部署接口。演示只用合成路由器，真实权重的[独立实验](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/examples/gpt_oss.json) 限于 GPT-OSS 20B 第 0 层的专家 0。
 
 ## 在现有项目中延伸
 
-- **[智能体支付](https://github.com/shencebebetterme/lean-agent-payments/blob/main/docs/durable.zh-CN.md)** 已有 [Tamarin 研究](https://arxiv.org/abs/2609.00060) 覆盖 x402、AP2 等协议。这里重点验证共享预算的竞争、接收端去重、确认丢失与重启恢复。演示可用 SQLite 日志在本地重放，成立条件包含日志不回滚、接收端业务与去重原子提交。
-- **[异步金库](https://github.com/shencebebetterme/lean-erc-vaults/blob/main/docs/cancellation.md)** [ERC-7887](https://ercs.ethereum.org/ERCS/erc-7887) 将撤销请求和领取分为不同阶段。部分履约与退款交错，是比接口签名更有用的验证对象。当前实验使用零请求 ID、1∶1 汇率和模拟托管。后续价值取决于能否找到第二份独立实现做逐步对照。
-- **[微缩放](https://github.com/shencebebetterme/lean-microscaling/tree/main/Microscaling/GGML)** 用固定版本的 GGML CPU 代码检验逐块舍入，区分分开运算与显式融合乘加。继续扩展时应保留上游函数、编译选项和最早分歧的比特记录。
+- **[智能体支付](https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/docs/durable.zh-CN.md)** 已有 [Tamarin 研究](https://arxiv.org/abs/2609.00060) 覆盖 x402、AP2 等协议。这里重点验证共享预算的竞争、接收端去重、确认丢失与重启恢复。演示可用 SQLite 日志在本地重放，成立条件包含日志不回滚、接收端业务与去重原子提交。
+- **[异步金库](https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/docs/cancellation.md)** [ERC-7887](https://ercs.ethereum.org/ERCS/erc-7887) 将撤销请求和领取分为不同阶段。部分履约与退款交错，是比接口签名更有用的验证对象。当前实验使用零请求 ID、1∶1 汇率和模拟托管。后续价值取决于能否找到第二份独立实现做逐步对照。
+- **[微缩放](https://github.com/shencebebetterme/lean-microscaling/tree/3b2e745df3eb725bef56ff640f32a79d9219e107/Microscaling/GGML)** 用固定版本的 GGML CPU 代码检验逐块舍入，区分分开运算与显式融合乘加。继续扩展时应保留上游函数、编译选项和最早分歧的比特记录。
 
 ## 归入教学的基础方向
 
 [TensorLean](https://github.com/TensorLean/TensorLean) 已提供 PTX 语义、内核规格和证明。[TorchLean](https://lean-dojo.github.io/TorchLean/) 涵盖张量计算与机器学习验证。[FloatLib](https://leandojo.org/floatlib.html) 支持通用浮点、低精度和分块缩放格式。已有基础工作能降低新项目从头构造算术或内核语义的必要性。
 
-[AI Labs](https://github.com/shencebebetterme/lean-ai-labs) 的取舍是让每课都能单独运行，读者能改一个参数、看到具体反例，再用通用定理解释。GPU 课从 512 个地址中有 504 个错位却通过常量输入检查开始，最终证明九组二值测试足够且必要。张量课展示形状合法的轴错误，FP4 课展示两次舍入如何消掉增量。其他五课覆盖在线注意力、编译改写、集合通信、反向累积和 KV 缓存。
+[AI Labs](https://github.com/shencebebetterme/lean-ai-labs/tree/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e) 的取舍是让每课都能单独运行，读者能改一个参数、看到具体反例，再用通用定理解释。GPU 课从 512 个地址中有 504 个错位却通过常量输入检查开始，最终证明九组二值测试足够且必要。张量课展示形状合法的轴错误，FP4 课展示两次舍入如何消掉增量。其他五课覆盖在线注意力、编译改写、集合通信、反向累积和 KV 缓存。

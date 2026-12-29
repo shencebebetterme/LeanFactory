@@ -3,83 +3,108 @@
   "toolchain": "leanprover/lean4:v4.35.0",
   "projects": [
     {
-      "name": "lean-quant-audit",
-      "revision": "5e2916c54c54075db0c81e67e76e8a0dfd82f538",
+      "name": "lean-reshard",
+      "revision": "725b22ea4f2636a3c09579db333473e5e878832a",
       "group": "new"
     },
     {
-      "name": "lean-dlpack",
-      "revision": "3542284be546ba3d8b6ccd4e1614f25b1a0ff2ec",
+      "name": "lean-packing",
+      "revision": "40dcd75c2bd843bf999dbeee76994bfb82c2f802",
       "group": "new"
     },
     {
-      "name": "lean-ai-labs",
-      "revision": "194ab20060af5ef7f81ae9cb71bbd6b4a6f11552",
+      "name": "lean-lora",
+      "revision": "8672d04ab10740c70f4638162dc808b8775cea96",
       "group": "new"
     },
     {
-      "name": "lean-mxfp4-convert",
-      "revision": "365f083fe3f7102a5477e7e4f02c3518abba975d",
+      "name": "lean-wallet",
+      "revision": "bae4f45a8aef89a80aba58b74dd02c41698d0629",
       "group": "new"
     },
     {
-      "name": "lean-moe-routing",
-      "revision": "e45e104ff8598cbefed7cfc61754925bd7ce732d",
+      "name": "lean-intents",
+      "revision": "222207204c40b384bba2683387e1d78ae1d270a9",
       "group": "new"
-    },
-    {
-      "name": "lean-agent-payments",
-      "revision": "b378a851d5b9bd05739b9b4e125639a93a4d18bf",
-      "group": "extended"
-    },
-    {
-      "name": "lean-microscaling",
-      "revision": "15e9ca3a3628e0a11fb74bd9a7d1fbfb91ade927",
-      "group": "extended"
     },
     {
       "name": "lean-erc-vaults",
-      "revision": "595b66cbd77f0c903ee75db850f835945b6fca70",
+      "revision": "7936bd2d533bdd9139b15c63b218673132c588af",
       "group": "extended"
     },
     {
+      "name": "lean-ai-labs",
+      "revision": "4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e",
+      "group": "existing"
+    },
+    {
       "name": "lean-apache-arrow",
-      "revision": "45ff323dec83add9eb54ab21891c77b05d0556fa",
-      "group": "existing"
-    },
-    {
-      "name": "lean-crypto-automation",
-      "revision": "eca908af0d534398303a368f23ded719b04d2d5a",
-      "group": "existing"
-    },
-    {
-      "name": "lean-eth-requests",
-      "revision": "7d020d5bbf9df1ec214457e277c49e9a40d13c16",
-      "group": "existing"
-    },
-    {
-      "name": "lean-quantization",
-      "revision": "80cef0f1d41ecfbcf55c7584e9429d4aa438a95e",
+      "revision": "03ec77e92d0355669540bbee49064ad977bda4b6",
       "group": "existing"
     },
     {
       "name": "lean-safetensors",
-      "revision": "a8e603b370841984d7eee69e99dc934d49ef19a0",
+      "revision": "1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5",
+      "group": "existing"
+    },
+    {
+      "name": "lean-dlpack",
+      "revision": "c742add9a1c9fc9d29d5ae0cb5897301df544469",
+      "group": "existing"
+    },
+    {
+      "name": "lean-mxfp4-convert",
+      "revision": "25e2f4383f39c41ab51ebbb95c20ebd41390d9fe",
       "group": "existing"
     },
     {
       "name": "lean-stablehlo",
-      "revision": "5981f4281793019989172bf1db97633526814ff9",
+      "revision": "7f0b4305106b8c9bcb384eb9efc404fb68674446",
+      "group": "existing"
+    },
+    {
+      "name": "lean-microscaling",
+      "revision": "3b2e745df3eb725bef56ff640f32a79d9219e107",
+      "group": "existing"
+    },
+    {
+      "name": "lean-quantization",
+      "revision": "8344cfbba8ccc2520caba4788a80451295a5ef85",
+      "group": "existing"
+    },
+    {
+      "name": "lean-quant-audit",
+      "revision": "6b4f5a4131ea8ff3b807cea388a33871bb00a807",
+      "group": "existing"
+    },
+    {
+      "name": "lean-moe-routing",
+      "revision": "a03dabbf1db480d0878d4504c966c22efe106fdc",
+      "group": "existing"
+    },
+    {
+      "name": "lean-agent-payments",
+      "revision": "5501a774bbc9aad4153cfcb392d9194a3593a262",
+      "group": "existing"
+    },
+    {
+      "name": "lean-eth-requests",
+      "revision": "15bbf1a95b05a923cb984df86a4631a6bbd81953",
+      "group": "existing"
+    },
+    {
+      "name": "lean-crypto-automation",
+      "revision": "4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82",
       "group": "existing"
     },
     {
       "name": "lean-ml-dsa-codec",
-      "revision": "740f28dce89ea5c093f92fbc7d83dc9cbc47f135",
+      "revision": "e6bac7889a4038b31dcdde55cb76b3a418100e12",
       "group": "existing"
     },
     {
       "name": "lean-ml-kem-ntt",
-      "revision": "5484c04f348f4c0524f49dde051c9c7212a1ebfd",
+      "revision": "a8ce5015f7f4da270cf409a3c4158a788dd3d18e",
       "group": "existing"
     }
   ]

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Lean 项目黄页 · Lean Portfolio</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" id="home" href="#" aria-label="Lean Portfolio">
+    <svg height="32" width="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="2" y="1" width="27" height="30" rx="4" fill="#ffce37"/>
+      <path d="M9 1v30M14 10h10m-10 5h8m-8 5h6" stroke="#182936" stroke-width="2"/>
+      <path d="M28 8h3m-3 7h3m-3 7h3" stroke="#182936" stroke-width="4"/>
+    </svg>
+    Lean Portfolio
+  </a>
+  <nav>
+    <a id="audit" href="#" data-en="Audit ↗">审计记录 ↗</a>
+    <a class="lab" id="lab" href="index.html" data-en="Router lab">路由实验</a>
+    <button type="button" id="language" lang="en">English</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <div class="caption" id="stats"></div>
+      <h1 data-en="Lean project directory">Lean 项目黄页</h1>
+      <p data-en="Start with a concrete failure. Jump to the theorem that explains it, or run the example at the checked commit.">从具体的失败案例出发。读一条能解释它的定理，或在验证过的版本上重放样例。</p>
+      <div class="links"><a href="#catalog" data-en="Find a project ↓">查找项目 ↓</a>
+        <a id="joint" href="#" data-en="Four-project proof ↗">四项目联合证明 ↗</a></div>
+    </div>
+    <section class="explore" aria-labelledby="explore-title">
+      <div class="panelhead"><span class="caption" data-en="TRY A CASE">试一试</span>
+        <div class="steps" id="steps"></div>
+      </div>
+      <h2 id="explore-title"></h2>
+      <div id="legend"></div>
+      <div id="plot" aria-hidden="true"></div>
+      <div class="controls">
+        <label for="value" id="in-label"></label>
+        <input type="range" id="value" min="-128" max="127" value="1" step="1">
+        <output for="value" id="out"></output>
+      </div>
+      <p id="result" aria-live="polite"></p>
+      <div class="panelbottom"><span id="explain"></span><a id="case-link" href="#"></a></div>
+    </section>
+  </div>
+  <section class="browser" id="catalog" aria-labelledby="browse">
+    <div class="bar">
+      <h2 id="browse"><span data-en="Projects">项目</span> <span id="count" aria-live="polite"></span></h2>
+      <div class="filters">
+        <label class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5.5 5.5"/></svg>
+          <input type="search" id="search" autocomplete="off">
+        </label>
+        <select id="route"></select>
+      </div>
+    </div>
+    <div class="topics" id="topics"></div>
+    <div id="note" hidden></div>
+    <div id="list"></div>
+    <div id="empty" hidden><p data-en="No projects match these filters.">没有匹配这些条件的项目。</p><button type="button" id="clear" data-en="Clear filters">清除筛选</button></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p data-en="The page runs offline. Source links open GitHub. The examples display saved Lean results. Run the linked sources to replay the proofs.">页面离线可用。源码链接在 GitHub 打开。图示读取 Lean 导出的结果，证明可在本地重放。</p>
+  <a href="#home" data-en="Back to top ↑">回到顶部 ↑</a>
+</footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

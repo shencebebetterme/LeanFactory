@@ -1,6 +1,6 @@
 # How one byte changes an expert
 
-[中文说明](README.zh-CN.md) · [Recorded run](../evidence/handoff.json)
+[中文说明](README.zh-CN.md) · [Recorded run](../evidence/handoff.json) · [Training replay](training.md)
 
 Consider four unsigned input bytes `a,b,c,d`. A synthetic router sends a token to the highest scoring expert, breaking ties by the lowest ID. Put `s = a + b`. The wide scores from [this projection](router.json) are
 

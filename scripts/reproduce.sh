@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the evidence and run the eight local project suites.
+# Rebuild the evidence and run the pinned local project suites.
 # Refuse to overwrite earlier evidence, even if that run was interrupted.
 set -euo pipefail
 if (( $# < 1 || $# > 2 )) || [[ ${2:-} != "" && $2 != "--https" && $2 != "--local" ]]; then
@@ -22,21 +22,19 @@ else
     python3 factory.py --root "$root" clone "${opts[@]}"
 fi
 python3 factory.py --root "$root" check --report "$out/coverage.json"
+python3 factory.py --root "$root" demo --report "$out/examples.json"
 python3 -m factory.validate_tree "$root"
+cmp evidence/examples.json "$out/examples.json"
 cmp evidence/coverage.json "$out/coverage.json"
 python3 -m factory.handoff --root "$root" --out "$out/case" > "$out/handoff.json"
 cmp evidence/handoff.json "$out/case/report.json"
 cmp "$out/handoff.json" "$out/case/report.json"
-echo 'The joint proof and both evidence files match.'
+python3 -m factory.gallery --root "$root" --out "$out/gallery.json"
+cmp evidence/gallery.json "$out/gallery.json"
+python3 -m factory.settlement --root "$root" --out "$out/settlement.json"
+cmp evidence/settlement.json "$out/settlement.json"
+echo 'All three joint proofs and five evidence files match.'
 ./scripts/substitute.sh "$root" "$out/case"
-python3 factory.py list new extended > "$out/suites.txt"
-while read -r group project revision; do
-    echo "Checking $group project $project"
-    if ! (cd -- "$root/$project" && ./scripts/check.sh) > "$out/$project.log" 2>&1; then
-        tail -n 35 "$out/$project.log" >&2
-        exit 1
-    fi
-    test "$(git -C "$root/$project" rev-parse HEAD)" = "$revision"
-    test -z "$(git -C "$root/$project" status --porcelain)"
-done < "$out/suites.txt"
+python3 factory.py list > "$out/suites.txt"
+python3 factory.py --root "$root" suite --logs "$out/suites"
 echo "All local suites passed. Evidence and logs are in $out"

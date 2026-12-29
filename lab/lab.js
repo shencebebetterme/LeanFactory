@@ -119,6 +119,7 @@ function render() {
 }
 
 function language() {
+  el("directory").href = en ? "directory.html?lang=en" : "directory.html";
   document.documentElement.lang = en ? "en" : "zh-Hans";
   for (const item of document.querySelectorAll("[data-en]")) {
     if (!item.dataset.zh) item.dataset.zh = item.textContent;

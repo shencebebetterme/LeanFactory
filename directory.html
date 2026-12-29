@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Lean 项目黄页 · Lean Portfolio</title>
+<style>:root {
+  --ink: #172835;
+  --muted: #586672;
+  --blue: #174e84;
+  --gold: #ffcf40;
+  --paper: #f8f8f4;
+  --border: #d3d9d9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:15px}
+body {margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap {width:min(1180px,91%); margin:auto}
+a {color:var(--blue); text-decoration:none; font-weight:650}
+a:hover {text-decoration:underline; text-underline-offset:3px}
+button,input,select {font:inherit; color:inherit}
+button,select,summary {cursor:pointer}
+button {border:0; background:transparent; font-weight:650; padding:6px 12px; border-radius:6px}
+button:hover {background:#e7ebea}
+:focus-visible {outline:3px solid #2771dc; outline-offset:3px}
+h1,h2,p {margin:0}
+.top,.brand,nav,.links,.panelhead,.panelbottom,.steps,.controls,.bar,.filters,.topics,.search,.files,.snippet,footer {display:flex; align-items:center}
+header {background:#fff; border-bottom:1px solid var(--border)}
+.top,.bar,.panelhead,.panelbottom,footer {justify-content:space-between}
+.top {min-height:72px; gap:16px}
+.brand {gap:10px; color:var(--ink); font-weight:760; font-size:20px; letter-spacing:-.7px}
+.brand:hover {text-decoration:none}
+nav {font-size:14px; gap:26px}
+nav a {color:var(--ink)}
+nav button,#clear {border:1px solid #aab4b6; background:white}
+nav button {min-width:82px}
+.hero {display:grid; grid-template-columns: .95fr 1.05fr; align-items:center; gap:6%; padding:42px 0}
+.intro {padding-top:2px}
+.caption {font:700 12px/1.4 var(--mono); letter-spacing:.09em; white-space:pre-wrap}
+.intro .caption {color:#526571}
+h1 {margin:13px 0 18px; font-size:clamp(38px,4.6vw,68px); line-height:1.03; letter-spacing:-.055em; text-wrap:balance}
+:lang(zh-Hans) h1 {letter-spacing:-.035em; line-height:1.23}
+.intro p {color:var(--muted); font-size:18px; max-width:45ch; line-height:1.55; text-wrap:pretty}
+.links {gap:24px; font-size:15px; margin-top:24px; flex-wrap:wrap}
+.links a:first-child {color:var(--ink); background:var(--gold); padding:9px 16px; border-radius:6px}
+.explore {min-width:0; border-radius:14px; background:var(--ink); color:#f9fbfb; padding:20px 24px; position:relative}
+.panelhead {gap:10px; margin-bottom:13px}
+.panelhead .caption {color:var(--gold)}
+.explore h2 {font-size:20px; letter-spacing:-.025em; line-height:1.25; font-weight:640; text-wrap:balance}
+.steps {gap:2px; flex-wrap:wrap; margin-right:-4px}
+.steps button {font-size:13px; font-weight:600; line-height:1.2; padding:7px 10px; color:#dbe1e6}
+.steps button:hover {background:#324655}
+.steps button[aria-pressed="true"] {background:#fff; color:var(--ink)}
+#plot {display:flex; gap:5px; align-items:stretch; height:52px; margin:6px 2px 12px}
+#legend {margin-top:8px; font-size:12px; color:#c5d7db}
+#plot span {cursor:pointer; display:grid; border-radius:4px; place-items:center; flex:1; background:#475e70; font:600 14px var(--mono)}
+#plot span.diff {background:var(--gold);color:#192632}
+#plot span.group {background:#8bd8c8;color:#132c33}
+#plot span.cursor {outline:2px solid white; outline-offset:2px}
+#plot.matrix {display:grid; grid-template-columns:repeat(32,1fr); gap:2px}
+#plot.matrix span {border-radius:1px}
+#plot.matrix span.cursor {outline-offset:0; background:#f78367}
+.controls {gap:13px; font-size:14px}
+.controls input {min-width:0; flex:1; accent-color:var(--gold); cursor:pointer}
+.controls label {font-weight:600}
+.controls output {font:600 15px var(--mono); min-width:40px; text-align:right}
+#result {font-weight:650; margin:10px 0 4px; font-size:16px; line-height:1.4; white-space:pre-wrap}
+.panelbottom {gap:15px; color:#c1ced7; line-height:1.45; font-size:14px}
+.panelbottom a {white-space:nowrap; color:var(--gold)}
+.explore :focus-visible {outline-color:var(--gold)}
+.browser {padding:26px 0 0; border-top:1px solid var(--border)}
+.bar {gap:18px}
+.bar h2 {letter-spacing:-.045em; font-size:29px}
+#count {font:500 16px var(--mono); letter-spacing:-.02em; color:var(--muted); margin-left:8px}
+.filters {gap:10px; flex:1; justify-content:flex-end}
+.search,select {min-height:43px; border:1px solid #bac5ca; border-radius:7px; background:white; font-size:15px; min-width:0}
+.search {padding:0 13px; gap:8px; color:var(--muted); width:min(365px,65%)}
+.search svg {flex:none}
+.search input {border:none; padding:0; background:transparent; width:100%; min-width:0; color:var(--ink)}
+.search input::placeholder {color:#657480}
+.search:focus-within {outline:2px solid var(--blue)}
+.search input:focus {outline:none}
+select {padding:0 11px; max-width:195px; text-overflow:ellipsis}
+.topics {gap:6px; flex-wrap:wrap; margin:15px 0 16px; font-size:14px}
+.topics button {color:#405766; white-space:normal; text-align:left}
+.topics button[aria-pressed="true"], #clear:hover {background:var(--ink); color:#fff}
+#note {font-size:15px; padding:14px 17px; border-left:4px solid var(--gold); margin:0 0 12px; background:#fff6d9}
+#list {border:1px solid var(--border); background:#fff; border-radius:12px}
+#list:empty {display:none}
+.project {--cols:minmax(232px,26%) minmax(0,1fr); --pad:23px; min-width:0; overflow-wrap:anywhere}
+.project:first-child {border-radius:12px 12px 0 0}
+.project:last-child {border-radius:0 0 12px 12px}
+.project+.project {border-top:1px solid #dfe4e4}
+summary,.body {display:grid; gap:26px; padding:19px var(--pad)}
+summary {align-items:center; grid-template-columns:var(--cols) auto; list-style:none}
+summary::-webkit-details-marker {display:none}
+summary:hover {background:#f6f9fa; border-radius:inherit}
+.title strong {display:block; font:650 16px/1.4 var(--mono); letter-spacing:-.035em}
+.title small {font-size:13px; color:var(--muted); vertical-align:middle}
+.badge {font-size:11px; display:inline-block; margin-left:9px; border-radius:4px; font-weight:700; vertical-align:middle; background:#fff1b5; color:#684e00; padding:1px 6px}
+.badge.extended {background:#dfefea; color:#195341}
+.purpose {font-size:15px; line-height:1.57; color:#324551}
+.more {display:flex; align-items:center; justify-content:flex-end; gap:11px; font-size:14px; font-weight:650; color:var(--blue)}
+.more:after {content:"+"; font-size:21px; line-height:1}
+details[open] .more:after {content:"−"}
+details[open] {background:#f5f8fa; box-shadow:inset 4px 0 var(--gold)}
+details[open] summary {padding-bottom:10px}
+.body {grid-template-columns:var(--cols); padding-top:2px; padding-bottom:22px; font-size:14px}
+.meta {display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+.meta span {font-size:13px; color:var(--muted)}
+.mono,.proof,.snippet code {font-family:var(--mono)}
+.files {gap:17px; flex-wrap:wrap}
+.files a:last-child {white-space:nowrap}
+.hint {margin:6px 0 7px; color:#425765}
+.snippet {gap:12px; justify-content:space-between; background:var(--ink); border-radius:6px; padding:10px 13px; color:white}
+.copy {color:#fff; border:1px solid #728494; font-size:13px; white-space:nowrap; font-weight:500}
+.copy:hover {background:#3b5264}
+.command p {font-size:13px; color:#426052; margin-top:6px}
+.command .denied {color:#95411a}
+.badlink {display:inline-block; margin-top:15px}
+#empty {text-align:center; padding:32px}
+#empty button {margin-top:12px}
+footer {gap:32px; padding:34px 0 48px; color:var(--muted); font-size:14px}
+footer a {white-space:nowrap}
+@media (max-width:1030px) {
+  .hero {gap:4%; grid-template-columns: .88fr 1.12fr}
+  .explore {padding:18px}
+  .steps button {padding:7px 8px}
+  #plot {gap:4px}
+  .project {--cols:225px minmax(0,1fr); --pad:17px}
+  summary,.body {gap:14px}
+}
+@media (max-width:840px) {
+  .wrap {width:min(92%,690px)}
+  .top {min-height:64px}
+  .hero {grid-template-columns:1fr; gap:26px; padding:30px 0}
+  .intro h1 {font-size:clamp(36px,6vw,50px); margin:10px 0 12px}
+  .intro p {max-width:none; font-size:16px}
+  .links {margin-top:16px}
+  .bar {align-items:stretch; flex-direction:column; gap:12px}
+  .filters {justify-content:flex-start}
+  .search {flex:auto}
+  select {width:30%}
+  .topics {margin:10px 0; gap:3px}
+  .topics button {font-size:13px; padding:7px 10px}
+  .project {--cols:1fr}
+  summary {grid-template-columns:minmax(0,1fr) auto; gap:7px 15px; padding-top:16px; padding-bottom:16px}
+  .more {grid-column:2; grid-row:1}
+  .purpose {grid-column:1 / -1}
+  .meta {flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px}
+  .meta span {width:100%}
+  footer {align-items:flex-start}
+}
+@media (max-width:580px) {
+  .brand {font-size:16px; gap:7px}
+  .brand svg {width:23px}
+  .top {min-height:56px; gap:7px}
+  nav {gap:13px; font-size:13px}
+  nav button {min-width:0; padding:5px 8px}
+  #audit {display:none}
+  .hero {gap:22px; padding:26px 0}
+  .intro h1 {font-size:35px}
+  .caption {font-size:11px; letter-spacing:.035em}
+  .links {font-size:14px; gap:14px}
+  .explore {padding:17px 15px}
+  .panelhead {flex-wrap:wrap; gap:6px; margin-bottom:12px}
+  .steps button {padding:7px; font-size:12px}
+  .explore h2 {font-size:18px}
+  #plot {margin:6px 2px 12px; height:43px}
+  #plot span {font-size:12px}
+  #plot span.cursor {outline-offset:1px}
+  #result {font-size:14px}
+  .panelbottom {font-size:13px}
+  .browser {padding-top:17px}
+  .bar h2 {font-size:24px}
+  .filters {gap:8px; flex-wrap:wrap}
+  .search,select {width:100%; max-width:none}
+  .topics button {padding:6px 8px}
+  .title strong {font-size:15px}
+  .purpose {font-size:14px}
+  .project {--pad:14px}
+  .snippet {align-items:flex-start; flex-wrap:wrap; gap:8px; font-size:13px}
+  .files {gap:7px 16px}
+  footer {font-size:13px; flex-wrap:wrap; gap:16px}
+}
+@media (max-width:370px) {
+  .top {flex-wrap:wrap; padding:8px 0}
+  nav {gap:8px}
+  .brand {font-size:15px}
+  nav button {padding:4px}
+  #plot {gap:3px}
+  #plot span {font-size:10px}
+  .more {font-size:12px; gap:5px}
+  .title strong {font-size:14px}
+  .steps {justify-content:space-between}
+  .links a:first-child {padding:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" id="home" href="#" aria-label="Lean Portfolio">
+    <svg height="32" width="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="2" y="1" width="27" height="30" rx="4" fill="#ffce37"/>
+      <path d="M9 1v30M14 10h10m-10 5h8m-8 5h6" stroke="#182936" stroke-width="2"/>
+      <path d="M28 8h3m-3 7h3m-3 7h3" stroke="#182936" stroke-width="4"/>
+    </svg>
+    Lean Portfolio
+  </a>
+  <nav>
+    <a id="audit" href="#" data-en="Audit ↗">审计记录 ↗</a>
+    <a class="lab" id="lab" href="index.html" data-en="Router lab">路由实验</a>
+    <button type="button" id="language" lang="en">English</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <div class="caption" id="stats"></div>
+      <h1 data-en="Lean project directory">Lean 项目黄页</h1>
+      <p data-en="Start with a concrete failure. Jump to the theorem that explains it, or run the example at the checked commit.">从具体的失败案例出发。读一条能解释它的定理，或在验证过的版本上重放样例。</p>
+      <div class="links"><a href="#catalog" data-en="Find a project ↓">查找项目 ↓</a>
+        <a id="joint" href="#" data-en="Four-project proof ↗">四项目联合证明 ↗</a></div>
+    </div>
+    <section class="explore" aria-labelledby="explore-title">
+      <div class="panelhead"><span class="caption" data-en="TRY A CASE">试一试</span>
+        <div class="steps" id="steps"></div>
+      </div>
+      <h2 id="explore-title"></h2>
+      <div id="legend"></div>
+      <div id="plot" aria-hidden="true"></div>
+      <div class="controls">
+        <label for="value" id="in-label"></label>
+        <input type="range" id="value" min="-128" max="127" value="1" step="1">
+        <output for="value" id="out"></output>
+      </div>
+      <p id="result" aria-live="polite"></p>
+      <div class="panelbottom"><span id="explain"></span><a id="case-link" href="#"></a></div>
+    </section>
+  </div>
+  <section class="browser" id="catalog" aria-labelledby="browse">
+    <div class="bar">
+      <h2 id="browse"><span data-en="Projects">项目</span> <span id="count" aria-live="polite"></span></h2>
+      <div class="filters">
+        <label class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5.5 5.5"/></svg>
+          <input type="search" id="search" autocomplete="off">
+        </label>
+        <select id="route"></select>
+      </div>
+    </div>
+    <div class="topics" id="topics"></div>
+    <div id="note" hidden></div>
+    <div id="list"></div>
+    <div id="empty" hidden><p data-en="No projects match these filters.">没有匹配这些条件的项目。</p><button type="button" id="clear" data-en="Clear filters">清除筛选</button></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p data-en="The page runs offline. Source links open GitHub. The examples display saved Lean results. Run the linked sources to replay the proofs.">页面离线可用。源码链接在 GitHub 打开。图示读取 Lean 导出的结果，证明可在本地重放。</p>
+  <a href="#home" data-en="Back to top ↑">回到顶部 ↑</a>
+</footer>
+<script type="application/json" id="data">{"projects":[{"name":"lean-ai-labs","revision":"4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e","group":"existing","topic":"training","proof":"MiniGPU/LowerBound.lean","theorem":"need_nine","example":"MiniGPU/Demo.lean","command":"lake exe academy MiniGPU","en":"Eight short labs. See why 512 GPU addresses need at least nine binary probes.","zh":"八个教学实验。从 512 个 GPU 地址入手，证明至少需要九组二值探针。","signal":"different_addresses = 504","status":0,"url":"https://github.com/shencebebetterme/lean-ai-labs/tree/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e","zhUrl":"https://github.com/shencebebetterme/lean-ai-labs/blob/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-ai-labs/blob/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e/MiniGPU/LowerBound.lean#L51","exampleUrl":"https://github.com/shencebebetterme/lean-ai-labs/blob/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e/MiniGPU/Demo.lean","modules":27,"theorems":530},{"name":"lean-packing","revision":"40dcd75c2bd843bf999dbeee76994bfb82c2f802","group":"new","topic":"training","proof":"Packing/Equivalence.lean","theorem":"packing_equivalence","example":"examples/transformers.json","command":"lake exe packing examples/transformers.json","en":"Check cu_seqlens, position resets, causal attention and shifted loss against separate unpadded samples.","zh":"检查 cu_seqlens 和位置重置，验证打包后的注意力与移位损失不会越过样本边界。","signal":"\"supervised\":3","status":0,"url":"https://github.com/shencebebetterme/lean-packing/tree/40dcd75c2bd843bf999dbeee76994bfb82c2f802","zhUrl":"https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/Packing/Equivalence.lean#L58","exampleUrl":"https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/examples/transformers.json","modules":6,"theorems":148,"counter":{"command":"lake exe packing examples/unmasked-boundary.json","status":1,"signal":"\"expected\":-100","en":"The first token of the next sample becomes a training target across the boundary.","zh":"下一个样本的首 token 被当作上一个样本的预测目标。","url":"https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/examples/unmasked-boundary.json"}},{"name":"lean-lora","revision":"8672d04ab10740c70f4638162dc808b8775cea96","group":"new","topic":"training","proof":"Lora/Merge.lean","theorem":"accepts_iff_all_inputs","example":"examples/conv1d/case.json","command":"lake exe lora examples/conv1d/case.json","en":"Check a PEFT LoRA merge in either weight layout. Exact outputs agree, but the FP16 example gives 6144 vs 6148.","zh":"检查两种权重布局下的 PEFT LoRA 合并。精确算术下输出等价，FP16 样例却得到 6144 和 6148。","signal":"\"scale\":\"3/2\"","status":0,"url":"https://github.com/shencebebetterme/lean-lora/tree/8672d04ab10740c70f4638162dc808b8775cea96","zhUrl":"https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/Lora/Merge.lean#L136","exampleUrl":"https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/examples/conv1d/case.json","modules":7,"theorems":81,"counter":{"command":"lake exe lora examples/bad/hidden-weight.json","status":1,"signal":"\"witness_input\":[\"0\",\"0\",\"1\"]","en":"The supplied input hides a wrong coefficient. A basis vector exposes it.","zh":"给定输入未触及错误权重，换成基向量就能发现。","url":"https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/examples/bad/hidden-weight.json"}},{"name":"lean-reshard","revision":"725b22ea4f2636a3c09579db333473e5e878832a","group":"new","topic":"training","proof":"Reshard/Distributed.lean","theorem":"checkRanks_local_reassembles","example":"examples/dcp.json","command":"lake exe reshard replay examples/dcp.json examples/values.json","en":"Reconstruct checkpoint shards by global coordinate. Replay six PyTorch DCP reads from two writers to three readers.","zh":"按全局坐标重组分布式权重。重放两个进程写入、三个进程加载时的六条 PyTorch DCP 复制记录。","signal":"\"values_checked\":35","status":0,"url":"https://github.com/shencebebetterme/lean-reshard/tree/725b22ea4f2636a3c09579db333473e5e878832a","zhUrl":"https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/Reshard/Distributed.lean#L72","exampleUrl":"https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/examples/dcp.json","modules":11,"theorems":157,"counter":{"command":"lake exe reshard check examples/shifted.json","status":1,"signal":"\"reason\":\"changed_read\"","en":"Every destination has one writer, but the second shard copies the wrong source cells.","zh":"每个位置都只写了一次，第二个分片却重复读取了源数据的前半段。","url":"https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/examples/shifted.json"}},{"name":"lean-apache-arrow","revision":"03ec77e92d0355669540bbee49064ad977bda4b6","group":"existing","topic":"data","proof":"Arrow/Keyed.lean","theorem":"alignment","example":"examples/keyed-shuffled.json","command":".lake/build/bin/arrow-slice --by-id examples/keyed-shuffled.json","en":"Compare Arrow results by ID. All four rows move but the predictions still match.","zh":"按 ID 核对 Arrow 推理结果。四行全部换位，逐条预测依然相同。","signal":"\"moved_count\":4","status":0,"url":"https://github.com/shencebebetterme/lean-apache-arrow/tree/03ec77e92d0355669540bbee49064ad977bda4b6","zhUrl":"https://github.com/shencebebetterme/lean-apache-arrow/blob/03ec77e92d0355669540bbee49064ad977bda4b6/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-apache-arrow/blob/03ec77e92d0355669540bbee49064ad977bda4b6/Arrow/Keyed.lean#L211","exampleUrl":"https://github.com/shencebebetterme/lean-apache-arrow/blob/03ec77e92d0355669540bbee49064ad977bda4b6/examples/keyed-shuffled.json","modules":39,"theorems":1485},{"name":"lean-safetensors","revision":"1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5","group":"existing","topic":"data","proof":"SafeTensors/BF16Matrix.lean","theorem":"changed","example":"examples/qwen_int8_excerpt.py","command":"python3 -S examples/qwen_int8_excerpt.py","en":"Check checkpoint bytes and locate BF16 weights whose INT8 magnitude changes from 64 to 63.","zh":"核对权重文件，定位 BF16 转 INT8 时绝对值从 64 变成 63 的位置。","signal":"1,075 supplied half-peak positions","status":0,"url":"https://github.com/shencebebetterme/lean-safetensors/tree/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5","zhUrl":"https://github.com/shencebebetterme/lean-safetensors/blob/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-safetensors/blob/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5/SafeTensors/BF16Matrix.lean#L213","exampleUrl":"https://github.com/shencebebetterme/lean-safetensors/blob/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5/examples/qwen_int8_excerpt.py","modules":37,"theorems":1515},{"name":"lean-dlpack","revision":"c742add9a1c9fc9d29d5ae0cb5897301df544469","group":"existing","topic":"data","proof":"DLPack/Exchange.lean","theorem":"every_read","example":"examples/square.json","command":".lake/build/bin/dlpack-check examples/square.json","en":"Check a CPU view and its ownership. Catch an incorrect transpose that stays in bounds.","zh":"检查 CPU 视图和所有权。两个视图都没越界，转置依然可能读错地址。","signal":"address_mismatch","status":1,"url":"https://github.com/shencebebetterme/lean-dlpack/tree/c742add9a1c9fc9d29d5ae0cb5897301df544469","zhUrl":"https://github.com/shencebebetterme/lean-dlpack/blob/c742add9a1c9fc9d29d5ae0cb5897301df544469/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-dlpack/blob/c742add9a1c9fc9d29d5ae0cb5897301df544469/DLPack/Exchange.lean#L80","exampleUrl":"https://github.com/shencebebetterme/lean-dlpack/blob/c742add9a1c9fc9d29d5ae0cb5897301df544469/examples/square.json","modules":9,"theorems":387},{"name":"lean-mxfp4-convert","revision":"25e2f4383f39c41ab51ebbb95c20ebd41390d9fe","group":"existing","topic":"data","proof":"ModelConversion/Activation.lean","theorem":"accepted_bf16","example":"examples/GptOss.lean","command":"lake env lean examples/GptOss.lean","en":"Verify GPT-OSS gate/up repacking preserves the exact affine map on finite BF16 inputs.","zh":"核对 GPT-OSS 的 gate/up 重排，证明有限 BF16 输入的精确仿射值保持不变。","signal":"","status":0,"url":"https://github.com/shencebebetterme/lean-mxfp4-convert/tree/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe","zhUrl":"https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/ModelConversion/Activation.lean#L49","exampleUrl":"https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/examples/GptOss.lean","modules":8,"theorems":265},{"name":"lean-stablehlo","revision":"7f0b4305106b8c9bcb384eb9efc404fb68674446","group":"existing","topic":"inference","proof":"StableHLO/GQA.lean","theorem":"compatible_iff","example":"tests/GQA.lean","command":"lake env lean tests/GQA.lean","en":"Check static StableHLO rewrites. Find when a grouped-query attention layout selects the wrong head.","zh":"核对 StableHLO 静态改写，判断分组查询注意力在哪些布局下会取错头。","signal":"","status":0,"url":"https://github.com/shencebebetterme/lean-stablehlo/tree/7f0b4305106b8c9bcb384eb9efc404fb68674446","zhUrl":"https://github.com/shencebebetterme/lean-stablehlo/blob/7f0b4305106b8c9bcb384eb9efc404fb68674446/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-stablehlo/blob/7f0b4305106b8c9bcb384eb9efc404fb68674446/StableHLO/GQA.lean#L117","exampleUrl":"https://github.com/shencebebetterme/lean-stablehlo/blob/7f0b4305106b8c9bcb384eb9efc404fb68674446/tests/GQA.lean","modules":40,"theorems":1308},{"name":"lean-microscaling","revision":"3b2e745df3eb725bef56ff640f32a79d9219e107","group":"existing","topic":"inference","proof":"Microscaling/GGML/Reduce.lean","theorem":"drift","example":"examples/ggml.batch","command":".lake/build/bin/mx demo ggml","en":"Bound the difference between two successful MXFP4 × Q8_0 reductions of the same blocks.","zh":"比较 GGML 中同一批 MXFP4 × Q8_0 分块的两种求和方式，给出结果差异上界。","signal":"abs_error","status":0,"url":"https://github.com/shencebebetterme/lean-microscaling/tree/3b2e745df3eb725bef56ff640f32a79d9219e107","zhUrl":"https://github.com/shencebebetterme/lean-microscaling/blob/3b2e745df3eb725bef56ff640f32a79d9219e107/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-microscaling/blob/3b2e745df3eb725bef56ff640f32a79d9219e107/Microscaling/GGML/Reduce.lean#L165","exampleUrl":"https://github.com/shencebebetterme/lean-microscaling/blob/3b2e745df3eb725bef56ff640f32a79d9219e107/examples/ggml.batch","modules":54,"theorems":1562},{"name":"lean-quantization","revision":"8344cfbba8ccc2520caba4788a80451295a5ef85","group":"existing","topic":"inference","proof":"Quantization/Obstruction.lean","theorem":"no_single_rescale","example":"examples/tosa/Half.lean","command":"lake env lean examples/tosa/Half.lean","en":"Prove that a single modeled TOSA rescale cannot reproduce ONNX rounding at scale ½ for every INT8 input.","zh":"证明在比例 ½ 时，模型中的单次 TOSA 缩放无法对所有 INT8 输入复现 ONNX 舍入。","signal":"","status":0,"url":"https://github.com/shencebebetterme/lean-quantization/tree/8344cfbba8ccc2520caba4788a80451295a5ef85","zhUrl":"https://github.com/shencebebetterme/lean-quantization/blob/8344cfbba8ccc2520caba4788a80451295a5ef85/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-quantization/blob/8344cfbba8ccc2520caba4788a80451295a5ef85/Quantization/Obstruction.lean#L49","exampleUrl":"https://github.com/shencebebetterme/lean-quantization/blob/8344cfbba8ccc2520caba4788a80451295a5ef85/examples/tosa/Half.lean","modules":78,"theorems":3053},{"name":"lean-quant-audit","revision":"6b4f5a4131ea8ff3b807cea388a33871bb00a807","group":"existing","topic":"inference","proof":"DeploymentAudit/Plan.lean","theorem":"verify_sound","example":"examples/fanout.repaired.json","command":"./lean-audit verify examples/fanout.json examples/fanout.repaired.json","en":"Verify a stored U8 × S8 repair for all pairings and prove its total absolute residual is minimal.","zh":"核对写回的 U8 × S8 修复，证明任意配对都安全且残差绝对值之和最小。","signal":"\"replayed\": true","status":0,"url":"https://github.com/shencebebetterme/lean-quant-audit/tree/6b4f5a4131ea8ff3b807cea388a33871bb00a807","zhUrl":"https://github.com/shencebebetterme/lean-quant-audit/blob/6b4f5a4131ea8ff3b807cea388a33871bb00a807/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-quant-audit/blob/6b4f5a4131ea8ff3b807cea388a33871bb00a807/DeploymentAudit/Plan.lean#L236","exampleUrl":"https://github.com/shencebebetterme/lean-quant-audit/blob/6b4f5a4131ea8ff3b807cea388a33871bb00a807/examples/fanout.repaired.json","modules":9,"theorems":296},{"name":"lean-moe-routing","revision":"a03dabbf1db480d0878d4504c966c22efe106fdc","group":"existing","topic":"inference","proof":"Moe/RobustCapacity.lean","theorem":"robust_capacity_iff","example":"examples/tie.json","command":"lake exe moe examples/tie.json","en":"Find the minimum expert capacity that prevents drops under bounded integer score changes.","zh":"给定整数分数扰动范围，求保证路由不丢任务的最小统一专家容量。","signal":"\"epsilon\":1","status":0,"url":"https://github.com/shencebebetterme/lean-moe-routing/tree/a03dabbf1db480d0878d4504c966c22efe106fdc","zhUrl":"https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/Moe/RobustCapacity.lean#L175","exampleUrl":"https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/examples/tie.json","modules":10,"theorems":211},{"name":"lean-wallet","revision":"bae4f45a8aef89a80aba58b74dd02c41698d0629","group":"new","topic":"web3","proof":"Wallet/Audit.lean","theorem":"confirmed_attribution","example":"examples/atomic.json","command":"lake exe wallet examples/atomic.json","en":"Check EIP-5792 capability negotiation, atomicRequired and fallback. Account for three calls across two receipts.","zh":"核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪三次调用如何对应两份回执。","signal":"\"receipts\":2","status":0,"url":"https://github.com/shencebebetterme/lean-wallet/tree/bae4f45a8aef89a80aba58b74dd02c41698d0629","zhUrl":"https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/Wallet/Audit.lean#L172","exampleUrl":"https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/examples/atomic.json","modules":7,"theorems":209,"counter":{"command":"lake exe wallet examples/unsafe-fallback.json","status":1,"signal":"\"reason\":\"serial_fallback\"","en":"A client attempts separate transactions despite a mandatory atomic batch.","zh":"调用方要求原子执行，客户端却尝试拆成独立交易。","url":"https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/examples/unsafe-fallback.json"}},{"name":"lean-intents","revision":"222207204c40b384bba2683387e1d78ae1d270a9","group":"new","topic":"web3","proof":"Intents/Check.lean","theorem":"checked_accounting","example":"examples/filled.json","command":"lake exe intents examples/filled.json","en":"Replay an ERC-7683 resolver order. This escrow model pays 101 and returns 9 only under the order constraints.","zh":"重放 ERC-7683 resolver 订单。核对履约条件和收款人，再看 110 个托管单位如何分成 101 付款和 9 退款。","signal":"\"outcome\":\"fulfilled\"","status":0,"url":"https://github.com/shencebebetterme/lean-intents/tree/222207204c40b384bba2683387e1d78ae1d270a9","zhUrl":"https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/Intents/Check.lean#L48","exampleUrl":"https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/examples/filled.json","modules":6,"theorems":334,"counter":{"command":"lake exe intents examples/wrong-recipient.json","status":1,"signal":"\"reason\":\"invalidTransition\"","en":"The amounts balance, but the payment goes to the wrong recipient.","zh":"金额平衡，收款人却与订单不符。","url":"https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/examples/wrong-recipient.json"}},{"name":"lean-agent-payments","revision":"5501a774bbc9aad4153cfcb392d9194a3593a262","group":"existing","topic":"web3","proof":"Payments/Recovery.lean","theorem":"permit_once","example":"examples/durable.json","command":"lake exe payments examples/durable.json","en":"Replay AP2 and x402 checkout. Recover from a lost acknowledgement without issuing a second permit.","zh":"重放 AP2 与 x402 结算。确认丢失后依靠持久日志恢复，避免重复发放许可。","signal":"\"acked\"","status":0,"url":"https://github.com/shencebebetterme/lean-agent-payments/tree/5501a774bbc9aad4153cfcb392d9194a3593a262","zhUrl":"https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/Payments/Recovery.lean#L178","exampleUrl":"https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/examples/durable.json","modules":18,"theorems":752},{"name":"lean-erc-vaults","revision":"7936bd2d533bdd9139b15c63b218673132c588af","group":"extended","topic":"web3","proof":"Vault/Multi/Accounting.lean","theorem":"every_frame","example":"examples/multi.json","command":"lake exe vault examples/multi.json","en":"Track one ERC-7575 share token across two asset entries. Separate quantity conservation from rounding value at fixed prices.","zh":"追踪 ERC-7575 两种资产共用的份额，分别核对数量守恒和固定价格假设下的舍入差额。","signal":"\"dust\":\"12\"","status":0,"url":"https://github.com/shencebebetterme/lean-erc-vaults/tree/7936bd2d533bdd9139b15c63b218673132c588af","zhUrl":"https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/Vault/Multi/Accounting.lean#L226","exampleUrl":"https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/examples/multi.json","modules":29,"theorems":1276,"counter":{"command":"lake exe vault examples/multi-invalid.json","status":2,"signal":"inconsistent ERC-7575 entry","en":"The second asset entry advertises a different share token.","zh":"第二种资产的入口声明了不同的份额代币。","url":"https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/examples/multi-invalid.json"}},{"name":"lean-eth-requests","revision":"15bbf1a95b05a923cb984df86a4631a6bbd81953","group":"existing","topic":"web3","proof":"Prague/Diagnostics.lean","theorem":"first_fault","example":"examples/tag-only.json","command":"lake exe requests examples/tag-only.json","en":"Locate the first malformed Prague request and see how a type-only entry affects the commitment input.","zh":"定位首个格式错误的 Prague 请求，比较只有类型字节的记录在 RPC 与承诺输入中的处理。","signal":"EmptyExecutionRequest","status":0,"url":"https://github.com/shencebebetterme/lean-eth-requests/tree/15bbf1a95b05a923cb984df86a4631a6bbd81953","zhUrl":"https://github.com/shencebebetterme/lean-eth-requests/blob/15bbf1a95b05a923cb984df86a4631a6bbd81953/README.zh-CN.md","proofUrl":"https://github.com/shencebebetterme/lean-eth-requests/blob/15bbf1a95b05a923cb984df86a4631a6bbd81953/Prague/Diagnostics.lean#L57","exampleUrl":"https://github.com/shencebebetterme/lean-eth-requests/blob/15bbf1a95b05a923cb984df86a4631a6bbd81953/examples/tag-only.json","modules":11,"theorems":420},{"name":"lean-crypto-automation","revision":"4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82","group":"existing","topic":"implementation","proof":"CryptoAutomation/Table.lean","theorem":"range","example":"tests/Tables.lean","command":"lake env lean tests/Tables.lean","en":"Turn a finite table check into a proof and test the first row where a bad claim fails.","zh":"把有限查表转成证明，并用反例检查错误断言最先在哪一行失败。","signal":"","status":0,"url":"https://github.com/shencebebetterme/lean-crypto-automation/tree/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82","zhUrl":"https://github.com/shencebebetterme/lean-crypto-automation/blob/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82/docs/zh.md","proofUrl":"https://github.com/shencebebetterme/lean-crypto-automation/blob/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82/CryptoAutomation/Table.lean#L10","exampleUrl":"https://github.com/shencebebetterme/lean-crypto-automation/blob/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82/tests/Tables.lean","modules":11,"theorems":214},{"name":"lean-ml-dsa-codec","revision":"e6bac7889a4038b31dcdde55cb76b3a418100e12","group":"existing","topic":"implementation","proof":"MlDsa/Rust.lean","theorem":"canonical","example":"tests/HintDemo.lean","command":"lake env lean tests/HintDemo.lean","en":"Show that re-encoding a successfully parsed ML-DSA signature recovers every input byte.","zh":"证明 ML-DSA 签名通过格式解析后，重新编码可以逐字节还原输入。","signal":"rejected at row 0","status":0,"url":"https://github.com/shencebebetterme/lean-ml-dsa-codec/tree/e6bac7889a4038b31dcdde55cb76b3a418100e12","zhUrl":"https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/e6bac7889a4038b31dcdde55cb76b3a418100e12/docs/zh.md","proofUrl":"https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/e6bac7889a4038b31dcdde55cb76b3a418100e12/MlDsa/Rust.lean#L146","exampleUrl":"https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/e6bac7889a4038b31dcdde55cb76b3a418100e12/tests/HintDemo.lean","modules":19,"theorems":468},{"name":"lean-ml-kem-ntt","revision":"a8ce5015f7f4da270cf409a3c4158a788dd3d18e","group":"existing","topic":"implementation","proof":"MlKem/Object/Refinement.lean","theorem":"product_correct","example":"tests/Smoke.lean","command":"lake env lean tests/Smoke.lean","en":"Check that the modeled ML-KEM multiplication routine agrees with its polynomial specification.","zh":"核对 ML-KEM 乘法的对象代码模型，证明结果符合多项式规格。","signal":"","status":0,"url":"https://github.com/shencebebetterme/lean-ml-kem-ntt/tree/a8ce5015f7f4da270cf409a3c4158a788dd3d18e","zhUrl":"https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/a8ce5015f7f4da270cf409a3c4158a788dd3d18e/docs/zh.md","proofUrl":"https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/a8ce5015f7f4da270cf409a3c4158a788dd3d18e/MlKem/Object/Refinement.lean#L74","exampleUrl":"https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/a8ce5015f7f4da270cf409a3c4158a788dd3d18e/tests/Smoke.lean","modules":64,"theorems":1602}],"topics":{"training":["Training & teaching","训练与教学"],"data":["Data & weights","数据与权重"],"inference":["Inference & compilers","编译与推理"],"web3":["Wallets & Web3","钱包与 Web3"],"implementation":["Implementation correctness","实现正确性"]},"groups":{"new":["New","新建"],"extended":["Extended","扩展"],"existing":["Existing","已有"]},"tables":{"attention":[[0,0],[0,1],[0,0],[0,1],[0,0],[0,1],[0,0],[1,1],[1,0],[1,1],[1,0],[1,1],[1,0],[1,1]],"calls":[5,5,6],"conv1d":{"base":[["1","0"],["2","-2"],["-1","4"]],"bias":["1/2","-1"],"claimed_merged":[["-7/2","15/2"],["-1","-1/2"],["-5/2","-1/2"]],"claimed_output":["-11/2","29/2"],"claimed_scale":"3/2","fan_in_fan_out":true,"in_features":3,"input":["2","-1","0"],"lora_A":[["1","0","-1"],["2","1","0"]],"lora_B":[["1","-2"],["3","1"]],"lora_alpha":"3","out_features":2,"r":2,"use_rslora":false},"quantized":[[-64,-64],[-64,-63],[-63,-63],[-62,-62],[-62,-62],[-62,-61],[-61,-61],[-60,-60],[-60,-60],[-60,-59],[-59,-59],[-58,-58],[-58,-58],[-58,-57],[-57,-57],[-56,-56],[-56,-56],[-56,-55],[-55,-55],[-54,-54],[-54,-54],[-54,-53],[-53,-53],[-52,-52],[-52,-52],[-52,-51],[-51,-51],[-50,-50],[-50,-50],[-50,-49],[-49,-49],[-48,-48],[-48,-48],[-48,-47],[-47,-47],[-46,-46],[-46,-46],[-46,-45],[-45,-45],[-44,-44],[-44,-44],[-44,-43],[-43,-43],[-42,-42],[-42,-42],[-42,-41],[-41,-41],[-40,-40],[-40,-40],[-40,-39],[-39,-39],[-38,-38],[-38,-38],[-38,-37],[-37,-37],[-36,-36],[-36,-36],[-36,-35],[-35,-35],[-34,-34],[-34,-34],[-34,-33],[-33,-33],[-32,-32],[-32,-32],[-32,-31],[-31,-31],[-30,-30],[-30,-30],[-30,-29],[-29,-29],[-28,-28],[-28,-28],[-28,-27],[-27,-27],[-26,-26],[-26,-26],[-26,-25],[-25,-25],[-24,-24],[-24,-24],[-24,-23],[-23,-23],[-22,-22],[-22,-22],[-22,-21],[-21,-21],[-20,-20],[-20,-20],[-20,-19],[-19,-19],[-18,-18],[-18,-18],[-18,-17],[-17,-17],[-16,-16],[-16,-16],[-16,-15],[-15,-15],[-14,-14],[-14,-14],[-14,-13],[-13,-13],[-12,-12],[-12,-12],[-12,-11],[-11,-11],[-10,-10],[-10,-10],[-10,-9],[-9,-9],[-8,-8],[-8,-8],[-8,-7],[-7,-7],[-6,-6],[-6,-6],[-6,-5],[-5,-5],[-4,-4],[-4,-4],[-4,-3],[-3,-3],[-2,-2],[-2,-2],[-2,-1],[-1,-1],[0,0],[0,0],[0,1],[1,1],[2,2],[2,2],[2,3],[3,3],[4,4],[4,4],[4,5],[5,5],[6,6],[6,6],[6,7],[7,7],[8,8],[8,8],[8,9],[9,9],[10,10],[10,10],[10,11],[11,11],[12,12],[12,12],[12,13],[13,13],[14,14],[14,14],[14,15],[15,15],[16,16],[16,16],[16,17],[17,17],[18,18],[18,18],[18,19],[19,19],[20,20],[20,20],[20,21],[21,21],[22,22],[22,22],[22,23],[23,23],[24,24],[24,24],[24,25],[25,25],[26,26],[26,26],[26,27],[27,27],[28,28],[28,28],[28,29],[29,29],[30,30],[30,30],[30,31],[31,31],[32,32],[32,32],[32,33],[33,33],[34,34],[34,34],[34,35],[35,35],[36,36],[36,36],[36,37],[37,37],[38,38],[38,38],[38,39],[39,39],[40,40],[40,40],[40,41],[41,41],[42,42],[42,42],[42,43],[43,43],[44,44],[44,44],[44,45],[45,45],[46,46],[46,46],[46,47],[47,47],[48,48],[48,48],[48,49],[49,49],[50,50],[50,50],[50,51],[51,51],[52,52],[52,52],[52,53],[53,53],[54,54],[54,54],[54,55],[55,55],[56,56],[56,56],[56,57],[57,57],[58,58],[58,58],[58,59],[59,59],[60,60],[60,60],[60,61],[61,61],[62,62],[62,62],[62,63],[63,63],[64,64]],"samples":[[11,12,13],[21],[31,32]],"training":[{"good":"-11/2","position":0,"prefix":[11],"shifted":"-11/2","target":12},{"good":"-8","position":1,"prefix":[11,12],"shifted":"-13/2","target":13},{"good":"-21/2","position":2,"prefix":[11,12,13],"shifted":"-15/2","target":-100},{"good":"-11/2","position":0,"prefix":[21],"shifted":"-11/2","target":-100},{"good":"-11/2","position":0,"prefix":[31],"shifted":"-11/2","target":32},{"good":"-8","position":1,"prefix":[31,32],"shifted":"-13/2","target":-100}],"roundingUrl":"https://github.com/shencebebetterme/lean-quantization/blob/8344cfbba8ccc2520caba4788a80451295a5ef85/Quantization/Half.lean#L52"},"settlement":{"delivery":{"accepted":true,"candidates":[1],"confirmed":true,"match":{"call":1,"hash":"0x4040404040404040404040404040404040404040404040404040404040404040"}},"implicit-zero":{"accepted":true,"candidates":[1],"confirmed":true,"match":{"call":1,"hash":"0x4040404040404040404040404040404040404040404040404040404040404040"}},"uppercase":{"accepted":true,"candidates":[1],"confirmed":true,"match":{"call":1,"hash":"0x4040404040404040404040404040404040404040404040404040404040404040"}},"different-receipt":{"accepted":true,"candidates":[2],"confirmed":true,"match":{"call":2,"hash":"0x4141414141414141414141414141414141414141414141414141414141414141"}},"same-receipt-twice":{"accepted":true,"candidates":[0,1],"confirmed":true,"match":null},"different-receipts-twice":{"accepted":true,"candidates":[1,2],"confirmed":true,"match":null},"sender":{"accepted":true,"candidates":[],"confirmed":true,"match":null},"chain":{"accepted":true,"candidates":[],"confirmed":true,"match":null},"target":{"accepted":true,"candidates":[],"confirmed":true,"match":null},"native-value":{"accepted":true,"candidates":[],"confirmed":true,"match":null},"missing-data":{"accepted":true,"candidates":[],"confirmed":true,"match":null},"pending":{"accepted":true,"candidates":[1],"confirmed":false,"match":null},"reversed-receipts":{"accepted":true,"candidates":[1],"confirmed":false,"match":null},"wrong-recipient":{"accepted":false,"candidates":[1],"confirmed":true,"match":null},"double-refund":{"accepted":false,"candidates":[],"confirmed":true,"match":null},"expired":{"accepted":true,"candidates":[],"confirmed":true,"match":null},"aborted":{"accepted":true,"candidates":[],"confirmed":true,"match":null}},"version":"4.35.0","routes":{"start":{"en":"Start with a wrong address, then follow a token to an expert","zh":"从读错地址开始，跟着一个 token 找到专家","projects":["lean-ai-labs","lean-dlpack","lean-moe-routing"]},"finetune":{"en":"Pack examples, merge a LoRA adapter and reload the checkpoint","zh":"打包样本、合并 LoRA 适配器，再换分片加载权重","projects":["lean-packing","lean-lora","lean-reshard"]},"release":{"en":"Follow a checkpoint through conversion, repair and routing","zh":"从权重文件一路读到格式转换、修复与路由","projects":["lean-safetensors","lean-mxfp4-convert","lean-quant-audit","lean-moe-routing"]},"ledger":{"en":"Read wallet traces, orders and share accounting","zh":"从钱包批次读到订单结算、预算与金库份额","projects":["lean-wallet","lean-intents","lean-agent-payments","lean-erc-vaults"]},"source":{"en":"Go from finite tables to an implementation proof","zh":"从有限查表读到实现正确性证明","projects":["lean-crypto-automation","lean-ml-dsa-codec","lean-ml-kem-ntt"]}},"base":"https://github.com/shencebebetterme/lean-portfolio"}</script>
+<script>"use strict";
+// All displayed observations come from the pinned gallery and settlement replays.
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const projects = data.projects;
+const project = name => projects.find(p => p.name === name);
+const params = new URLSearchParams(location.search);
+const ui = {
+  en: params.get("lang") === "en",
+  topic: "all", route: "", text: "", active: 0,
+  selected: new Set()
+};
+const t = (en, zh) => ui.en ? en : zh;
+const lang = () => ui.en ? "en" : "zh";
+const pick = pair => pair[ui.en ? 0 : 1];
+const all = query => Array.from(document.querySelectorAll(query));
+const node = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const link = (text, href, cls) => {
+  const n = node("a", cls, text);
+  n.href = href;
+  return n;
+};
+const button = (text, cls, handler) => {
+  const b = node("button", cls, text);
+  b.type = "button";
+  b.addEventListener("click", handler);
+  return b;
+};
+
+const tables = data.tables;
+const orderLabels = {
+  delivery:["Delivery","正常交付"], "implicit-zero":["Omitted value","省略原生币金额"],
+  uppercase:["Uppercase bytes","大写十六进制"], "different-receipt":["Call moved","移到另一笔交易"],
+  "same-receipt-twice":["Twice in one receipt","同笔交易重复调用"],
+  "different-receipts-twice":["Twice across receipts","两笔交易重复调用"],
+  sender:["Other sender","发送者不同"], chain:["Other chain","链不同"], target:["Other target","合约地址不同"],
+  "native-value":["Nonzero value","附带原生币"], "missing-data":["No calldata","缺少调用数据"],
+  pending:["Pending","等待确认"], "reversed-receipts":["Receipts reversed","回执反序"],
+  "wrong-recipient":["Wrong payee","付给错误地址"], "double-refund":["Refund twice","重复退款"],
+  expired:["Expired","过期退款"], aborted:["Aborted","中止退款"]
+};
+const cases = [
+  {
+    name: ["Training", "训练"], title: ["A copied column passes the first test", "复制错了一列，首个输入却通过了测试"],
+    min: 0, initial: 1, label: ["Token index", "词元序号"], domain: tables.training,
+    key: row => row.good !== row.shifted ? "diff" : "",
+    format: d => t("Position " + d.position + "  ·  Correct " + d.good + "  /  Shifted " + d.shifted,
+                         "位置 " + d.position + "  ·  正确 " + d.good + "  /  错列 " + d.shifted),
+    mark: d => d.prefix.at(-1), description: d => d.target === -100 ?
+      t("Loss masked at the sample boundary", "样本末尾，损失已屏蔽") :
+      t("Next token " + d.target + " · First projection output", "目标 " + d.target + " · 投影的第一个输出"),
+    proof: data.base + "/blob/main/examples/TrainingCase.lean"
+  },
+  {
+    name: ["INT8", "INT8"], title: ["Which bytes round differently at ½?", "乘以 ½ 后，哪些字节的舍入结果不同？"],
+    min: -128, initial: 1, label: ["Byte", "字节"], domain: tables.quantized,
+    key: ([a,b]) => a !== b ? "diff" : "",
+    format: ([a,b]) => t("ONNX ties to even " + a + "  /  TOSA ties up " + b,
+                         "ONNX 半值取偶 " + a + "  /  TOSA 半值向上 " + b),
+    description: () => t("64 differences · Zero points both 0", "64 处分歧 · 两个零点均为 0"),
+    proof: tables.roundingUrl
+  },
+  {
+    name: ["GQA", "GQA"], title: ["Same shape, different attention heads", "形状相同，注意力读到的头却不同"],
+    min: 0, initial: 1, label: ["Query", "查询头"], domain: tables.attention,
+    key: ([a,b]) => a !== b ? "diff" : "",
+    format: ([a,b]) => t("Grouped → KV " + a + "  /  Tiled → KV " + b, "分组 → KV " + a + "  /  平铺 → KV " + b),
+    mark: (d, i) => i, description: () => t("6 of 14 queries read another KV head", "14 个查询头中有 6 个取错 KV 头"),
+    proof: project("lean-stablehlo").proofUrl
+  },
+  {
+    name: ["Wallet", "钱包"], title: ["Three calls, only two receipts", "三次调用，为什么只有两份回执？"],
+    min: 0, initial: 1, label: ["Call", "调用"], domain: tables.calls,
+    key: row => row === tables.calls[0] ? "group" : "",
+    format: (d,i) => t("Call " + i + " → transaction index " + d, "调用 " + i + " → 区块内交易序号 " + d),
+    mark: (d,i) => t("Call ", "调用 ") + i, description: () => t("Calls 0 and 1 share a journal entry", "外部日志将调用 0 和 1 归入同一交易"),
+    legend: ["Teal · Same transaction", "青色 · 同一交易"],
+    proof: project("lean-wallet").proofUrl
+  },
+  {
+    name: ["Orders", "订单"], title: ["Which wallet call delivered the order?", "钱包里的哪次调用对应这份订单？"],
+    min: 0, initial: 4, label: ["Case", "样例"], domain: Object.entries(data.settlement),
+    key: ([,d]) => d.match ? "group" : d.accepted && d.confirmed ? "diff" : "",
+    mark: ([,d]) => d.match ? "✓" : "·",
+    legend: ["Teal · Linked    /    Yellow · Both pass separately, no link", "青色 · 已匹配　/　黄色 · 两边各自通过，无法关联"],
+    format: ([name,d]) => pick(orderLabels[name]) + (d.match ?
+      t(" · Call ", " · 调用 ") + d.match.call : t(" · No link"," · 无法关联")),
+    description: ([,d]) => t("Wallet " + (d.confirmed ? "✓" : "×") + "  Order " + (d.accepted ? "✓" : "×") +
+      "  Candidates " + d.candidates.length, "钱包确认 " + (d.confirmed ? "✓" : "×") +
+      "　订单通过 " + (d.accepted ? "✓" : "×") + "　候选 " + d.candidates.length),
+    proof: data.base + "/blob/main/examples/SettlementLink.lean"
+  }
+];
+const inputs = cases.map(c => c.initial);
+
+function inspect() {
+  const c = cases[ui.active];
+  const value = inputs[ui.active];
+  const index = value - c.min;
+  const d = c.domain[index];
+  $("out").value = value;
+  $("result").textContent = c.format(d, index);
+  $("value").setAttribute("aria-valuetext", value + " · " + c.format(d,index) + " · " + c.description(d));
+  $("explain").textContent = c.description(d);
+  Array.from($("plot").children).forEach((item, i) => item.classList.toggle("cursor", index === i));
+}
+
+function renderExperiment() {
+  const c = cases[ui.active];
+  $("explore-title").textContent = pick(c.title);
+  $("case-link").textContent = t("Proof ↗", "证明 ↗");
+  $("case-link").href = c.proof;
+  Array.from($("steps").children).forEach((el,i) => {
+    el.textContent = pick(cases[i].name);
+    el.setAttribute("aria-pressed", String(i === ui.active));
+  });
+  $("plot").className = c.domain.length > 32 ? "matrix" : "";
+  $("plot").replaceChildren(...c.domain.map((row, i) => {
+    const cell = node("span", c.key(row), c.mark?.(row,i));
+    cell.title = pick(c.label) + " " + (i + c.min) + " · " + c.format(row,i);
+    cell.onclick = () => {
+      inputs[ui.active] = i + c.min;
+      $("value").value = i + c.min;
+      inspect();
+    };
+    return cell;
+  }));
+  $("legend").textContent = c.legend ? pick(c.legend) :
+    t("Yellow · Different results", "黄色 · 结果不同");
+  $("value").min = c.min;
+  $("value").max = c.min + c.domain.length - 1;
+  $("value").value = inputs[ui.active];
+  $("in-label").textContent = pick(c.label);
+  inspect();
+}
+
+function commandLine(cmd, status, signal) {
+  const pane = node("div", "command");
+  const code = node("code", "", cmd);
+  const copy = button(t("Copy", "复制"), "copy", async () => {
+    try {
+      await navigator.clipboard.writeText(cmd);
+      copy.textContent = t("Copied", "已复制");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = t("Selected", "已选中");
+    }
+    setTimeout(() => { copy.textContent = t("Copy", "复制"); }, 1800);
+  });
+  const row = node("div", "snippet");
+  row.append(code, copy);
+  const note = node("p", status ? "denied" : "");
+  note.textContent = (status ? t("Expected rejection", "预期拒绝") + " · " : "") +
+    t("Exit ", "退出码 ") + status + (signal ? "  ·  " + signal : "");
+  pane.append(row, note);
+  return pane;
+}
+
+function details(p) {
+  const d = node("details", "project");
+  d.dataset.name = p.name;
+  const summary = node("summary");
+  const title = node("div", "title");
+  title.append(node("strong", "", p.name), node("small", "", pick(data.topics[p.topic])));
+  if (p.group !== "existing") title.append(node("span", "badge " + p.group, pick(data.groups[p.group])));
+  const caption = node("p", "purpose", p[lang()]);
+  const more = node("span", "more", t("Open", "展开"));
+  const update = () => {
+    more.textContent = d.open ? t("Close", "收起") : t("Open", "展开");
+    if (d.open) ui.selected.add(p.name);
+    else ui.selected.delete(p.name);
+  };
+  d.open = ui.selected.has(p.name);
+  d.ontoggle = () => { if (d.isConnected) update(); };
+  update();
+  summary.append(title, caption, more);
+  const body = node("div", "body");
+  const meta = node("div", "meta");
+  meta.append(link(t("Project ↗", "中文说明 ↗"), ui.en ? p.url : p.zhUrl),
+    link(p.revision.slice(0,9), p.url, "mono"),
+    node("span", "", p.modules + t(" modules", " 个模块") + " · " +
+    p.theorems.toLocaleString("en-US") + t(" declarations", " 条定理声明")));
+  const run = node("div", "run");
+  const nav = node("div", "files");
+  nav.append(link(p.theorem + " ↗", p.proofUrl, "proof"), link(t("Example ↗", "样例 ↗"), p.exampleUrl));
+  run.append(nav, node("p", "hint", t("After lake build at the checked commit", "在锁定版本的仓库根目录执行 lake build 后运行")),
+    commandLine(p.command, p.status, p.signal));
+  if (p.counter) {
+    const c = p.counter;
+    run.append(link(t("Counterexample ↗", "反例 ↗"), c.url, "badlink"),
+      node("p", "hint", c[lang()]), commandLine(c.command, c.status, c.signal));
+  }
+  body.append(meta,run);
+  d.append(summary,body);
+  return d;
+}
+
+const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "");
+function matches(p) {
+  const text = normalize([p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
+    p.counter?.en,p.counter?.zh,p.counter?.example,p.topic,...data.topics[p.topic]].join("|"));
+  return ui.text.trim().split(/\s+/u).every(word => text.includes(normalize(word)));
+}
+
+function renderList() {
+  const route = data.routes[ui.route];
+  const pool = route ? route.projects.map(project) : projects;
+  const visible = pool.filter(p => (ui.topic === "all" || p.topic === ui.topic ||
+    (ui.topic === "recent" && p.group !== "existing")) && matches(p));
+  const note = $("note");
+  note.hidden = !route;
+  if (route) note.textContent = route[lang()] + "  ·  " +
+    route.projects.map(n => n.replace(/^lean-/, "")).join(" → ");
+  $("count").textContent = visible.length + " / " + projects.length;
+  $("list").replaceChildren(...visible.map(details));
+  $("empty").hidden = visible.length !== 0;
+  for (const tab of $("topics").children) tab.setAttribute("aria-pressed", String(tab.dataset.key === ui.topic));
+}
+
+function filters() {
+  const labels = {all: ["All", "全部"], recent: ["New & extended", "新建和扩展"], ...data.topics};
+  labels.implementation = ["Implementation","实现正确性"];
+  $("topics").replaceChildren(...Object.entries(labels).map(([k,names]) => {
+    const b = button(pick(names), "", () => {
+      ui.topic = k;
+      ui.route = "";
+      $("route").value = "";
+      renderList();
+    });
+    b.dataset.key = k;
+    return b;
+  }));
+  const menu = $("route");
+  menu.setAttribute("aria-label", t("Reading route", "阅读路线"));
+  menu.replaceChildren(new Option(t("Reading routes", "推荐阅读路线"), ""));
+  Object.entries(data.routes).forEach(([key,route]) => menu.add(new Option(route[lang()],key)));
+  menu.value = ui.route;
+  $("search").placeholder = t("Search a project, standard or theorem", "搜索项目、标准或定理");
+  $("search").setAttribute("aria-label",$("search").placeholder);
+  renderList();
+}
+
+function translate() {
+  document.documentElement.lang = ui.en ? "en" : "zh-Hans";
+  document.title = t("Project directory", "项目黄页") + " · Lean Portfolio";
+  all("[data-en]").forEach(n => {
+    if (!n.dataset.zh) n.dataset.zh = n.textContent;
+    n.textContent = n.dataset[lang()];
+  });
+  $("language").textContent = t("中文", "English");
+  $("language").lang = t("zh-Hans","en");
+  $("home").href = data.base;
+  $("lab").href = t("index.html?lang=en","index.html");
+  $("audit").href = data.base + "/tree/main/evidence";
+  $("joint").href = data.base + "/blob/main/examples/" + t("README.md","README.zh-CN.md");
+  $("stats").textContent = projects.length + t(" PROJECTS", " 个项目") + "   /   " +
+    Object.keys(data.topics).length + t(" TOPICS", " 个主题") + "   /   LEAN " + data.version;
+  renderExperiment();
+  filters();
+}
+
+cases.forEach((c,i) => $("steps").append(button(pick(c.name), "", () => {
+  ui.active = i;
+  renderExperiment();
+})));
+$("value").oninput = e => {
+  inputs[ui.active] = e.target.valueAsNumber;
+  inspect();
+};
+$("search").oninput = e => {
+  ui.text = e.target.value;
+  renderList();
+};
+$("route").onchange = e => {
+  ui.route = e.target.value;
+  ui.topic = "all";
+  ui.text = $("search").value = "";
+  renderList();
+};
+$("language").onclick = () => {
+  ui.en = !ui.en;
+  translate();
+};
+$("clear").onclick = () => {
+  ui.text = $("search").value = ui.route = $("route").value = "";
+  ui.topic = "all";
+  renderList();
+  $("search").focus();
+};
+translate();
+</script>
+</body>
+</html>

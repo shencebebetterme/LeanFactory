@@ -1,0 +1,274 @@
+{
+  "errors": {},
+  "projects": [
+    {
+      "command": "lake exe reshard replay examples/dcp.json examples/values.json",
+      "counterexample": {
+        "command": "lake exe reshard check examples/shifted.json",
+        "example": "examples/shifted.json",
+        "exit": 1,
+        "signal": "\"reason\":\"changed_read\""
+      },
+      "example": "examples/dcp.json",
+      "exit": 0,
+      "line": 72,
+      "name": "lean-reshard",
+      "proof": "Reshard/Distributed.lean",
+      "revision": "725b22ea4f2636a3c09579db333473e5e878832a",
+      "signal": "\"values_checked\":35",
+      "theorem": "checkRanks_local_reassembles"
+    },
+    {
+      "command": "lake exe packing examples/transformers.json",
+      "counterexample": {
+        "command": "lake exe packing examples/unmasked-boundary.json",
+        "example": "examples/unmasked-boundary.json",
+        "exit": 1,
+        "signal": "\"expected\":-100"
+      },
+      "example": "examples/transformers.json",
+      "exit": 0,
+      "line": 58,
+      "name": "lean-packing",
+      "proof": "Packing/Equivalence.lean",
+      "revision": "40dcd75c2bd843bf999dbeee76994bfb82c2f802",
+      "signal": "\"supervised\":3",
+      "theorem": "packing_equivalence"
+    },
+    {
+      "command": "lake exe lora examples/conv1d/case.json",
+      "counterexample": {
+        "command": "lake exe lora examples/bad/hidden-weight.json",
+        "example": "examples/bad/hidden-weight.json",
+        "exit": 1,
+        "signal": "\"witness_input\":[\"0\",\"0\",\"1\"]"
+      },
+      "example": "examples/conv1d/case.json",
+      "exit": 0,
+      "line": 136,
+      "name": "lean-lora",
+      "proof": "Lora/Merge.lean",
+      "revision": "8672d04ab10740c70f4638162dc808b8775cea96",
+      "signal": "\"scale\":\"3/2\"",
+      "theorem": "accepts_iff_all_inputs"
+    },
+    {
+      "command": "lake exe wallet examples/atomic.json",
+      "counterexample": {
+        "command": "lake exe wallet examples/unsafe-fallback.json",
+        "example": "examples/unsafe-fallback.json",
+        "exit": 1,
+        "signal": "\"reason\":\"serial_fallback\""
+      },
+      "example": "examples/atomic.json",
+      "exit": 0,
+      "line": 172,
+      "name": "lean-wallet",
+      "proof": "Wallet/Audit.lean",
+      "revision": "bae4f45a8aef89a80aba58b74dd02c41698d0629",
+      "signal": "\"receipts\":2",
+      "theorem": "confirmed_attribution"
+    },
+    {
+      "command": "lake exe intents examples/filled.json",
+      "counterexample": {
+        "command": "lake exe intents examples/wrong-recipient.json",
+        "example": "examples/wrong-recipient.json",
+        "exit": 1,
+        "signal": "\"reason\":\"invalidTransition\""
+      },
+      "example": "examples/filled.json",
+      "exit": 0,
+      "line": 48,
+      "name": "lean-intents",
+      "proof": "Intents/Check.lean",
+      "revision": "222207204c40b384bba2683387e1d78ae1d270a9",
+      "signal": "\"outcome\":\"fulfilled\"",
+      "theorem": "checked_accounting"
+    },
+    {
+      "command": "lake exe vault examples/multi.json",
+      "counterexample": {
+        "command": "lake exe vault examples/multi-invalid.json",
+        "example": "examples/multi-invalid.json",
+        "exit": 2,
+        "signal": "inconsistent ERC-7575 entry"
+      },
+      "example": "examples/multi.json",
+      "exit": 0,
+      "line": 226,
+      "name": "lean-erc-vaults",
+      "proof": "Vault/Multi/Accounting.lean",
+      "revision": "7936bd2d533bdd9139b15c63b218673132c588af",
+      "signal": "\"dust\":\"12\"",
+      "theorem": "every_frame"
+    },
+    {
+      "command": "lake exe academy MiniGPU",
+      "example": "MiniGPU/Demo.lean",
+      "exit": 0,
+      "line": 51,
+      "name": "lean-ai-labs",
+      "proof": "MiniGPU/LowerBound.lean",
+      "revision": "4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e",
+      "signal": "different_addresses = 504",
+      "theorem": "need_nine"
+    },
+    {
+      "command": ".lake/build/bin/arrow-slice --by-id examples/keyed-shuffled.json",
+      "example": "examples/keyed-shuffled.json",
+      "exit": 0,
+      "line": 211,
+      "name": "lean-apache-arrow",
+      "proof": "Arrow/Keyed.lean",
+      "revision": "03ec77e92d0355669540bbee49064ad977bda4b6",
+      "signal": "\"moved_count\":4",
+      "theorem": "alignment"
+    },
+    {
+      "command": "python3 -S examples/qwen_int8_excerpt.py",
+      "example": "examples/qwen_int8_excerpt.py",
+      "exit": 0,
+      "line": 213,
+      "name": "lean-safetensors",
+      "proof": "SafeTensors/BF16Matrix.lean",
+      "revision": "1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5",
+      "signal": "1,075 supplied half-peak positions",
+      "theorem": "changed"
+    },
+    {
+      "command": ".lake/build/bin/dlpack-check examples/square.json",
+      "example": "examples/square.json",
+      "exit": 1,
+      "line": 80,
+      "name": "lean-dlpack",
+      "proof": "DLPack/Exchange.lean",
+      "revision": "c742add9a1c9fc9d29d5ae0cb5897301df544469",
+      "signal": "address_mismatch",
+      "theorem": "every_read"
+    },
+    {
+      "command": "lake env lean examples/GptOss.lean",
+      "example": "examples/GptOss.lean",
+      "exit": 0,
+      "line": 49,
+      "name": "lean-mxfp4-convert",
+      "proof": "ModelConversion/Activation.lean",
+      "revision": "25e2f4383f39c41ab51ebbb95c20ebd41390d9fe",
+      "signal": "",
+      "theorem": "accepted_bf16"
+    },
+    {
+      "command": "lake env lean tests/GQA.lean",
+      "example": "tests/GQA.lean",
+      "exit": 0,
+      "line": 117,
+      "name": "lean-stablehlo",
+      "proof": "StableHLO/GQA.lean",
+      "revision": "7f0b4305106b8c9bcb384eb9efc404fb68674446",
+      "signal": "",
+      "theorem": "compatible_iff"
+    },
+    {
+      "command": ".lake/build/bin/mx demo ggml",
+      "example": "examples/ggml.batch",
+      "exit": 0,
+      "line": 165,
+      "name": "lean-microscaling",
+      "proof": "Microscaling/GGML/Reduce.lean",
+      "revision": "3b2e745df3eb725bef56ff640f32a79d9219e107",
+      "signal": "abs_error",
+      "theorem": "drift"
+    },
+    {
+      "command": "lake env lean examples/tosa/Half.lean",
+      "example": "examples/tosa/Half.lean",
+      "exit": 0,
+      "line": 49,
+      "name": "lean-quantization",
+      "proof": "Quantization/Obstruction.lean",
+      "revision": "8344cfbba8ccc2520caba4788a80451295a5ef85",
+      "signal": "",
+      "theorem": "no_single_rescale"
+    },
+    {
+      "command": "./lean-audit verify examples/fanout.json examples/fanout.repaired.json",
+      "example": "examples/fanout.repaired.json",
+      "exit": 0,
+      "line": 236,
+      "name": "lean-quant-audit",
+      "proof": "DeploymentAudit/Plan.lean",
+      "revision": "6b4f5a4131ea8ff3b807cea388a33871bb00a807",
+      "signal": "\"replayed\": true",
+      "theorem": "verify_sound"
+    },
+    {
+      "command": "lake exe moe examples/tie.json",
+      "example": "examples/tie.json",
+      "exit": 0,
+      "line": 175,
+      "name": "lean-moe-routing",
+      "proof": "Moe/RobustCapacity.lean",
+      "revision": "a03dabbf1db480d0878d4504c966c22efe106fdc",
+      "signal": "\"epsilon\":1",
+      "theorem": "robust_capacity_iff"
+    },
+    {
+      "command": "lake exe payments examples/durable.json",
+      "example": "examples/durable.json",
+      "exit": 0,
+      "line": 178,
+      "name": "lean-agent-payments",
+      "proof": "Payments/Recovery.lean",
+      "revision": "5501a774bbc9aad4153cfcb392d9194a3593a262",
+      "signal": "\"acked\"",
+      "theorem": "permit_once"
+    },
+    {
+      "command": "lake exe requests examples/tag-only.json",
+      "example": "examples/tag-only.json",
+      "exit": 0,
+      "line": 57,
+      "name": "lean-eth-requests",
+      "proof": "Prague/Diagnostics.lean",
+      "revision": "15bbf1a95b05a923cb984df86a4631a6bbd81953",
+      "signal": "EmptyExecutionRequest",
+      "theorem": "first_fault"
+    },
+    {
+      "command": "lake env lean tests/Tables.lean",
+      "example": "tests/Tables.lean",
+      "exit": 0,
+      "line": 10,
+      "name": "lean-crypto-automation",
+      "proof": "CryptoAutomation/Table.lean",
+      "revision": "4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82",
+      "signal": "",
+      "theorem": "range"
+    },
+    {
+      "command": "lake env lean tests/HintDemo.lean",
+      "example": "tests/HintDemo.lean",
+      "exit": 0,
+      "line": 146,
+      "name": "lean-ml-dsa-codec",
+      "proof": "MlDsa/Rust.lean",
+      "revision": "e6bac7889a4038b31dcdde55cb76b3a418100e12",
+      "signal": "rejected at row 0",
+      "theorem": "canonical"
+    },
+    {
+      "command": "lake env lean tests/Smoke.lean",
+      "example": "tests/Smoke.lean",
+      "exit": 0,
+      "line": 74,
+      "name": "lean-ml-kem-ntt",
+      "proof": "MlKem/Object/Refinement.lean",
+      "revision": "a8ce5015f7f4da270cf409a3c4158a788dd3d18e",
+      "signal": "",
+      "theorem": "product_correct"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "working_tree": false
+}

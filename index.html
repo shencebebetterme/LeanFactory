@@ -177,7 +177,7 @@ footer.shell {padding:24px 0 35px;color:var(--sub);font-size:13px}
       <path fill="#1558cc" d="M0 0h10v10H0zm12 0h10v10H12zm12 0h10v10H24zM0 12h10v10H0zm0 12h10v10H0zm12 0h10v10H12zm12 0h10v10H24z"/>
       <path fill="#e55328" d="M12 12h10v10H12z"/>
     </svg>
-    <span>Lean Portfolio</span><small> / </small><span class="sub">MoE</span>
+    <a id="directory" href="directory.html">Lean Portfolio</a><small> / </small><span class="sub">MoE</span>
   </div>
   <nav><a href="https://github.com/shencebebetterme/lean-portfolio/tree/main/examples" data-en="Proofs on GitHub ↗">在 GitHub 查看证明 ↗</a>
     <button id="language" type="button" lang="en">English</button>
@@ -510,6 +510,7 @@ function render() {
 }
 
 function language() {
+  el("directory").href = en ? "directory.html?lang=en" : "directory.html";
   document.documentElement.lang = en ? "en" : "zh-Hans";
   for (const item of document.querySelectorAll("[data-en]")) {
     if (!item.dataset.zh) item.dataset.zh = item.textContent;

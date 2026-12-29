@@ -1,58 +1,108 @@
-# Lean Portfolio
+# Lean 项目黄页
 
-[English](README.md) · [项目索引](PROJECTS.md) · [联合证明](examples/README.zh-CN.md) · [审计记录](evidence/README.md) · [方向取舍与相邻工作](DIRECTIONS.zh-CN.md)
+[English](README.md) · [样例与命令](PROJECTS.md) · [审计与复现](evidence/README.md) · [方向取舍](DIRECTIONS.zh-CN.md) · [Apache 2.0](LICENSE)
 
-**一个字节能改变专家路由吗？** 输入为 `[255,255,127,0]` 时，配对计算中的 16 位饱和让两个专家同分。把第三个字节加一，配对路径就改选专家 1，参考计算仍选专家 0。仿射输出从 **488.34375** 变成 **−719.4375**。
+**复制错了一列权重，为什么首个输入还能通过测试？** 每个位置恰好写了一次，第一次预测也完全吻合。到下一个 token，投影输出从 **−8 变成 −6.5**。可以直接看[三项目联合证明](examples/training.zh-CN.md)，也可以[下载离线黄页](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)，解压后用浏览器打开 [directory.html](directory.html)，逐个切换词元。
 
-在本地浏览器打开 [index.html](index.html)，切换“同分”和“反超”即可看到变化。调节任意四个字节后，点击“下载 Lean 证明”，用 Lean 4.35.0 执行 `lean RouterCase.lean`。页面离线可用，下载的文件独立证明路由与修复。[四仓库联测](examples/README.zh-CN.md) 还核对专家输出和分发记录。
+[![黄页中的训练重放，比较正确复制与错列复制的投影结果](directory/preview-zh.png)](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)
+
+<!-- begin generated directory -->
+
+这里收录 **21 个独立 Lean 项目**。跨仓库实验涵盖[训练恢复](examples/training.zh-CN.md)、[钱包与订单](examples/settlement.zh-CN.md)和[专家路由](examples/README.zh-CN.md)。项目名打开已验证版本的中文说明，定理名直达源码，运行链接给出样例、命令和预期结果。
+
+## 推荐阅读路线
+
+- **从读错地址开始，跟着一个 token 找到专家** · `start`<br>[ai-labs](https://github.com/shencebebetterme/lean-ai-labs/blob/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e/README.zh-CN.md) → [dlpack](https://github.com/shencebebetterme/lean-dlpack/blob/c742add9a1c9fc9d29d5ae0cb5897301df544469/README.zh-CN.md) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/README.zh-CN.md)
+- **打包样本、合并 LoRA 适配器，再换分片加载权重** · `finetune`<br>[packing](https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/README.zh-CN.md) → [lora](https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/README.zh-CN.md) → [reshard](https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/README.zh-CN.md)
+- **从权重文件一路读到格式转换、修复与路由** · `release`<br>[safetensors](https://github.com/shencebebetterme/lean-safetensors/blob/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5/README.zh-CN.md) → [mxfp4-convert](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/README.zh-CN.md) → [quant-audit](https://github.com/shencebebetterme/lean-quant-audit/blob/6b4f5a4131ea8ff3b807cea388a33871bb00a807/README.zh-CN.md) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/README.zh-CN.md)
+- **从钱包批次读到订单结算、预算与金库份额** · `ledger`<br>[wallet](https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/README.zh-CN.md) → [intents](https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/README.zh-CN.md) → [agent-payments](https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/README.zh-CN.md) → [erc-vaults](https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/README.zh-CN.md)
+- **从有限查表读到实现正确性证明** · `source`<br>[crypto-automation](https://github.com/shencebebetterme/lean-crypto-automation/blob/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82/docs/zh.md) → [ml-dsa-codec](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/e6bac7889a4038b31dcdde55cb76b3a418100e12/docs/zh.md) → [ml-kem-ntt](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/a8ce5015f7f4da270cf409a3c4158a788dd3d18e/docs/zh.md)
+
+## 按主题找项目
+
+### 训练与教学
+
+| 项目 | 可以检查什么 | 证明与演示 |
+|---|---|---|
+| [lean-ai-labs](https://github.com/shencebebetterme/lean-ai-labs/blob/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e/README.zh-CN.md) | 八个教学实验。从 512 个 GPU 地址入手，证明至少需要九组二值探针。 | [`need_nine`](https://github.com/shencebebetterme/lean-ai-labs/blob/4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e/MiniGPU/LowerBound.lean#L51) · [运行](PROJECTS.md#lean-ai-labs) |
+| [lean-packing](https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/README.zh-CN.md) · 新建 | 检查 cu_seqlens 和位置重置，验证打包后的注意力与移位损失不会越过样本边界。 | [`packing_equivalence`](https://github.com/shencebebetterme/lean-packing/blob/40dcd75c2bd843bf999dbeee76994bfb82c2f802/Packing/Equivalence.lean#L58) · [运行](PROJECTS.md#lean-packing) |
+| [lean-lora](https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/README.zh-CN.md) · 新建 | 检查两种权重布局下的 PEFT LoRA 合并。精确算术下输出等价，FP16 样例却得到 6144 和 6148。 | [`accepts_iff_all_inputs`](https://github.com/shencebebetterme/lean-lora/blob/8672d04ab10740c70f4638162dc808b8775cea96/Lora/Merge.lean#L136) · [运行](PROJECTS.md#lean-lora) |
+| [lean-reshard](https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/README.zh-CN.md) · 新建 | 按全局坐标重组分布式权重。重放两个进程写入、三个进程加载时的六条 PyTorch DCP 复制记录。 | [`checkRanks_local_reassembles`](https://github.com/shencebebetterme/lean-reshard/blob/725b22ea4f2636a3c09579db333473e5e878832a/Reshard/Distributed.lean#L72) · [运行](PROJECTS.md#lean-reshard) |
+
+### 数据与权重
+
+| 项目 | 可以检查什么 | 证明与演示 |
+|---|---|---|
+| [lean-apache-arrow](https://github.com/shencebebetterme/lean-apache-arrow/blob/03ec77e92d0355669540bbee49064ad977bda4b6/README.zh-CN.md) | 按 ID 核对 Arrow 推理结果。四行全部换位，逐条预测依然相同。 | [`alignment`](https://github.com/shencebebetterme/lean-apache-arrow/blob/03ec77e92d0355669540bbee49064ad977bda4b6/Arrow/Keyed.lean#L211) · [运行](PROJECTS.md#lean-apache-arrow) |
+| [lean-safetensors](https://github.com/shencebebetterme/lean-safetensors/blob/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5/README.zh-CN.md) | 核对权重文件，定位 BF16 转 INT8 时绝对值从 64 变成 63 的位置。 | [`changed`](https://github.com/shencebebetterme/lean-safetensors/blob/1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5/SafeTensors/BF16Matrix.lean#L213) · [运行](PROJECTS.md#lean-safetensors) |
+| [lean-dlpack](https://github.com/shencebebetterme/lean-dlpack/blob/c742add9a1c9fc9d29d5ae0cb5897301df544469/README.zh-CN.md) | 检查 CPU 视图和所有权。两个视图都没越界，转置依然可能读错地址。 | [`every_read`](https://github.com/shencebebetterme/lean-dlpack/blob/c742add9a1c9fc9d29d5ae0cb5897301df544469/DLPack/Exchange.lean#L80) · [运行](PROJECTS.md#lean-dlpack) |
+| [lean-mxfp4-convert](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/README.zh-CN.md) | 核对 GPT-OSS 的 gate/up 重排，证明有限 BF16 输入的精确仿射值保持不变。 | [`accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/25e2f4383f39c41ab51ebbb95c20ebd41390d9fe/ModelConversion/Activation.lean#L49) · [运行](PROJECTS.md#lean-mxfp4-convert) |
+
+### 编译与推理
+
+| 项目 | 可以检查什么 | 证明与演示 |
+|---|---|---|
+| [lean-stablehlo](https://github.com/shencebebetterme/lean-stablehlo/blob/7f0b4305106b8c9bcb384eb9efc404fb68674446/README.zh-CN.md) | 核对 StableHLO 静态改写，判断分组查询注意力在哪些布局下会取错头。 | [`compatible_iff`](https://github.com/shencebebetterme/lean-stablehlo/blob/7f0b4305106b8c9bcb384eb9efc404fb68674446/StableHLO/GQA.lean#L117) · [运行](PROJECTS.md#lean-stablehlo) |
+| [lean-microscaling](https://github.com/shencebebetterme/lean-microscaling/blob/3b2e745df3eb725bef56ff640f32a79d9219e107/README.zh-CN.md) | 比较 GGML 中同一批 MXFP4 × Q8_0 分块的两种求和方式，给出结果差异上界。 | [`drift`](https://github.com/shencebebetterme/lean-microscaling/blob/3b2e745df3eb725bef56ff640f32a79d9219e107/Microscaling/GGML/Reduce.lean#L165) · [运行](PROJECTS.md#lean-microscaling) |
+| [lean-quantization](https://github.com/shencebebetterme/lean-quantization/blob/8344cfbba8ccc2520caba4788a80451295a5ef85/README.zh-CN.md) | 证明在比例 ½ 时，模型中的单次 TOSA 缩放无法对所有 INT8 输入复现 ONNX 舍入。 | [`no_single_rescale`](https://github.com/shencebebetterme/lean-quantization/blob/8344cfbba8ccc2520caba4788a80451295a5ef85/Quantization/Obstruction.lean#L49) · [运行](PROJECTS.md#lean-quantization) |
+| [lean-quant-audit](https://github.com/shencebebetterme/lean-quant-audit/blob/6b4f5a4131ea8ff3b807cea388a33871bb00a807/README.zh-CN.md) | 核对写回的 U8 × S8 修复，证明任意配对都安全且残差绝对值之和最小。 | [`verify_sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/6b4f5a4131ea8ff3b807cea388a33871bb00a807/DeploymentAudit/Plan.lean#L236) · [运行](PROJECTS.md#lean-quant-audit) |
+| [lean-moe-routing](https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/README.zh-CN.md) | 给定整数分数扰动范围，求保证路由不丢任务的最小统一专家容量。 | [`robust_capacity_iff`](https://github.com/shencebebetterme/lean-moe-routing/blob/a03dabbf1db480d0878d4504c966c22efe106fdc/Moe/RobustCapacity.lean#L175) · [运行](PROJECTS.md#lean-moe-routing) |
+
+### 钱包与 Web3
+
+| 项目 | 可以检查什么 | 证明与演示 |
+|---|---|---|
+| [lean-wallet](https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/README.zh-CN.md) · 新建 | 核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪三次调用如何对应两份回执。 | [`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet/blob/bae4f45a8aef89a80aba58b74dd02c41698d0629/Wallet/Audit.lean#L172) · [运行](PROJECTS.md#lean-wallet) |
+| [lean-intents](https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/README.zh-CN.md) · 新建 | 重放 ERC-7683 resolver 订单。核对履约条件和收款人，再看 110 个托管单位如何分成 101 付款和 9 退款。 | [`checked_accounting`](https://github.com/shencebebetterme/lean-intents/blob/222207204c40b384bba2683387e1d78ae1d270a9/Intents/Check.lean#L48) · [运行](PROJECTS.md#lean-intents) |
+| [lean-agent-payments](https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/README.zh-CN.md) | 重放 AP2 与 x402 结算。确认丢失后依靠持久日志恢复，避免重复发放许可。 | [`permit_once`](https://github.com/shencebebetterme/lean-agent-payments/blob/5501a774bbc9aad4153cfcb392d9194a3593a262/Payments/Recovery.lean#L178) · [运行](PROJECTS.md#lean-agent-payments) |
+| [lean-erc-vaults](https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/README.zh-CN.md) · 扩展 | 追踪 ERC-7575 两种资产共用的份额，分别核对数量守恒和固定价格假设下的舍入差额。 | [`every_frame`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7936bd2d533bdd9139b15c63b218673132c588af/Vault/Multi/Accounting.lean#L226) · [运行](PROJECTS.md#lean-erc-vaults) |
+| [lean-eth-requests](https://github.com/shencebebetterme/lean-eth-requests/blob/15bbf1a95b05a923cb984df86a4631a6bbd81953/README.zh-CN.md) | 定位首个格式错误的 Prague 请求，比较只有类型字节的记录在 RPC 与承诺输入中的处理。 | [`first_fault`](https://github.com/shencebebetterme/lean-eth-requests/blob/15bbf1a95b05a923cb984df86a4631a6bbd81953/Prague/Diagnostics.lean#L57) · [运行](PROJECTS.md#lean-eth-requests) |
+
+### 实现正确性
+
+| 项目 | 可以检查什么 | 证明与演示 |
+|---|---|---|
+| [lean-crypto-automation](https://github.com/shencebebetterme/lean-crypto-automation/blob/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82/docs/zh.md) | 把有限查表转成证明，并用反例检查错误断言最先在哪一行失败。 | [`range`](https://github.com/shencebebetterme/lean-crypto-automation/blob/4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82/CryptoAutomation/Table.lean#L10) · [运行](PROJECTS.md#lean-crypto-automation) |
+| [lean-ml-dsa-codec](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/e6bac7889a4038b31dcdde55cb76b3a418100e12/docs/zh.md) | 证明 ML-DSA 签名通过格式解析后，重新编码可以逐字节还原输入。 | [`canonical`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/e6bac7889a4038b31dcdde55cb76b3a418100e12/MlDsa/Rust.lean#L146) · [运行](PROJECTS.md#lean-ml-dsa-codec) |
+| [lean-ml-kem-ntt](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/a8ce5015f7f4da270cf409a3c4158a788dd3d18e/docs/zh.md) | 核对 ML-KEM 乘法的对象代码模型，证明结果符合多项式规格。 | [`product_correct`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/a8ce5015f7f4da270cf409a3c4158a788dd3d18e/MlKem/Object/Refinement.lean#L74) · [运行](PROJECTS.md#lean-ml-kem-ntt) |
+
+<!-- end generated directory -->
+
+## 跑一条阅读路线
+
+准备 Git、Bash、Python 3.11 以上、C 编译器和 [Lean 4.35.0](lean-toolchain)。在本仓库根目录执行以下命令。通过 HTTPS 下载公开项目，工具链安装和克隆完成后，默认检查可离线运行。
+
+```sh
+python3 factory.py list finetune
+python3 factory.py --root ../work clone --https finetune
+python3 factory.py --root ../work --jobs 1 demo finetune
+```
+
+可以传入仓库名、上面的路线名、主题名（`training`、`data`、`inference`、`web3`、`implementation`），或更新组别（`new`、`extended`、`existing`）。省略选择器时选中全部项目。单条路线按阅读顺序列出，设置 `--jobs 1` 即可顺序执行。
+
+- `clone` 保留已有目录。提交与锁定版本不一致或工作区有改动时会报错。省略 `--https` 时使用 SSH，默认工作目录是本仓库的父目录。
+- `demo` 构建所选项目，核对文档中的命令、退出码和诊断信息。新建和扩展项目另有一条预期拒绝的输入。
+- `check` 构建并审计相应的 Lean 库。开发中可用 `--working-tree` 检查本地修改，新库文件需先暂存。`demo` 和 `check` 都可以用 `--report results.json` 把结果写入新文件。
+- `suite --logs ../fresh-logs` 运行单仓测试。需要筛选时，把名称放在 `--logs` 之前。请只对可信代码运行检查。
+
+## 复现全部项目
+
+```sh
+./scripts/reproduce.sh ../proof-run --https
+```
+
+指定一个尚不存在的输出目录。脚本先测试总仓库，再构建所有[锁定版本](projects.json)，核对证明与示例链接，逐字节比较[五份报告](evidence/README.md)，最后运行各项目的离线测试。两个 RustCrypto 项目采用 `--lean` 模式。加 `--local` 可复用干净的同级项目目录。完整复现在 Linux 上验证，需要 `sha256sum` 等常用命令，无需远端工作流。
+
+三个跨仓库实验都可以单独阅读。
+
+- [训练重放](examples/training.zh-CN.md)把 LoRA 权重合并、分布式重分片和样本打包串起来。在精确算术下，对比每一个因果前缀对应的投影结果和监督目标。
+- [钱包与订单](examples/settlement.zh-CN.md)把已付款的交付定位到唯一调用和回执。只把订单号由 42 改成 43，两个独立检查仍然通过，联合检查却找不到匹配。
+- [专家路由](examples/README.zh-CN.md)跟踪一个字节的变化，检查整数饱和如何影响专家选择、分发记录和仿射输出。本地打开 [index.html](index.html) 可调整输入并下载独立证明，用 `lean RouterCase.lean` 核验。
 
 [![参考、配对和拆分修复的得分与选中专家](lab/route-zh.png)](examples/README.zh-CN.md)
 
-## 本批项目
+## 审计能说明什么
 
-总仓库锁定了 16 个独立项目。[项目索引](PROJECTS.md) 里的仓库名指向本次实际验证的提交，短提交号指向代表性证明或指南。每个项目可以单独构建和测试。
+[统一审计](factory/audit.lean.in) 检查受支持 Lake 布局下已跟踪库模块中每条定理的传递公理依赖，只允许 `propext`、`Classical.choice` 和 `Quot.sound`。计数包含私有及自动生成的引理，排除独立可执行入口、示例、测试和外置依赖。联合证明单独记录。声明数量无法衡量一项标准的覆盖率。具体模型假设和未验证的边界见各项目说明。
 
-| 项目 | 在对应仓库运行 `lake build` 后试一试 |
-|---|---|
-| [模型转换](https://github.com/shencebebetterme/lean-mxfp4-convert) | `python3 examples/one_bit.py --out "$(mktemp -d)"` 演示一次点积漏掉的权重字节差异。 |
-| [DLPack](https://github.com/shencebebetterme/lean-dlpack) | `.lake/build/bin/dlpack-check examples/square.json` 找出地址合法但转置错误的读操作，预期退出码为 1。 |
-| [部署审计](https://github.com/shencebebetterme/lean-quant-audit) | `./lean-audit verify examples/fanout.json examples/fanout.repaired.json` 核对 U8 × S8 修复后的文件。 |
-| [MoE](https://github.com/shencebebetterme/lean-moe-routing) | `lake exe moe examples/tie.json` 求出整数分数扰动下保证无丢弃的最小统一容量。 |
-| [AI Labs](https://github.com/shencebebetterme/lean-ai-labs) | `lake exe academy --zh` 跑八个独立实验。每课配有一般性证明、反例、练习和解答。 |
-| [微缩放](https://github.com/shencebebetterme/lean-microscaling) | `.lake/build/bin/mx demo ggml` 查看通用 CPU 内核模型中 MXFP4 × Q8_0 的逐块舍入。 |
-| [智能体支付](https://github.com/shencebebetterme/lean-agent-payments) | `lake exe payments examples/durable.json` 复现并发结算中确认丢失后的恢复。 |
-| [金库标准](https://github.com/shencebebetterme/lean-erc-vaults) | `lake exe vault examples/cancellation.json` 查看 ERC-7887 撤销期间继续履约时的领取与退款。 |
-
-## 从空目录复现
-
-需要 Git、Bash、可用于 Lake 可执行文件的 C 编译器、Python 3.11 以上、[锁定版本的 Lean](lean-toolchain) 和相应 GitHub 仓库的读取权限。在总仓库根目录运行以下命令，输出目录须为新目录。
-
-```sh
-./scripts/reproduce.sh ../proof-run
-```
-
-脚本通过 SSH 克隆项目，构建并审计全部库，逐字节核对两份报告，再运行上表的八套本地测试。可加 `--https` 使用 HTTPS 凭证，或用 `--local` 复用已有的同级仓库。外部后端的可选对照步骤见各仓库的说明。全程无需启动 GitHub 工作流。
-
-只复现路由实验时可以使用[四仓库命令](examples/README.zh-CN.md#复现)。仅证明哪些输入会发生分歧时，运行 `lean examples/Handoff.lean` 即可。
-
-## 只检查选中的项目
-
-```sh
-python3 factory.py list
-python3 factory.py --root ../work clone lean-apache-arrow lean-stablehlo
-python3 factory.py --root ../work check lean-apache-arrow lean-stablehlo
-```
-
-`new`、`extended`、`existing` 分别选中[版本锁](projects.json)里的新仓库、本批扩展和其他项目。省略名称则选择全部项目。工作目录默认是总仓库的父目录。克隆命令保留已有目录，版本不一致时会报错。请只对可信代码运行检查。
-
-- `check` 要求工作区干净、提交与版本锁一致，并在每个仓库执行 `lake build`。开发时可用 `check --working-tree` 检查已跟踪文件的改动，新库文件需要先暂存。
-- 子命令前可加 `--jobs 3` 指定同时构建的项目数，每个项目默认使用四个 Lean 线程。
-- `check --report results.json` 将通过和失败的结果写入新文件。只要有项目失败，命令就返回非零状态。
-- `./scripts/check.sh` 在临时仓库测试总控工具，覆盖未完成证明、额外公理、缺失导入、未提交修改和版本不一致等拒绝场景。
-- 主动更新实验记录后，可用 `python3 -m factory.catalog` 和 `python3 -m factory.render` 重新生成索引与离线页面。[浏览器测试](tests/browser.cjs) 需要 Node.js、playwright-core 和环境变量 `CHROMIUM` 指定的浏览器。安装 PyYAML 后，可用 `python3 -m factory.validate_tree ../work --yaml` 检查更新仓库的工作流只含手动触发。
-
-## 如何理解数字
-
-[统一审计](factory/audit.lean.in) 导入当前集合使用的平铺 Lake 库中的已跟踪模块。它逐一定理检查传递公理依赖，涵盖私有及自动生成的引理。只允许 `propext`、`Classical.choice` 和 `Quot.sound`。项目自建的公理或缺失的模块会让检查失败。独立命令行程序、测试、示例、Academy 演示入口和外置依赖不计入总数。部分单仓审计另计命令行模块。
-
-[联测报告](evidence/handoff.json) 单独记录九个 Lean 模块的重放。定理声明数量无法代表标准覆盖率。模型假设、数据来源、外部对照及证明边界见各仓库说明。
+修改总仓库后可运行 `./scripts/check.sh`。[验证记录](evidence/README.md) 说明如何重新生成页面、运行可选对照和测试浏览器交互。

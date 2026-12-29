@@ -1,100 +1,186 @@
-"""Publish a bilingual project map tied to the recorded library audit."""
+"""Generate the bilingual project directory and its command reference from verified pins."""
 from __future__ import annotations
 
+import argparse
+from dataclasses import asdict
 import json
 
-from .projects import HERE, Failure, read_lock
+from .gallery import gallery
+from .guide import COUNTERS, ENTRIES, ROUTES, TOPICS, validate_entries
+from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock
+from .settlement import observations
+from .tour import record
 
-# Each path is checked in the corresponding locked checkout by the full replay.
-ENTRIES = {
-    "lean-mxfp4-convert": (
-        "ModelConversion/Activation.lean", "GPT-OSS gate/up layout and affine preservation",
-        "MXFP4 权重转换与有限 BF16 输入的仿射值保持"),
-    "lean-dlpack": (
-        "DLPack/Exchange.lean", "CPU tensor bounds, affine view comparison and capsule ownership",
-        "CPU 张量读边界、视图等价和胶囊所有权"),
-    "lean-quant-audit": (
-        "DeploymentAudit/Plan.lean", "All-pairing U8 × S8 repair with minimum residual mass",
-        "任意配对下的量化投影修复与最小残差绝对值总和"),
-    "lean-moe-routing": (
-        "Moe/RobustCapacity.lean", "Top-k ties, lossless dispatch and exact capacity under perturbations",
-        "并列分数、无丢弃分发和扰动下的精确容量"),
-    "lean-ai-labs": (
-        "MiniGPU/LowerBound.lean", "Eight independent systems lessons with guided proof exercises",
-        "八个独立教学实验，从 GPU 地址布局到 KV 缓存"),
-    "lean-microscaling": (
-        "Microscaling/GGML/README.md", "GGML MXFP4 × Q8_0 and per-block CPU rounding",
-        "GGML 混合点积与逐块舍入"),
-    "lean-agent-payments": (
-        "docs/durable.zh-CN.md", "Offline AP2 and x402 with concurrent checkout and recovery",
-        "并发预算提交、崩溃恢复和接收端去重"),
-    "lean-erc-vaults": (
-        "docs/cancellation.md", "ERC-7887 cancellation accounting after partial fills",
-        "异步金库部分履约后的撤销、领取与退款"),
-    "lean-apache-arrow": (
-        "docs/proofs.md", "Record batches, nulls, zero-copy slices and inference outputs",
-        "列式数据、空值位图、零拷贝切片和推理结果"),
-    "lean-safetensors": (
-        "docs/int8.md", "Checkpoint layout, AWQ and BF16 to INT8 conversion",
-        "权重文件布局、AWQ 与 BF16 转 INT8"),
-    "lean-quantization": (
-        "docs/ONNX.md", "Integer inference, ONNX and measured prediction changes",
-        "整数推理、ONNX 与预测差异"),
-    "lean-stablehlo": (
-        "docs/model.md", "Static rewrite validity and counterexample coordinates",
-        "静态图改写与反例坐标"),
-    "lean-eth-requests": (
-        "docs/electra.md", "Execution request lists, RPC validity and commitment inputs",
-        "执行层请求列表、RPC 校验与承诺输入"),
-    "lean-crypto-automation": (
-        "docs/design.md", "Reusable register and table proof automation",
-        "寄存器与查表实现的正确性证明工具"),
-    "lean-ml-dsa-codec": (
-        "docs/correspondence.md", "ML-DSA codec round trips and Rust correspondence",
-        "ML-DSA 编解码往返与 Rust 实现对应"),
-    "lean-ml-kem-ntt": (
-        "docs/proof.md", "ML-KEM NTT implementation correctness",
-        "ML-KEM 数论变换实现正确性"),
-}
-
-GROUPS = {"new": "New repositories · 新仓库", "extended": "New work in existing repositories · 现有仓库扩展",
-          "existing": "Other pinned projects · 其他已纳入项目"}
+GROUPS = {"new": ("New", "新建"), "extended": ("Extended", "扩展"), "existing": ("Existing", "已有")}
 
 
-def catalog() -> str:
-    pins = {p.name:p for p in read_lock()}
-    audit = json.loads((HERE / "evidence/coverage.json").read_text())
-    results = {row["name"]:row for row in audit["projects"]}
-    if (set(pins) != set(ENTRIES) or set(pins) != set(results) or audit["errors"]
-            or audit["working_tree"] or len(results) != len(audit["projects"])):
-        raise Failure("expected complete project metadata and a clean audit")
-    lines = ["# Projects · 项目索引", "",
-             "Each project name links to the checked revision. The short hash opens a proof or guide.",
-             "项目名链接到锁定的版本，短提交号链接到对应证明或指南。", ""]
-    for group, heading in GROUPS.items():
-        lines.extend(["## " + heading, "",
-                      "| Repository | Coverage · 证明范围 | Modules | Theorems | Source |",
-                      "|---|---|---:|---:|---|"])
-        for name, (file,en,zh) in ENTRIES.items():
-            p = pins[name]
-            if p.group != group:
+def chinese_readme(name: str) -> str:
+    if name in ("lean-crypto-automation", "lean-ml-dsa-codec", "lean-ml-kem-ntt"):
+        return "docs/zh.md"
+    return "README.zh-CN.md"
+
+
+def cards() -> dict:
+    projects = read_lock()
+    validate_entries(projects)
+    reports = []
+    for filename in ("coverage.json", "examples.json"):
+        report = json.loads((HERE / "evidence" / filename).read_text())
+        if (report["toolchain"] != TOOLCHAIN or report["working_tree"] is not False
+                or report["errors"] != {} or
+                [(r["name"], r["revision"]) for r in report["projects"]] !=
+                [(p.name, p.revision) for p in projects]):
+            raise Failure(f"expected complete, clean, pinned results in {filename}")
+        reports.append(report["projects"])
+    result = {}
+    for p, audit, demo in zip(projects, *reports, strict=True):
+        entry = ENTRIES[p.name]
+        if audit["dirty"] is not False or any(type(audit[k]) is not int or audit[k] <= 0
+                                              for k in ("modules", "theorems")):
+            raise Failure(f"bad audit for {p.name}")
+        if demo != record(p, entry, demo["line"]):
+            raise Failure(f"stale example for {p.name}")
+        blob = f"{p.url}/blob/{p.revision}"
+        result[p.name] = dict(**asdict(p), **asdict(entry),
+                              url=f"{p.url}/tree/{p.revision}",
+                              zhUrl=f"{blob}/{chinese_readme(p.name)}",
+                              proofUrl=f"{blob}/{entry.proof}#L{demo['line']}",
+                              exampleUrl=f"{blob}/{entry.example}",
+                              modules=audit["modules"], theorems=audit["theorems"])
+        if p.name in COUNTERS:
+            case = COUNTERS[p.name]
+            result[p.name]["counter"] = dict(**asdict(case), url=f"{blob}/{case.example}")
+    return {name: result[name] for name in ENTRIES}
+
+
+def catalog(rows: dict | None = None) -> str:
+    rows = rows if rows is not None else cards()
+    modules, thms = (sum(r[k] for r in rows.values()) for k in ("modules", "theorems"))
+    lines = [
+        "# Project reference · 项目运行手册", "",
+        "[Validation](README.md) · [复现说明](README.zh-CN.md) · "
+        "[Examples](evidence/examples.json) · [Library audit](evidence/coverage.json)", "",
+        f"**{len(rows)} repositories · {modules:,} modules · {thms:,} theorem declarations**", "",
+        "Run `lake build` in the linked revision before each command. A Lean file may pass silently. "
+        "The examples below were checked locally. You can also run "
+        "`python3 factory.py demo start` from the hub after cloning that route.", "",
+        "在对应版本的项目根目录先执行 `lake build`，再运行示例。Lean 文件通过时可以没有输出。"
+        "克隆入门路线后，也可在总仓库执行 `python3 factory.py demo start`。", "",
+        "Counts cover all audited library modules, including generated and private lemmas. "
+        "The hub’s [joint proof](examples/README.md) is separate. "
+        "计数含自动生成和私有引理，[联合证明](examples/README.zh-CN.md)单列。声明数量无法衡量标准覆盖率。", ""]
+    lines.extend(["## Selected runs · 按路线复现", "",
+                  "| Selector | Example group · 组合 | Run order · 顺序 |", "|---|---|---|"])
+    for key, route in ROUTES.items():
+        order = " → ".join(f"[{n.removeprefix('lean-')}](#{n})" for n in route.projects)
+        lines.append(f"| `{key}` | {route.en}<br>{route.zh} | {order} |")
+    lines.append("")
+    for topic, (en, zh) in TOPICS.items():
+        lines.extend([f"## {en} · {zh}", ""])
+        for name, item in rows.items():
+            if item["topic"] != topic:
                 continue
-            result = results[name]
-            if p.revision != result["revision"] or result["dirty"]:
-                raise Failure(f"stale record for {name}")
-            lines.append(f"| [{name}]({p.url}/tree/{p.revision}) | {en}<br>{zh} | "
-                         f"{result['modules']} | {result['theorems']:,} | "
-                         f"[`{p.revision[:8]}`]({p.url}/blob/{p.revision}/{file}) |")
-        lines.append("")
-    modules, thms = (sum(r[key] for r in results.values()) for key in ["modules","theorems"])
-    lines.extend([f"**{len(results)} repositories · {modules:,} modules · {thms:,} theorem declarations**", "",
-                  "Counts cover each whole library at its pinned commit. They include generated and private "
-                  "lemmas and exclude the hub's [joint example](examples/README.md). "
-                  "See the [audit record](evidence/coverage.json).", "",
-                  "数量按每个仓库的完整库统计，包含自动生成和私有引理。总仓库的[联测证明](examples/README.zh-CN.md)"
-                  "单独记录。声明数无法衡量标准覆盖率或新增工作量。", ""])
+            status = " · ".join(GROUPS[item["group"]])
+            expectation = f"Exit {item['status']} · 退出码 {item['status']}"
+            if item["signal"]:
+                expectation += f" · `{item['signal']}`"
+            if item["status"]:
+                expectation += " · Expected rejection / 预期拒绝"
+            lines.extend([f"### {name}", "",
+                          f"[`{item['revision'][:9]}`]({item['url']}) · [中文]({item['zhUrl']}) · "
+                          f"{status} · {item['modules']} modules · {item['theorems']:,} declarations", "",
+                          item["en"] + "<br>", item["zh"], "",
+                          f"[`{item['theorem']}`]({item['proofUrl']}) · "
+                          f"[`{item['example']}`]({item['exampleUrl']})", "",
+                          "```sh", item["command"], "```", "", expectation, ""])
+            if case := item.get("counter"):
+                lines.extend([f"[Counterexample · 反例]({case['url']}) · {case['en']}<br>{case['zh']}", "",
+                              "```sh", case["command"], "```", "",
+                              f"Expected exit {case['status']} · 预期退出码 {case['status']} · "
+                              f"`{case['signal']}`", ""])
     return "\n".join(lines)
 
 
+BEGIN = "<!-- begin generated directory -->"
+END = "<!-- end generated directory -->"
+
+
+def homepage(rows: dict, zh: bool) -> str:
+    def link(name: str, short: bool = False) -> str:
+        title = name.removeprefix("lean-") if short else name
+        uri = rows[name]["zhUrl" if zh else "url"]
+        return f"[{title}]({uri})"
+
+    count = len(rows)
+    intro = (f"这里收录 **{count} 个独立 Lean 项目**。跨仓库实验涵盖[训练恢复](examples/training.zh-CN.md)、"
+             "[钱包与订单](examples/settlement.zh-CN.md)和[专家路由](examples/README.zh-CN.md)。"
+             "项目名打开已验证版本的中文说明，定理名直达源码，运行链接给出样例、命令和预期结果。"
+             if zh else
+             f"Explore **{count} independent Lean projects**. Joint proofs cover "
+             "[training](examples/training.md), [wallets and orders](examples/settlement.md), "
+             "and [expert routing](examples/README.md). Each project opens at the checked commit. "
+             "Follow a theorem to its source or choose **Run** for an example, command and expected result.")
+    lines = [BEGIN, "", intro, "", "## 推荐阅读路线" if zh else "## Reading routes", ""]
+    for key, route in ROUTES.items():
+        path = " → ".join(link(n, short=True) for n in route.projects)
+        lines.append(f"- **{route.zh if zh else route.en}** · `{key}`<br>{path}")
+    lines.extend(["", "## 按主题找项目" if zh else "## Browse by topic", ""])
+    for topic, labels in TOPICS.items():
+        lines.extend(["### " + labels[int(zh)], "",
+                      "| 项目 | 可以检查什么 | 证明与演示 |" if zh else
+                      "| Project | What you can check | Proof & example |", "|---|---|---|"])
+        for name, item in rows.items():
+            if item["topic"] != topic:
+                continue
+            marker = "" if item["group"] == "existing" else " · " + GROUPS[item["group"]][int(zh)]
+            purpose = item["zh" if zh else "en"]
+            lines.append(f"| {link(name)}{marker} | {purpose} | "
+                         f"[`{item['theorem']}`]({item['proofUrl']}) · "
+                         f"[{'运行' if zh else 'Run'}](PROJECTS.md#{name}) |")
+        lines.append("")
+    return "\n".join([*lines, END])
+
+
+def directory(rows: dict) -> str:
+    """A self-contained reader view. Only explicit links navigate away from the file."""
+    template = (HERE / "directory/page.html").read_text()
+    data = dict(projects=list(rows.values()), topics=TOPICS, groups=GROUPS, tables=gallery(),
+                settlement=observations(),
+                version=TOOLCHAIN.split(":v")[-1],
+                routes={k: asdict(v) for k, v in ROUTES.items()},
+                base=f"https://github.com/{OWNER}/lean-portfolio")
+    parts = {
+        "STYLE": (HERE / "directory/style.css").read_text(),
+        "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"),
+        "JS": (HERE / "directory/directory.js").read_text(),
+    }
+    for key, value in parts.items():
+        token = "@@" + key + "@@"
+        if template.count(token) != 1 or "</script" in value.lower() or "</style" in value.lower():
+            raise Failure(f"cannot embed {key}")
+        template = template.replace(token, value)
+    return template
+
+
+def outputs() -> dict[str, str]:
+    rows = cards()
+    result = {"PROJECTS.md": catalog(rows), "directory.html": directory(rows)}
+    for zh, target in ((False, "README.md"), (True, "README.zh-CN.md")):
+        original = (HERE / target).read_text()
+        if original.count(BEGIN) != 1 or original.count(END) != 1 or original.index(BEGIN) > original.index(END):
+            raise Failure(f"missing or duplicate directory markers in {target}")
+        result[target] = original.split(BEGIN)[0] + homepage(rows, zh) + original.split(END)[1]
+    return result
+
+
 if __name__ == "__main__":
-    (HERE / "PROJECTS.md").write_text(catalog())
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true", help="fail if any generated document is stale")
+    check = cli.parse_args().check
+    for filename, text in outputs().items():
+        path = HERE / filename
+        if check:
+            if not path.is_file() or path.read_text() != text:
+                cli.error(f"stale {filename}, run python3 -m factory.catalog")
+        else:
+            path.write_text(text)
