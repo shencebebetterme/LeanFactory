@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>一个字节能改变专家路由吗？ · Lean Factory</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="logo">
+    <svg viewBox="0 0 34 34" width="29" height="29" aria-hidden="true">
+      <path fill="#1558cc" d="M0 0h10v10H0zm12 0h10v10H12zm12 0h10v10H24zM0 12h10v10H0zm0 12h10v10H0zm12 0h10v10H12zm12 0h10v10H24z"/>
+      <path fill="#e55328" d="M12 12h10v10H12z"/>
+    </svg>
+    <span>Lean Factory</span><small> / </small><span class="sub">MoE</span>
+  </div>
+  <nav><a href="https://github.com/shencebebetterme/lean-factory/tree/main/examples" data-en="Proofs on GitHub ↗">在 GitHub 查看证明 ↗</a>
+    <button id="language" type="button" lang="en">English</button>
+  </nav>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <div>
+      <div class="eyebrow"><i></i><span data-en="INTERACTIVE PROOF">交互证明</span> &nbsp; / &nbsp; U8 × S8 &nbsp; / &nbsp; TOP-1</div>
+      <h1 data-en="Can one byte reroute a token?">一个字节能改变专家路由吗？</h1>
+      <p data-en="Switch c between 127 and 128. A clipped intermediate can change the selected expert and the sign of its output.">把 c 在 127 和 128 之间切换。中间结果一旦饱和，选中的专家和输出的正负号都可能改变。</p>
+    </div>
+    <a class="fraction" href="#why"><strong>1 <em>/</em> 65,536</strong><span data-en="Fraction of inputs that reroute ↓">发生路由分歧的输入占比 ↓</span></a>
+  </section>
+  <section class="experiment">
+    <div class="presets" id="presets"></div>
+    <div class="workbench">
+      <div class="controls">
+        <div class="cap"><h2 data-en="Input bytes">输入字节</h2><code>0 – 255</code></div>
+        <div id="sliders"></div>
+        <div class="sum"><code>a + b</code><strong id="total"></strong></div>
+      </div>
+      <div class="result">
+        <div class="cap">
+          <h2 data-en="Expert scores">专家得分</h2>
+          <span class="tie" data-en="Lower ID wins ties">同分时选编号小的专家</span>
+        </div>
+        <div class="columns" id="panels"></div>
+        <div role="status" id="status"></div>
+      </div>
+    </div>
+    <div class="action">
+      <div><code id="casecode"></code><span data-en="The file includes the proof for this row. Check it with Lean 4.35.0.">文件内含当前输入的证明，可用 Lean 4.35.0 独立复核。</span></div>
+      <button type="button" id="save">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v10m-4-4 4 4M10 12l4-4M3 13v4h14v-4"/></svg>
+        <span data-en="Download Lean proof">下载 Lean 证明</span>
+      </button>
+    </div>
+  </section>
+  <section class="details" id="why">
+    <article>
+      <h2 data-en="Exactly which inputs reroute?">哪些输入会选错专家？</h2>
+      <p data-en="Orange marks every mismatch. The fourth byte d is unrestricted. The vertical line tracks c.">橙色区域包含所有分歧。第四个字节 d 可任取，竖线标出当前 c 的位置。</p>
+      <div id="map">
+        <div class="axis"><span>a + b</span><div><b>0</b><b>128</b><b>192</b><b>255</b></div><span>c</span></div>
+        <div class="band"><code>0 … 508</code><div><i></i></div><code>0</code></div>
+        <div class="band"><code>509</code><div><i></i></div><code>64</code></div>
+        <div class="band"><code>510</code><div><i></i></div><code>128</code></div>
+      </div>
+      <p data-en="Two ordered pairs sum to 509. One sums to 510. Counting the allowed values of c and d gives (2 × 64 + 128) × 256 = 65,536 out of 256⁴ rows.">和为 509 的有两对输入，和为 510 的只有一对。计入 c 和 d，共有 (2 × 64 + 128) × 256 = 65,536 个反例，全部输入有 256⁴ 个。</p>
+      <a href="https://github.com/shencebebetterme/lean-factory/blob/main/examples/Handoff.lean">Handoff.enumerated ↗</a>
+    </article>
+    <article>
+      <h2 data-en="Why do two passes work?">为什么拆成两次就能恢复？</h2>
+      <p data-en="A signed 16-bit pair saturates at 32,767. Split each weight 127 into 64 and 63, then add both partial sums in a wide register.">有符号 16 位的上限是 32,767。把两个 127 权重分别拆成 64 和 63，两次配对计算后再用宽位整数相加。</p>
+      <div class="equation"><code>64 × (a + b)</code><b id="high"></b></div>
+      <div class="equation"><code>63 × (a + b)</code><b id="low"></b></div>
+      <div class="equation answer"><code>127 × (a + b)</code><b id="full"></b></div>
+      <p data-en="Even at a + b = 510, the two products are at most 32,640 and 32,130. Both fit. The repaired scores agree with the reference for every byte row.">即使 a + b = 510，两项也只达到 32,640 和 32,130。两项均能容纳，所有输入上的修复得分都等于参考值。</p>
+      <a href="https://github.com/shencebebetterme/lean-factory/blob/main/examples/Batch.lean">Handoff.batch_consistent ↗</a>
+    </article>
+  </section>
+  <aside>
+    <h2 data-en="What the numbers mean">这些数字从哪来？</h2>
+    <p data-en="This synthetic router scores E0, E1 and E2 as 127(a+b), 64(a+b)+c and d. The paired path clips the first pair before adding the second. Gates are one. Each expert uses a fixed input vector and the second up row of an MXFP4 projection. Values shown are in real units.">这个合成路由器对 E0、E1、E2 的打分分别是 127(a+b)、64(a+b)+c 和 d。配对路径先对每对乘积之和做饱和处理。门控系数为 1，三个专家都使用固定输入向量和 MXFP4 上投影的第二行。面板直接显示换算后的输出值。</p>
+    <p data-en="The browser evaluates integer formulas locally. The downloadable proof covers the selected input, routing rule and repair. The repository separately checks the packed bytes, affine values and physical dispatch. The fraction counts this router’s input space and says nothing about traffic frequency.">浏览器在本地计算整数公式。下载的证明覆盖当前输入、路由规则和修复。仓库另行复核打包字节、仿射结果及实际分发记录。这里的比例只描述该路由器的输入空间，不能推算线上故障频率。</p>
+    <div class="links">
+      <a href="https://github.com/shencebebetterme/lean-model-conversion">Model conversion ↗</a>
+      <a href="https://github.com/shencebebetterme/lean-dlpack">DLPack ↗</a>
+      <a href="https://github.com/shencebebetterme/lean-deployment-audit">Deployment audit ↗</a>
+      <a href="https://github.com/shencebebetterme/lean-moe">MoE ↗</a>
+    </div>
+  </aside>
+</main>
+<footer class="shell"><span>Lean Factory &nbsp; / &nbsp; Lean 4.35.0</span><code>lean RouterCase.lean</code></footer>
+<noscript>请启用 JavaScript。Enable JavaScript to change the input.</noscript>
+<script type="application/json" id="data">@@DATA@@</script>
+<script type="text/plain" id="proof">@@PROOF@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

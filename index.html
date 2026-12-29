@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>一个字节能改变专家路由吗？ · Lean Factory</title>
+<style>:root {
+  --ink: #10213a; --sub: #53637a; --blue: #1558cc; --line: #dbe2ec;
+  --green: #007768; --orange: #bb420e; --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f7fb; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+a {color:var(--blue); text-decoration:none}
+a:hover {text-decoration:underline}
+button,input {font:inherit;color:inherit}
+button {cursor:pointer;border:0;background:none}
+button:hover {background:#e8efff}
+:focus-visible {outline:3px solid #4787fb;outline-offset:3px}
+code,.equation,.fraction strong,.bar,.value strong,.sum,input,.axis,.eyebrow {font-family:var(--mono)}
+.shell {width:min(1140px,92%);margin:auto}
+header {border-bottom:1px solid var(--line);background:#fff}
+header .shell, .logo, nav, .cap, .sum, .bar>div, .head, .action, .intro, .equation, footer, #save, .links {
+  display:flex; align-items:center; justify-content:space-between;
+}
+header .shell {height:70px}
+.logo {font-size:20px;font-weight:720;gap:11px;letter-spacing:-.65px}
+.logo small {color:#acb8c8;font-weight:400}
+.sub {font-size:17px;color:var(--sub)}
+nav {gap:24px;font-size:14px}
+nav a {color:var(--ink);font-weight:550}
+#language {border:1px solid #c9d3e0;min-width:83px;border-radius:7px;padding:6px 12px}
+.intro {padding:42px 0 30px;gap:32px}
+.eyebrow {font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--blue)}
+.eyebrow i {display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--blue);margin:0 8px 1px 0}
+h1 {font-size:clamp(30px,3.2vw,44px);font-weight:740;letter-spacing:-.04em;line-height:1.25;margin:10px 0 11px}
+p {color:var(--sub);line-height:1.75}
+.intro p {max-width:770px;font-size:16px}
+.fraction {display:flex;flex-direction:column;white-space:nowrap;padding:4px 0 4px 28px;border-left:2px solid #c9daf9}
+.fraction:hover {text-decoration:none;border-color:var(--blue)}
+.fraction strong {font-size:30px;letter-spacing:-1.5px;color:var(--ink);line-height:1.3}
+.fraction em {color:#8998b0;font-style:normal;font-weight:400}
+.fraction span {font-size:13px;margin-top:6px}
+.experiment,.details article,aside {border:1px solid var(--line);background:white;border-radius:15px}
+.experiment {box-shadow:0 5px 16px #29476708}
+.presets {padding:14px 28px;display:flex;flex-wrap:wrap;gap:9px;border-bottom:1px solid var(--line)}
+.presets button {font-size:14px;padding:7px 16px;background:#f2f5fa;color:#41516d;border:1px solid transparent;font-weight:550;border-radius:7px}
+.presets button:hover {border-color:#b1cafa}
+.presets button[aria-pressed=true] {background:#e7efff;color:#104fb8;border-color:#a3c1ff}
+.workbench {display:grid;grid-template-columns:27.5% 1fr}
+.controls {padding:24px 26px 20px;border-right:1px solid var(--line)}
+.result {padding:24px 28px;min-width:0}
+h2 {font-size:18px;line-height:1.4;letter-spacing:-.025em}
+.cap code,.tie {font-size:13px;color:var(--sub)}
+#sliders {display:grid;margin:22px 0;gap:20px}
+.control {display:grid;grid-template-columns:14px 1fr 54px;align-items:center;gap:14px}
+.control label {font:600 17px var(--mono)}
+.control:nth-child(3) label {color:var(--blue)}
+input[type=number] {font-size:15px;appearance:textfield;min-width:0;text-align:center;border:1px solid #cbd6e5;background:#fbfcff;border-radius:6px;height:36px}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button {-webkit-appearance:none}
+input[type=range] {width:100%;margin:0;cursor:pointer;appearance:none;border-radius:6px;background:linear-gradient(to right,var(--blue) var(--fill),#dde5f1 var(--fill));height:5px}
+input[type=range]::-webkit-slider-thumb {appearance:none;background:white;border:3px solid var(--blue);width:17px;height:17px;border-radius:50%;box-shadow:0 1px 3px #213b662b}
+input[type=range]::-moz-range-thumb {background:white;border:3px solid var(--blue);width:12px;height:12px;border-radius:50%}
+.sum {padding:14px 9px 0 0;border-top:1px dashed #cbd6e5}
+.sum code {font-size:14px;color:var(--sub)}
+.sum strong {font-size:18px}
+.columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0 15px}
+.path {--accent:var(--blue);--bg:#eaf1ff;--fill:#2671d8;min-width:0;padding:15px 17px;border:1px solid var(--line);border-radius:10px}
+.p1 {--accent:var(--orange);--bg:#fff0e6;--fill:#dc581c}
+.p2 {--accent:var(--green);--bg:#def6ee;--fill:#0f9181}
+.head {gap:5px;padding-bottom:4px}
+h3 {font-size:15px;font-weight:650;line-height:1.25}
+.head b {background:var(--bg);color:var(--accent);font:700 15px var(--mono);border-radius:5px;padding:4px 9px}
+.bar {font-size:14px;margin-top:9px;color:var(--sub)}
+.bar b {font-weight:500}
+.track {margin-top:2px;height:6px;border-radius:3px;background:#edf1f7}
+.track i {display:block;border-radius:3px;height:100%;background:#abbad0}
+.bar.active,.bar.active b {color:var(--accent);font-weight:700}
+.bar.active i {background:var(--fill)}
+.value {margin-top:16px;padding-top:9px;border-top:1px solid #e4e9f2}
+.value span {font-size:12px;color:var(--sub)}
+.value strong {display:block;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.04em;line-height:1.3;color:var(--accent)}
+#status {font-size:14px;padding:10px 14px;border-radius:7px;font-weight:550;line-height:1.55}
+.changed {background:#fff2e9;color:#a33b0d}
+.same {background:#eaf5f2;color:#086b5e}
+.action {padding:16px 28px;border-top:1px solid var(--line);gap:12px}
+.action code {display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.action div span {color:var(--sub);font-size:13px}
+#save {font-size:14px;gap:8px;justify-content:center;font-weight:600;border-radius:7px;background:var(--blue);color:white;min-height:44px;padding:10px 17px;white-space:nowrap}
+#save:hover {background:#0b42a0}
+.details {margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;scroll-margin:14px}
+article,aside {padding:24px 28px}
+article {display:flex;flex-direction:column}
+article p,aside p {margin:10px 0 15px;font-size:14px}
+article a,.links a {font:600 13px var(--mono);margin-top:auto;overflow-wrap:anywhere}
+#map {margin:2px 0}
+.axis,.band {display:grid;grid-template-columns:70px 1fr 36px;align-items:center;gap:12px;color:var(--sub);font-size:13px;height:25px}
+.axis div,.band div {position:relative}
+.axis div {height:100%}
+.axis b {position:absolute;font-weight:500;font-size:12px}
+.axis b:nth-child(2) {left:50%;transform:translateX(-50%)}
+.axis b:nth-child(3) {left:75%;transform:translateX(-50%)}
+.axis b:last-child {right:0}
+.axis span:last-child,.band code:last-child {text-align:right}
+.band div {height:13px;background:#e4ecf7}
+.band i {display:block;position:absolute;right:0;height:100%;background:#ef6c32}
+.band:nth-child(3) i {width:25%}
+.band:nth-child(4) i {width:50%}
+.current {font-weight:bold;color:var(--blue)}
+.current div {outline:1px solid var(--blue);outline-offset:2px}
+.current div:after {content:"";position:absolute;width:2px;left:var(--at);transform:translateX(-50%);background:#0b265e;top:-5px;bottom:-5px;box-shadow:0 0 0 1px white}
+.equation {padding:5px 0;font-size:14px}
+.answer {border-top:1px solid var(--line);color:var(--green)}
+.links {justify-content:flex-start;gap:10px 22px;flex-wrap:wrap}
+footer.shell {padding:24px 0 35px;color:var(--sub);font-size:13px}
+@media(max-width:950px) {
+  .workbench {grid-template-columns:1fr}
+  .controls {border-right:0;border-bottom:1px solid var(--line);padding:20px}
+  #sliders {grid-template-columns:1fr 1fr;gap:16px 28px;margin:14px 0 0}
+  .sum {display:none}
+  .result {padding:20px}
+  .presets,.action {padding:14px 20px}
+  .path {padding:14px}
+  .details article {padding:18px}
+  .axis,.band {grid-template-columns:60px 1fr 27px;gap:8px}
+}
+@media(max-width:700px) {
+  :root {font-size:14px}
+  .shell {width:94%}
+  header .shell {height:56px}
+  .logo {font-size:17px;gap:8px}
+  .logo svg {width:24px}
+  nav a,.fraction {display:none}
+  #language {min-width:69px;font-size:13px;padding:4px}
+  .intro {padding:23px 3px 18px}
+  h1 {font-size:clamp(23px,6.4vw,32px);margin:7px 0}
+  .intro p {font-size:14px}
+  .eyebrow {font-size:10px;letter-spacing:1px}
+  .presets {display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px 12px}
+  .presets button {grid-column:span 2}
+  .presets button:nth-child(n+4) {grid-column:span 3}
+  .presets button {font-size:12px;padding:6px 3px}
+  h2 {font-size:16px}
+  .controls,.result,.action {padding:13px}
+  .control {gap:8px;grid-template-columns:11px 1fr 42px}
+  .control label {font-size:15px}
+  .control input[type=number] {height:32px;font-size:14px}
+  #sliders {gap:10px 16px;margin-top:11px}
+  .columns {gap:6px;margin:11px 0}
+  .path {padding:10px 6px}
+  .head {flex-direction:column;align-items:flex-start}
+  .head b {align-self:stretch;text-align:center;font-size:14px}
+  h3 {font-size:12px}
+  .bar {font-size:12px;margin-top:6px}
+  .track {height:4px}
+  .value {margin-top:12px;padding-top:6px}
+  .value strong {font-size:clamp(12px,3.65vw,20px);letter-spacing:-.07em}
+  .tie,.cap code {font-size:11px}
+  #status {font-size:13px;padding:8px 10px}
+  .action {flex-direction:column;align-items:stretch;gap:10px}
+  .action code {font-size:12px}
+  .action div span {font-size:12px}
+  #save {min-height:40px}
+  .details {margin:14px 0;grid-template-columns:1fr;gap:14px}
+  aside {padding:17px}
+  .links a,footer.shell {font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="logo">
+    <svg viewBox="0 0 34 34" width="29" height="29" aria-hidden="true">
+      <path fill="#1558cc" d="M0 0h10v10H0zm12 0h10v10H12zm12 0h10v10H24zM0 12h10v10H0zm0 12h10v10H0zm12 0h10v10H12zm12 0h10v10H24z"/>
+      <path fill="#e55328" d="M12 12h10v10H12z"/>
+    </svg>
+    <span>Lean Factory</span><small> / </small><span class="sub">MoE</span>
+  </div>
+  <nav><a href="https://github.com/shencebebetterme/lean-factory/tree/main/examples" data-en="Proofs on GitHub ↗">在 GitHub 查看证明 ↗</a>
+    <button id="language" type="button" lang="en">English</button>
+  </nav>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <div>
+      <div class="eyebrow"><i></i><span data-en="INTERACTIVE PROOF">交互证明</span> &nbsp; / &nbsp; U8 × S8 &nbsp; / &nbsp; TOP-1</div>
+      <h1 data-en="Can one byte reroute a token?">一个字节能改变专家路由吗？</h1>
+      <p data-en="Switch c between 127 and 128. A clipped intermediate can change the selected expert and the sign of its output.">把 c 在 127 和 128 之间切换。中间结果一旦饱和，选中的专家和输出的正负号都可能改变。</p>
+    </div>
+    <a class="fraction" href="#why"><strong>1 <em>/</em> 65,536</strong><span data-en="Fraction of inputs that reroute ↓">发生路由分歧的输入占比 ↓</span></a>
+  </section>
+  <section class="experiment">
+    <div class="presets" id="presets"></div>
+    <div class="workbench">
+      <div class="controls">
+        <div class="cap"><h2 data-en="Input bytes">输入字节</h2><code>0 – 255</code></div>
+        <div id="sliders"></div>
+        <div class="sum"><code>a + b</code><strong id="total"></strong></div>
+      </div>
+      <div class="result">
+        <div class="cap">
+          <h2 data-en="Expert scores">专家得分</h2>
+          <span class="tie" data-en="Lower ID wins ties">同分时选编号小的专家</span>
+        </div>
+        <div class="columns" id="panels"></div>
+        <div role="status" id="status"></div>
+      </div>
+    </div>
+    <div class="action">
+      <div><code id="casecode"></code><span data-en="The file includes the proof for this row. Check it with Lean 4.35.0.">文件内含当前输入的证明，可用 Lean 4.35.0 独立复核。</span></div>
+      <button type="button" id="save">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v10m-4-4 4 4M10 12l4-4M3 13v4h14v-4"/></svg>
+        <span data-en="Download Lean proof">下载 Lean 证明</span>
+      </button>
+    </div>
+  </section>
+  <section class="details" id="why">
+    <article>
+      <h2 data-en="Exactly which inputs reroute?">哪些输入会选错专家？</h2>
+      <p data-en="Orange marks every mismatch. The fourth byte d is unrestricted. The vertical line tracks c.">橙色区域包含所有分歧。第四个字节 d 可任取，竖线标出当前 c 的位置。</p>
+      <div id="map">
+        <div class="axis"><span>a + b</span><div><b>0</b><b>128</b><b>192</b><b>255</b></div><span>c</span></div>
+        <div class="band"><code>0 … 508</code><div><i></i></div><code>0</code></div>
+        <div class="band"><code>509</code><div><i></i></div><code>64</code></div>
+        <div class="band"><code>510</code><div><i></i></div><code>128</code></div>
+      </div>
+      <p data-en="Two ordered pairs sum to 509. One sums to 510. Counting the allowed values of c and d gives (2 × 64 + 128) × 256 = 65,536 out of 256⁴ rows.">和为 509 的有两对输入，和为 510 的只有一对。计入 c 和 d，共有 (2 × 64 + 128) × 256 = 65,536 个反例，全部输入有 256⁴ 个。</p>
+      <a href="https://github.com/shencebebetterme/lean-factory/blob/main/examples/Handoff.lean">Handoff.enumerated ↗</a>
+    </article>
+    <article>
+      <h2 data-en="Why do two passes work?">为什么拆成两次就能恢复？</h2>
+      <p data-en="A signed 16-bit pair saturates at 32,767. Split each weight 127 into 64 and 63, then add both partial sums in a wide register.">有符号 16 位的上限是 32,767。把两个 127 权重分别拆成 64 和 63，两次配对计算后再用宽位整数相加。</p>
+      <div class="equation"><code>64 × (a + b)</code><b id="high"></b></div>
+      <div class="equation"><code>63 × (a + b)</code><b id="low"></b></div>
+      <div class="equation answer"><code>127 × (a + b)</code><b id="full"></b></div>
+      <p data-en="Even at a + b = 510, the two products are at most 32,640 and 32,130. Both fit. The repaired scores agree with the reference for every byte row.">即使 a + b = 510，两项也只达到 32,640 和 32,130。两项均能容纳，所有输入上的修复得分都等于参考值。</p>
+      <a href="https://github.com/shencebebetterme/lean-factory/blob/main/examples/Batch.lean">Handoff.batch_consistent ↗</a>
+    </article>
+  </section>
+  <aside>
+    <h2 data-en="What the numbers mean">这些数字从哪来？</h2>
+    <p data-en="This synthetic router scores E0, E1 and E2 as 127(a+b), 64(a+b)+c and d. The paired path clips the first pair before adding the second. Gates are one. Each expert uses a fixed input vector and the second up row of an MXFP4 projection. Values shown are in real units.">这个合成路由器对 E0、E1、E2 的打分分别是 127(a+b)、64(a+b)+c 和 d。配对路径先对每对乘积之和做饱和处理。门控系数为 1，三个专家都使用固定输入向量和 MXFP4 上投影的第二行。面板直接显示换算后的输出值。</p>
+    <p data-en="The browser evaluates integer formulas locally. The downloadable proof covers the selected input, routing rule and repair. The repository separately checks the packed bytes, affine values and physical dispatch. The fraction counts this router’s input space and says nothing about traffic frequency.">浏览器在本地计算整数公式。下载的证明覆盖当前输入、路由规则和修复。仓库另行复核打包字节、仿射结果及实际分发记录。这里的比例只描述该路由器的输入空间，不能推算线上故障频率。</p>
+    <div class="links">
+      <a href="https://github.com/shencebebetterme/lean-model-conversion">Model conversion ↗</a>
+      <a href="https://github.com/shencebebetterme/lean-dlpack">DLPack ↗</a>
+      <a href="https://github.com/shencebebetterme/lean-deployment-audit">Deployment audit ↗</a>
+      <a href="https://github.com/shencebebetterme/lean-moe">MoE ↗</a>
+    </div>
+  </aside>
+</main>
+<footer class="shell"><span>Lean Factory &nbsp; / &nbsp; Lean 4.35.0</span><code>lean RouterCase.lean</code></footer>
+<noscript>请启用 JavaScript。Enable JavaScript to change the input.</noscript>
+<script type="application/json" id="data">{"rows":[{"input":[255,255,127,0]},{"input":[255,255,128,0]},{"input":[254,255,192,17]},{"input":[0,0,1,255]},{"input":[0,0,1,1]}],"responses":[15627,-23022,-41186]}</script>
+<script type="text/plain" id="proof">import Std
+
+/-!
+A three-expert router. A paired i16 intermediate changes top-1 on
+exactly 1 / 65,536 of the four-byte input space. All statements are
+about integer scores with the lowest expert ID winning ties.
+-/
+namespace Handoff
+
+abbrev Byte := Fin 256
+
+structure Row where
+  a : Byte
+  b : Byte
+  c : Byte
+  d : Byte
+  deriving DecidableEq, Repr
+
+def pick (x y z : Int) : Nat := if x ≥ y ∧ x ≥ z then 0 else if y ≥ z then 1 else 2
+
+def wide (r : Row) : Int := (r.a.val + (r.b.val : Int)) * 127
+def second (r : Row) : Int := (r.a.val + (r.b.val : Int)) * 64 + r.c.val
+def clipped (r : Row) : Int := min 32767 (wide r)
+
+def reference (r : Row) := pick (wide r) (second r) r.d.val
+def paired (r : Row) := pick (clipped r) (second r) r.d.val
+
+/-- Both partial scores fit in i16. The final addition is wide. -/
+def splitScore (r : Row) :=
+  let s : Int := r.a.val + r.b.val
+  min 32767 (64*s) + min 32767 (63*s)
+
+theorem recovered (r : Row) : splitScore r = wide r := by
+  simp only [splitScore, wide]
+  omega
+
+theorem flip_iff (r : Row) :
+    paired r ≠ reference r ↔
+    (r.a.val + r.b.val = 509 ∧ 192 ≤ r.c.val) ∨
+    (r.a.val + r.b.val = 510 ∧ 128 ≤ r.c.val) := by
+  unfold paired reference pick clipped wide second
+  repeat' first | split | omega
+
+theorem direction (r : Row) (h : paired r ≠ reference r) :
+    reference r = 0 ∧ paired r = 1 := by
+  rw [flip_iff] at h
+  unfold reference paired pick clipped wide second
+  repeat' first | split | omega
+
+/-- The first byte indexes 64 + 64 + 128 triples. The fourth byte is free. -/
+def expand (z : Byte × Byte) : Row :=
+  let i := z.1.val
+  if h : i < 64 then ⟨254, 255, ⟨192+i, by omega⟩, z.2⟩
+  else if h' : i < 128 then ⟨255, 254, ⟨128+i, by omega⟩, z.2⟩
+  else ⟨255, 255, z.1, z.2⟩
+
+def compress (r : Row) : Byte × Byte :=
+  (if r.a.val = 254 then ⟨r.c.val - 192, by omega⟩
+   else if r.b.val = 254 then ⟨r.c.val - 128, by omega⟩
+   else r.c, r.d)
+
+theorem expansion_flips (z : Byte × Byte) : paired (expand z) ≠ reference (expand z) := by
+  rw [flip_iff]
+  unfold expand
+  dsimp
+  repeat' split
+  all_goals simp only <;> omega
+
+theorem compress_expand (z : Byte × Byte) : compress (expand z) = z := by
+  apply Prod.ext
+  · apply Fin.ext
+    unfold compress expand
+    dsimp
+    repeat' split
+    all_goals simp_all <;> omega
+  · unfold compress expand
+    dsimp
+    repeat' first | rfl | split
+
+theorem expand_compress (r : Row) (h : paired r ≠ reference r) : expand (compress r) = r := by
+  rw [flip_iff] at h
+  rcases r with ⟨a,b,c,d⟩
+  simp only at h
+  unfold expand compress
+  dsimp
+  repeat' (split <;> try dsimp only)
+  all_goals simp only [Row.mk.injEq, Fin.ext_iff, and_true] <;> omega
+
+theorem exactly (r : Row) :
+    paired r ≠ reference r ↔ ∃ z, expand z = r ∧ ∀ w, expand w = r → w = z := by
+  constructor
+  · intro h
+    refine ⟨compress r, expand_compress r h, ?_⟩
+    intro w hw
+    rw [← hw, compress_expand]
+  · rintro ⟨z, rfl, _⟩
+    exact expansion_flips z
+
+/-- A single finite index names each failure exactly once. -/
+def failure (i : Fin 65536) : Row :=
+  expand (⟨i.val / 256, by omega⟩, ⟨i.val % 256, by omega⟩)
+
+def index (r : Row) : Fin 65536 :=
+  ⟨(compress r).1.val * 256 + (compress r).2.val, by omega⟩
+
+theorem failure_index (r : Row) (h : paired r ≠ reference r) : failure (index r) = r := by
+  refine Eq.trans ?_ (expand_compress r h)
+  unfold failure index
+  apply congrArg expand
+  apply Prod.ext <;> apply Fin.ext <;> simp only <;> omega
+
+theorem index_failure (i : Fin 65536) : index (failure i) = i := by
+  apply Fin.ext
+  simp only [index, failure, compress_expand]
+  omega
+
+theorem enumerated (r : Row) :
+    paired r ≠ reference r ↔ ∃ i : Fin 65536, failure i = r ∧ ∀ j, failure j = r → j = i := by
+  constructor
+  · intro h
+    exact ⟨index r, failure_index r h, fun j hj => by rw [← hj, index_failure]⟩
+  · rintro ⟨i, rfl, _⟩
+    exact expansion_flips _
+
+example : paired ⟨255,255,127,0⟩ = 0 := by decide
+example : paired ⟨255,255,128,0⟩ = 1 := by decide
+example : reference ⟨255,255,128,0⟩ = 0 := by decide
+
+end Handoff
+
+#print axioms Handoff.enumerated
+#print axioms Handoff.recovered
+#print axioms Handoff.direction
+</script>
+<script>"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+const names = ["a", "b", "c", "d"];
+const labels = [
+  ["同分 · 127", "Tie · 127"], ["反超 · 128", "Flip · 128"],
+  ["和为 509", "Sum 509"], ["专家 2", "Expert 2"], ["低分平局", "Low tie"]
+];
+const paths = [["宽位参考","Wide"], ["16 位配对","Paired i16"], ["拆分修复","Repaired"]];
+const englishFirst = new URLSearchParams(location.search).get("lang") === "en";
+let en = englishFirst;
+let bytes = data.rows[1].input.slice();
+const t = (zh, english) => en ? english : zh;
+const fmt = n => n.toLocaleString("en-US");
+const pad = n => Math.min(255, Math.max(0, Math.round(n)));
+
+function compute([a,b,c,d]) {
+  const s = a+b;
+  const base = 127*s;
+  const pair = Math.min(32767, base);
+  const high = Math.min(32767, 64*s);
+  const low = Math.min(32767, 63*s);
+  const scores = [base, pair, high+low].map(x => [x, 64*s+c, d]);
+  const chosen = scores.map(row => row.indexOf(Math.max(...row)));
+  const values = chosen.map(i => data.responses[i]/32);
+  return {s, base, pair, high, low, scores, chosen, values};
+}
+
+function proofText(row) {
+  const v = compute(row);
+  const name = "⟨" + row.join(", ") + "⟩";
+  return el("proof").textContent.trimEnd() + "\n\n" + [
+    "-- Concrete case selected in the offline Lean Factory page.",
+    "namespace RouterCase",
+    "open Handoff",
+    "def input : Row := " + name,
+    "theorem scores : wide input = " + v.base + " ∧ clipped input = " + v.pair + " ∧",
+    "    second input = " + v.scores[0][1] + " ∧ splitScore input = " + v.base + " := by decide",
+    "theorem selected : reference input = " + v.chosen[0] + " ∧ paired input = " + v.chosen[1] + " ∧",
+    "    pick (splitScore input) (second input) input.d.val = " + v.chosen[2] + " := by decide",
+    "theorem verdict : paired input " + (v.chosen[0] === v.chosen[1] ? "=" : "≠") +
+      " reference input := by decide",
+    "#print axioms scores",
+    "#print axioms selected",
+    "#print axioms verdict",
+    "end RouterCase", ""
+  ].join("\n");
+}
+
+function download() {
+  const file = new Blob([proofText(bytes)], {type: "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(file);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "RouterCase.lean";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function message(v) {
+  const diff = v.scores[1][1] - v.pair;
+  if (v.chosen[0] !== v.chosen[1]) {
+    return t("E0 被截到 32,767，E1 高出 " + diff + " 分。修复后重新选中 E0。",
+             "E0 clips to 32,767. E1 leads by " + diff + ". The repair restores E0.");
+  }
+  if (v.pair < v.base && diff === 0) {
+    return t("配对后 E0 与 E1 同分，E0 的编号更小。把 c 加 1 再看。",
+             "The clipped E0 ties E1 and wins by ID. Now increase c by one.");
+  }
+  if (v.pair < v.base) {
+    return t("E0 的分数少了 " + fmt(v.base-v.pair) + "，但仍然最高。修复还原了完整分数。",
+             "E0 loses " + fmt(v.base-v.pair) + " points but still wins. The repair recovers the full score.");
+  }
+  const e = "E" + v.chosen[0];
+  return t("没有乘积对发生饱和，三条路径都选中 " + e + "。",
+           "No pair saturates. All three paths select " + e + ".");
+}
+
+function panel(v, i, max) {
+  const chosen = v.chosen[i];
+  const bars = v.scores[i].map((score, e) => {
+    const active = e === chosen ? " active" : "";
+    const size = 100 * score / max;
+    return '<div class="bar' + active + '"><div><span>E' + e + '</span><b>' +
+      fmt(score) + '</b></div><div class="track"><i style="width:' + size + '%"></i></div></div>';
+  }).join("");
+  const out = String(v.values[i]).replace("-", "−");
+  return '<section class="path p' + i + '"><div class="head"><h3>' + t(...paths[i]) +
+    '</h3><b>E' + chosen + '</b></div>' + bars + '<div class="value"><span>' + t("输出","Output") +
+    '</span><strong>' + out + '</strong></div></section>';
+}
+
+function render() {
+  const v = compute(bytes);
+  const flip = v.chosen[0] !== v.chosen[1];
+  names.forEach((id, i) => {
+    const slider = el("r-" + id);
+    slider.value = String(bytes[i]);
+    slider.style.setProperty("--fill", (bytes[i]/255*100) + "%");
+    if (document.activeElement !== el("n-" + id)) el("n-" + id).value = String(bytes[i]);
+  });
+  data.rows.forEach(({input}, i) => {
+    el("btn-" + i).setAttribute("aria-pressed", input.every((x, j) => x === bytes[j]));
+  });
+  el("total").innerText = v.s;
+  el("panels").innerHTML = paths.map((_, i) => panel(v, i, Math.max(1, ...v.scores[0]))).join("");
+  el("status").className = flip ? "changed" : "same";
+  el("status").textContent = message(v);
+  el("high").textContent = fmt(v.high);
+  el("low").textContent = fmt(v.low);
+  el("full").textContent = fmt(v.high + v.low);
+  el("map").style.setProperty("--at", (bytes[2] + 0.5) / 256 * 100 + "%");
+  document.querySelectorAll(".band").forEach((x,i) => {
+    x.classList.toggle("current", i === Math.max(0, v.s-508));
+  });
+  el("casecode").textContent = "⟨" + bytes.join(", ") + "⟩  →  " + v.chosen.map(i => "E"+i).join(" · ");
+}
+
+function language() {
+  document.documentElement.lang = en ? "en" : "zh-Hans";
+  for (const item of document.querySelectorAll("[data-en]")) {
+    if (!item.dataset.zh) item.dataset.zh = item.textContent;
+    item.textContent = en ? item.dataset.en : item.dataset.zh;
+  }
+  el("language").textContent = en ? "中文" : "English";
+  el("language").lang = en ? "zh-Hans" : "en";
+  document.title = document.querySelector("h1").textContent + " · Lean Factory";
+  labels.forEach((names, i) => el("btn-" + i).textContent = t(...names));
+  for (const id of names) {
+    el("n-" + id).setAttribute("aria-label", t("字节 ", "Byte ") + id);
+  }
+  render();
+}
+
+for (const [i,row] of data.rows.entries()) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "btn-" + i;
+  btn.title = row.input.join(", ");
+  btn.addEventListener("click", () => { bytes = row.input.slice(); render(); });
+  el("presets").appendChild(btn);
+}
+
+for (const [i,id] of names.entries()) {
+  const line = document.createElement("div");
+  line.className = "control";
+  line.innerHTML = '<label for="r-' + id + '">' + id + '</label>' +
+    '<input type="range" id="r-' + id + '" min="0" max="255" step="1">' +
+    '<input type="number" inputmode="numeric" id="n-' + id + '" min="0" max="255" step="1">';
+  el("sliders").appendChild(line);
+  for (const input of line.querySelectorAll("input")) {
+    input.addEventListener("input", () => {
+      if (Number.isFinite(input.valueAsNumber)) { bytes[i] = pad(input.valueAsNumber); render(); }
+    });
+    input.addEventListener("change", () => { input.value = String(bytes[i]); });
+    input.addEventListener("blur", () => { input.value = String(bytes[i]); });
+    input.addEventListener("keydown", e => { if (e.key === "Enter") input.blur(); });
+  }
+}
+el("save").addEventListener("click", download);
+el("language").addEventListener("click", () => { en = !en; language(); });
+language();
+</script>
+</body>
+</html>

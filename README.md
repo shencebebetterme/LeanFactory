@@ -1,16 +1,41 @@
-# LeanFactory
+# Lean Factory
 
-Build isolated Lean 4 projects at fixed commits and check the axiom dependencies of their library proofs. This index uses Git, Python 3.11+ and the Lean version in [lean-toolchain](lean-toolchain). Each project keeps its original repository, documentation and tests.
+[中文说明](README.zh-CN.md) · [Project map](PROJECTS.md) · [Joint proof](examples/README.md) · [Recorded audit](evidence/coverage.json)
 
-## One byte changes the route
+**Can a single byte reroute a token?** At input `[255,255,127,0]`, two experts tie after a pairwise 16-bit operation. Increase the third byte by one and the paired kernel chooses expert 1. The wide reference still picks expert 0. The affine output changes from **488.34375** to **−719.4375**.
 
-[Run an experiment across four repositories](examples/README.md) · [中文实验说明](examples/README.zh-CN.md)
+Open [index.html](index.html?lang=en) locally and try the two presets. Use **Download Lean proof** to get a self-contained `RouterCase.lean` for any input. Run `lean RouterCase.lean` with Lean 4.35.0. The page works offline. The downloaded proof covers the router, and the [four-project replay](examples/README.md) checks the expert outputs and dispatch.
 
-At input `[255,255,128,0]`, pairwise saturation changes a top-1 router's choice from expert 0 to expert 1. The output flips sign. Lean characterizes all 65,536 failing rows of the four-byte input space for this router, proves a repair over arbitrary batches and recomputes the recorded results from MXFP4 weights. See the [joint proof](examples/Replay.lean), [replay record](evidence/handoff.json) and [library audit](evidence/coverage.json).
+[![Wide, paired and repaired scores and selected experts](lab/route-en.png)](examples/README.md)
 
-## Reproduce locally
+## What the projects check
 
-From this directory, choose a new parent directory. SSH access to the selected GitHub repositories is required by default. Add `--https` to the clone command to use HTTPS credentials.
+This hub pins 16 independent repositories. Every name in the [project map](PROJECTS.md) opens the exact revision used for the [library audit](evidence/coverage.json). Each checkout keeps its own build, tests and documentation.
+
+| Project | Try it after running `lake build` in that project |
+|---|---|
+| [Model conversion](https://github.com/shencebebetterme/lean-model-conversion) | `python3 examples/one_bit.py --out "$(mktemp -d)"` shows a byte mismatch invisible to one dot product. |
+| [DLPack](https://github.com/shencebebetterme/lean-dlpack) | `.lake/build/bin/dlpack-check examples/square.json` finds an in-bounds but incorrect transpose. Expected exit 1. |
+| [Deployment audit](https://github.com/shencebebetterme/lean-deployment-audit) | `./lean-audit verify examples/fanout.json examples/fanout.repaired.json` checks the stored U8 × S8 split. |
+| [MoE](https://github.com/shencebebetterme/lean-moe) | `lake exe moe examples/tie.json` finds the minimum capacity under integer score perturbations. |
+| [Academy](https://github.com/shencebebetterme/lean-factory-academy) | `lake exe academy` runs eight independent teaching examples. Each has a theorem, a counterexample and a guided exercise. |
+| [Microscaling](https://github.com/shencebebetterme/lean-microscaling) | `.lake/build/bin/mx demo ggml` traces MXFP4 × Q8_0 rounding in a generic CPU kernel model. |
+| [Agent payments](https://github.com/shencebebetterme/lean-agent-payments) | `lake exe payments examples/durable.json` models a lost acknowledgement during a concurrent checkout. |
+| [Vault standards](https://github.com/shencebebetterme/lean-vault-standards) | `lake exe vault examples/cancellation.json` tracks ERC-7887 refunds and claims as cancellation races a fill. |
+
+## Reproduce from a fresh directory
+
+Use Git, Bash, a working C compiler for Lake executables, Python 3.11+ and the [pinned Lean toolchain](lean-toolchain). You need read access to the selected GitHub repositories. Run in this checkout.
+
+```sh
+./scripts/reproduce.sh ../proof-run
+```
+
+This creates a fresh directory, clones with SSH, checks the pinned libraries, compares both reports byte for byte and runs the eight local project suites listed above. Add `--https` for HTTPS credentials or `--local` to use existing sibling checkouts without cloning. Optional third-party integrations are documented in each project. No GitHub workflow is needed.
+
+For just the routing experiment, use the [four-project command](examples/README.md#reproduce) or run `lean examples/Handoff.lean` for the failure set alone.
+
+## Work on a subset
 
 ```sh
 python3 factory.py list
@@ -18,15 +43,16 @@ python3 factory.py --root ../work clone lean-arrow lean-stablehlo
 python3 factory.py --root ../work check lean-arrow lean-stablehlo
 ```
 
-Omit the project names to select the full [lock file](projects.json). To use existing sibling checkouts omit `--root`. The clone command leaves existing directories alone and refuses revision mismatches. It does not reset, update or switch a working tree. Only run the checks on code you trust.
+The selectors `new`, `extended` and `existing` choose groups in [projects.json](projects.json). Omitting selectors chooses every project. The default root is the parent of this hub. Cloning leaves existing directories alone and rejects mismatched revisions. Only run checks on code you trust.
 
-- `check` requires clean, pinned revisions and runs `lake build` inside each repository. Use `check --working-tree` during development to include changes to tracked files. Run `git add` on new library sources before checking local edits.
-- `--jobs 2` before the command selects the number of simultaneous checkouts. Each process defaults to four Lean workers.
-- `check --report results.json` saves the exact revisions and per-project result to a fresh file. A failed project causes a nonzero exit, even if other projects succeeded.
-- `./scripts/check.sh` tests the runner itself against temporary local repositories, including rejection of incomplete proofs, extra axioms, missing imports and mismatched revisions.
+- `check` requires a clean pinned checkout and runs `lake build`. Use `check --working-tree` for local development on tracked files. Stage new library sources before checking local edits.
+- Use `--jobs 3` before the command to set parallelism. Each project defaults to four Lean workers.
+- `check --report results.json` writes successes and failures to a new file. Any failed project gives a nonzero exit.
+- `./scripts/check.sh` tests the hub offline, including rejection of incomplete proofs, extra axioms, missing imports, dirty trees, stale reports and mismatched revisions.
+- To regenerate documentation after an intentional evidence update, run `python3 -m factory.catalog` and `python3 -m factory.render`. The [browser check](tests/browser.cjs) uses Node.js, playwright-core and a local Chromium executable specified by `CHROMIUM`. With PyYAML installed, `python3 -m factory.validate_tree ../work --yaml` additionally parses the workflows for the updated projects and checks that only manual triggers are present.
 
-### What the count means
+## Reading the evidence
 
-The [audit](factory/audit.lean.in) imports tracked Lean library sources named by the flat Lake libraries in this collection. It checks all theorem declarations in these modules, including private and generated helpers. The transitive dependency allowlist consists of `propext`, `Classical.choice` and `Quot.sound`. It rejects direct axiom declarations and requires each listed module to be present. Standalone executables, tests, example programs, Academy demo entrypoints and vendored libraries do not contribute to the totals. A theorem count does not measure standards coverage.
+The [audit](factory/audit.lean.in) imports tracked library modules from the flat Lake layouts in this collection. It checks the transitive axiom dependencies of every theorem in those modules, including private and generated helpers. It permits only `propext`, `Classical.choice` and `Quot.sound`. It rejects direct axiom declarations and missing modules. Standalone executables, tests, examples, Academy demo entrypoints and vendored dependencies are outside this count. Individual project audits may also count their CLI.
 
-The runner uses the installed Lean environment and local build cache. It does not attest the toolchain, run every external integration, or validate the fidelity of a mathematical model to a production system. See the individual project's validation instructions for independent kernel checks, backend comparisons and limitations.
+The [joint report](evidence/handoff.json) records a separate replay of nine modules. A theorem count measures declarations. It cannot establish how much of a standard is modeled. The proof assumptions, data provenance, optional backend comparisons and unverified boundaries are documented per project.
