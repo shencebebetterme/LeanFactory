@@ -1,0 +1,17 @@
+{
+    "transaction": "0xeb47a2948cc519da766a0df332e805fb9284a0538a8094dd6e6929f049648413",
+    "observations": [
+        {
+            "walletConfirmed": true,
+            "canDeliver": true,
+            "canonicalLog": false,
+            "blockNumber": "0x3"
+        },
+        {
+            "walletConfirmed": true,
+            "canDeliver": true,
+            "canonicalLog": true,
+            "blockNumber": "0x4"
+        }
+    ]
+}

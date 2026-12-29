@@ -3,17 +3,59 @@
   "projects": [
     {
       "dirty": false,
-      "modules": 11,
-      "name": "lean-resharding",
-      "revision": "6e13f6ffad96d5d778f5e8294478ebeed001d1f7",
-      "theorems": 157
+      "modules": 1,
+      "name": "lean-collectives",
+      "revision": "a8795bda17b7d92183354ff49cd317f109af79d3",
+      "theorems": 52
     },
     {
       "dirty": false,
-      "modules": 6,
-      "name": "lean-seq-packing",
-      "revision": "d10e733dc3bb9fb8bb8a98c7c45d95556f78bd09",
+      "modules": 1,
+      "name": "lean-parquet",
+      "revision": "b2c92434aeed64c4a3417876f69767e52be7996e",
       "theorems": 148
+    },
+    {
+      "dirty": false,
+      "modules": 4,
+      "name": "lean-reorg",
+      "revision": "b8fbc6f7957a39811f9f69ea4f5da4bb8cebd838",
+      "theorems": 56
+    },
+    {
+      "dirty": false,
+      "modules": 12,
+      "name": "lean-resharding",
+      "revision": "4a023730af6e1b55d9889109fb61f85e150da2be",
+      "theorems": 227
+    },
+    {
+      "dirty": false,
+      "modules": 7,
+      "name": "lean-seq-packing",
+      "revision": "6bb0177599fe391a46a70b3cd0810a6b0e34efa1",
+      "theorems": 190
+    },
+    {
+      "dirty": false,
+      "modules": 31,
+      "name": "lean-erc-vaults",
+      "revision": "42c70b13cd907595ad81131832e0b057145636ef",
+      "theorems": 1332
+    },
+    {
+      "dirty": false,
+      "modules": 12,
+      "name": "lean-moe-routing",
+      "revision": "9691529fb3138c0881cd81b7399a6e767c94df5f",
+      "theorems": 243
+    },
+    {
+      "dirty": false,
+      "modules": 41,
+      "name": "lean-stablehlo",
+      "revision": "0d2bb3498c9cd3ab375d5350a267b07316dbc0da",
+      "theorems": 1334
     },
     {
       "dirty": false,
@@ -35,13 +77,6 @@
       "name": "lean-erc7683",
       "revision": "5b8b0978c26f416aa09b3e07e1c3111b5401bc0a",
       "theorems": 334
-    },
-    {
-      "dirty": false,
-      "modules": 29,
-      "name": "lean-erc-vaults",
-      "revision": "e3bea58dc6956408bee24e02692bdebd50f62761",
-      "theorems": 1276
     },
     {
       "dirty": false,
@@ -80,13 +115,6 @@
     },
     {
       "dirty": false,
-      "modules": 40,
-      "name": "lean-stablehlo",
-      "revision": "8ce6efa609569a7c08135e06b6bbecbf3f85600f",
-      "theorems": 1308
-    },
-    {
-      "dirty": false,
       "modules": 54,
       "name": "lean-microscaling",
       "revision": "8a2569929a7d27fdabb7b46f2fc50120944d687f",
@@ -105,13 +133,6 @@
       "name": "lean-quant-audit",
       "revision": "87ad7cc9e0e500799b4b9714ab12a296ae9e048b",
       "theorems": 296
-    },
-    {
-      "dirty": false,
-      "modules": 10,
-      "name": "lean-moe-routing",
-      "revision": "17709e7dafcd98d0a5112b86d830fdf0bfa07dd5",
-      "theorems": 211
     },
     {
       "dirty": false,

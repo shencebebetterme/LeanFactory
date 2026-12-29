@@ -1,0 +1,70 @@
+{
+  "audit": {
+    "modules": 2,
+    "theorems": 24
+  },
+  "cases": {
+    "bothEnds": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 2,
+        "valid": true
+      },
+      "moe": {
+        "error": "transport",
+        "valid": false
+      }
+    },
+    "observed": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 2,
+        "valid": true
+      },
+      "moe": {
+        "combined": [
+          -16,
+          18,
+          -11,
+          -18
+        ],
+        "jobs": 8,
+        "valid": true,
+        "world": 2
+      }
+    },
+    "receiverOnly": {
+      "collectives": {
+        "peer": 0,
+        "reason": "wire data",
+        "round": 1,
+        "slot": 1,
+        "valid": false
+      },
+      "moe": {
+        "error": "transport",
+        "valid": false
+      }
+    }
+  },
+  "change": {
+    "after": -5,
+    "before": -6,
+    "inputIndex": 0,
+    "outputIndex": 3,
+    "receiver": 0,
+    "sender": 1
+  },
+  "revisions": {
+    "lean-collectives": "a8795bda17b7d92183354ff49cd317f109af79d3",
+    "lean-moe-routing": "9691529fb3138c0881cd81b7399a6e767c94df5f"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4"
+}

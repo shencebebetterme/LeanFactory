@@ -12,6 +12,7 @@ from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lo
 from .tour import proof_line
 
 NAMES = ("lean-resharding", "lean-seq-packing", "lean-lora", "lean-wallet-calls", "lean-quantization", "lean-stablehlo")
+GQA = replace(ENTRIES["lean-stablehlo"], proof="StableHLO/GQA.lean", theorem="compatible_iff", example="tests/GQA.lean")
 HALF = replace(ENTRIES["lean-quantization"], proof="Quantization/Half.lean", theorem="half_int8")
 
 
@@ -54,6 +55,7 @@ def generate(root: Path) -> dict:
     data = json.loads(log.splitlines()[-1])
     verify_inputs(root, data)
     return dict(toolchain=TOOLCHAIN, revisions={n: pins[n].revision for n in NAMES},
+                attention=dict(path=GQA.proof, theorem=GQA.theorem, line=proof_line(root / "lean-stablehlo", GQA)),
                 rounding=dict(path=HALF.proof, theorem=HALF.theorem,
                               line=proof_line(root / "lean-quantization", HALF)),
                 audit=dict(modules=int(audits[0][0]), theorems=int(audits[0][1])), tables=data)
@@ -65,12 +67,15 @@ def gallery() -> dict:
     require(data["toolchain"] == TOOLCHAIN and data["revisions"] == {n: pins[n].revision for n in NAMES},
             "stale gallery pins")
     require(data["audit"]["modules"] == 2 and data["audit"]["theorems"] > 0, "bad training audit")
-    line = data["rounding"]["line"]
-    require(type(line) is int and line > 0 and
-            data["rounding"] == dict(path=HALF.proof, theorem=HALF.theorem, line=line),
-            "invalid proof for the rounding case")
-    p = pins["lean-quantization"]
-    return dict(data["tables"], roundingUrl=f"{p.url}/blob/{p.revision}/{HALF.proof}#L{line}")
+    tables = dict(data["tables"])
+    for key, name, entry in (("rounding", "lean-quantization", HALF), ("attention", "lean-stablehlo", GQA)):
+        line = data[key]["line"]
+        require(type(line) is int and line > 0 and
+                data[key] == dict(path=entry.proof, theorem=entry.theorem, line=line),
+                f"invalid proof for the {key} case")
+        p = pins[name]
+        tables[key + "Url"] = f"{p.url}/blob/{p.revision}/{entry.proof}#L{line}"
+    return tables
 
 
 if __name__ == "__main__":

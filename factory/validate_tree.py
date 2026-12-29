@@ -7,7 +7,7 @@ import re
 from urllib.parse import unquote, urlsplit
 
 from .catalog import cards, chinese_readme
-from .gallery import HALF, gallery
+from .gallery import GQA, HALF, gallery
 from .guide import ENTRIES
 from .projects import HERE, OWNER, Failure, check_revision, command, read_lock
 from .tour import proof_line
@@ -53,7 +53,7 @@ def pinned_link(root: Path, projects: dict, href: str) -> None:
 def check_docs(root: Path, pins: dict) -> None:
     prefix = f"https://github.com/{OWNER}/"
     archive = prefix + "lean-portfolio/archive/refs/heads/main.zip"
-    links = {gallery()["roundingUrl"]}
+    links = {gallery()["roundingUrl"], gallery()["attentionUrl"]}
     for folder in (HERE, HERE / "examples", HERE / "evidence"):
         for document in folder.glob("*.md"):
             for href in set(re.findall(r"\]\(([^)]+)\)", document.read_text())):
@@ -65,6 +65,8 @@ def check_docs(root: Path, pins: dict) -> None:
         pinned_link(root, pins, href)
     if not gallery()["roundingUrl"].endswith(f"#L{proof_line(root / 'lean-quantization', HALF)}"):
         raise Failure("wrong source line for the rounding example")
+    if not gallery()["attentionUrl"].endswith(f"#L{proof_line(root / 'lean-stablehlo', GQA)}"):
+        raise Failure("wrong source line for the attention example")
     print(f"Validated local reading links and {len(links)} distinct pinned GitHub URLs")
 
 
@@ -96,6 +98,9 @@ def check(root: Path, yaml_module):
             command(folder, "git", "ls-files", "--error-unmatch", "--", target)
             if not (folder / target).is_file():
                 raise Failure(f"missing {project.name}/{target}")
+        for doc in ("README.md", chinese_readme(project.name)):
+            if f"https://github.com/{OWNER}/lean-portfolio" not in (folder / doc).read_text():
+                raise Failure(f"missing portfolio backlink in {folder / doc}")
         if (folder / "LICENSE").read_bytes() != (HERE / "LICENSE").read_bytes():
             raise Failure(f"unexpected license text in {folder}")
         if not os.access(folder / "scripts/check.sh", os.X_OK):

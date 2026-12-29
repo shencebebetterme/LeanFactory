@@ -71,7 +71,7 @@ const cases = [
     key: ([a,b]) => a !== b ? "diff" : "",
     format: ([a,b]) => t("Grouped → KV " + a + "  /  Tiled → KV " + b, "分组 → KV " + a + "  /  平铺 → KV " + b),
     mark: (d, i) => i, description: () => t("6 of 14 queries read another KV head", "14 个查询头中有 6 个取错 KV 头"),
-    proof: project("lean-stablehlo").proofUrl
+    proof: tables.attentionUrl
   },
   {
     name: ["Wallet", "钱包"], title: ["Three calls, only two receipts", "三次调用，为什么只有两份回执？"],

@@ -1,4 +1,9 @@
 {
+  "attention": {
+    "line": 117,
+    "path": "StableHLO/GQA.lean",
+    "theorem": "compatible_iff"
+  },
   "audit": {
     "modules": 2,
     "theorems": 58
@@ -6,9 +11,9 @@
   "revisions": {
     "lean-lora": "2440b53f886183afd0c0aa5fbded9b5e34cfcef4",
     "lean-quantization": "e5de9909e497565362a5014043924a3bdb13fd01",
-    "lean-resharding": "6e13f6ffad96d5d778f5e8294478ebeed001d1f7",
-    "lean-seq-packing": "d10e733dc3bb9fb8bb8a98c7c45d95556f78bd09",
-    "lean-stablehlo": "8ce6efa609569a7c08135e06b6bbecbf3f85600f",
+    "lean-resharding": "4a023730af6e1b55d9889109fb61f85e150da2be",
+    "lean-seq-packing": "6bb0177599fe391a46a70b3cd0810a6b0e34efa1",
+    "lean-stablehlo": "0d2bb3498c9cd3ab375d5350a267b07316dbc0da",
     "lean-wallet-calls": "5921a26eb3374214fce9998dd92a405fdb7ea1fa"
   },
   "rounding": {

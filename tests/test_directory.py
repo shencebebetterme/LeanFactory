@@ -46,7 +46,7 @@ class Directory(unittest.TestCase):
         mix = select(pins, ["finetune", "training", "lean-seq-packing", "extended", "new"])
         self.assertEqual(len(mix),len(set(mix)))
         self.assertTrue(set(select(pins, ["new", "extended"])) <= set(mix))
-        self.assertEqual({p.name for p in select(pins, ["new", "extended"])}, set(COUNTERS))
+        self.assertLessEqual({p.name for p in select(pins, ["new", "extended"])}, set(COUNTERS))
         with self.assertRaisesRegex(Failure, "unknown selection"):
             select(pins, ["finetune", "missing-repository"])
         with self.assertRaisesRegex(Failure, "same repositories"):

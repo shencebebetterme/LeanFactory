@@ -42,6 +42,24 @@ TOPICS = {
 }
 
 ENTRIES = {
+    "lean-reorg": Entry(
+        "web3", "Reorg/Model.lean", "recovery",
+        "examples/fork-replay.json", ".lake/build/bin/reorg examples/fork-replay.json",
+        "Replay a fork, duplicate deliveries and a backfill. Compare the index with a rebuild from canonical logs.",
+        "重放链分叉、重复通知和断线补扫，将增量索引与规范链日志全量重建结果逐条比对。",
+        '"indexed":3'),
+    "lean-parquet": Entry(
+        "data", "Parquet.lean", "accepted_preserves_scan",
+        "examples/midnight-safe.json", ".lake/build/bin/parquet-prune examples/midnight-safe.json",
+        "Check Parquet row group pruning under SQL null semantics. A timestamp range crosses midnight.",
+        "按 SQL 三值逻辑检查 Parquet 行组剪枝，重放时间戳跨午夜时的漏行案例。",
+        '"accepted":true'),
+    "lean-collectives": Entry(
+        "training", "Collectives.lean", "accepted_transfer",
+        "examples/gloo.json", ".lake/build/bin/collectives examples/gloo.json",
+        "Check six Gloo operations across three ranks, including uneven AllToAll splits and per-element delivery.",
+        "重放三个进程的六种 Gloo 通信，检查不等长 AllToAll 切分与逐元素传输。",
+        '"rounds":6'),
     "lean-ai-labs": Entry(
         "training", "MiniGPU/LowerBound.lean", "need_nine",
         "MiniGPU/Demo.lean", "lake exe academy MiniGPU",
@@ -49,11 +67,11 @@ ENTRIES = {
         "八个教学实验。从 512 个 GPU 地址入手，证明至少需要九组二值探针。",
         "different_addresses = 504"),
     "lean-seq-packing": Entry(
-        "training", "Packing/Equivalence.lean", "packing_equivalence",
-        "examples/transformers.json", "lake exe packing examples/transformers.json",
-        "Check cu_seqlens, position resets, causal attention and shifted loss against separate unpadded samples.",
-        "检查 cu_seqlens 和位置重置，验证打包后的注意力与移位损失不会越过样本边界。",
-        '"supervised":3'),
+        "training", "Packing/Accumulation.lean", "normalized",
+        "examples/ddp.json", "lake exe window examples/ddp.json",
+        "Check shifted supervision and token counts across DDP accumulation windows. Compare the normalized loss and gradient.",
+        "核对移位监督和 DDP 累积窗口中的有效 token 数，验证损失与梯度的全局归一化。",
+        '"global_count":5'),
     "lean-lora": Entry(
         "training", "Lora/Merge.lean", "accepts_iff_all_inputs",
         "examples/conv1d/case.json", "lake exe lora examples/conv1d/case.json",
@@ -61,11 +79,11 @@ ENTRIES = {
         "检查两种权重布局下的 PEFT LoRA 合并。精确算术下输出等价，FP16 样例却得到 6144 和 6148。",
         '"scale":"3/2"'),
     "lean-resharding": Entry(
-        "training", "Reshard/Distributed.lean", "checkRanks_local_reassembles",
-        "examples/dcp.json", "lake exe reshard replay examples/dcp.json examples/values.json",
-        "Reconstruct checkpoint shards by global coordinate. Replay six PyTorch DCP reads from two writers to three readers.",
-        "按全局坐标重组分布式权重。重放两个进程写入、三个进程加载时的六条 PyTorch DCP 复制记录。",
-        '"values_checked":35'),
+        "training", "Reshard/Optimizer.lean", "next_step",
+        "examples/optimizer/adam.json", ".lake/build/bin/resume check examples/optimizer/adam.json",
+        "Check AdamW moments, steps and groups by parameter name after resharding. Compare the next update under a shared gradient rule.",
+        "重分片后按参数名核对 AdamW 矩、步数和参数组。在相同梯度规则下验证下一步更新。",
+        '"valid":true'),
     "lean-apache-arrow": Entry(
         "data", "Arrow/Keyed.lean", "alignment",
         "examples/keyed-shuffled.json", ".lake/build/bin/arrow-slice --by-id examples/keyed-shuffled.json",
@@ -90,10 +108,11 @@ ENTRIES = {
         "Verify GPT-OSS gate/up repacking preserves the exact affine map on finite BF16 inputs.",
         "核对 GPT-OSS 的 gate/up 重排，证明有限 BF16 输入的精确仿射值保持不变。"),
     "lean-stablehlo": Entry(
-        "inference", "StableHLO/GQA.lean", "compatible_iff",
-        "tests/GQA.lean", "lake env lean tests/GQA.lean",
-        "Check static StableHLO rewrites. Find when a grouped-query attention layout selects the wrong head.",
-        "核对 StableHLO 静态改写，判断分组查询注意力在哪些布局下会取错头。"),
+        "inference", "StableHLO/Profile.lean", "Request.inputs",
+        "examples/profile/aligned.json", "python3 tools/check_profile.py examples/profile/aligned.json",
+        "Check that a deployment profile implies symbolic reshape, slice and broadcast constraints from a JAX export.",
+        "核对部署形状范围与步长能否保证 JAX 导出的符号 reshape、slice 和 broadcast 约束。",
+        'preserved'),
     "lean-microscaling": Entry(
         "inference", "Microscaling/GGML/Reduce.lean", "drift",
         "examples/ggml.batch", ".lake/build/bin/mx demo ggml",
@@ -112,11 +131,11 @@ ENTRIES = {
         "核对写回的 U8 × S8 修复，证明任意配对都安全且残差绝对值之和最小。",
         '"replayed": true'),
     "lean-moe-routing": Entry(
-        "inference", "Moe/RobustCapacity.lean", "robust_capacity_iff",
-        "examples/tie.json", "lake exe moe examples/tie.json",
-        "Find the minimum expert capacity that prevents drops under bounded integer score changes.",
-        "给定整数分数扰动范围，求保证路由不丢任务的最小统一专家容量。",
-        '"epsilon":1'),
+        "inference", "Moe/Parallel.lean", "combined_exact",
+        "examples/ep.json", "lake exe moe --ep examples/ep.json examples/ep-transport.json",
+        "Trace expert jobs through two Gloo AllToAll calls, undo the permutation and compare weighted outputs with a single-rank reference.",
+        "追踪两次 Gloo AllToAll 的专家任务，逆置换后将加权输出与单进程参考结果比较。",
+        '"valid":true'),
     "lean-wallet-calls": Entry(
         "web3", "Wallet/Audit.lean", "confirmed_attribution",
         "examples/atomic.json", "lake exe wallet examples/atomic.json",
@@ -136,11 +155,11 @@ ENTRIES = {
         "重放 AP2 与 x402 结算。确认丢失后依靠持久日志恢复，避免重复发放许可。",
         '"acked"'),
     "lean-erc-vaults": Entry(
-        "web3", "Vault/Multi/Accounting.lean", "every_frame",
-        "examples/multi.json", "lake exe vault examples/multi.json",
-        "Track one ERC-7575 share token across two asset entries. Separate quantity conservation from rounding value at fixed prices.",
-        "追踪 ERC-7575 两种资产共用的份额，分别核对数量守恒和固定价格假设下的舍入差额。",
-        '"dust":"12"'),
+        "web3", "Vault/Accrual/Ledger.lean", "every_frame",
+        "examples/accrual.evm.json", ".lake/build/bin/vault examples/accrual.evm.json",
+        "Replay an EVM vault policy for interest, management fees and performance fees. Check conservation and the high-water mark.",
+        "重放本地 EVM 金库的计息、管理费和业绩费策略，核对守恒与高水位。",
+        '"checked":8'),
     "lean-eth-requests": Entry(
         "web3", "Prague/Diagnostics.lean", "first_fault",
         "examples/tag-only.json", "lake exe requests examples/tag-only.json",
@@ -179,14 +198,34 @@ class Counterexample:
 
 
 COUNTERS = {
+    "lean-stablehlo": Counterexample(
+        "python3 tools/check_profile.py examples/profile/dense.json", 1, 'rejected',
+        "The dense profile admits a shape outside the export guards.",
+        "连续取值的部署范围允许不满足导出约束的形状。"),
+    "lean-moe-routing": Counterexample(
+        "lake exe moe --ep examples/ep.json examples/ep-transport-bad.json", 1, 'transport',
+        "The exchange disagrees with the expected expert jobs or responses.",
+        "通信记录与应分发的任务或返回的专家结果不一致。"),
+    "lean-reorg": Counterexample(
+        ".lake/build/bin/reorg examples/missing-backfill.json", 1, '"firstDifference":2',
+        "An interrupted backfill misses the third canonical log.",
+        "断线后的补扫漏掉了第三条规范链日志。"),
+    "lean-parquet": Counterexample(
+        ".lake/build/bin/parquet-prune examples/midnight-unsafe.json", 1, '"lost":[[0,1]]',
+        "Casting the timestamp bounds to time of day hides the midnight match.",
+        "只转换时间戳上下界会漏掉午夜的匹配行。"),
+    "lean-collectives": Counterexample(
+        ".lake/build/bin/collectives examples/bad-split.json", 1, 'send/recv count',
+        "The sender and receiver disagree on the size of one transfer.",
+        "同一条传输的收发两端记录了不同的元素数。"),
     "lean-resharding": Counterexample(
-        "lake exe reshard check examples/shifted.json", 1, '"reason":"changed_read"',
-        "Every destination has one writer, but the second shard copies the wrong source cells.",
-        "每个位置都只写了一次，第二个分片却重复读取了源数据的前半段。"),
+        ".lake/build/bin/resume check examples/optimizer/positional.json", 1, 'optimizer state came from',
+        "Positional loading swaps the states of equal-shaped parameters.",
+        "按位置加载时，同形参数的优化器状态被互换。"),
     "lean-seq-packing": Counterexample(
-        "lake exe packing examples/unmasked-boundary.json", 1, '"expected":-100',
-        "The first token of the next sample becomes a training target across the boundary.",
-        "下一个样本的首 token 被当作上一个样本的预测目标。"),
+        "lake exe window examples/local-mean.json", 1, 'denominator',
+        "A local mean gives the wrong weight to ranks with fewer supervised tokens.",
+        "按本地均值计算使监督 token 较少的进程权重偏高。"),
     "lean-lora": Counterexample(
         "lake exe lora examples/bad/hidden-weight.json", 1, '"witness_input":["0","0","1"]',
         "The supplied input hides a wrong coefficient. A basis vector exposes it.",
@@ -200,13 +239,19 @@ COUNTERS = {
         "The amounts balance, but the payment goes to the wrong recipient.",
         "金额平衡，收款人却与订单不符。"),
     "lean-erc-vaults": Counterexample(
-        "lake exe vault examples/multi-invalid.json", 2, "inconsistent ERC-7575 entry",
-        "The second asset entry advertises a different share token.",
-        "第二种资产的入口声明了不同的份额代币。"),
+        ".lake/build/bin/vault examples/accrual-invalid.json", 1, '"mismatch":3',
+        "The reported accounting differs from the policy at step index 3.",
+        "下标为 3 的会计记录不符合计费策略。"),
 }
 
 
 ROUTES = {
+    "parallel": Route("From gradient normalization to expert dispatch and return",
+                      "从梯度归一化读到专家分发与回传",
+                      ("lean-seq-packing", "lean-collectives", "lean-moe-routing")),
+    "scan": Route("Check row group pruning and then match results by ID",
+                  "先核对行组剪枝，再按 ID 比较查询结果",
+                  ("lean-parquet", "lean-apache-arrow")),
     "start": Route("Start with a wrong address, then follow a token to an expert",
                    "从读错地址开始，跟着一个 token 找到专家",
                    ("lean-ai-labs", "lean-dlpack", "lean-moe-routing")),
@@ -218,7 +263,7 @@ ROUTES = {
                      ("lean-safetensors", "lean-mxfp4-convert", "lean-quant-audit", "lean-moe-routing")),
     "ledger": Route("Read wallet traces, orders and share accounting",
                     "从钱包批次读到订单结算、预算与金库份额",
-                    ("lean-wallet-calls", "lean-erc7683", "lean-agent-payments", "lean-erc-vaults")),
+                    ("lean-wallet-calls", "lean-erc7683", "lean-agent-payments", "lean-reorg", "lean-erc-vaults")),
     "source": Route("Go from finite tables to an implementation proof",
                     "从有限查表读到实现正确性证明",
                     ("lean-crypto-tactics", "lean-ml-dsa-codec", "lean-ml-kem-ntt")),

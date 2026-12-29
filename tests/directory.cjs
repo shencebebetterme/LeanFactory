@@ -9,7 +9,7 @@ const {pathToFileURL} = require("node:url");
 const root = resolve(__dirname, "..");
 const url = pathToFileURL(join(root,"directory.html")).href;
 const examples = JSON.parse(readFileSync(join(root,"evidence/examples.json"))).projects;
-const {tables,rounding} = JSON.parse(readFileSync(join(root,"evidence/gallery.json")));
+const {tables,rounding,attention} = JSON.parse(readFileSync(join(root,"evidence/gallery.json")));
 const names = examples.map(e => e.name);
 const visible = page => page.locator(".project").evaluateAll(rows => rows.map(el => el.dataset.name));
 
@@ -73,7 +73,7 @@ async function browse(page) {
   }));
   await page.locator(".copy").last().click();
   assert.equal(await page.evaluate(() => window.lastCommand), "lake exe intents examples/wrong-recipient.json");
-  await page.fill("#search","PACKING equivalence");
+  await page.fill("#search","PACKING normalized");
   assert.deepEqual(await visible(page),["lean-seq-packing"]);
   await page.fill("#search","移位");
   assert.ok((await visible(page)).includes("lean-seq-packing"));
@@ -81,7 +81,8 @@ async function browse(page) {
   assert.equal(await page.locator("img").count(),0);
   await page.click("#clear");
   await page.locator("[data-key=recent]").click();
-  assert.deepEqual((await visible(page)).sort(),examples.filter(e=>e.counterexample).map(e=>e.name).sort());
+  const pins = JSON.parse(readFileSync(join(root,"projects.json"))).projects;
+  assert.deepEqual((await visible(page)).sort(),pins.filter(p=>p.group!=="existing").map(p=>p.name).sort());
   await page.selectOption("#route","finetune");
   assert.deepEqual(await visible(page),["lean-seq-packing","lean-lora","lean-resharding"]);
   await page.locator("[data-key=web3]").click();
@@ -105,6 +106,7 @@ async function experiments(page) {
     const item=examples.find(entry => entry.name===name);
     const base="https://github.com/shencebebetterme/" + name + "/blob/" + item.revision + "/";
     return name==="lean-quantization" ? base + rounding.path + "#L" + rounding.line :
+      name==="lean-stablehlo" ? base + attention.path + "#L" + attention.line :
       base + item.proof + "#L" + item.line;
   };
   const targets=[

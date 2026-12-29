@@ -2,38 +2,140 @@
   "errors": {},
   "projects": [
     {
-      "command": "lake exe reshard replay examples/dcp.json examples/values.json",
+      "command": ".lake/build/bin/collectives examples/gloo.json",
       "counterexample": {
-        "command": "lake exe reshard check examples/shifted.json",
-        "example": "examples/shifted.json",
+        "command": ".lake/build/bin/collectives examples/bad-split.json",
+        "example": "examples/bad-split.json",
         "exit": 1,
-        "signal": "\"reason\":\"changed_read\""
+        "signal": "send/recv count"
       },
-      "example": "examples/dcp.json",
+      "example": "examples/gloo.json",
       "exit": 0,
-      "line": 72,
-      "name": "lean-resharding",
-      "proof": "Reshard/Distributed.lean",
-      "revision": "6e13f6ffad96d5d778f5e8294478ebeed001d1f7",
-      "signal": "\"values_checked\":35",
-      "theorem": "checkRanks_local_reassembles"
+      "line": 166,
+      "name": "lean-collectives",
+      "proof": "Collectives.lean",
+      "revision": "a8795bda17b7d92183354ff49cd317f109af79d3",
+      "signal": "\"rounds\":6",
+      "theorem": "accepted_transfer"
     },
     {
-      "command": "lake exe packing examples/transformers.json",
+      "command": ".lake/build/bin/parquet-prune examples/midnight-safe.json",
       "counterexample": {
-        "command": "lake exe packing examples/unmasked-boundary.json",
-        "example": "examples/unmasked-boundary.json",
+        "command": ".lake/build/bin/parquet-prune examples/midnight-unsafe.json",
+        "example": "examples/midnight-unsafe.json",
         "exit": 1,
-        "signal": "\"expected\":-100"
+        "signal": "\"lost\":[[0,1]]"
       },
-      "example": "examples/transformers.json",
+      "example": "examples/midnight-safe.json",
       "exit": 0,
-      "line": 58,
+      "line": 164,
+      "name": "lean-parquet",
+      "proof": "Parquet.lean",
+      "revision": "b2c92434aeed64c4a3417876f69767e52be7996e",
+      "signal": "\"accepted\":true",
+      "theorem": "accepted_preserves_scan"
+    },
+    {
+      "command": ".lake/build/bin/reorg examples/fork-replay.json",
+      "counterexample": {
+        "command": ".lake/build/bin/reorg examples/missing-backfill.json",
+        "example": "examples/missing-backfill.json",
+        "exit": 1,
+        "signal": "\"firstDifference\":2"
+      },
+      "example": "examples/fork-replay.json",
+      "exit": 0,
+      "line": 83,
+      "name": "lean-reorg",
+      "proof": "Reorg/Model.lean",
+      "revision": "b8fbc6f7957a39811f9f69ea4f5da4bb8cebd838",
+      "signal": "\"indexed\":3",
+      "theorem": "recovery"
+    },
+    {
+      "command": ".lake/build/bin/resume check examples/optimizer/adam.json",
+      "counterexample": {
+        "command": ".lake/build/bin/resume check examples/optimizer/positional.json",
+        "example": "examples/optimizer/positional.json",
+        "exit": 1,
+        "signal": "optimizer state came from"
+      },
+      "example": "examples/optimizer/adam.json",
+      "exit": 0,
+      "line": 189,
+      "name": "lean-resharding",
+      "proof": "Reshard/Optimizer.lean",
+      "revision": "4a023730af6e1b55d9889109fb61f85e150da2be",
+      "signal": "\"valid\":true",
+      "theorem": "next_step"
+    },
+    {
+      "command": "lake exe window examples/ddp.json",
+      "counterexample": {
+        "command": "lake exe window examples/local-mean.json",
+        "example": "examples/local-mean.json",
+        "exit": 1,
+        "signal": "denominator"
+      },
+      "example": "examples/ddp.json",
+      "exit": 0,
+      "line": 139,
       "name": "lean-seq-packing",
-      "proof": "Packing/Equivalence.lean",
-      "revision": "d10e733dc3bb9fb8bb8a98c7c45d95556f78bd09",
-      "signal": "\"supervised\":3",
-      "theorem": "packing_equivalence"
+      "proof": "Packing/Accumulation.lean",
+      "revision": "6bb0177599fe391a46a70b3cd0810a6b0e34efa1",
+      "signal": "\"global_count\":5",
+      "theorem": "normalized"
+    },
+    {
+      "command": ".lake/build/bin/vault examples/accrual.evm.json",
+      "counterexample": {
+        "command": ".lake/build/bin/vault examples/accrual-invalid.json",
+        "example": "examples/accrual-invalid.json",
+        "exit": 1,
+        "signal": "\"mismatch\":3"
+      },
+      "example": "examples/accrual.evm.json",
+      "exit": 0,
+      "line": 123,
+      "name": "lean-erc-vaults",
+      "proof": "Vault/Accrual/Ledger.lean",
+      "revision": "42c70b13cd907595ad81131832e0b057145636ef",
+      "signal": "\"checked\":8",
+      "theorem": "every_frame"
+    },
+    {
+      "command": "lake exe moe --ep examples/ep.json examples/ep-transport.json",
+      "counterexample": {
+        "command": "lake exe moe --ep examples/ep.json examples/ep-transport-bad.json",
+        "example": "examples/ep-transport-bad.json",
+        "exit": 1,
+        "signal": "transport"
+      },
+      "example": "examples/ep.json",
+      "exit": 0,
+      "line": 165,
+      "name": "lean-moe-routing",
+      "proof": "Moe/Parallel.lean",
+      "revision": "9691529fb3138c0881cd81b7399a6e767c94df5f",
+      "signal": "\"valid\":true",
+      "theorem": "combined_exact"
+    },
+    {
+      "command": "python3 tools/check_profile.py examples/profile/aligned.json",
+      "counterexample": {
+        "command": "python3 tools/check_profile.py examples/profile/dense.json",
+        "example": "examples/profile/dense.json",
+        "exit": 1,
+        "signal": "rejected"
+      },
+      "example": "examples/profile/aligned.json",
+      "exit": 0,
+      "line": 97,
+      "name": "lean-stablehlo",
+      "proof": "StableHLO/Profile.lean",
+      "revision": "0d2bb3498c9cd3ab375d5350a267b07316dbc0da",
+      "signal": "preserved",
+      "theorem": "Request.inputs"
     },
     {
       "command": "lake exe lora examples/conv1d/case.json",
@@ -85,23 +187,6 @@
       "revision": "5b8b0978c26f416aa09b3e07e1c3111b5401bc0a",
       "signal": "\"outcome\":\"fulfilled\"",
       "theorem": "checked_accounting"
-    },
-    {
-      "command": "lake exe vault examples/multi.json",
-      "counterexample": {
-        "command": "lake exe vault examples/multi-invalid.json",
-        "example": "examples/multi-invalid.json",
-        "exit": 2,
-        "signal": "inconsistent ERC-7575 entry"
-      },
-      "example": "examples/multi.json",
-      "exit": 0,
-      "line": 226,
-      "name": "lean-erc-vaults",
-      "proof": "Vault/Multi/Accounting.lean",
-      "revision": "e3bea58dc6956408bee24e02692bdebd50f62761",
-      "signal": "\"dust\":\"12\"",
-      "theorem": "every_frame"
     },
     {
       "command": "lake exe academy MiniGPU",
@@ -159,17 +244,6 @@
       "theorem": "accepted_bf16"
     },
     {
-      "command": "lake env lean tests/GQA.lean",
-      "example": "tests/GQA.lean",
-      "exit": 0,
-      "line": 117,
-      "name": "lean-stablehlo",
-      "proof": "StableHLO/GQA.lean",
-      "revision": "8ce6efa609569a7c08135e06b6bbecbf3f85600f",
-      "signal": "",
-      "theorem": "compatible_iff"
-    },
-    {
       "command": ".lake/build/bin/mx demo ggml",
       "example": "examples/ggml.batch",
       "exit": 0,
@@ -201,17 +275,6 @@
       "revision": "87ad7cc9e0e500799b4b9714ab12a296ae9e048b",
       "signal": "\"replayed\": true",
       "theorem": "verify_sound"
-    },
-    {
-      "command": "lake exe moe examples/tie.json",
-      "example": "examples/tie.json",
-      "exit": 0,
-      "line": 175,
-      "name": "lean-moe-routing",
-      "proof": "Moe/RobustCapacity.lean",
-      "revision": "17709e7dafcd98d0a5112b86d830fdf0bfa07dd5",
-      "signal": "\"epsilon\":1",
-      "theorem": "robust_capacity_iff"
     },
     {
       "command": "lake exe payments examples/durable.json",
