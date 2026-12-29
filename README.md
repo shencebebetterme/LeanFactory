@@ -2,6 +2,12 @@
 
 Build isolated Lean 4 projects at fixed commits and check the axiom dependencies of their library proofs. This index uses Git, Python 3.11+ and the Lean version in [lean-toolchain](lean-toolchain). Each project keeps its original repository, documentation and tests.
 
+## One byte changes the route
+
+[Run an experiment across four repositories](examples/README.md) · [中文实验说明](examples/README.zh-CN.md)
+
+At input `[255,255,128,0]`, pairwise saturation changes a top-1 router's choice from expert 0 to expert 1. The output flips sign. Lean characterizes all 65,536 failing rows of the four-byte input space for this router, proves a repair over arbitrary batches and recomputes the recorded results from MXFP4 weights. See the [joint proof](examples/Replay.lean), [replay record](evidence/handoff.json) and [library audit](evidence/coverage.json).
+
 ## Reproduce locally
 
 From this directory, choose a new parent directory. SSH access to the selected GitHub repositories is required by default. Add `--https` to the clone command to use HTTPS credentials.

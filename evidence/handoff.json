@@ -1,0 +1,197 @@
+{
+  "changed": [
+    1,
+    2
+  ],
+  "experts": {
+    "coefficients": 2880,
+    "live_scale_slots": 90,
+    "rejected_scale_offset": 24,
+    "responses_x32": [
+      15627,
+      -23022,
+      -41186
+    ]
+  },
+  "joint": {
+    "field_bytes": {
+      "source.bias": 36,
+      "source.blocks": 1440,
+      "source.scales": 90,
+      "target.bias": 768,
+      "target.blocks": 49152,
+      "target.scales": 3072
+    },
+    "theorem_declarations": 219
+  },
+  "replayed": [
+    "Handoff",
+    "Bridge",
+    "Batch",
+    "Checkpoint",
+    "Addresses",
+    "Mismatch",
+    "Split",
+    "Dispatch",
+    "Replay"
+  ],
+  "revisions": {
+    "lean-deployment-audit": "59d57bb316ff5582853b1ffec333101d9c5db07b",
+    "lean-dlpack": "93d7c2e6064c7c4c88eb6df81a5b5f87083fccdc",
+    "lean-model-conversion": "847341aa1f73e7aedfd213ea00792cf3ab2d805e",
+    "lean-moe": "e8df68ac97e8abc9f973c3dc481a24631b991b7a"
+  },
+  "rows": [
+    {
+      "fixed": [
+        64770,
+        32767,
+        0
+      ],
+      "input": [
+        255,
+        255,
+        127,
+        0
+      ],
+      "outputs_x32": [
+        15627,
+        15627,
+        15627
+      ],
+      "paired": [
+        32767,
+        32767,
+        0
+      ],
+      "paired_expert": 0,
+      "reference_expert": 0,
+      "wide": [
+        64770,
+        32767,
+        0
+      ]
+    },
+    {
+      "fixed": [
+        64770,
+        32768,
+        0
+      ],
+      "input": [
+        255,
+        255,
+        128,
+        0
+      ],
+      "outputs_x32": [
+        15627,
+        -23022,
+        15627
+      ],
+      "paired": [
+        32767,
+        32768,
+        0
+      ],
+      "paired_expert": 1,
+      "reference_expert": 0,
+      "wide": [
+        64770,
+        32768,
+        0
+      ]
+    },
+    {
+      "fixed": [
+        64643,
+        32768,
+        17
+      ],
+      "input": [
+        254,
+        255,
+        192,
+        17
+      ],
+      "outputs_x32": [
+        15627,
+        -23022,
+        15627
+      ],
+      "paired": [
+        32767,
+        32768,
+        17
+      ],
+      "paired_expert": 1,
+      "reference_expert": 0,
+      "wide": [
+        64643,
+        32768,
+        17
+      ]
+    },
+    {
+      "fixed": [
+        0,
+        1,
+        255
+      ],
+      "input": [
+        0,
+        0,
+        1,
+        255
+      ],
+      "outputs_x32": [
+        -41186,
+        -41186,
+        -41186
+      ],
+      "paired": [
+        0,
+        1,
+        255
+      ],
+      "paired_expert": 2,
+      "reference_expert": 2,
+      "wide": [
+        0,
+        1,
+        255
+      ]
+    },
+    {
+      "fixed": [
+        0,
+        1,
+        1
+      ],
+      "input": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "outputs_x32": [
+        -23022,
+        -23022,
+        -23022
+      ],
+      "paired": [
+        0,
+        1,
+        1
+      ],
+      "paired_expert": 1,
+      "reference_expert": 1,
+      "wide": [
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "stale_dispatch_rejected": true
+}
