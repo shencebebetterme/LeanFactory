@@ -29,6 +29,26 @@ Counts are about declarations in these files. For the exact domain of a theorem,
 
 声明数量无法衡量标准覆盖率。浏览器、Python 适配器、外部实现与实际输入另做测试。具体适用范围和依赖的假设见各仓的定理与说明。
 
+## Offline proof reader · 离线证书阅读页
+
+After a full run, use a clean Git checkout of this hub and a fresh output directory. The ZIP contains the reader, 167 Lean files, 61 distinct inputs, the ten matched reports, the source comparison record and a checksum list. The reader works without network access. Links marked ↗ point to GitHub.
+
+全量复验后在干净的总仓 Git 检出中指定一个新目录。ZIP 包含双语阅读页、167 份 Lean 源码、61 份不同的输入、十份复验报告、来源核对记录和校验清单。阅读页可以离线使用，标有 ↗ 的链接指向 GitHub。
+
+```sh
+python3 -m factory.bundle --run ../proof-run --out ../verified
+(cd ../verified && sha256sum -c lean-proofs.zip.sha256)
+(cd ../verified/lean-proofs && sha256sum -c SHA256SUMS)
+```
+
+Open `../verified/lean-proofs/index.html`. Use `--root ..` for sibling checkouts from a `--local` run. [The packager](../factory/bundle.py) compares the ten reports byte for byte and checks inputs against both Git and the working files. It checks the pinned proof and control digests, regenerates both audit modules for comparison, ignores unrelated files and compiles no submitted source. The reader starts with the four-rank ring. Select **Control** for the two refutations or **Fault proof** for the rejected observation. The browser can save the original files, including binary tensor data.
+
+打开 `../verified/lean-proofs/index.html`。若复验时用 `--local` 读取同级仓库，打包时加 `--root ..`。[打包器](../factory/bundle.py)逐字节核对十份报告，核验输入与锁定 Git 对象和工作文件一致。它核对证书和反证的摘要，重新构造两个审计模块再比较，忽略无关文件，不编译传入的源码。默认示例是四进程环形通信。选“反证”可读两个否定命题，选“故障证书”可读错误观测的证明。页面支持下载原始字节，含二进制张量。
+
+Packaging checks agreement with the published files. Independent validation requires running the proofs. To repeat the upstream observations, follow [the separate source instructions](SOURCES.md).
+
+打包确认文件与已发布的结果一致。独立核验仍需运行证明。要重新采集上游观测，请按[来源核对说明](SOURCES.md)操作。
+
 ## Three implementation comparisons · 三项实现对照
 
 These local runs used public clones at the locked revisions. The default suite rechecks serialized evidence. The [optional setup](../integrations/SETUP.md) regenerates it with the original CPU and Anvil implementations. Resharding also runs its independent optimizer suite during the portfolio replay.
@@ -199,4 +219,6 @@ python3 -m factory.render
 python3 -m factory.validate_tree ../work --yaml
 node tests/directory.cjs
 node tests/browser.cjs
+# Optional, after building the proof reader · 生成证书阅读页后可选
+node tests/reader.cjs ../verified
 ```

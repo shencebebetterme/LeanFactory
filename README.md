@@ -113,6 +113,18 @@ Open `../checked-ring/MiniCollectives/FactoryControl.lean` to inspect the fault.
 
 Choose a fresh output directory. This command tests the hub, builds every [pin](projects.json), checks proof and example links, compares [ten offline reports](evidence/README.md) byte for byte and runs every project's offline suite. It uses `--lean` for the two RustCrypto projects. Use `--local` to reuse clean sibling checkouts. The complete run targets Linux with standard command-line utilities, including `sha256sum`. No hosted workflow is required.
 
+### Read the generated proof files offline
+
+After the full run, package the checked inputs, proofs and counterexamples from a clean portfolio checkout.
+
+```sh
+python3 -m factory.bundle --run ../proof-run --out ../verified
+```
+
+Open `../verified/lean-proofs/index.html` locally. The bilingual reader shows the hypotheses, witness and conclusion of each case next to its input files and Lean source. The [packager](factory/bundle.py) also writes a ZIP with the checksums and evidence. For a run using `--local`, add `--root ..`. [Read what it verifies](evidence/README.md).
+
+### Joint experiments
+
 Seven experiments connect independent libraries. The [validation record](evidence/README.md) gives the scope of each check.
 
 - [Restored training](integrations/README.md) compares PEFT output heads, DCP restore bytes and gradients on a packed batch, two CPU ranks and individual samples.

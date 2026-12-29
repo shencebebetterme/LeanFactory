@@ -113,6 +113,18 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 指定一个尚不存在的输出目录。脚本先测试总仓库，再构建所有[锁定版本](projects.json)，核对证明与示例链接，逐字节比较[十份离线报告](evidence/README.md)，最后运行各项目的离线测试。两个 RustCrypto 项目采用 `--lean` 模式。加 `--local` 可复用干净的同级项目目录。完整复现在 Linux 上验证，需要 `sha256sum` 等常用命令，无需远端工作流。
 
+### 离线查看证书和反证
+
+全量复验结束后，在干净的总仓检出中把实测输入与证明一起打包。
+
+```sh
+python3 -m factory.bundle --run ../proof-run --out ../verified
+```
+
+在本机打开 `../verified/lean-proofs/index.html`，可以逐项阅读假设、已验事实和结论，切换输入文件、Lean 证书和反证。[打包器](factory/bundle.py)还会写出带证据和校验清单的 ZIP。若前一步使用 `--local`，打包时加 `--root ..`。详见[核对范围](evidence/README.md)。
+
+### 联合实验
+
 七个跨仓库实验都可以单独阅读。[验证记录](evidence/README.md)列出每项实测的适用范围。
 
 - [恢复训练](integrations/README.zh-CN.md)核对两份 PEFT 输出层和 DCP 的逐字节恢复，再对比打包训练、两进程 DDP 和独立样本的梯度。

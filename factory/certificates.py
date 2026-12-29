@@ -247,6 +247,11 @@ def declaration(folder: Path, module: str, anchor: Anchor) -> dict:
     return dict(**asdict(anchor), file=relative, line=matches[0])
 
 
+def audit_source(module: str, check: str) -> str:
+    audit = AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module)
+    return audit + "\n" + check
+
+
 def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | None = None) -> tuple[int, dict]:
     """Recompile the freshly issued original, check its theorem dependencies, replay its olean."""
     module = "FactoryReplay"
@@ -257,10 +262,9 @@ def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | No
     # substitution test is ever compiled here.
     invoke(folder, ["lake", "env", "lean", "--trust=0", "-s64000", "-DwarningAsError=true",
                     f"--root={scratch}", "-o", str(olean), str(verified)])
-    audit = AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module)
     probe = scratch / "Audit.lean"
     anchor = anchor or ANCHORS[folder.name]
-    probe.write_text(audit + "\n" + dependency_check(anchor))
+    probe.write_text(audit_source(module, dependency_check(anchor)))
     paths = command(folder, "lake", "env", "printenv", "LEAN_PATH").strip()
     env = ["lake", "env", "env", "LEAN_PATH=" + str(scratch) + os.pathsep + paths]
     log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(probe)])
@@ -289,8 +293,7 @@ def control_audit(folder: Path, scratch: Path, step: Control, anchor: Anchor, so
     invoke(folder, env + ["lean", "--trust=0", "-s64000", "-DwarningAsError=true", f"--root={scratch}",
                           "-o", str(probe.with_suffix(".olean")), str(probe)])
     audit = scratch / "ControlAudit.lean"
-    audit.write_text(AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module)
-                     + "\n" + intervention_check(step, anchor))
+    audit.write_text(audit_source(module, intervention_check(step, anchor)))
     log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(audit)])
     matches = re.findall(rb"^LEANFACTORY_AUDIT 1 ([0-9]+)$", log, re.M)
     if (len(matches) != 1 or int(matches[0]) < 3 or

@@ -1,0 +1,88 @@
+"""An offline reader packages checked bytes without trusting commands in a run."""
+import base64
+from io import BytesIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+from factory.bundle import RECORDS, archive, checked, collect, modules, render, sha, write
+from factory.projects import HERE, Failure
+from factory.scorecard import additional, reports
+
+
+class Bundle(unittest.TestCase):
+    def test_pinned_modules(self):
+        main, live = reports()
+        paths = [(name, "primary", row) for name, row in main.items()]
+        paths += [(row["project"], label, row) for label, row in additional(live).items()]
+        self.assertEqual(len(paths), 40)
+        count = 0
+        for name, label, evidence in paths:
+            expected = dict(modules(name, label, evidence))
+            self.assertEqual(expected["FactoryControl.lean"], evidence["control"]["sha256"])
+            self.assertNotEqual(expected["Audit.lean"], expected["ControlAudit.lean"])
+            if evidence.get("rejection"):
+                self.assertEqual(expected["Rejected.lean"], sha(evidence["rejection"]["source"].encode()))
+            count += len(expected)
+        self.assertEqual(count, 167)
+
+    def test_symlinks_and_mismatches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sub = root / "set"
+            sub.mkdir()
+            file = sub / "Proof.lean"
+            blob = b"example : True := True.intro\n"
+            file.write_bytes(blob)
+            (root / "file").symlink_to(file)
+            (root / "directory").symlink_to(sub, target_is_directory=True)
+            self.assertEqual(checked(root, "set/Proof.lean", sha(blob)), blob)
+            for path in ["directory/Proof.lean", "file", "missing", str(file), "set/../set/Proof.lean"]:
+                with self.subTest(path=path), self.assertRaises(Failure):
+                    checked(root, path, sha(blob))
+            file.write_bytes(blob[:-1])
+            with self.assertRaisesRegex(Failure, "bytes differ"):
+                checked(root, "set/Proof.lean", sha(blob))
+
+    def test_changed_report_cannot_supply_instructions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(len(RECORDS), 10)
+            for record in RECORDS:
+                name = record + ".json"
+                raw = (HERE / "evidence" / name).read_bytes()
+                (root / name).write_bytes(raw + b" ")
+                with self.subTest(name=name), self.assertRaisesRegex(Failure, "bytes differ"):
+                    collect(root, root, "a" * 40)
+                (root / name).write_bytes(raw)
+
+    def test_inert_html(self):
+        term = "</script><script>window.unwanted = true</script>"
+        key = "proofs/a/FactoryReplay.lean"
+        raw = bytes(range(256))
+        html = render("b" * 40, [dict(zh=term)], {key: raw}).decode()
+        self.assertNotIn(term, html)
+        data = json.loads(html.split('id="data">')[1].split("</script>")[0])
+        self.assertEqual(data["entries"][0]["zh"], term)
+        self.assertEqual(base64.b64decode(data["files"][key]["data"]), raw)
+
+    def test_reproducible_archive_and_fresh_output(self):
+        payload = {"inputs/example.json": b"{}\n", "index.html": b"html"}
+        raw = archive(payload)
+        self.assertEqual(archive(dict(reversed(list(payload.items())))), raw)
+        for path in ("../file", "/path", "a/./file", "dir\\file"):
+            with self.subTest(path=path), self.assertRaises(Failure):
+                archive({path: b"test"})
+        with ZipFile(BytesIO(raw)) as zf:
+            self.assertIsNone(zf.testzip())
+            for path, blob in payload.items():
+                self.assertEqual(zf.read("lean-proofs/" + path), blob)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "result"
+            write(out, payload)
+            with self.assertRaises(FileExistsError):
+                write(out, {})
+            self.assertEqual((out / "lean-proofs.zip").read_bytes(), raw)
+            self.assertEqual((out / "lean-proofs.zip.sha256").read_text(), sha(raw) + "  lean-proofs.zip\n")
