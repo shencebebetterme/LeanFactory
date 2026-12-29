@@ -13,9 +13,9 @@ from unittest.mock import patch
 
 from factory.catalog import cards, outputs
 from factory.gallery import gallery, verify_inputs
-from factory.guide import COUNTERS, ENTRIES, ROUTES, TOPICS, select, validate_entries
+from factory.guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, select, validate_entries
 from factory.projects import HERE, Failure, command, read_lock
-from factory.tour import proof_line, record, run_example
+from factory.tour import format_demo, proof_line, record, run_example
 
 
 class Directory(unittest.TestCase):
@@ -33,7 +33,12 @@ class Directory(unittest.TestCase):
             for lang in ("README.md", "README.zh-CN.md"):
                 doc = (HERE / lang).read_text()
                 self.assertEqual(doc.count(f"(PROJECTS.md#{p.name})"), 1)
-                self.assertEqual(doc.count(f"({row['proofUrl']})"), 1)
+                shown = row.get("integration", row)
+                self.assertEqual(doc.count(f"({shown['proofUrl']})"), 1)
+                if "integration" in row:
+                    self.assertIn("/" + p.revision, shown["exampleUrl"])
+                    self.assertIn("/" + p.revision, shown["counter"]["url"])
+                    self.assertRegex(shown["proofUrl"], r"\.lean#L[1-9]\d*$")
 
     def test_routes_and_topics(self):
         pins = read_lock()
@@ -51,6 +56,29 @@ class Directory(unittest.TestCase):
             select(pins, ["finetune", "missing-repository"])
         with self.assertRaisesRegex(Failure, "same repositories"):
             validate_entries(pins[:-1])
+
+    def test_integration_checks_cover_both_commands(self):
+        pins = read_lock()
+        key = "lean-resharding"
+        entry, bad = INTEGRATIONS[key]
+        for pair in [(replace(entry, topic="web3"), bad), (replace(entry, proof="../x.lean"), bad),
+                     (entry, replace(bad, command="check examples/../wrong.json")),
+                     (entry, replace(bad, signal=""))]:
+            with self.subTest(pair=pair), patch.dict(INTEGRATIONS, {key: pair}), self.assertRaises(Failure):
+                validate_entries(pins)
+
+    def test_demo_keeps_output_with_its_command(self):
+        project = next(p for p in read_lock() if p.name == "lean-resharding")
+        main = ENTRIES[project.name]
+        entry, bad = INTEGRATIONS[project.name]
+        result = record(project, main, 11, 22)
+        outputs = ["first output", "x" * 1000 + entry.signal]
+        shown = format_demo(result, outputs, show_output=True)
+        positions = [shown.index(value) for value in
+                     [main.command, "first output", entry.command, entry.signal, bad.command]]
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn("x" * 801, shown)
+        self.assertNotIn("first output", format_demo(result, outputs, show_output=False))
 
     def test_damage_to_evidence_is_rejected(self):
         row = read_lock()[0]

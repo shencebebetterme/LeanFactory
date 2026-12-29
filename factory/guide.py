@@ -69,8 +69,8 @@ ENTRIES = {
     "lean-seq-packing": Entry(
         "training", "Packing/Accumulation.lean", "normalized",
         "examples/ddp.json", "lake exe window examples/ddp.json",
-        "Check shifted supervision and token counts across DDP accumulation windows. Compare the normalized loss and gradient.",
-        "核对移位监督和 DDP 累积窗口中的有效 token 数，验证损失与梯度的全局归一化。",
+        "Check TRL packing, Llama attention isolation and shifted supervision. Compare DDP loss and gradients.",
+        "检查 TRL 打包、Llama 注意力隔离和移位监督，核对 DDP 窗口的损失与梯度归一化。",
         '"global_count":5'),
     "lean-lora": Entry(
         "training", "Lora/Merge.lean", "accepts_iff_all_inputs",
@@ -81,8 +81,8 @@ ENTRIES = {
     "lean-resharding": Entry(
         "training", "Reshard/Optimizer.lean", "next_step",
         "examples/optimizer/adam.json", ".lake/build/bin/resume check examples/optimizer/adam.json",
-        "Check AdamW moments, steps and groups by parameter name after resharding. Compare the next update under a shared gradient rule.",
-        "重分片后按参数名核对 AdamW 矩、步数和参数组。在相同梯度规则下验证下一步更新。",
+        "Check Hugging Face index routes and PyTorch DCP restore bytes. Match AdamW state by parameter name.",
+        "核对 Hugging Face 索引和 PyTorch DCP 恢复的每个字节，再按参数名检查 AdamW 状态。",
         '"valid":true'),
     "lean-apache-arrow": Entry(
         "data", "Arrow/Keyed.lean", "alignment",
@@ -139,8 +139,8 @@ ENTRIES = {
     "lean-wallet-calls": Entry(
         "web3", "Wallet/Audit.lean", "confirmed_attribution",
         "examples/atomic.json", "lake exe wallet examples/atomic.json",
-        "Check EIP-5792 capability negotiation, atomicRequired and fallback. Account for three calls across two receipts.",
-        "核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪三次调用如何对应两份回执。",
+        "Check EIP-5792 capabilities, atomicRequired and fallback. Trace viem requests to Anvil calls, logs and rollbacks.",
+        "核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪 viem 请求在 Anvil 中的执行、日志和回滚。",
         '"receipts":2'),
     "lean-erc7683": Entry(
         "web3", "Intents/Check.lean", "checked_accounting",
@@ -245,7 +245,45 @@ COUNTERS = {
 }
 
 
+# Preserve the original examples and add a second checked run at the same revision.
+INTEGRATIONS = {
+    "lean-resharding": (
+        Entry("training", "Reshard/Dense.lean", "verify_byte", "examples/hf/restore.json",
+              ".lake/build/bin/reshard restore examples/hf/restore.json examples/hf/model.safetensors.index.json",
+              "Follow a rank-local PyTorch DTensor value to a byte of a Hugging Face shard.",
+              "把 PyTorch DTensor 的进程局部值追溯到 Hugging Face 分片里的具体字节。",
+              '"values_checked":85'),
+        Counterexample(".lake/build/bin/reshard restore examples/hf/restore.json examples/hf/swapped.index.json",
+                       1, '"reason":"index_mismatch"',
+                       "The reader still loads the weights after two index entries trade files.",
+                       "索引把两项权重指向了对方的文件，读取器依然能恢复原值。")),
+    "lean-seq-packing": (
+        Entry("training", "Packing/SFT/Objective.lean", "objective_equivalence", "examples/sft/trl.json",
+              ".lake/build/bin/packing --sft examples/sft/trl.json",
+              "Replay TRL packing, assistant labels and shifted targets across three bins.",
+              "重放 TRL 打包、助手掩码和标签移位，核对三个窗口各自的监督项。",
+              '"bin_supervised":[4,3,0]'),
+        Counterexample(".lake/build/bin/packing --sft examples/sft/all-ones.json",
+                       1, '"field":"trace.first_key"',
+                       "An all-ones mask lets position 6 attend to the previous sample.",
+                       "全 1 掩码让位置 6 看到了前一条样本。")),
+    "lean-wallet-calls": (
+        Entry("web3", "Wallet/Evm.lean", "confirmed_atomic", "examples/evm/atomic.json",
+              ".lake/build/bin/wallet --evm examples/evm/atomic.json",
+              "Bind viem requests to Anvil Multicall frames and four logs, including identical calls.",
+              "核对 viem 请求、Anvil 的 Multicall 执行帧及四条日志，区分内容相同的调用。",
+              '"logOwners":[0,0,1,1]'),
+        Counterexample(".lake/build/bin/wallet --evm examples/evm/mismatch.json",
+                       1, '"reason":"calldata"',
+                       "The request changed while its receipt and journal stayed the same.",
+                       "回执和执行日志保持不变，请求数据却被改写。")),
+}
+
 ROUTES = {
+    "replay": Route("Recheck a packed Llama batch and a local ERC-20 delivery",
+                    "重放 Llama 打包训练和本地 ERC-20 交付",
+                    ("lean-lora", "lean-safetensors", "lean-resharding", "lean-seq-packing",
+                     "lean-wallet-calls", "lean-erc7683")),
     "parallel": Route("From gradient normalization to expert dispatch and return",
                       "从梯度归一化读到专家分发与回传",
                       ("lean-seq-packing", "lean-collectives", "lean-moe-routing")),
@@ -278,11 +316,18 @@ def validate_entries(projects: list[Project]) -> None:
         raise Failure("unknown or empty topic")
     if {p.name for p in projects if p.group in ("new", "extended")} - COUNTERS.keys():
         raise Failure("each new or extended project needs a counterexample")
-    for name, case in COUNTERS.items():
-        if (name not in names or not re.fullmatch(r"examples/[a-z0-9/-]+\.json", case.example)
+    for name, (extra, _) in INTEGRATIONS.items():
+        if name not in names or extra.topic != ENTRIES[name].topic or not extra.signal:
+            raise Failure(f"inconsistent integration for {name}")
+    cases = list(COUNTERS.items()) + [(name, bad) for name, (_, bad) in INTEGRATIONS.items()]
+    for name, case in cases:
+        if (name not in names or not shlex.split(case.command)
+                or not re.fullmatch(r"examples/(?:[a-z0-9_-]+/)*[a-z0-9_-]+(?:\.[a-z0-9_-]+)*\.json",
+                                    case.example)
                 or case.status <= 0 or not case.signal or not case.en or not case.zh):
             raise Failure(f"incomplete counterexample for {name}")
-    for name, entry in ENTRIES.items():
+    entries = list(ENTRIES.items()) + [(name, extra) for name, (extra, _) in INTEGRATIONS.items()]
+    for name, entry in entries:
         for path in (entry.proof, entry.example):
             if (not re.fullmatch(r"[A-Za-z0-9._/-]+", path) or path.startswith("/")
                     or ".." in PurePosixPath(path).parts or str(PurePosixPath(path)) != path):

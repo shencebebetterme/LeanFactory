@@ -8,23 +8,40 @@
 ./scripts/reproduce.sh ../proof-run --https
 ```
 
-Run from the hub with a fresh output path. This clones the locked commits, builds each library, locates the actual proof declarations, executes the examples, replays four joint proofs and a fork comparison, then compares seven deterministic records byte for byte. It saves the generated certificates in `case/` and the offline suite logs in `suites/`. All 24 projects run their own `scripts/check.sh`. The two RustCrypto packages use `--lean` to keep Cargo downloads out of the default run. The hub is audited separately to avoid a circular version pin.
+Run from the hub with a fresh output path. This clones the locked commits, builds each library, locates the actual proof declarations, executes the examples, replays six joint proofs and a fork comparison, then compares eight deterministic records byte for byte. It saves the router certificates in `case/` and the offline suite logs in `suites/`. All 24 projects run their own `scripts/check.sh`. The two RustCrypto packages use `--lean` to keep Cargo downloads out of the default run. The hub is audited separately to avoid a circular version pin.
 
-在总仓库根目录执行以上命令，指定一个新目录。脚本公开克隆锁定的提交，构建各库，定位定理，重放演示和四条联合证明及分叉对照，逐字节核对七份报告，再运行全部 24 套离线测试。两个 RustCrypto 包使用 `--lean`。输出目录中的 `case/` 保存证书，`suites/` 保存各仓测试日志。总仓库的证明单独统计。
+在总仓库根目录执行以上命令，指定一个新目录。脚本公开克隆锁定的提交，构建各库，定位定理，重放演示和六条联合证明及分叉对照，逐字节核对八份报告，再运行全部 24 套离线测试。两个 RustCrypto 包使用 `--lean`。输出目录中的 `case/` 保存路由证书，`suites/` 保存各仓测试日志。总仓库的证明单独统计。
 
 | Record · 报告 | Rechecked locally · 验证范围 |
 |---|---|
-| [coverage.json](coverage.json) | 519 tracked library modules and 16,840 theorem declarations, including private and generated lemmas. 全部定理的传递公理依赖检查，计数包含私有和自动生成的引理。 |
-| [examples.json](examples.json) | 24 commands and eleven additional counterexamples. The runner checks exit status and any specified output fragment. 核对源码行、命令、退出码和指定输出片段。 |
+| [coverage.json](coverage.json) | 536 tracked library modules and 17,236 theorem declarations, including private and generated lemmas. 全部定理的传递公理依赖检查，计数包含私有和自动生成的引理。 |
+| [examples.json](examples.json) | 27 examples and 14 additional counterexamples. The runner checks exit status and any specified output fragment. 核对源码行、命令、退出码和指定输出片段。 |
 | [gallery.json](gallery.json) | The [training proof](../examples/training.md) and its concrete case, two modules with 58 theorem declarations. The UI also displays recorded attention, rounding and wallet examples. [训练联合证明](../examples/training.zh-CN.md)及四张交互结果表。 |
 | [settlement.json](settlement.json) | The [paid delivery proof](../examples/settlement.md), one module with 27 theorem declarations. The checker replayed 17 pairs and rejected 132 byte changes while both individual checks still passed. [钱包与订单](../examples/settlement.zh-CN.md)对账及交易归属。 |
 | [handoff.json](handoff.json) | Nine modules in the [router replay](../examples/README.md). Swapping in a separately valid certificate fails the checkpoint comparison. [专家路由联测](../examples/README.zh-CN.md)拒绝独立有效但与本次权重不符的证书。 |
 | [exchange.json](exchange.json) | [Expert dispatch](../examples/exchange.md) with six certificates, two modules and 24 declarations. [联合通信证明](../examples/exchange.zh-CN.md)核对收发和专家结果。 |
+| [implementation.json](implementation.json) | Two [integration proofs](../integrations/README.md), six training cases and six wallet cases. [实测指南](../integrations/README.zh-CN.md)涵盖八个模块、200 条含自动生成引理的定理声明和原始文件摘要。可另行复查[完整 EVM 确认及请求编码](../examples/EvmEnvelope.lean)。 |
 | [reorg.json](reorg.json) | Re-mined Ganache transaction in synthetic wallet and x402 messages. 两次都能确认，只有第 4 块的日志属于给定规范链。 |
 
 Counts are about declarations in these files. For the exact domain of a theorem, follow its source link. The browser, Python adapters, external implementations and their inputs have separate tests. Those tests do not extend the theorem to a deployed system.
 
 声明数量无法衡量标准覆盖率。浏览器、Python 适配器、外部实现与实际输入另做测试。具体适用范围和依赖的假设见各仓的定理与说明。
+
+## Three implementation comparisons · 三项实现对照
+
+These local runs used public clones at the locked revisions. The default suite rechecks serialized evidence. The [optional setup](../integrations/SETUP.md) regenerates it with the original CPU and Anvil implementations. Resharding also runs its independent optimizer suite during the portfolio replay.
+
+本地实测使用公开克隆的锁定版本。默认脚本离线核对样例和证书，同时运行独立的优化器套件。可选步骤重新运行框架，采集原始执行记录。
+
+| Reader · 入口 | Actual runs · 实际执行 | What the result assumes · 适用范围 |
+|---|---|---|
+| [Hugging Face → DCP](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/docs/hugging-face.md) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/docs/hugging-face.zh-CN.md) | Hub 1.6.0, safetensors 0.7.0 and PyTorch 2.10.0 CPU. Three ranks, five indexed tensors, three requested. 85 observed words and 160 individual byte edits. 另一个两进程样例覆盖九种类型，保留 NaN 载荷和正负零。 | Dense whole weights per file and no casts. DCP still read the correct bytes after two index paths were swapped. 检查器单独核对物理文件和索引。 |
+| [TRL → Llama → Gloo](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/docs/SFT.md) · [中文](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/docs/SFT.zh-CN.md) | TRL 0.26.2, Transformers 4.57.3 and PyTorch 2.8.0 CPU. 28 model runs, eight negative controls. 全 1 掩码使 21 个参数张量的梯度全部改变。双进程与逐样本计算的最大梯度差为 3.35e−8。 | Eager CPU attention, no dropout or cache. The TRL compatibility warning remains visible. 只核对被观测的可见范围、掩码和归一化，不外推至其他后端。 |
+| [viem → Anvil](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/integration/evm/README.md) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/integration/evm/README.zh-CN.md) | viem 2.58.15, solc-js 0.8.35, OpenZeppelin 5.6.1 and Anvil 1.7.1. 37 local adapter batches and 28 SDK fallback batches, 138 transactions in total, plus three no-send checks. 另有 568 处变异测试。 | Test provider for native batches and real SDK fallback decisions. Anvil returned −32602, the SDK retried and the local policy rejected the retry. 记录执行与策略许可分别核对。 |
+
+The [joint training case](../examples/ResumeCases.lean) uses its own smaller one-layer Llama. It compares 544 logits across two heads and 12 gradient tensors per head in the second, two-rank batch. The maximum absolute difference between the independently recomputed output gradient and the DDP result is 5.66e−8 or less. The [payment case](../examples/EvmCases.lean) uses two separate destination worlds and one trusted local settlement. No public chain or private credentials were involved.
+
+组合实验另用单层 Llama，两个输出层的 544 个 logits 都可复查。第二批每个模型核对 12 个梯度张量。钱包反例在两条本地链重放相同交易，只将足额交付的结果转给本地结算合约。详情见[实测与证明边界](../integrations/README.zh-CN.md)。离线黄页用 Chromium 在七种宽度和两种语言下检查，覆盖 305 个交互位置，包含七处监督损失和两条链的到账结果。
 
 ## Eight checks with replayable certificates · 八项新增验证
 
@@ -91,12 +108,13 @@ python3 -m factory.handoff --root ../work --out ../next-records/case > ../next-r
 python3 -m factory.gallery --root ../work --out ../next-records/gallery.json
 python3 -m factory.settlement --root ../work --out ../next-records/settlement.json
 python3 -m factory.exchange --root ../work --out ../next-records/exchange.json
+python3 -m factory.implementation --root ../work --out ../next-records/implementation.json
 python3 ../work/lean-reorg/scripts/bridge.py | python3 -m json.tool > ../next-records/reorg.json
 ```
 
 After installing the reviewed JSON files in `evidence/`, run the following from the hub. The two Node checks use `playwright-core` and a local Chromium executable specified by `CHROMIUM`. Pass `--previews` to the directory check to refresh the illustrated README headers. The PyYAML check inspects all 15 workflow files across the 25 repositories locally. Only manual dispatch is enabled.
 
-将审核过的七份 JSON 文件放入 `evidence/` 后，以下命令可重建并核验文档、库链接和浏览器交互。浏览器测试依赖 `playwright-core` 和 `CHROMIUM` 指定的可执行程序。黄页测试加 `--previews` 可重绘中英文首页预览图。PyYAML 在本地核对 25 个仓库的 15 份工作流，确认只有手动触发入口。
+将审核过的八份 JSON 文件放入 `evidence/` 后，以下命令可重建并核验文档、库链接和浏览器交互。浏览器测试依赖 `playwright-core` 和 `CHROMIUM` 指定的可执行程序。黄页测试加 `--previews` 可重绘中英文首页预览图。PyYAML 在本地核对 25 个仓库的 15 份工作流，确认只有手动触发入口。
 
 ```sh
 python3 -m factory.catalog

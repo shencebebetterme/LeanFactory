@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 from .catalog import cards, chinese_readme
 from .gallery import GQA, HALF, gallery
-from .guide import ENTRIES
+from .guide import ENTRIES, INTEGRATIONS
 from .projects import HERE, OWNER, Failure, check_revision, command, read_lock
 from .tour import proof_line
 
@@ -54,7 +54,7 @@ def check_docs(root: Path, pins: dict) -> None:
     prefix = f"https://github.com/{OWNER}/"
     archive = prefix + "lean-portfolio/archive/refs/heads/main.zip"
     links = {gallery()["roundingUrl"], gallery()["attentionUrl"]}
-    for folder in (HERE, HERE / "examples", HERE / "evidence"):
+    for folder in (HERE, HERE / "examples", HERE / "evidence", HERE / "integrations"):
         for document in folder.glob("*.md"):
             for href in set(re.findall(r"\]\(([^)]+)\)", document.read_text())):
                 if href.startswith(prefix) and href != archive:
@@ -94,6 +94,11 @@ def check(root: Path, yaml_module):
         entry = ENTRIES[project.name]
         if proof_line(folder, entry) != example["line"]:
             raise Failure(f"wrong source line in {rows[project.name]['proofUrl']}")
+        if project.name in INTEGRATIONS:
+            extra, bad = INTEGRATIONS[project.name]
+            if proof_line(folder, extra) != example["integration"]["line"]:
+                raise Failure(f"wrong integration proof line in {project.name}")
+            command(folder, "git", "ls-files", "--error-unmatch", "--", bad.example)
         for target in ["README.md", chinese_readme(project.name), "scripts/check.sh", "LICENSE"]:
             command(folder, "git", "ls-files", "--error-unmatch", "--", target)
             if not (folder / target).is_file():

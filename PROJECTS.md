@@ -2,7 +2,7 @@
 
 [Validation](README.md) · [复现说明](README.zh-CN.md) · [Examples](evidence/examples.json) · [Library audit](evidence/coverage.json)
 
-**24 repositories · 519 modules · 16,840 theorem declarations**
+**24 repositories · 536 modules · 17,236 theorem declarations**
 
 Run `lake build` in the linked revision before each command. A Lean file may pass silently. The examples below were checked locally. You can also run `python3 factory.py demo start` from the hub after cloning that route.
 
@@ -14,6 +14,7 @@ Counts cover all audited library modules, including generated and private lemmas
 
 | Selector | Example group · 组合 | Run order · 顺序 |
 |---|---|---|
+| `replay` | Recheck a packed Llama batch and a local ERC-20 delivery<br>重放 Llama 打包训练和本地 ERC-20 交付 | [lora](#lean-lora) → [safetensors](#lean-safetensors) → [resharding](#lean-resharding) → [seq-packing](#lean-seq-packing) → [wallet-calls](#lean-wallet-calls) → [erc7683](#lean-erc7683) |
 | `parallel` | From gradient normalization to expert dispatch and return<br>从梯度归一化读到专家分发与回传 | [seq-packing](#lean-seq-packing) → [collectives](#lean-collectives) → [moe-routing](#lean-moe-routing) |
 | `scan` | Check row group pruning and then match results by ID<br>先核对行组剪枝，再按 ID 比较查询结果 | [parquet](#lean-parquet) → [apache-arrow](#lean-apache-arrow) |
 | `start` | Start with a wrong address, then follow a token to an expert<br>从读错地址开始，跟着一个 token 找到专家 | [ai-labs](#lean-ai-labs) → [dlpack](#lean-dlpack) → [moe-routing](#lean-moe-routing) |
@@ -64,12 +65,12 @@ Exit 0 · 退出码 0 · `different_addresses = 504`
 
 ### lean-seq-packing
 
-[`6bb017759`](https://github.com/shencebebetterme/lean-seq-packing/tree/6bb0177599fe391a46a70b3cd0810a6b0e34efa1) · [中文](https://github.com/shencebebetterme/lean-seq-packing/blob/6bb0177599fe391a46a70b3cd0810a6b0e34efa1/README.zh-CN.md) · Extended · 扩展 · 7 modules · 190 declarations
+[`f683b1d27`](https://github.com/shencebebetterme/lean-seq-packing/tree/f683b1d27d9a5ab514bdf566a95797afd31eba9e) · [中文](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/README.zh-CN.md) · Extended · 扩展 · 18 modules · 381 declarations
 
-Check shifted supervision and token counts across DDP accumulation windows. Compare the normalized loss and gradient.<br>
-核对移位监督和 DDP 累积窗口中的有效 token 数，验证损失与梯度的全局归一化。
+Check TRL packing, Llama attention isolation and shifted supervision. Compare DDP loss and gradients.<br>
+检查 TRL 打包、Llama 注意力隔离和移位监督，核对 DDP 窗口的损失与梯度归一化。
 
-[`normalized`](https://github.com/shencebebetterme/lean-seq-packing/blob/6bb0177599fe391a46a70b3cd0810a6b0e34efa1/Packing/Accumulation.lean#L139) · [`examples/ddp.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/6bb0177599fe391a46a70b3cd0810a6b0e34efa1/examples/ddp.json)
+[`normalized`](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/Packing/Accumulation.lean#L139) · [`examples/ddp.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/examples/ddp.json)
 
 ```sh
 lake exe window examples/ddp.json
@@ -77,13 +78,34 @@ lake exe window examples/ddp.json
 
 Exit 0 · 退出码 0 · `"global_count":5`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/6bb0177599fe391a46a70b3cd0810a6b0e34efa1/examples/local-mean.json) · A local mean gives the wrong weight to ranks with fewer supervised tokens.<br>按本地均值计算使监督 token 较少的进程权重偏高。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/examples/local-mean.json) · A local mean gives the wrong weight to ranks with fewer supervised tokens.<br>按本地均值计算使监督 token 较少的进程权重偏高。
 
 ```sh
 lake exe window examples/local-mean.json
 ```
 
 Expected exit 1 · 预期退出码 1 · `denominator`
+
+**Implementation replay · 实现重放**
+
+Replay TRL packing, assistant labels and shifted targets across three bins.<br>
+重放 TRL 打包、助手掩码和标签移位，核对三个窗口各自的监督项。
+
+[`objective_equivalence`](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/Packing/SFT/Objective.lean#L115) · [`examples/sft/trl.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/examples/sft/trl.json)
+
+```sh
+.lake/build/bin/packing --sft examples/sft/trl.json
+```
+
+Exit 0 · 退出码 0 · `"bin_supervised":[4,3,0]`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/f683b1d27d9a5ab514bdf566a95797afd31eba9e/examples/sft/all-ones.json) · An all-ones mask lets position 6 attend to the previous sample.<br>全 1 掩码让位置 6 看到了前一条样本。
+
+```sh
+.lake/build/bin/packing --sft examples/sft/all-ones.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"field":"trace.first_key"`
 
 ### lean-lora
 
@@ -112,8 +134,8 @@ Expected exit 1 · 预期退出码 1 · `"witness_input":["0","0","1"]`
 
 [`b7c6b19c2`](https://github.com/shencebebetterme/lean-resharding/tree/b7c6b19c23743e6c135f1b636ffd075be9ce1afa) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/README.zh-CN.md) · Extended · 扩展 · 18 modules · 312 declarations
 
-Check AdamW moments, steps and groups by parameter name after resharding. Compare the next update under a shared gradient rule.<br>
-重分片后按参数名核对 AdamW 矩、步数和参数组。在相同梯度规则下验证下一步更新。
+Check Hugging Face index routes and PyTorch DCP restore bytes. Match AdamW state by parameter name.<br>
+核对 Hugging Face 索引和 PyTorch DCP 恢复的每个字节，再按参数名检查 AdamW 状态。
 
 [`next_step`](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/Reshard/Optimizer.lean#L189) · [`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/examples/optimizer/adam.json)
 
@@ -130,6 +152,27 @@ Exit 0 · 退出码 0 · `"valid":true`
 ```
 
 Expected exit 1 · 预期退出码 1 · `optimizer state came from`
+
+**Implementation replay · 实现重放**
+
+Follow a rank-local PyTorch DTensor value to a byte of a Hugging Face shard.<br>
+把 PyTorch DTensor 的进程局部值追溯到 Hugging Face 分片里的具体字节。
+
+[`verify_byte`](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/Reshard/Dense.lean#L177) · [`examples/hf/restore.json`](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/examples/hf/restore.json)
+
+```sh
+.lake/build/bin/reshard restore examples/hf/restore.json examples/hf/model.safetensors.index.json
+```
+
+Exit 0 · 退出码 0 · `"values_checked":85`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/examples/hf/swapped.index.json) · The reader still loads the weights after two index entries trade files.<br>索引把两项权重指向了对方的文件，读取器依然能恢复原值。
+
+```sh
+.lake/build/bin/reshard restore examples/hf/restore.json examples/hf/swapped.index.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"reason":"index_mismatch"`
 
 ## Data & weights · 数据与权重
 
@@ -336,12 +379,12 @@ Expected exit 1 · 预期退出码 1 · `"firstDifference":2`
 
 ### lean-wallet-calls
 
-[`5921a26eb`](https://github.com/shencebebetterme/lean-wallet-calls/tree/5921a26eb3374214fce9998dd92a405fdb7ea1fa) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/5921a26eb3374214fce9998dd92a405fdb7ea1fa/README.zh-CN.md) · Existing · 已有 · 7 modules · 209 declarations
+[`03863c797`](https://github.com/shencebebetterme/lean-wallet-calls/tree/03863c797846a91dc1256088c254e9879e1966eb) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/README.zh-CN.md) · Extended · 扩展 · 13 modules · 414 declarations
 
-Check EIP-5792 capability negotiation, atomicRequired and fallback. Account for three calls across two receipts.<br>
-核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪三次调用如何对应两份回执。
+Check EIP-5792 capabilities, atomicRequired and fallback. Trace viem requests to Anvil calls, logs and rollbacks.<br>
+核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪 viem 请求在 Anvil 中的执行、日志和回滚。
 
-[`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet-calls/blob/5921a26eb3374214fce9998dd92a405fdb7ea1fa/Wallet/Audit.lean#L172) · [`examples/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/5921a26eb3374214fce9998dd92a405fdb7ea1fa/examples/atomic.json)
+[`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/Wallet/Audit.lean#L172) · [`examples/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/examples/atomic.json)
 
 ```sh
 lake exe wallet examples/atomic.json
@@ -349,13 +392,34 @@ lake exe wallet examples/atomic.json
 
 Exit 0 · 退出码 0 · `"receipts":2`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/5921a26eb3374214fce9998dd92a405fdb7ea1fa/examples/unsafe-fallback.json) · A client attempts separate transactions despite a mandatory atomic batch.<br>调用方要求原子执行，客户端却尝试拆成独立交易。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/examples/unsafe-fallback.json) · A client attempts separate transactions despite a mandatory atomic batch.<br>调用方要求原子执行，客户端却尝试拆成独立交易。
 
 ```sh
 lake exe wallet examples/unsafe-fallback.json
 ```
 
 Expected exit 1 · 预期退出码 1 · `"reason":"serial_fallback"`
+
+**Implementation replay · 实现重放**
+
+Bind viem requests to Anvil Multicall frames and four logs, including identical calls.<br>
+核对 viem 请求、Anvil 的 Multicall 执行帧及四条日志，区分内容相同的调用。
+
+[`confirmed_atomic`](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/Wallet/Evm.lean#L254) · [`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/examples/evm/atomic.json)
+
+```sh
+.lake/build/bin/wallet --evm examples/evm/atomic.json
+```
+
+Exit 0 · 退出码 0 · `"logOwners":[0,0,1,1]`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/03863c797846a91dc1256088c254e9879e1966eb/examples/evm/mismatch.json) · The request changed while its receipt and journal stayed the same.<br>回执和执行日志保持不变，请求数据却被改写。
+
+```sh
+.lake/build/bin/wallet --evm examples/evm/mismatch.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"reason":"calldata"`
 
 ### lean-erc7683
 

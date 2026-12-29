@@ -1,0 +1,51 @@
+{
+  "chainId": 1,
+  "resolverCode": "0x5bf4f24eb19aebd30c308b098c024080f326d8395697aa2753842854e69c328f",
+  "tokenCode": "0xe1a1ab7eceb63261f25756def681ee5a400f04e2c735182d649eb0f024ed6e4a",
+  "escrowCode": "0xed411ab33adf914ccbe858a8fd4500b1020fe27f2924f4c138bae811ce24db49",
+  "before": {
+    "escrow": "110",
+    "maker": "0",
+    "recipient": "0",
+    "supply": "110"
+  },
+  "after": {
+    "escrow": "0",
+    "maker": "9",
+    "recipient": "101",
+    "supply": "110"
+  },
+  "transactionHash": "0x6c9c0d0fda3b1018386e16ab3962bec7f6a78b4c8877bfd160554bcb8d31b508",
+  "blockHash": "0x50979dd12c0eb876e8449c21de1c2815771f62b965a89a472794a3f9e1f796f5",
+  "blockNumber": "0x2",
+  "data": "0x9db32a8f000000000000000000000000cccccccccccccccccccccccccccccccccccccccc000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "0x1",
+  "logs": [
+    {
+      "address": "0x2222222222222222222222222222222222222222",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x0000000000000000000000001111111111111111111111111111111111111111",
+        "0x000000000000000000000000cccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000065",
+      "logIndex": "0x0",
+      "transactionHash": "0x6c9c0d0fda3b1018386e16ab3962bec7f6a78b4c8877bfd160554bcb8d31b508",
+      "removed": false,
+      "blockHash": "0x50979dd12c0eb876e8449c21de1c2815771f62b965a89a472794a3f9e1f796f5"
+    },
+    {
+      "address": "0x2222222222222222222222222222222222222222",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x0000000000000000000000001111111111111111111111111111111111111111",
+        "0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "logIndex": "0x1",
+      "transactionHash": "0x6c9c0d0fda3b1018386e16ab3962bec7f6a78b4c8877bfd160554bcb8d31b508",
+      "removed": false,
+      "blockHash": "0x50979dd12c0eb876e8449c21de1c2815771f62b965a89a472794a3f9e1f796f5"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "full": {
+    "gatewayCode": "0xc16575a1f385f57ebbf0cb9b2f41c82db8c88233ade9c6a3c3fc97d0990e69a1",
+    "tokenCode": "0xe1a1ab7eceb63261f25756def681ee5a400f04e2c735182d649eb0f024ed6e4a",
+    "before": {
+      "balance": "1500",
+      "allowance": "1000",
+      "beneficiary": "0",
+      "supply": "1500"
+    },
+    "after": {
+      "balance": "500",
+      "allowance": "0",
+      "beneficiary": "1000",
+      "supply": "1500"
+    },
+    "moved": {
+      "chainId": "10",
+      "token": "0x4444444444444444444444444444444444444444",
+      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": "1000"
+    },
+    "timestamp": "1700000003",
+    "tx": "0xbe4fa9d14f49a0ada769e18d01491b56283b8b65aa89fa1c630bf2544f2979bb",
+    "block": "0x37f6ee9633658353d2a297c2bb46493b72c58fa588fe44d9d88e4f9716ee9bf6"
+  },
+  "short": {
+    "gatewayCode": "0x63ab73542d46872ca59bea4f38dc300191cd0eec58c8b0ada5e82bead0a16bac",
+    "tokenCode": "0xe1a1ab7eceb63261f25756def681ee5a400f04e2c735182d649eb0f024ed6e4a",
+    "before": {
+      "balance": "1500",
+      "allowance": "1000",
+      "beneficiary": "0",
+      "supply": "1500"
+    },
+    "after": {
+      "balance": "501",
+      "allowance": "1",
+      "beneficiary": "999",
+      "supply": "1500"
+    },
+    "moved": {
+      "chainId": "10",
+      "token": "0x4444444444444444444444444444444444444444",
+      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": "999"
+    },
+    "timestamp": "1700000003",
+    "tx": "0xbe4fa9d14f49a0ada769e18d01491b56283b8b65aa89fa1c630bf2544f2979bb",
+    "block": "0x2d6ce4e5d79379f83b8d3f7cff322999d05c5333c488d0f9e4b447517195504a"
+  }
+}

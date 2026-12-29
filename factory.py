@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from factory.guide import ROUTES, TOPICS, select
-from factory.tour import demo, suite
+from factory.tour import demo, format_demo, suite
 from factory.projects import HERE, TOOLCHAIN, Failure, audit, checkout, read_lock
 
 
@@ -74,14 +74,8 @@ def main() -> int:
                 detail = (f"{result['modules']:3} modules  {result['theorems']:5} theorem declarations"
                           f"  @ {result['revision'][:9]}" + (" dirty" if result["dirty"] else ""))
             elif opts.cmd == "demo":
-                result, output = result
-                detail = (f"{result['proof']}:{result['line']}  {result['theorem']}\n"
-                          f"  $ {result['command']}  (exit {result['exit']})")
-                if output and not output_file:
-                    detail += "\n  " + output[:800] + ("…" if len(output) > 800 else "")
-                if counter := result.get("counterexample"):
-                    detail += (f"\n  $ {counter['command']}  (expected exit {counter['exit']}, "
-                               f"{counter['signal']})")
+                result, outputs = result
+                detail = format_demo(result, outputs, show_output=not output_file)
             passed[name] = result
             print(f"OK    {name:34} {detail}", flush=True)
     print(f"{len(passed)}/{len(selected)} passed")

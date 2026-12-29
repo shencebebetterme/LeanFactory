@@ -190,3 +190,21 @@ footer a {white-space:nowrap}
   .steps {justify-content:space-between}
   .links a:first-child {padding:8px}
 }
+/* Paired negative log likelihoods share the same zero baseline. */
+.panelhead .caption {flex:none}
+.steps {justify-content:flex-end}
+.steps button {padding-inline:7px}
+@media (min-width:841px) {
+  :lang(en) .panelhead .caption {display:none}
+  :lang(en) .steps {width:100%; justify-content:space-between; margin:0}
+}
+#plot.pairs {height:72px; gap:7px; margin-top:10px}
+#plot .pair {display:flex; gap:8%; align-items:flex-end; justify-content:center; background:#253c4b; padding:4px 0}
+.pair i {width:30%; border-radius:2px 2px 0 0; background:#8bd8c8}
+.pair .other {background:var(--gold)}
+@media(max-width:580px) {
+  .steps {justify-content:flex-start}
+  #plot.pairs {height:60px; gap:5px}
+}
+.intro-run,.also {margin-bottom:10px; font-weight:600; font-size:15px}
+.also {margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}

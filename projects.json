@@ -24,7 +24,7 @@
     },
     {
       "name": "lean-seq-packing",
-      "revision": "6bb0177599fe391a46a70b3cd0810a6b0e34efa1",
+      "revision": "f683b1d27d9a5ab514bdf566a95797afd31eba9e",
       "group": "extended"
     },
     {
@@ -49,8 +49,8 @@
     },
     {
       "name": "lean-wallet-calls",
-      "revision": "5921a26eb3374214fce9998dd92a405fdb7ea1fa",
-      "group": "existing"
+      "revision": "03863c797846a91dc1256088c254e9879e1966eb",
+      "group": "extended"
     },
     {
       "name": "lean-erc7683",

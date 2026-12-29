@@ -62,6 +62,21 @@
       },
       "example": "examples/optimizer/adam.json",
       "exit": 0,
+      "integration": {
+        "command": ".lake/build/bin/reshard restore examples/hf/restore.json examples/hf/model.safetensors.index.json",
+        "counterexample": {
+          "command": ".lake/build/bin/reshard restore examples/hf/restore.json examples/hf/swapped.index.json",
+          "example": "examples/hf/swapped.index.json",
+          "exit": 1,
+          "signal": "\"reason\":\"index_mismatch\""
+        },
+        "example": "examples/hf/restore.json",
+        "exit": 0,
+        "line": 177,
+        "proof": "Reshard/Dense.lean",
+        "signal": "\"values_checked\":85",
+        "theorem": "verify_byte"
+      },
       "line": 189,
       "name": "lean-resharding",
       "proof": "Reshard/Optimizer.lean",
@@ -79,10 +94,25 @@
       },
       "example": "examples/ddp.json",
       "exit": 0,
+      "integration": {
+        "command": ".lake/build/bin/packing --sft examples/sft/trl.json",
+        "counterexample": {
+          "command": ".lake/build/bin/packing --sft examples/sft/all-ones.json",
+          "example": "examples/sft/all-ones.json",
+          "exit": 1,
+          "signal": "\"field\":\"trace.first_key\""
+        },
+        "example": "examples/sft/trl.json",
+        "exit": 0,
+        "line": 115,
+        "proof": "Packing/SFT/Objective.lean",
+        "signal": "\"bin_supervised\":[4,3,0]",
+        "theorem": "objective_equivalence"
+      },
       "line": 139,
       "name": "lean-seq-packing",
       "proof": "Packing/Accumulation.lean",
-      "revision": "6bb0177599fe391a46a70b3cd0810a6b0e34efa1",
+      "revision": "f683b1d27d9a5ab514bdf566a95797afd31eba9e",
       "signal": "\"global_count\":5",
       "theorem": "normalized"
     },
@@ -164,10 +194,25 @@
       },
       "example": "examples/atomic.json",
       "exit": 0,
+      "integration": {
+        "command": ".lake/build/bin/wallet --evm examples/evm/atomic.json",
+        "counterexample": {
+          "command": ".lake/build/bin/wallet --evm examples/evm/mismatch.json",
+          "example": "examples/evm/mismatch.json",
+          "exit": 1,
+          "signal": "\"reason\":\"calldata\""
+        },
+        "example": "examples/evm/atomic.json",
+        "exit": 0,
+        "line": 254,
+        "proof": "Wallet/Evm.lean",
+        "signal": "\"logOwners\":[0,0,1,1]",
+        "theorem": "confirmed_atomic"
+      },
       "line": 172,
       "name": "lean-wallet-calls",
       "proof": "Wallet/Audit.lean",
-      "revision": "5921a26eb3374214fce9998dd92a405fdb7ea1fa",
+      "revision": "03863c797846a91dc1256088c254e9879e1966eb",
       "signal": "\"receipts\":2",
       "theorem": "confirmed_attribution"
     },

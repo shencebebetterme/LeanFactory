@@ -1,5 +1,5 @@
 "use strict";
-// All displayed observations come from the pinned gallery and settlement replays.
+// All displayed observations come from the pinned proof and implementation replays.
 const $ = id => document.getElementById(id);
 const data = JSON.parse($("data").textContent);
 const projects = data.projects;
@@ -7,7 +7,7 @@ const project = name => projects.find(p => p.name === name);
 const params = new URLSearchParams(location.search);
 const ui = {
   en: params.get("lang") === "en",
-  topic: "all", route: "", text: "", active: 0,
+  topic: "all", route: "", text: "", active: params.get("case") === "anvil" ? 6 : 5,
   selected: new Set()
 };
 const t = (en, zh) => ui.en ? en : zh;
@@ -44,9 +44,11 @@ const orderLabels = {
   "wrong-recipient":["Wrong payee","付给错误地址"], "double-refund":["Refund twice","重复退款"],
   expired:["Expired","过期退款"], aborted:["Aborted","中止退款"]
 };
+const {tokens, losses, worlds, units} = data.recordings;
+const scale = Math.max(...tokens.flatMap(point => [point.expected,point.other]));
 const cases = [
   {
-    name: ["Training", "训练"], title: ["A copied column passes the first test", "复制错了一列，首个输入却通过了测试"],
+    name: ["Copy", "复制"], title: ["A copied column passes the first test", "复制错了一列，首个输入却通过了测试"],
     min: 0, initial: 1, label: ["Token index", "词元序号"], domain: tables.training,
     key: row => row.good !== row.shifted ? "diff" : "",
     format: d => t("Position " + d.position + "  ·  Correct " + d.good + "  /  Shifted " + d.shifted,
@@ -94,6 +96,33 @@ const cases = [
       "  Candidates " + d.candidates.length, "钱包确认 " + (d.confirmed ? "✓" : "×") +
       "　订单通过 " + (d.accepted ? "✓" : "×") + "　候选 " + d.candidates.length),
     proof: data.base + "/blob/main/examples/SettlementLink.lean"
+  },
+  {
+    name: ["Llama", "Llama"],
+    title: ["Two LoRA heads pass the same probe", "同一探针都通过，换个 LoRA 权重会怎样？"],
+    min: 1, initial: 7, label: ["Target", "监督项"], domain: tokens, chart: "pairs",
+    key: () => "pair",
+    legend: ["Token loss   ·   Teal A, yellow B   ·   Packed Llama on CPU",
+             "单项损失　·　青色 A，黄色 B　·　CPU 实测"],
+    format: d => t("Token " + d.index + " → " + d.target, "位置 " + d.index + " → " + d.target) +
+      "   ·   A " + d.expected.toFixed(3) + "   /   B " + d.other.toFixed(3),
+    description: () => t("Mean over 7 targets", "7 个监督项的平均损失") +
+      "   ·   A " + losses.expected.toFixed(3) + "   /   B " + losses.other.toFixed(3),
+    proof: data.base + "/blob/main/examples/ResumeSFT.lean"
+  },
+  {
+    name: ["Anvil", "Anvil"],
+    title: ["Both transactions succeeded. Which paid less?", "两次都成功，哪次没有足额到账？"],
+    min: 1, initial: 2, label: ["Run", "执行"], domain: worlds,
+    legend: ["Two local chains · Same transaction hash, different gateway code",
+             "两条本地链　·　交易哈希相同，网关代码不同"],
+    key: d => d.accepted ? "group" : "diff",
+    mark: d => d.received + (d.accepted ? "  ✓" : "  ×"),
+    format: d => t("Received ", "到账 ") + d.received + " / " + units +
+      (d.accepted ? t("  ·  Matched", "  ·  匹配") : t("  ·  Rejected", "  ·  拒绝")),
+    description: d => t("Block ", "区块 ") + d.block.slice(0,10) + "…  ·  " +
+      t("Allowance left ", "剩余额度 ") + d.remaining,
+    proof: data.base + "/blob/main/examples/EvmLink.lean"
   }
 ];
 const inputs = cases.map(c => c.initial);
@@ -119,9 +148,16 @@ function renderExperiment() {
     el.textContent = pick(cases[i].name);
     el.setAttribute("aria-pressed", String(i === ui.active));
   });
-  $("plot").className = c.domain.length > 32 ? "matrix" : "";
+  $("plot").className = c.domain.length > 32 ? "matrix" : (c.chart || "");
   $("plot").replaceChildren(...c.domain.map((row, i) => {
     const cell = node("span", c.key(row), c.mark?.(row,i));
+    if (c.chart === "pairs") {
+      for (const key of ["expected","other"]) {
+        const bar = node("i", key);
+        bar.style.height = (100 * row[key] / scale) + "%";
+        cell.append(bar);
+      }
+    }
     cell.title = pick(c.label) + " " + (i + c.min) + " · " + c.format(row,i);
     cell.onclick = () => {
       inputs[ui.active] = i + c.min;
@@ -190,15 +226,24 @@ function details(p) {
     node("span", "", p.modules + t(" modules", " 个模块") + " · " +
     p.theorems.toLocaleString("en-US") + t(" declarations", " 条定理声明")));
   const run = node("div", "run");
-  const nav = node("div", "files");
-  nav.append(link(p.theorem + " ↗", p.proofUrl, "proof"), link(t("Example ↗", "样例 ↗"), p.exampleUrl));
-  run.append(nav, node("p", "hint", t("After lake build at the checked commit", "在锁定版本的仓库根目录执行 lake build 后运行")),
-    commandLine(p.command, p.status, p.signal));
-  if (p.counter) {
-    const c = p.counter;
-    run.append(link(t("Counterexample ↗", "反例 ↗"), c.url, "badlink"),
-      node("p", "hint", c[lang()]), commandLine(c.command, c.status, c.signal));
+  function addExample(item) {
+    const nav = node("div", "files");
+    nav.append(link(item.theorem + " ↗", item.proofUrl, "proof"),
+      link(t("Example ↗", "样例 ↗"), item.exampleUrl));
+    run.append(nav, node("p", "hint", t("After lake build at the checked commit",
+      "在锁定版本的仓库根目录执行 lake build 后运行")), commandLine(item.command, item.status, item.signal));
+    if (item.counter) {
+      const c = item.counter;
+      run.append(link(t("Counterexample ↗", "反例 ↗"), c.url, "badlink"),
+        node("p", "hint", c[lang()]), commandLine(c.command, c.status, c.signal));
+    }
   }
+  if (p.integration) {
+    run.append(node("p", "intro-run", p.integration[lang()]));
+    addExample(p.integration);
+    run.append(node("p", "also", t("Related proof", "相关证明")));
+  }
+  addExample(p);
   body.append(meta,run);
   d.append(summary,body);
   return d;
@@ -207,7 +252,8 @@ function details(p) {
 const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "");
 function matches(p) {
   const text = normalize([p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
-    p.counter?.en,p.counter?.zh,p.counter?.example,p.topic,...data.topics[p.topic]].join("|"));
+    p.counter?.en,p.counter?.zh,p.counter?.example,p.integration?.theorem,p.integration?.proof,
+    p.integration?.en,p.integration?.zh,p.integration?.command,p.integration?.counter?.example,p.topic,...data.topics[p.topic]].join("|"));
   return ui.text.trim().split(/\s+/u).every(word => text.includes(normalize(word)));
 }
 
@@ -261,7 +307,7 @@ function translate() {
   $("home").href = data.base;
   $("lab").href = t("index.html?lang=en","index.html");
   $("audit").href = data.base + "/tree/main/evidence";
-  $("joint").href = data.base + "/blob/main/examples/" + t("README.md","README.zh-CN.md");
+  $("joint").href = data.base + "/blob/main/integrations/" + t("README.md","README.zh-CN.md");
   $("stats").textContent = projects.length + t(" PROJECTS", " 个项目") + "   /   " +
     Object.keys(data.topics).length + t(" TOPICS", " 个主题") + "   /   LEAN " + data.version;
   renderExperiment();

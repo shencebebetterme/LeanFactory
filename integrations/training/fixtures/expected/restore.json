@@ -1,0 +1,276 @@
+{
+  "placements": {
+    "lm_head.weight": "shard:0",
+    "model.norm.weight": "replicate"
+  },
+  "ranks": [
+    {
+      "lm_head.weight": {
+        "bits": [
+          3207069696,
+          3193962496,
+          3204972544,
+          1044381696,
+          3193962496,
+          1023410176,
+          3183476736,
+          1031798784,
+          1046478848,
+          1049624576,
+          1051721728,
+          3179282432,
+          1059586048,
+          3211788288,
+          3170893824,
+          1050673152,
+          3200253952,
+          3170893824,
+          3196059648,
+          1044381696,
+          1031798784,
+          1046478848,
+          1044381696,
+          1031798784,
+          1056964608,
+          1055916032,
+          3191865344,
+          3210739712,
+          3204972544,
+          3183476736,
+          3201302528,
+          1050673152
+        ],
+        "chunks": [
+          {
+            "offsets": [
+              0,
+              0
+            ],
+            "sizes": [
+              8,
+              4
+            ]
+          }
+        ],
+        "dtype": "F32",
+        "file": "model-00001-of-00002.safetensors",
+        "items": [
+          {
+            "dest_index": {
+              "fqn": "lm_head.weight",
+              "index": 0,
+              "offset": [
+                0,
+                0
+              ]
+            },
+            "dest_offsets": [
+              0,
+              0
+            ],
+            "lengths": [
+              8,
+              4
+            ],
+            "storage_index": {
+              "fqn": "lm_head.weight",
+              "index": 0,
+              "offset": [
+                0,
+                0
+              ]
+            },
+            "storage_offsets": [
+              0,
+              0
+            ],
+            "type": "TENSOR"
+          }
+        ]
+      },
+      "model.norm.weight": {
+        "bits": [
+          1065353216,
+          1061158912,
+          1067450368,
+          1065353216
+        ],
+        "chunks": [
+          {
+            "offsets": [
+              0
+            ],
+            "sizes": [
+              4
+            ]
+          }
+        ],
+        "dtype": "F32",
+        "file": "model-00002-of-00002.safetensors",
+        "items": [
+          {
+            "dest_index": {
+              "fqn": "model.norm.weight",
+              "index": 0,
+              "offset": [
+                0
+              ]
+            },
+            "dest_offsets": [
+              0
+            ],
+            "lengths": [
+              4
+            ],
+            "storage_index": {
+              "fqn": "model.norm.weight",
+              "index": 0,
+              "offset": [
+                0
+              ]
+            },
+            "storage_offsets": [
+              0
+            ],
+            "type": "TENSOR"
+          }
+        ]
+      }
+    },
+    {
+      "lm_head.weight": {
+        "bits": [
+          3183476736,
+          1042284544,
+          1023410176,
+          1044381696,
+          1051721728,
+          1053818880,
+          1055916032,
+          3208642560,
+          3170893824,
+          3209691136,
+          1035993088,
+          1054867456,
+          3196059648,
+          1035993088,
+          3187671040,
+          1050673152,
+          1044381696,
+          1051721728,
+          1050673152,
+          1044381696,
+          3191865344,
+          3193962496,
+          3179282432,
+          3208642560,
+          3201302528,
+          1023410176,
+          3197108224,
+          1054867456,
+          1023410176,
+          1049624576,
+          1042284544,
+          1050673152
+        ],
+        "chunks": [
+          {
+            "offsets": [
+              8,
+              0
+            ],
+            "sizes": [
+              8,
+              4
+            ]
+          }
+        ],
+        "dtype": "F32",
+        "file": "model-00001-of-00002.safetensors",
+        "items": [
+          {
+            "dest_index": {
+              "fqn": "lm_head.weight",
+              "index": 0,
+              "offset": [
+                8,
+                0
+              ]
+            },
+            "dest_offsets": [
+              0,
+              0
+            ],
+            "lengths": [
+              8,
+              4
+            ],
+            "storage_index": {
+              "fqn": "lm_head.weight",
+              "index": 0,
+              "offset": [
+                0,
+                0
+              ]
+            },
+            "storage_offsets": [
+              8,
+              0
+            ],
+            "type": "TENSOR"
+          }
+        ]
+      },
+      "model.norm.weight": {
+        "bits": [
+          1065353216,
+          1061158912,
+          1067450368,
+          1065353216
+        ],
+        "chunks": [
+          {
+            "offsets": [
+              0
+            ],
+            "sizes": [
+              4
+            ]
+          }
+        ],
+        "dtype": "F32",
+        "file": "model-00002-of-00002.safetensors",
+        "items": [
+          {
+            "dest_index": {
+              "fqn": "model.norm.weight",
+              "index": 0,
+              "offset": [
+                0
+              ]
+            },
+            "dest_offsets": [
+              0
+            ],
+            "lengths": [
+              4
+            ],
+            "storage_index": {
+              "fqn": "model.norm.weight",
+              "index": 0,
+              "offset": [
+                0
+              ]
+            },
+            "storage_offsets": [
+              0
+            ],
+            "type": "TENSOR"
+          }
+        ]
+      }
+    }
+  ],
+  "version": 2,
+  "world_size": 2
+}

@@ -21,7 +21,7 @@ async function layouts(page) {
     for (const lang of ["zh-Hans", "en"]) {
       assert.equal(await page.locator("html").getAttribute("lang"),lang);
       assert.equal(await page.locator(".project[open]").count(),1);
-      for (let tab=0;tab<5;tab++) {
+      for (let tab=0;tab<7;tab++) {
         await page.locator("#steps button").nth(tab).click();
         const overflow = await page.evaluate(() =>
           [...document.querySelectorAll("html, .top, .hero, .bar, .search, .topics, .project, summary, .body, .snippet, .explore, #plot, .panelbottom")]
@@ -37,24 +37,22 @@ async function links(page) {
   await page.goto(url+"?lang=en");
   assert.deepEqual((await visible(page)).sort(),names.slice().sort());
   const rows = await page.evaluate(() => [...document.querySelectorAll(".project")].map(d => ({
-    name:d.dataset.name, proof:d.querySelector("a.proof").href,
-    example:d.querySelector(".files a:last-child").href, repo:d.querySelector(".meta a").href,
+    name:d.dataset.name, proofs:[...d.querySelectorAll("a.proof")].map(el=>el.href),
+    examples:[...d.querySelectorAll(".files a:last-child")].map(el=>el.href), repo:d.querySelector(".meta a").href,
     codes:[...d.querySelectorAll("code")].map(el=>el.textContent),
-    bad:d.querySelector(".badlink")?.href
+    bad:[...d.querySelectorAll(".badlink")].map(el=>el.href)
   })));
   for (const row of rows) {
     const entry = examples.find(e => e.name === row.name);
     const origin = "https://github.com/shencebebetterme/" + row.name;
     const blob = origin + "/blob/" + entry.revision + "/";
     assert.equal(row.repo,origin + "/tree/" + entry.revision);
-    assert.equal(row.proof,blob + entry.proof + "#L" + entry.line);
-    assert.equal(row.example,blob + entry.example);
-    const expected = [entry.command];
-    if (entry.counterexample) {
-      expected.push(entry.counterexample.command);
-      assert.equal(row.bad,blob + entry.counterexample.example);
-    }
-    assert.deepEqual(row.codes,expected);
+    const runs = entry.integration ? [entry.integration,entry] : [entry];
+    assert.deepEqual(row.proofs,runs.map(e=>blob + e.proof + "#L" + e.line));
+    assert.deepEqual(row.examples,runs.map(e=>blob + e.example));
+    assert.deepEqual(row.codes,runs.flatMap(e=>e.counterexample ?
+      [e.command, e.counterexample.command] : [e.command]));
+    assert.deepEqual(row.bad,runs.flatMap(e=>e.counterexample ? [blob + e.counterexample.example] : []));
   }
   await page.click("#lab");
   assert.equal(await page.locator("html").getAttribute("lang"),"en");
@@ -156,6 +154,44 @@ async function experiments(page) {
   }
 }
 
+async function implementations(page) {
+  const {training, wallet} = JSON.parse(readFileSync(join(root, "evidence/implementation.json")));
+  const points = training.supervised;
+  const scale = Math.max(...points.flatMap(p => [p.expected, p.other]));
+  for (const lang of ["zh", "en"]) {
+    await page.goto(url+"?lang="+lang);
+    assert.equal(await page.locator("#steps button[aria-pressed=true]").textContent(),"Llama");
+    assert.equal(await page.locator("#plot span").count(),points.length);
+    assert.ok((await page.getAttribute("#case-link","href")).endsWith("examples/ResumeSFT.lean"));
+    for (const [i,p] of points.entries()) {
+      const cell=page.locator("#plot span").nth(i);
+      await cell.click();
+      assert.equal(await page.inputValue("#value"),String(i+1));
+      const text=await page.innerText("#result");
+      assert.ok(text.includes(p.index + " → " + p.target));
+      for (const [key,name] of [["expected","A"],["other","B"]]) {
+        const height=await cell.locator("."+key).evaluate(el=>parseFloat(el.style.height));
+        assert.ok(Math.abs(height-100*p[key]/scale)<0.001);
+        assert.ok(text.includes(name+" "+p[key].toFixed(3)));
+        assert.ok((await page.innerText("#explain")).includes(training.checkpoints[key].loss.toFixed(3)));
+      }
+    }
+    await page.locator("#steps button").last().click();
+    assert.ok((await page.getAttribute("#case-link","href")).endsWith("examples/EvmLink.lean"));
+    await page.locator("#value").press("Home");
+    for (const key of ["full","short"]) {
+      if (key==="short") await page.locator("#value").press("ArrowRight");
+      const world=wallet.worlds[key];
+      assert.ok((await page.innerText("#result")).includes(world.received+" / "+wallet.units));
+      assert.ok((await page.innerText("#explain")).includes(world.block.slice(0,10)));
+      assert.equal(await page.locator("#plot .cursor").evaluate(el=>el.classList.contains("group")),
+        wallet.cases[key].accepted);
+    }
+    await page.goto(url+"?lang="+lang+"&case=anvil");
+    assert.equal(await page.locator("#steps button[aria-pressed=true]").textContent(),"Anvil");
+  }
+}
+
 async function main() {
   const b=await chromium.launch({executablePath:process.env.CHROMIUM});
   try {
@@ -169,6 +205,7 @@ async function main() {
     await links(page);
     await browse(page);
     await experiments(page);
+    await implementations(page);
     if (process.argv.includes("--previews")) {
       await page.setViewportSize({width:1180,height:900});
       for (const lang of ["zh","en"]) {
@@ -178,7 +215,7 @@ async function main() {
       }
     }
     assert.deepEqual(issues,[]);
-    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 296 observations offline.");
+    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 305 observations offline.");
   } finally {await b.close();}
 }
 main().catch(error=>{console.error(error); process.exitCode=1;});

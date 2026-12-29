@@ -1,0 +1,430 @@
+{
+  "audit": {
+    "modules": 8,
+    "theorems": 200
+  },
+  "revisions": {
+    "lean-erc7683": "5b8b0978c26f416aa09b3e07e1c3111b5401bc0a",
+    "lean-lora": "2440b53f886183afd0c0aa5fbded9b5e34cfcef4",
+    "lean-resharding": "b7c6b19c23743e6c135f1b636ffd075be9ce1afa",
+    "lean-safetensors": "ad8c72bbc45d9155fab1e6bb2e5a4d015ad98f32",
+    "lean-seq-packing": "f683b1d27d9a5ab514bdf566a95797afd31eba9e",
+    "lean-wallet-calls": "03863c797846a91dc1256088c254e9879e1966eb"
+  },
+  "sha256": {
+    "training/ddp.safetensors": "d6b7c393c077b14059975c75457c67501060ec2d22bfab8f02650a5a65c89cf9",
+    "training/expected/adapter_config.json": "dc8763dd1fddfd95db994b4719ebd9574313997ee8c922f979c0f2573ce4ab68",
+    "training/expected/adapter_model.safetensors": "8d34cdaaeab9c274e10223fe43860999e15cc65723787c92c5251c01cadd59b1",
+    "training/expected/base.safetensors": "a971909e8a21f52f7ea0418120b030599a40a132d46eb0dd15e1937ed9f61f02",
+    "training/expected/hf/model-00001-of-00002.safetensors": "e8a3d5c467c4fbc0ccf0fe47bfd66076304879b02d9e7255e7de56d904f45a38",
+    "training/expected/hf/model-00002-of-00002.safetensors": "fbb749eb0dec0f479bf2442b0731cd9fc6c63ca287fb2b921a891e8128518378",
+    "training/expected/hf/model.safetensors.index.json": "8d5f2c40ef77f33e99818e07fce809508cacc84b5eba935987cefe422c0c49a7",
+    "training/expected/input.json": "16cf39034de7badf5a57029ffeea3121c715312f9a1d4ef99ac09d28a491c927",
+    "training/expected/restore.json": "9182fc9917718384cac8f23e5faca206cd3e88ce4f7eb48f3de9e257089ac1b7",
+    "training/llama.safetensors": "84aa926e41dffd5a876fdda9cd9726f7c82b1b95852ee85c8d02fbe2557053ce",
+    "training/other/adapter_config.json": "dc8763dd1fddfd95db994b4719ebd9574313997ee8c922f979c0f2573ce4ab68",
+    "training/other/adapter_model.safetensors": "2bc12d58146609974cdb3d93f71dceadf0518d33fee9380bc6c1e5104c8e9967",
+    "training/other/base.safetensors": "a971909e8a21f52f7ea0418120b030599a40a132d46eb0dd15e1937ed9f61f02",
+    "training/other/hf/model-00001-of-00002.safetensors": "2b0afa101ee6732deeef121e32736220f4331e927c0a89af04ca35f28be658f3",
+    "training/other/hf/model-00002-of-00002.safetensors": "fbb749eb0dec0f479bf2442b0731cd9fc6c63ca287fb2b921a891e8128518378",
+    "training/other/hf/model.safetensors.index.json": "8d5f2c40ef77f33e99818e07fce809508cacc84b5eba935987cefe422c0c49a7",
+    "training/other/input.json": "16cf39034de7badf5a57029ffeea3121c715312f9a1d4ef99ac09d28a491c927",
+    "training/other/restore.json": "c7b4588713302a162821304f9bebaf2482baeb60db91d96509ea2a7bcb3ced0a",
+    "training/peft.safetensors": "0de862d44f7afbadd05669d8e9e22e217ff64d3924684cc7133cc0b781f255c7",
+    "wallet/destination.json": "7dff22c51ef1e8f8abf5b9cfb568ba1e5ca484e9edb1d393966363d436923a9e",
+    "wallet/full.json": "06635032f5d61909effdfb7e29339c2889c05caa6aa4380169e22d5b41b7f29f",
+    "wallet/order.json": "7035cbda1647bfcd0e2894eca2732ecbf96fba8c6a5376593f6458023c1041fd",
+    "wallet/origin.json": "9414631b07d3ae951952d6007ba17ce9bdd981f2032eb67c50a209f978e7a03e",
+    "wallet/short.json": "546098c1bf1fa74e060eaca3ac5e6e784a27782cd44d9add82d549d41e1b5ec9"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "training": {
+    "atol": 2e-06,
+    "cases": {
+      "expected": {
+        "accepted": true,
+        "bind": true,
+        "merge": true,
+        "packing": true,
+        "restore": true,
+        "witness": null
+      },
+      "expectedOnOther": {
+        "accepted": false,
+        "bind": false,
+        "merge": true,
+        "packing": true,
+        "restore": true,
+        "witness": {
+          "column": 2,
+          "expected": "-17/32",
+          "input": [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "observed": "19/32",
+          "row": 0
+        }
+      },
+      "flipped": {
+        "accepted": false,
+        "bind": true,
+        "merge": true,
+        "packing": true,
+        "restore": false,
+        "witness": null
+      },
+      "other": {
+        "accepted": true,
+        "bind": true,
+        "merge": true,
+        "packing": true,
+        "restore": true,
+        "witness": null
+      },
+      "otherOnExpected": {
+        "accepted": false,
+        "bind": false,
+        "merge": true,
+        "packing": true,
+        "restore": true,
+        "witness": {
+          "column": 2,
+          "expected": "19/32",
+          "input": [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "observed": "-17/32",
+          "row": 0
+        }
+      },
+      "swapped": {
+        "accepted": false,
+        "bind": true,
+        "merge": false,
+        "packing": true,
+        "restore": true,
+        "witness": null
+      }
+    },
+    "checkpoints": {
+      "expected": {
+        "errors": {
+          "exactVsLlama": 1.02445e-07,
+          "exactVsPeft": 1.49943e-07,
+          "loss": 1.10304e-07,
+          "peftVsLlama": 2.38419e-07
+        },
+        "loss": 3.1209475994
+      },
+      "other": {
+        "errors": {
+          "exactVsLlama": 2.29105e-07,
+          "exactVsPeft": 2.34693e-07,
+          "loss": 2.629e-08,
+          "peftVsLlama": 4.09782e-07
+        },
+        "loss": 3.9842643738
+      }
+    },
+    "copyPerCheckpoint": {
+      "bytes_checked": 288,
+      "indexed_bytes": 280,
+      "indexed_tensors": 3,
+      "ranks": 2,
+      "reads": 4,
+      "shards": 2,
+      "skipped": [
+        "optimizer.step"
+      ],
+      "tensors": 2,
+      "unique_values": 68,
+      "valid": true,
+      "values_checked": 72,
+      "weights": [
+        {
+          "dtype": "F32",
+          "file": "model-00001-of-00002.safetensors",
+          "fqn": "lm_head.weight",
+          "placement": "shard:0",
+          "reads": 2,
+          "size": [
+            16,
+            4
+          ],
+          "values_checked": 64
+        },
+        {
+          "dtype": "F32",
+          "file": "model-00002-of-00002.safetensors",
+          "fqn": "model.norm.weight",
+          "placement": "replicate",
+          "reads": 2,
+          "size": [
+            4
+          ],
+          "values_checked": 8
+        }
+      ]
+    },
+    "ddp": {
+      "checkpoints": {
+        "expected": {
+          "gradientTensors": 12,
+          "loss": 2.8694500923,
+          "maxGradientError": 2.9802e-08,
+          "recomputedGradientError": 2.842e-08,
+          "recomputedLossError": 1.85424e-07
+        },
+        "other": {
+          "gradientTensors": 12,
+          "loss": 3.7616283894,
+          "maxGradientError": 5.9605e-08,
+          "recomputedGradientError": 5.6509e-08,
+          "recomputedLossError": 1.56869e-07
+        }
+      },
+      "window": {
+        "bin_supervised": [
+          2,
+          4,
+          3,
+          0
+        ],
+        "global_count": 9,
+        "steps": 2,
+        "update": true,
+        "valid": true,
+        "world": 2
+      }
+    },
+    "differingWeights": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        2
+      ]
+    ],
+    "hiddenError": 2.38419e-07,
+    "logitsPerHead": 272,
+    "packing": {
+      "bin_supervised": [
+        4,
+        3,
+        0
+      ],
+      "cu_seqlens": [
+        0,
+        6,
+        8,
+        13,
+        16,
+        17
+      ],
+      "empty_loss": false,
+      "order": [
+        1,
+        4,
+        3,
+        0,
+        2
+      ],
+      "samples": 5,
+      "supervised": 7,
+      "tokens": 17,
+      "valid": true
+    },
+    "sharedProbe": [
+      "-1/32",
+      "-7/32",
+      "-13/32",
+      "91/32",
+      "-1/8",
+      "-5/16",
+      "-21/16",
+      "-1/32",
+      "-7/32",
+      "-39/32",
+      "65/32",
+      "-1/8",
+      "-5/16",
+      "-1/2",
+      "-1/32",
+      "-7/32"
+    ],
+    "supervised": [
+      {
+        "expected": 3.28876301,
+        "index": 0,
+        "other": 2.78589238,
+        "target": 11
+      },
+      {
+        "expected": 2.88266453,
+        "index": 1,
+        "other": 4.82708558,
+        "target": 3
+      },
+      {
+        "expected": 3.68049712,
+        "index": 3,
+        "other": 2.64964037,
+        "target": 4
+      },
+      {
+        "expected": 2.86221162,
+        "index": 4,
+        "other": 3.14099582,
+        "target": 9
+      },
+      {
+        "expected": 3.57674696,
+        "index": 9,
+        "other": 4.94857639,
+        "target": 3
+      },
+      {
+        "expected": 2.71833504,
+        "index": 10,
+        "other": 4.36129774,
+        "target": 4
+      },
+      {
+        "expected": 2.83741569,
+        "index": 14,
+        "other": 5.17636216,
+        "target": 4
+      }
+    ]
+  },
+  "wallet": {
+    "cases": {
+      "amount": {
+        "accepted": false,
+        "call_match": 1,
+        "confirmed": true,
+        "effect_match": null,
+        "transaction": null
+      },
+      "argument": {
+        "accepted": false,
+        "call_match": 1,
+        "confirmed": true,
+        "effect_match": null,
+        "transaction": null
+      },
+      "full": {
+        "accepted": true,
+        "call_match": 1,
+        "confirmed": true,
+        "effect_match": 1,
+        "transaction": "0xbe4fa9d14f49a0ada769e18d01491b56283b8b65aa89fa1c630bf2544f2979bb"
+      },
+      "log": {
+        "accepted": false,
+        "call_match": 1,
+        "confirmed": false,
+        "effect_match": null,
+        "transaction": null
+      },
+      "owner": {
+        "accepted": false,
+        "call_match": 1,
+        "confirmed": true,
+        "effect_match": null,
+        "transaction": null
+      },
+      "short": {
+        "accepted": false,
+        "call_match": 1,
+        "confirmed": true,
+        "effect_match": null,
+        "transaction": null
+      }
+    },
+    "escrow": 110,
+    "paid": 101,
+    "refunded": 9,
+    "resolverBytes": 3840,
+    "transaction": "0xbe4fa9d14f49a0ada769e18d01491b56283b8b65aa89fa1c630bf2544f2979bb",
+    "units": 1000,
+    "worlds": {
+      "full": {
+        "block": "0x37f6ee9633658353d2a297c2bb46493b72c58fa588fe44d9d88e4f9716ee9bf6",
+        "logOwners": [
+          0,
+          1,
+          1
+        ],
+        "received": 1000,
+        "remaining": 0
+      },
+      "short": {
+        "block": "0x2d6ce4e5d79379f83b8d3f7cff322999d05c5333c488d0f9e4b447517195504a",
+        "logOwners": [
+          0,
+          1,
+          1
+        ],
+        "received": 999,
+        "remaining": 1
+      }
+    }
+  }
+}

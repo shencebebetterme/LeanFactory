@@ -6,9 +6,10 @@ from dataclasses import asdict
 import json
 
 from .gallery import gallery
-from .guide import COUNTERS, ENTRIES, ROUTES, TOPICS, validate_entries
+from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
 from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock
 from .settlement import observations
+from .recordings import recordings
 from .tour import record
 
 GROUPS = {"new": ("New", "新建"), "extended": ("Extended", "扩展"), "existing": ("Existing", "已有")}
@@ -38,7 +39,7 @@ def cards() -> dict:
         if audit["dirty"] is not False or any(type(audit[k]) is not int or audit[k] <= 0
                                               for k in ("modules", "theorems")):
             raise Failure(f"bad audit for {p.name}")
-        if demo != record(p, entry, demo["line"]):
+        if demo != record(p, entry, demo["line"], demo.get("integration", {}).get("line")):
             raise Failure(f"stale example for {p.name}")
         blob = f"{p.url}/blob/{p.revision}"
         result[p.name] = dict(**asdict(p), **asdict(entry),
@@ -50,7 +51,28 @@ def cards() -> dict:
         if p.name in COUNTERS:
             case = COUNTERS[p.name]
             result[p.name]["counter"] = dict(**asdict(case), url=f"{blob}/{case.example}")
+        if p.name in INTEGRATIONS:
+            extra, bad = INTEGRATIONS[p.name]
+            line = demo["integration"]["line"]
+            result[p.name]["integration"] = dict(
+                **asdict(extra), proofUrl=f"{blob}/{extra.proof}#L{line}",
+                exampleUrl=f"{blob}/{extra.example}", counter=dict(**asdict(bad), url=f"{blob}/{bad.example}"))
     return {name: result[name] for name in ENTRIES}
+
+
+def run_lines(item: dict) -> list[str]:
+    expectation = f"Exit {item['status']} · 退出码 {item['status']}"
+    if item["signal"]:
+        expectation += f" · `{item['signal']}`"
+    if item["status"]:
+        expectation += " · Expected rejection / 预期拒绝"
+    lines = [f"[`{item['theorem']}`]({item['proofUrl']}) · [`{item['example']}`]({item['exampleUrl']})", "",
+             "```sh", item["command"], "```", "", expectation, ""]
+    if case := item.get("counter"):
+        lines.extend([f"[Counterexample · 反例]({case['url']}) · {case['en']}<br>{case['zh']}", "",
+                      "```sh", case["command"], "```", "",
+                      f"Expected exit {case['status']} · 预期退出码 {case['status']} · `{case['signal']}`", ""])
+    return lines
 
 
 def catalog(rows: dict | None = None) -> str:
@@ -81,23 +103,14 @@ def catalog(rows: dict | None = None) -> str:
             if item["topic"] != topic:
                 continue
             status = " · ".join(GROUPS[item["group"]])
-            expectation = f"Exit {item['status']} · 退出码 {item['status']}"
-            if item["signal"]:
-                expectation += f" · `{item['signal']}`"
-            if item["status"]:
-                expectation += " · Expected rejection / 预期拒绝"
             lines.extend([f"### {name}", "",
                           f"[`{item['revision'][:9]}`]({item['url']}) · [中文]({item['zhUrl']}) · "
                           f"{status} · {item['modules']} modules · {item['theorems']:,} declarations", "",
                           item["en"] + "<br>", item["zh"], "",
-                          f"[`{item['theorem']}`]({item['proofUrl']}) · "
-                          f"[`{item['example']}`]({item['exampleUrl']})", "",
-                          "```sh", item["command"], "```", "", expectation, ""])
-            if case := item.get("counter"):
-                lines.extend([f"[Counterexample · 反例]({case['url']}) · {case['en']}<br>{case['zh']}", "",
-                              "```sh", case["command"], "```", "",
-                              f"Expected exit {case['status']} · 预期退出码 {case['status']} · "
-                              f"`{case['signal']}`", ""])
+                          *run_lines(item)])
+            if extra := item.get("integration"):
+                lines.extend(["**Implementation replay · 实现重放**", "", extra["en"] + "<br>", extra["zh"],
+                              "", *run_lines(extra)])
     return "\n".join(lines)
 
 
@@ -134,8 +147,9 @@ def homepage(rows: dict, zh: bool) -> str:
                 continue
             marker = "" if item["group"] == "existing" else " · " + GROUPS[item["group"]][int(zh)]
             purpose = item["zh" if zh else "en"]
+            shown = item.get("integration", item)
             lines.append(f"| {link(name)}{marker} | {purpose} | "
-                         f"[`{item['theorem']}`]({item['proofUrl']}) · "
+                         f"[`{shown['theorem']}`]({shown['proofUrl']}) · "
                          f"[{'运行' if zh else 'Run'}](PROJECTS.md#{name}) |")
         lines.append("")
     return "\n".join([*lines, END])
@@ -145,7 +159,7 @@ def directory(rows: dict) -> str:
     """A self-contained reader view. Only explicit links navigate away from the file."""
     template = (HERE / "directory/page.html").read_text()
     data = dict(projects=list(rows.values()), topics=TOPICS, groups=GROUPS, tables=gallery(),
-                settlement=observations(),
+                settlement=observations(), recordings=recordings(),
                 version=TOOLCHAIN.split(":v")[-1],
                 routes={k: asdict(v) for k, v in ROUTES.items()},
                 base=f"https://github.com/{OWNER}/lean-portfolio")
