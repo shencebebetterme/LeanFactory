@@ -38,6 +38,21 @@ def inputs(label, spec, sources, changes, profile, published):
         yield row.tag, row.raw, row.status, binding["certificate"]["sha256"], None
 
 
+def source_cases(folder, label, work, compared, profile, published):
+    """Bind raw JSON and variants to the same recordings for both kinds of replay."""
+    spec = PAIRS[label]
+    if label in GENERATORS:
+        sources, changes = generate(folder, label, compared, work / "originals")
+    else:
+        sources, changes = {}, ()
+        for _, path, _, _ in recordings(label, spec):
+            data = bound_file(folder, path)
+            if sha(data) != compared[path]:
+                raise Failure(f"{path} disagrees with the capture manifest")
+            sources[path] = data
+    return inputs(label, spec, sources, changes, profile, published)
+
+
 def scalar_count(value):
     if type(value) is dict:
         return sum(map(scalar_count, value.values()))
@@ -69,16 +84,7 @@ def one(label, project, root, out, compared, profile, published):
     extra_names, attached = getattr(model, "EXTRAS", ()), []
     with TemporaryDirectory(prefix="lf-readback-") as tmp:
         work = Path(tmp).resolve()
-        if label in GENERATORS:
-            sources, changes = generate(folder, label, compared, work / "originals")
-        else:
-            sources, changes = {}, ()
-            for _, path, _, _ in recordings(label, spec):
-                data = bound_file(folder, path)
-                if sha(data) != compared[path]:
-                    raise Failure(f"{path} disagrees with the capture manifest")
-                sources[path] = data
-        cases = inputs(label, spec, sources, changes, profile, published)
+        cases = source_cases(folder, label, work, compared, profile, published)
         for i, (tag, raw, status, digest, path) in enumerate(cases, 1):
             value = model.project(parse_json(raw, tag))
             payload = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()

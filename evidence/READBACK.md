@@ -1,6 +1,6 @@
 # What did Lean receive?
 
-[中文](READBACK.zh-CN.md) · [Recorded results](readback.json) · [Original recordings](COMPARISONS.md) · [Controlled changes](VARIANTS.md)
+[中文](READBACK.zh-CN.md) · [Recorded results](readback.json) · [Original recordings](COMPARISONS.md) · [Controlled changes](VARIANTS.md) · [Compare two records](RECOMPUTE.md)
 
 A proof issuer and a verifier can agree after both omit the same field. This check rebuilds the typed value separately from the input JSON and asks Lean to prove that it is the record used in the certificate. It also goes in the reverse direction, exporting the fields of the compiled record and comparing them to the independent projection.
 

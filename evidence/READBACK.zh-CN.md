@@ -1,6 +1,6 @@
 # Lean 实际读到了什么
 
-[English](READBACK.md) · [逐条记录](readback.json) · [原始样本](COMPARISONS.md) · [受控变体](VARIANTS.zh-CN.md)
+[English](READBACK.md) · [逐条记录](readback.json) · [原始样本](COMPARISONS.md) · [受控变体](VARIANTS.zh-CN.md) · [对比两份记录](RECOMPUTE.zh-CN.md)
 
 如果签发器和复验器恰好都漏掉一个字段，两者仍可能给出一致判断。这里从输入 JSON 独立重建数据，请 Lean 证明它和证书使用的记录相等。另从已编译的记录反向读出字段，逐项比对独立解析结果。
 

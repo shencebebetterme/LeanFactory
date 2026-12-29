@@ -115,6 +115,13 @@ Two further [counterexamples](evidence/CONTROL_CASES.md) change what a single ob
 
 [Read back the compiled records](evidence/READBACK.md). Independently reconstruct 160 inputs across 24 projects. Lean checks the recorded values and proves that each pair of inputs within a command differs in at least one observable.
 
+[Recompute selected facts independently](evidence/RECOMPUTE.md) with Git and Python. The two cache records below have identical logits and differ at one read position.
+
+```sh
+python3 factory.py --root ../one-checkout clone lean-seq-packing --https
+python3 -S -m factory.recompute --root ../one-checkout --check --diff R15 R16 kv-decode
+```
+
 ## Reproduce the portfolio
 
 ```sh

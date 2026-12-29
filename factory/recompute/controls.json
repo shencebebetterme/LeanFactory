@@ -1,0 +1,528 @@
+{
+  "batchnorm": [
+    {
+      "name": "population-buffer",
+      "index": 1,
+      "edits": [
+        ["raw", ["steps", 0, "after", "running_var"], 425984, 327680],
+        ["view", ["steps", 0, "after", "running_var"], 425984, 327680]
+      ],
+      "error": "running prefixes"
+    },
+    {
+      "name": "stale-evaluation",
+      "index": 3,
+      "edits": [
+        ["raw", ["evaluation", 0], -331063, -224996],
+        ["view", ["evaluation", 0], -331063, -224996]
+      ],
+      "error": "evaluation ticks disagree with reconstructed buffers"
+    }
+  ],
+  "continuation": [
+    {
+      "name": "shard-second-moment",
+      "index": 1,
+      "edits": [
+        ["raw", ["optimizer", "loaded", 0, "shards", 0, "cells", 0, 2], 966315732, 966315733],
+        ["view", ["optimizer", "loaded", 0, "shards", 0, "cells", 0, 2], 966315732, 966315733]
+      ],
+      "error": "shard contents disagree with named target"
+    },
+    {
+      "name": "both-branches-old-rate",
+      "index": 2,
+      "edits": [
+        ["raw", ["reference", 1, "rates", 0], 4572414629676717179, 4576918229304087675],
+        ["view", ["reference", 1, "rates", 0], 4572414629676717179, 4576918229304087675],
+        ["raw", ["resumed", 1, "rates", 0], 4572414629676717179, 4576918229304087675],
+        ["view", ["resumed", 1, "rates", 0], 4572414629676717179, 4576918229304087675]
+      ],
+      "error": "applied learning rate"
+    }
+  ],
+  "custody": [
+    {
+      "name": "reallocate-settlement",
+      "index": 1,
+      "edits": [
+        ["raw", ["steps", 6, "action", "filled"], "10", "11"],
+        ["view", ["steps", 6, "action", "filled"], "10", "11"],
+        ["raw", ["steps", 6, "action", "cancelled"], "20", "19"],
+        ["view", ["steps", 6, "action", "cancelled"], "20", "19"]
+      ],
+      "error": "callback amounts disagree with action"
+    },
+    {
+      "name": "hide-early-refund-in-balances",
+      "index": 9,
+      "edits": [
+        ["raw", ["steps", 13, "after", "receiverAssets"], "100", "60"],
+        ["view", ["steps", 13, "after", "receiverAssets"], "100", "60"],
+        ["raw", ["steps", 13, "after", "escrowAssets"], "15", "55"],
+        ["view", ["steps", 13, "after", "escrowAssets"], "15", "55"]
+      ],
+      "error": "receiver balance disagrees with transfers"
+    }
+  ],
+  "groups": [
+    {
+      "name": "repeat-equal-timestamp",
+      "index": 1,
+      "edits": [
+        ["raw", ["filtered", "ids", 2], 10, 9],
+        ["view", ["filtered", "ids", 2], 10, 9]
+      ],
+      "error": "wrong pruned IDs for leaf"
+    },
+    {
+      "name": "stale-full-scan",
+      "index": 3,
+      "edits": [
+        ["raw", ["groups", 1, "rows", 1, 1], 90000000000, 86400000000],
+        ["view", ["groups", 1, "rows", 1, 1], 90000000000, 86400000000]
+      ],
+      "error": "wrong full scan IDs"
+    }
+  ],
+  "intent-batch": [
+    {
+      "name": "swap-receipts",
+      "index": 1,
+      "edits": [
+        ["raw", ["rows", 4, "claim", "call"], "6", "8"],
+        ["view", ["rows", 4, "claim", "call"], "6", "8"],
+        ["raw", ["rows", 5, "claim", "call"], "8", "6"],
+        ["view", ["rows", 5, "claim", "call"], "8", "6"]
+      ],
+      "error": "foreign payment rows"
+    },
+    {
+      "name": "future-credit",
+      "index": 8,
+      "edits": [
+        ["raw", ["rows", 2, "remaining"], "0", "64"],
+        ["view", ["rows", 2, "remaining"], "0", "64"]
+      ],
+      "error": "pool balance observation"
+    }
+  ],
+  "kv-decode": [
+    {
+      "name": "move-inverse-cycle-to-keys",
+      "index": 10,
+      "edits": [
+        ["raw", ["frames", 1, "gathers", 1, "key", 0], [1, 2, 0], [2, 0, 1]],
+        ["view", ["frames", 1, "gathers", 1, "key", 0], [1, 2, 0], [2, 0, 1]],
+        ["raw", ["frames", 1, "gathers", 1, "value", 0], [2, 0, 1], [1, 2, 0]],
+        ["view", ["frames", 1, "gathers", 1, "value", 0], [2, 0, 1], [1, 2, 0]]
+      ],
+      "error": "KV gather identities"
+    },
+    {
+      "name": "stale-key-same-logits",
+      "index": 1,
+      "edits": [
+        ["raw", ["frames", 1, "rows", 0, "cache", 1, 1, "key", 0], -863, -288],
+        ["view", ["frames", 1, "rows", 0, "cache", 1, 1, "key", 0], -863, -288]
+      ],
+      "error": "KV layer contexts"
+    }
+  ],
+  "lifetime": [
+    {
+      "name": "detached-view",
+      "index": 2,
+      "edits": [
+        ["raw", ["sessions", 0, "events", 2, 0], "copy", "alias"],
+        ["view", ["sessions", 0, "events", 2, 0], "copy", "alias"]
+      ],
+      "error": "view detached from its parent"
+    },
+    {
+      "name": "live-at-release",
+      "index": 3,
+      "edits": [
+        ["raw", ["sessions", 0, "events", 12], ["drop", [3, 0]], ["release"]],
+        ["raw", ["sessions", 0, "events", 13], ["release"], ["drop", [3, 0]]],
+        ["view", ["sessions", 0, "events", 12], ["drop", [3, 0]], ["release"]],
+        ["view", ["sessions", 0, "events", 13], ["release"], ["drop", [3, 0]]]
+      ],
+      "error": "callback does not follow final borrowed drop"
+    }
+  ],
+  "mixed": [
+    {
+      "name": "indistinguishable-dispatch",
+      "index": 1,
+      "edits": [
+        ["raw", ["dispatched", 0], "amber", "blue"],
+        ["raw", ["dispatched", 1], "blue", "amber"],
+        ["view", ["dispatched", 0], "amber", "blue"],
+        ["view", ["dispatched", 1], "blue", "amber"],
+        ["view", ["dispatched_ids", 0], 0, 1],
+        ["view", ["dispatched_ids", 1], 1, 0]
+      ],
+      "error": "adapter dispatch mismatch"
+    },
+    {
+      "name": "changed-hook-activation",
+      "index": 4,
+      "edits": [
+        ["raw", ["adapters", 0, "hidden", 0, 0], 6, 8],
+        ["view", ["adapters", 0, "hidden", 0, 0, 0], 3, 4]
+      ],
+      "error": "hidden activation mismatch"
+    }
+  ],
+  "mxfp4-shards": [
+    {
+      "name": "cancel-partial-errors",
+      "index": 2,
+      "edits": [
+        ["raw", ["probes", "partial_basis", 1, 0], "0", "1"],
+        ["raw", ["probes", "partial_basis", 2, 0], "0", "-1"],
+        ["view", ["probes", "partialBasis", 1, 0], 0, 1],
+        ["view", ["probes", "partialBasis", 2, 0], 0, -1]
+      ],
+      "error": "wrong rank basis partials"
+    },
+    {
+      "name": "probe-neighbor-column",
+      "index": 3,
+      "edits": [
+        ["raw", ["lane"], 21, 20],
+        ["view", ["lane"], 21, 20]
+      ],
+      "error": "wrong source basis probe"
+    }
+  ],
+  "narrow": [
+    {
+      "name": "one-bit-block",
+      "index": 1,
+      "edits": [
+        ["raw", ["blocks", 1, "word"], "3ac00000", "3ac00001"],
+        ["view", ["blocks", 1, "word"], 985661440, 985661441]
+      ],
+      "error": "inexact block word"
+    },
+    {
+      "name": "cast-as-reference",
+      "index": 3,
+      "edits": [
+        ["raw", ["comparison"], "3c01", "3c02"],
+        ["view", ["comparison"], 15361, 15362]
+      ],
+      "error": "wrong comparison word"
+    }
+  ],
+  "nested": [
+    {
+      "name": "expose-masked-child",
+      "index": 1,
+      "edits": [
+        ["raw", ["lists", 2, "valid"], "7f50", "7f58"],
+        ["view", ["lists", 2, "valid", 1], 80, 88]
+      ],
+      "error": "filtered List values"
+    },
+    {
+      "name": "wrong-group-same-file-row",
+      "index": 2,
+      "edits": [
+        ["raw", ["owners", 2, 1], 5, 4],
+        ["view", ["owners", 2, 1], 5, 4]
+      ],
+      "error": "incorrect owner tags differ from local-index gather"
+    }
+  ],
+  "overlap": [
+    {
+      "name": "premature-wait",
+      "index": 1,
+      "edits": [
+        ["raw", ["streams", 0, 3], ["submit", 2, 1], ["wait", 0, 1]],
+        ["view", ["streams", 0, 3], ["submit", 2, 1], ["wait", 0, 1]],
+        ["raw", ["streams", 0, 4], ["wait", 0, 1], ["submit", 2, 1]],
+        ["view", ["streams", 0, 4], ["wait", 0, 1], ["submit", 2, 1]]
+      ],
+      "error": "strict completion verdict"
+    },
+    {
+      "name": "shared-wrong-sum",
+      "index": 2,
+      "edits": [
+        ["raw", ["groups", 0, "ranks", 0, "events", 1, "output", 1], -7, -8],
+        ["view", ["groups", 0, "ranks", 0, "events", 1, "output", 1], -7, -8],
+        ["raw", ["groups", 0, "ranks", 1, "events", 1, "output", 1], -7, -8],
+        ["view", ["groups", 0, "ranks", 1, "events", 1, "output", 1], -7, -8]
+      ],
+      "error": "all_reduce payload"
+    }
+  ],
+  "pixels": [
+    {
+      "name": "exchange-store-targets",
+      "index": 1,
+      "edits": [
+        ["raw", ["llvm", 14], "  store <16 x i8> %14, ptr %5, align 16", "  store <16 x i8> %14, ptr %6, align 16"],
+        ["raw", ["llvm", 16], "  store <16 x i8> %15, ptr %6, align 16", "  store <16 x i8> %15, ptr %5, align 16"],
+        ["view", ["llvm", "pack", "outputs", 1], 9, 10],
+        ["view", ["llvm", "pack", "outputs", 2], 10, 9]
+      ],
+      "error": "packed CPU bytes differ from stores"
+    },
+    {
+      "name": "wrong-byte-same-error-count",
+      "index": 3,
+      "edits": [
+        ["raw", ["decoded", 0], "0001020308090a0b040506070c0d0e0f", "0001020309090a0b040506070c0d0e0f"],
+        ["view", ["decoded", 0, 4], 8, 9]
+      ],
+      "error": "independent CPU decode differs from stores"
+    }
+  ],
+  "public-transfer": [
+    {
+      "name": "shift-fragment-without-changing-bytes",
+      "index": 1,
+      "edits": [
+        ["raw", ["stream", 0, 1, "offset"], 512, 513],
+        ["view", ["stream", 0, 1, "offset"], 512, 513]
+      ],
+      "error": "wrong fragment interval"
+    },
+    {
+      "name": "relabel-middle-fragment",
+      "index": 2,
+      "edits": [
+        ["raw", ["stream", 0, 2, "testId"], 61, 62],
+        ["view", ["stream", 0, 2, "label", "testId"], 61, 62]
+      ],
+      "error": "fragment label disagrees with source row"
+    }
+  ],
+  "qdq-axis": [
+    {
+      "name": "matching-wrong-codes",
+      "index": 1,
+      "edits": [
+        ["raw", ["calibration", "source", "ORT_ENABLE_ALL", "q", 1], 11, 12],
+        ["view", ["calibration", "source", "ORT_ENABLE_ALL", "q", 1], 11, 12],
+        ["raw", ["calibration", "target", "ORT_ENABLE_ALL", "q", 1], 11, 12],
+        ["view", ["calibration", "target", "ORT_ENABLE_ALL", "q", 1], 11, 12]
+      ],
+      "error": "calibration source ORT_ENABLE_ALL"
+    },
+    {
+      "name": "move-off-halfway-input",
+      "index": 3,
+      "edits": [
+        ["raw", ["probe", "input", 6], 2, 1],
+        ["view", ["probe", "input", 6], 2, 1]
+      ],
+      "error": "probe target reference"
+    }
+  ],
+  "receipt-window": [
+    {
+      "name": "excluded-log-reuses-slot",
+      "index": 1,
+      "edits": [
+        ["raw", ["blocks", 2, "receipts", 0, "logs", 2, "logIndex"], "0x2", "0x1"],
+        ["view", ["blocks", 2, "receipts", 0, "logs", 2, "logIndex"], 2, 1]
+      ],
+      "error": "block-global slot differences"
+    },
+    {
+      "name": "scan-wrong-transaction",
+      "index": 2,
+      "edits": [
+        ["raw", ["observed", 0, "transactionIndex"], "0x0", "0x1"],
+        ["view", ["observed", 0, "transactionIndex"], 0, 1]
+      ],
+      "error": "filtered scan differences"
+    }
+  ],
+  "request-fork": [
+    {
+      "name": "equal-body-ordinals",
+      "index": 1,
+      "edits": [
+        ["raw", ["common", 0, "sources", 0, 1], 0, 1],
+        ["view", ["common", 0, "sources", 0, 1], 0, 1],
+        ["raw", ["common", 0, "sources", 1, 1], 1, 0],
+        ["view", ["common", 0, "sources", 1, 1], 1, 0]
+      ],
+      "error": "original branch source mismatch"
+    },
+    {
+      "name": "shifted-checkpoint",
+      "index": 2,
+      "edits": [
+        ["raw", ["common", 1, "after", "head"], 16, 15],
+        ["view", ["common", 1, "after", "head"], 16, 15],
+        ["raw", ["common", 1, "after", "tail"], 17, 16],
+        ["view", ["common", 1, "after", "tail"], 17, 16],
+        ["raw", ["restored", "head"], 16, 15],
+        ["view", ["restored", "head"], 16, 15],
+        ["raw", ["restored", "tail"], 17, 16],
+        ["view", ["restored", "tail"], 17, 16]
+      ],
+      "error": "queue pointer mismatch"
+    }
+  ],
+  "settlement-retry": [
+    {
+      "name": "same-cents-wrong-transaction",
+      "index": 3,
+      "edits": [
+        ["raw", ["frames", 7, "observed", "acknowledgements", 0, "tx"], 3, 2],
+        ["view", ["frames", 7, "observed", "acknowledgements", 0, "tx"], 3, 2],
+        ["raw", ["frames", 8, "observed", "acknowledgements", 0, "tx"], 3, 2],
+        ["view", ["frames", 8, "observed", "acknowledgements", 0, "tx"], 3, 2]
+      ],
+      "error": "unconfirmed transaction identity"
+    },
+    {
+      "name": "change-atomic-payment",
+      "index": 1,
+      "edits": [
+        ["raw", ["frames", 6, "observed", "charges", 0, "bill", "atomic"], 50, 49],
+        ["view", ["frames", 6, "observed", "charges", 0, "bill", "atomic"], 50, 49]
+      ],
+      "error": "debit lacks matching reservation"
+    }
+  ],
+  "ties": [
+    {
+      "name": "copy-tied-result-to-split-leaves",
+      "index": 3,
+      "edits": [
+        ["raw", ["loaded", "embedding.weight", "after", 0], 1058817024, 1058930688],
+        ["view", ["loaded", "base", "after", 0], 1058817024, 1058930688],
+        ["raw", ["loaded", "lm_head.weight", "after", 0], 1058817024, 1058930688],
+        ["view", ["loaded", "head", "after", 0], 1058817024, 1058930688]
+      ],
+      "error": "SGD write mismatch"
+    },
+    {
+      "name": "undo-masked-head-shift",
+      "index": 5,
+      "edits": [
+        ["raw", ["loaded", "lm_head.weight", "offset"], 4, 2],
+        ["view", ["loaded", "head", "offset"], 4, 2]
+      ],
+      "error": "R5 unit visit differences"
+    }
+  ],
+  "vectored": [
+    {
+      "name": "unused-header-byte",
+      "index": 2,
+      "edits": [
+        ["raw", ["writes", 0, "buffers", 0], "04a0", "04a1"],
+        ["view", ["writes", 0, "buffers", 0, 1], 160, 161]
+      ],
+      "error": "offered bytes"
+    },
+    {
+      "name": "eof-tail",
+      "index": 1,
+      "edits": [
+        ["raw", ["reads", 3, "buffers", 1], "a5a5a5a5a5", "a5a5a5a5a4"],
+        ["view", ["reads", 3, "buffers", 1, 4], 165, 164]
+      ],
+      "error": "read buffer"
+    }
+  ],
+  "vnni": [
+    {
+      "name": "balanced-banks",
+      "index": 4,
+      "edits": [
+        ["raw", ["seen", "states", 0, 0, 0], 22535, 22536],
+        ["view", ["seen", "states", 0, 0, 0], 22535, 22536],
+        ["raw", ["seen", "states", 0, 1, 0], 0, -1],
+        ["view", ["seen", "states", 0, 1, 0], 0, -1]
+      ],
+      "error": "prefix register mismatch"
+    },
+    {
+      "name": "masked-weight-order",
+      "index": 3,
+      "edits": [
+        ["raw", ["w", 0], 127, 100],
+        ["view", ["w", 0], 127, 100],
+        ["raw", ["w", 11], 100, 127],
+        ["view", ["w", 11], 100, 127]
+      ],
+      "error": "misplaced packed weights"
+    }
+  ],
+  "wallet-delivery": [
+    {
+      "name": "cached-as-fresh",
+      "index": 2,
+      "edits": [
+        ["raw", ["waits", 1, "depth"], "0x4", "0x5"],
+        ["view", ["waits", 1, "depth"], 4, 5]
+      ],
+      "error": "wrong fresh depth"
+    },
+    {
+      "name": "unchanged-total",
+      "index": 2,
+      "edits": [
+        ["raw", ["adopted", 5, "state", "credits", 1, "units"], "0x0000000000000000000000000000000000000000000000000000000000000000", "0x0000000000000000000000000000000000000000000000000000000000000003"],
+        ["view", ["adopted", 5, "state", "credits", 1, "units"], 0, 3],
+        ["raw", ["adopted", 5, "state", "credits", 2, "units"], "0x0000000000000000000000000000000000000000000000000000000000000003", "0x0000000000000000000000000000000000000000000000000000000000000000"],
+        ["view", ["adopted", 5, "state", "credits", 2, "units"], 3, 0]
+      ],
+      "error": "wrong per-item credit"
+    }
+  ],
+  "window": [
+    {
+      "name": "same-value-wrong-origin",
+      "index": 3,
+      "edits": [
+        ["raw", ["target", "probe", "cache", 0, 2], 20, 2],
+        ["view", ["target", "probe", "cache", 0, 2], 20, 2]
+      ],
+      "error": "window origin replay"
+    },
+    {
+      "name": "extend-read-row",
+      "index": 2,
+      "edits": [
+        ["raw", ["intervals", 2, 1], -5, -4],
+        ["view", ["intervals", 2, 1], -5, -4]
+      ],
+      "error": "window profile outcome"
+    }
+  ],
+  "workers": [
+    {
+      "name": "masked-neuron",
+      "index": 1,
+      "edits": [
+        ["raw", ["workers", 1, 0, "slots", 1, "features", 0], -2, -1],
+        ["view", ["workers", 1, "rows", 0, "slots", 1, "features", 0], -2, -1]
+      ],
+      "error": "mismatched features"
+    },
+    {
+      "name": "cancelling-weights",
+      "index": 1,
+      "edits": [
+        ["raw", ["weights", 0], -2, -4],
+        ["view", ["weights", 0], -2, -4],
+        ["raw", ["weights", 1], -1, -4],
+        ["view", ["weights", 1], -1, -4]
+      ],
+      "error": "mismatched weight"
+    }
+  ]
+}

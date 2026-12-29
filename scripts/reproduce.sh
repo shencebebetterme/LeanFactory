@@ -25,6 +25,8 @@ fi
 python3 factory.py --root "$root" --jobs "$jobs" check --report "$out/coverage.json"
 python3 factory.py --root "$root" --jobs "$jobs" demo --report "$out/examples.json"
 python3 -m factory.validate_tree "$root"
+python3 -m factory.recompute --root "$root" --check | cmp evidence/recompute.json -
+echo "Recomputed the recorded observations and checked the paired edits."
 cmp evidence/examples.json "$out/examples.json"
 cmp evidence/coverage.json "$out/coverage.json"
 python3 -m factory.certificates --root "$root" --jobs "$jobs" --artifacts "$out/certificates" --out "$out/certificates.json"

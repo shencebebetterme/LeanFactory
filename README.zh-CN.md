@@ -115,6 +115,13 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 [从编译后的 Lean 记录读回字段](evidence/READBACK.zh-CN.md)。独立重建 24 个项目的 160 份输入，核对证书实际使用的值，逐对证明同一命令下的不同输入至少有一处可观测的差异。
 
+用 Git 和 Python [独立复算关键数值](evidence/RECOMPUTE.zh-CN.md)。以下两份缓存记录的 logits 完全相同，只有一次读取位置不同。
+
+```sh
+python3 factory.py --root ../one-checkout clone lean-seq-packing --https
+python3 -S -m factory.recompute --root ../one-checkout --check --diff R15 R16 kv-decode
+```
+
 ## 复现全部项目
 
 ```sh
