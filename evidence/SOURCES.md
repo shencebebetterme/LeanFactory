@@ -6,6 +6,8 @@ The offline reproduction checks the files in Git. The default optional run goes 
 
 离线流程验证 Git 中的文件。默认复采十个实际来源，扩展模式对照全部 24 个项目。首组使用[锁定版本](../projects.json)、八套独立的 Python 环境和两套本地 EVM 工具。不需要公链、GPU 或凭据。采集器写入临时目录，或在内存中将实测结果与原样例比对。差异会导致失败，应先查明原因再更新样例。
 
+Use the same environments for the optional [derived-input measurements](VARIANTS.md). [受控变体的框架对照](VARIANTS.zh-CN.md)复用下面的环境。派生输入和原记录分别计数。
+
 ## Paired observations · 三份记录对照
 
 For the [paired paths](COMPARISONS.md) the driver also runs the capture commands in the [registry](../factory/pair_cases.py), compares all the new files, and issues two success certificates and one refusal from each fresh recording set. Eight of those commands also issue and verify proofs on 24 more fresh inputs. Their exit codes, selected fields, input digests and proof digests must agree with [profiles.json](profiles.json). The live run also reissues 72 format variants and independently reconstructs all 24 `FactoryContrast.lean` and eight `FactoryRelated.lean` modules from fresh certificates. The offline audit compares both sets of digests. The separate Parquet file and six block ranges feed the scan and fork cases. Source matching checks reproducibility of the observations and exporter. Decoding, runtime behavior and model assumptions remain outside this comparison.

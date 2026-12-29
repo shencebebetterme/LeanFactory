@@ -6,6 +6,8 @@ The [paired comparisons](COMPARISONS.md) cover 24 commands with two successful r
 
 [正反例对照](COMPARISONS.md)列出 24 条命令，每条各有两份通过记录和一份实测反例。锁定版本下重新采集的文件与[来源记录](recapture.json)一致。
 
+[Controlled changes](VARIANTS.md) separate the CLI decision, the named premise and the result on 64 derived inputs. [变体实验](VARIANTS.zh-CN.md)对八条命令补做 64 组受控变化，分别核对命令结果、原前提和原结论。两份补充报告单独复现。
+
 ## Reproduce from public sources
 
 ```sh

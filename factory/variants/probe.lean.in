@@ -1,0 +1,35 @@
+/- Compare each new theorem with the type of the *compiled* baseline.
+   The recorded acceptance, witness and result can have three different meanings. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let owner := fun n => (env.getModuleIdxFor? n).map fun i =>
+    env.header.moduleNames[i.toNat]!
+  let cases : List (Name × Bool × Bool × Bool) := [VARIANT_CASES]
+  for (ns, accepted, witness, holds) in cases do
+    let record := ns ++ `RECORD_NAME
+    let .defnInfo _ ← getConstInfo record | throwError "missing record {record}"
+    unless owner record == some `FactoryChanges do throwError "nonlocal input {record}"
+    let check := fun (base localName : Name) (positive : Bool) => do
+      let name := ns ++ localName
+      unless owner base == some `FactoryReplay && owner name == some `FactoryChanges do
+        throwError "wrong module for {base} or {name}"
+      let .thmInfo before ← getConstInfo base | throwError "missing statement {base}"
+      let .thmInfo after ← getConstInfo name | throwError "missing theorem {name}"
+      let replacement := before.type.replace fun e =>
+        if e.isConst && owner e.constName! == some `FactoryReplay then
+          some (mkConst (ns ++ e.constName!) e.constLevels!)
+        else none
+      let expected := if positive then replacement else mkApp (mkConst ``Not) replacement
+      unless after.type.getUsedConstants.contains record do throwError "detached input at {name}"
+      Lean.Elab.Command.liftTermElabM do
+        unless ← Lean.Meta.withReducible (Lean.Meta.isDefEq expected after.type) do
+          throwError "wrong detail or polarity at {name}"
+        if witness && base == `RESULT_NAME then
+          let proof ← cleanReplayTerm after.value
+          unless (replayUses env `RULE_NAME (ns ++ `WITNESS_NAME) proof).linked do
+            throwError "result does not use the stated premise at {name}"
+    check `WITNESS_NAME (if witness then `WITNESS_NAME else `failedPremise) witness
+    check `RESULT_NAME (if witness then `RESULT_NAME else `outcome) holds
+    -- MEASUREMENT
+  logInfo m!"LEANFACTORY_VARIANTS {cases.length}"

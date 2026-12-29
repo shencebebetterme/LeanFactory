@@ -111,6 +111,8 @@ To test whether any two recordings of a command can trade certificates, run `pyt
 
 Two further [counterexamples](evidence/CONTROL_CASES.md) change what a single observation can establish. One stored PEFT weight bit leaves the sampled output unchanged and alters 56 of 125 CPU probes. Two wallet records with identical receipts assign the same log to different calls.
 
+[Change a recording and check the original theorem](evidence/VARIANTS.md). Among 32 verified refusals on derived inputs, nine leave the original conclusion true. The guide shows how to reproduce them and compare the results with local framework runs.
+
 ## Reproduce the portfolio
 
 ```sh

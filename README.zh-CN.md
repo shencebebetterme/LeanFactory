@@ -111,6 +111,8 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 另有两组[实测与反例](evidence/CONTROL_CASES.md#相同的观测能否支持不同的结论)。翻转 PEFT 权重的一位，原样本输出不变，125 个 CPU 测试输入中却有 56 个输出改变。两份钱包记录的收据完全相同，同一条日志却归属不同的调用。
 
+[改变输入后，原定理还成立吗？](evidence/VARIANTS.zh-CN.md) 32 份派生的拒绝样本中，有 9 份仍满足原结论。可逐一重签、做内核复验，并与本地框架实测对照。
+
 ## 复现全部项目
 
 ```sh
