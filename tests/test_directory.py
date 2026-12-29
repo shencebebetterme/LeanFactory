@@ -43,7 +43,7 @@ class Directory(unittest.TestCase):
         for key in TOPICS:
             self.assertEqual({p.name for p in select(pins, [key])},
                              {n for n, e in ENTRIES.items() if e.topic == key})
-        mix = select(pins, ["finetune", "training", "lean-packing", "extended", "new"])
+        mix = select(pins, ["finetune", "training", "lean-seq-packing", "extended", "new"])
         self.assertEqual(len(mix),len(set(mix)))
         self.assertTrue(set(select(pins, ["new", "extended"])) <= set(mix))
         self.assertEqual({p.name for p in select(pins, ["new", "extended"])}, set(COUNTERS))
@@ -79,7 +79,7 @@ class Directory(unittest.TestCase):
             proof.write_text("namespace One\ntheorem chosen : True := trivial\nend One\n")
             (folder/"input.json").write_text("{}")
             command(folder,"git","add","Tiny.lean","input.json")
-            e = replace(ENTRIES["lean-packing"], proof="Tiny.lean", theorem="chosen", example="input.json")
+            e = replace(ENTRIES["lean-seq-packing"], proof="Tiny.lean", theorem="chosen", example="input.json")
             self.assertEqual(proof_line(folder,e),2)
             proof.write_text(proof.read_text()+"theorem chosen : True := trivial\n")
             with self.assertRaisesRegex(Failure,"expected one declaration"):
@@ -91,7 +91,7 @@ class Directory(unittest.TestCase):
     def test_wrong_failure_is_not_a_success(self):
         def case(text, status):
             cmd = shlex.join([sys.executable, "-c", f"print({text!r})\nraise SystemExit({status})"])
-            return replace(COUNTERS["lean-wallet"], command=cmd, signal="serial_fallback")
+            return replace(COUNTERS["lean-wallet-calls"], command=cmd, signal="serial_fallback")
         self.assertEqual(run_example(HERE, case("serial_fallback",1)), "serial_fallback")
         for text, code in [("file missing",1),("serial_fallback",0),("serial_fallback",2)]:
             with self.assertRaises(Failure):

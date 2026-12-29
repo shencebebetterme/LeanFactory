@@ -12,9 +12,9 @@
       "example": "examples/dcp.json",
       "exit": 0,
       "line": 72,
-      "name": "lean-reshard",
+      "name": "lean-resharding",
       "proof": "Reshard/Distributed.lean",
-      "revision": "725b22ea4f2636a3c09579db333473e5e878832a",
+      "revision": "6e13f6ffad96d5d778f5e8294478ebeed001d1f7",
       "signal": "\"values_checked\":35",
       "theorem": "checkRanks_local_reassembles"
     },
@@ -29,9 +29,9 @@
       "example": "examples/transformers.json",
       "exit": 0,
       "line": 58,
-      "name": "lean-packing",
+      "name": "lean-seq-packing",
       "proof": "Packing/Equivalence.lean",
-      "revision": "40dcd75c2bd843bf999dbeee76994bfb82c2f802",
+      "revision": "d10e733dc3bb9fb8bb8a98c7c45d95556f78bd09",
       "signal": "\"supervised\":3",
       "theorem": "packing_equivalence"
     },
@@ -48,7 +48,7 @@
       "line": 136,
       "name": "lean-lora",
       "proof": "Lora/Merge.lean",
-      "revision": "8672d04ab10740c70f4638162dc808b8775cea96",
+      "revision": "2440b53f886183afd0c0aa5fbded9b5e34cfcef4",
       "signal": "\"scale\":\"3/2\"",
       "theorem": "accepts_iff_all_inputs"
     },
@@ -63,9 +63,9 @@
       "example": "examples/atomic.json",
       "exit": 0,
       "line": 172,
-      "name": "lean-wallet",
+      "name": "lean-wallet-calls",
       "proof": "Wallet/Audit.lean",
-      "revision": "bae4f45a8aef89a80aba58b74dd02c41698d0629",
+      "revision": "5921a26eb3374214fce9998dd92a405fdb7ea1fa",
       "signal": "\"receipts\":2",
       "theorem": "confirmed_attribution"
     },
@@ -80,9 +80,9 @@
       "example": "examples/filled.json",
       "exit": 0,
       "line": 48,
-      "name": "lean-intents",
+      "name": "lean-erc7683",
       "proof": "Intents/Check.lean",
-      "revision": "222207204c40b384bba2683387e1d78ae1d270a9",
+      "revision": "5b8b0978c26f416aa09b3e07e1c3111b5401bc0a",
       "signal": "\"outcome\":\"fulfilled\"",
       "theorem": "checked_accounting"
     },
@@ -99,7 +99,7 @@
       "line": 226,
       "name": "lean-erc-vaults",
       "proof": "Vault/Multi/Accounting.lean",
-      "revision": "7936bd2d533bdd9139b15c63b218673132c588af",
+      "revision": "e3bea58dc6956408bee24e02692bdebd50f62761",
       "signal": "\"dust\":\"12\"",
       "theorem": "every_frame"
     },
@@ -110,7 +110,7 @@
       "line": 51,
       "name": "lean-ai-labs",
       "proof": "MiniGPU/LowerBound.lean",
-      "revision": "4c1f2dc7a3ae1eebccdef65274d6b1e020d3227e",
+      "revision": "ddec1e7951b26320e1d7d94256e63846ae31e6ec",
       "signal": "different_addresses = 504",
       "theorem": "need_nine"
     },
@@ -121,7 +121,7 @@
       "line": 211,
       "name": "lean-apache-arrow",
       "proof": "Arrow/Keyed.lean",
-      "revision": "03ec77e92d0355669540bbee49064ad977bda4b6",
+      "revision": "96947a5c10e0ac3f07822fca166af0af57b7e282",
       "signal": "\"moved_count\":4",
       "theorem": "alignment"
     },
@@ -132,7 +132,7 @@
       "line": 213,
       "name": "lean-safetensors",
       "proof": "SafeTensors/BF16Matrix.lean",
-      "revision": "1b64edc6dd2838f5bc3bee3d59a0d74caf87d2c5",
+      "revision": "ad8c72bbc45d9155fab1e6bb2e5a4d015ad98f32",
       "signal": "1,075 supplied half-peak positions",
       "theorem": "changed"
     },
@@ -143,7 +143,7 @@
       "line": 80,
       "name": "lean-dlpack",
       "proof": "DLPack/Exchange.lean",
-      "revision": "c742add9a1c9fc9d29d5ae0cb5897301df544469",
+      "revision": "bc24607f0ff4c15b8fbbe6db9dc956db68373586",
       "signal": "address_mismatch",
       "theorem": "every_read"
     },
@@ -154,7 +154,7 @@
       "line": 49,
       "name": "lean-mxfp4-convert",
       "proof": "ModelConversion/Activation.lean",
-      "revision": "25e2f4383f39c41ab51ebbb95c20ebd41390d9fe",
+      "revision": "28c0c548601608b700dffde6c69e7c9c037223bf",
       "signal": "",
       "theorem": "accepted_bf16"
     },
@@ -165,7 +165,7 @@
       "line": 117,
       "name": "lean-stablehlo",
       "proof": "StableHLO/GQA.lean",
-      "revision": "7f0b4305106b8c9bcb384eb9efc404fb68674446",
+      "revision": "8ce6efa609569a7c08135e06b6bbecbf3f85600f",
       "signal": "",
       "theorem": "compatible_iff"
     },
@@ -176,7 +176,7 @@
       "line": 165,
       "name": "lean-microscaling",
       "proof": "Microscaling/GGML/Reduce.lean",
-      "revision": "3b2e745df3eb725bef56ff640f32a79d9219e107",
+      "revision": "8a2569929a7d27fdabb7b46f2fc50120944d687f",
       "signal": "abs_error",
       "theorem": "drift"
     },
@@ -187,7 +187,7 @@
       "line": 49,
       "name": "lean-quantization",
       "proof": "Quantization/Obstruction.lean",
-      "revision": "8344cfbba8ccc2520caba4788a80451295a5ef85",
+      "revision": "e5de9909e497565362a5014043924a3bdb13fd01",
       "signal": "",
       "theorem": "no_single_rescale"
     },
@@ -198,7 +198,7 @@
       "line": 236,
       "name": "lean-quant-audit",
       "proof": "DeploymentAudit/Plan.lean",
-      "revision": "6b4f5a4131ea8ff3b807cea388a33871bb00a807",
+      "revision": "87ad7cc9e0e500799b4b9714ab12a296ae9e048b",
       "signal": "\"replayed\": true",
       "theorem": "verify_sound"
     },
@@ -209,7 +209,7 @@
       "line": 175,
       "name": "lean-moe-routing",
       "proof": "Moe/RobustCapacity.lean",
-      "revision": "a03dabbf1db480d0878d4504c966c22efe106fdc",
+      "revision": "17709e7dafcd98d0a5112b86d830fdf0bfa07dd5",
       "signal": "\"epsilon\":1",
       "theorem": "robust_capacity_iff"
     },
@@ -220,7 +220,7 @@
       "line": 178,
       "name": "lean-agent-payments",
       "proof": "Payments/Recovery.lean",
-      "revision": "5501a774bbc9aad4153cfcb392d9194a3593a262",
+      "revision": "e809b365ff69dbd5a5b9d5009b689841844f954e",
       "signal": "\"acked\"",
       "theorem": "permit_once"
     },
@@ -231,7 +231,7 @@
       "line": 57,
       "name": "lean-eth-requests",
       "proof": "Prague/Diagnostics.lean",
-      "revision": "15bbf1a95b05a923cb984df86a4631a6bbd81953",
+      "revision": "16db986a4c34341e9855d50a67a7202b607c8d96",
       "signal": "EmptyExecutionRequest",
       "theorem": "first_fault"
     },
@@ -240,9 +240,9 @@
       "example": "tests/Tables.lean",
       "exit": 0,
       "line": 10,
-      "name": "lean-crypto-automation",
+      "name": "lean-crypto-tactics",
       "proof": "CryptoAutomation/Table.lean",
-      "revision": "4d69a254eb0b8d3fb7f4e559e0a9dcd013536c82",
+      "revision": "80bd3902a5379a50b438d66328c0f3707ede5fdf",
       "signal": "",
       "theorem": "range"
     },
@@ -253,7 +253,7 @@
       "line": 146,
       "name": "lean-ml-dsa-codec",
       "proof": "MlDsa/Rust.lean",
-      "revision": "e6bac7889a4038b31dcdde55cb76b3a418100e12",
+      "revision": "4eec41f6f2059e4f4f1165deed1429eb821396c2",
       "signal": "rejected at row 0",
       "theorem": "canonical"
     },
@@ -264,7 +264,7 @@
       "line": 74,
       "name": "lean-ml-kem-ntt",
       "proof": "MlKem/Object/Refinement.lean",
-      "revision": "a8ce5015f7f4da270cf409a3c4158a788dd3d18e",
+      "revision": "f5e8c42d8cdcb8823072af8d8e3401f8284c83d2",
       "signal": "",
       "theorem": "product_correct"
     }

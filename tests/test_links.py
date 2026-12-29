@@ -10,9 +10,9 @@ from factory.validate_tree import local_link, manual_workflows, pinned_link
 class ReadingLinks(unittest.TestCase):
     def test_local_links(self):
         source = HERE / "examples" / "training.md"
-        local_link(source, "../PROJECTS.md#lean-reshard")
+        local_link(source, "../PROJECTS.md#lean-resharding")
         local_link(source, "TrainingCase.lean")
-        for href in ("../PROJECTS.md#lean-missing", "../../lean-reshard/README.md",
+        for href in ("../PROJECTS.md#lean-missing", "../../lean-resharding/README.md",
                      "absent.lean", "file:///tmp"):
             with self.subTest(href=href), self.assertRaises(Failure):
                 local_link(source, href)

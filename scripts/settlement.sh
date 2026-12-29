@@ -11,7 +11,7 @@ hub=$(cd -- "$(dirname -- "$0")/.." && pwd)
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-export LEAN_PATH="$scratch:$root/lean-wallet/.lake/build/lib/lean:$root/lean-intents/.lake/build/lib/lean"
+export LEAN_PATH="$scratch:$root/lean-wallet-calls/.lake/build/lib/lean:$root/lean-erc7683/.lake/build/lib/lean"
 lean -DwarningAsError=true --root="$hub/examples" -o "$scratch/SettlementLink.olean" "$hub/examples/SettlementLink.lean"
 sed -e 's/^-- IMPORTS$/import SettlementLink/' -e 's/-- MODULES/`SettlementLink/' \
   "$hub/factory/audit.lean.in" > "$scratch/Audit.lean"

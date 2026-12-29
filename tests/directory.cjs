@@ -17,7 +17,7 @@ async function layouts(page) {
   for (const width of [1400,1280,960,768,430,390,320]) {
     await page.setViewportSize({width,height:950});
     await page.goto(url);
-    await page.locator(".project[data-name=lean-packing] summary").press("Enter");
+    await page.locator(".project[data-name=lean-seq-packing] summary").press("Enter");
     for (const lang of ["zh-Hans", "en"]) {
       assert.equal(await page.locator("html").getAttribute("lang"),lang);
       assert.equal(await page.locator(".project[open]").count(),1);
@@ -64,7 +64,7 @@ async function links(page) {
 
 async function browse(page) {
   await page.fill("#search","ERC7683");
-  assert.deepEqual(await visible(page),["lean-intents"]);
+  assert.deepEqual(await visible(page),["lean-erc7683"]);
   await page.click("summary");
   await page.click("#language");
   assert.equal(await page.locator(".project[open]").count(),1);
@@ -74,16 +74,16 @@ async function browse(page) {
   await page.locator(".copy").last().click();
   assert.equal(await page.evaluate(() => window.lastCommand), "lake exe intents examples/wrong-recipient.json");
   await page.fill("#search","PACKING equivalence");
-  assert.deepEqual(await visible(page),["lean-packing"]);
+  assert.deepEqual(await visible(page),["lean-seq-packing"]);
   await page.fill("#search","移位");
-  assert.ok((await visible(page)).includes("lean-packing"));
+  assert.ok((await visible(page)).includes("lean-seq-packing"));
   await page.fill("#search","<img onerror=bad>");
   assert.equal(await page.locator("img").count(),0);
   await page.click("#clear");
   await page.locator("[data-key=recent]").click();
   assert.deepEqual((await visible(page)).sort(),examples.filter(e=>e.counterexample).map(e=>e.name).sort());
   await page.selectOption("#route","finetune");
-  assert.deepEqual(await visible(page),["lean-packing","lean-lora","lean-reshard"]);
+  assert.deepEqual(await visible(page),["lean-seq-packing","lean-lora","lean-resharding"]);
   await page.locator("[data-key=web3]").click();
   assert.equal(await page.inputValue("#route"),"");
   assert.ok((await visible(page)).includes("lean-erc-vaults"));
@@ -109,7 +109,7 @@ async function experiments(page) {
   };
   const targets=[
     "https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/TrainingCase.lean",
-    proof("lean-quantization"),proof("lean-stablehlo"),proof("lean-wallet"),
+    proof("lean-quantization"),proof("lean-stablehlo"),proof("lean-wallet-calls"),
     "https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/SettlementLink.lean"
   ];
   for (let i=0;i<tablesToInspect.length;i++) {

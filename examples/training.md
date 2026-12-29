@@ -7,8 +7,8 @@ One matrix column is copied from its neighbor. The loader writes all six weights
 ## Walk through the case
 
 1. Take the [Conv1D adapter](../PROJECTS.md#lean-lora) in transposed storage. Its rank is 2 and its scale is 3/2. Undo the storage transpose after merging. The logical rows are `[−7/2, −1, −5/2]` and `[15/2, −1/2, −1/2]`, with bias `[1/2, −1]`.
-2. Save the two rows separately. The [DCP-style plan](../PROJECTS.md#lean-reshard) loads columns 0–1 on one rank and column 2 on a second rank. In the altered plan, both reads of column 2 use source column 1. Destination coverage and source bounds alone miss the error.
-3. Use the [packed samples](../PROJECTS.md#lean-packing) `[11, 12, 13]`, `[21]` and `[31, 32]`. Feed the deterministic probe `[2, −1, p]` to the projection at each sample-relative position `p`. This probe deliberately ignores token contents. The library theorem also permits encoders that use the entire visible prefix.
+2. Save the two rows separately. The [DCP-style plan](../PROJECTS.md#lean-resharding) loads columns 0–1 on one rank and column 2 on a second rank. In the altered plan, both reads of column 2 use source column 1. Destination coverage and source bounds alone miss the error.
+3. Use the [packed samples](../PROJECTS.md#lean-seq-packing) `[11, 12, 13]`, `[21]` and `[31, 32]`. Feed the deterministic probe `[2, −1, p]` to the projection at each sample-relative position `p`. This probe deliberately ignores token contents. The library theorem also permits encoders that use the entire visible prefix.
 
 | Input token | Position | Next target | Correct output 0 | Wrong output 0 |
 |---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ python3 factory.py --root ../work --jobs 1 demo finetune
 For the complete directory replay, add the three projects behind the other interactive cases.
 
 ```sh
-python3 factory.py --root ../work clone --https lean-wallet lean-stablehlo lean-quantization
+python3 factory.py --root ../work clone --https lean-wallet-calls lean-stablehlo lean-quantization
 python3 -m factory.gallery --root ../work --out ../gallery-run.json
 cmp evidence/gallery.json ../gallery-run.json
 ```

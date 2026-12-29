@@ -10,7 +10,7 @@ import tempfile
 
 from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock
 
-NAMES = ("lean-wallet", "lean-intents")
+NAMES = ("lean-wallet-calls", "lean-erc7683")
 
 
 def batch(trace: dict) -> dict:
@@ -97,7 +97,7 @@ def generate(root: Path) -> dict:
         for key, t, order, confirmed, accepted, hits, index in variants(trace):
             wallet = Path(tmp) / f"{key}.json"
             wallet.write_text(json.dumps(t))
-            args.extend([str(wallet), str(root / "lean-intents/examples" / f"{order}.json")])
+            args.extend([str(wallet), str(root / "lean-erc7683/examples" / f"{order}.json")])
             expected[key] = dict(confirmed=confirmed, accepted=accepted, candidates=hits,
                                  match=None if index is None else dict(call=index, hash=hashes[index]))
         log = command(HERE, "./scripts/settlement.sh", str(root), *args)

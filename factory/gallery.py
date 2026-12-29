@@ -11,7 +11,7 @@ from .guide import ENTRIES
 from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock
 from .tour import proof_line
 
-NAMES = ("lean-reshard", "lean-packing", "lean-lora", "lean-wallet", "lean-quantization", "lean-stablehlo")
+NAMES = ("lean-resharding", "lean-seq-packing", "lean-lora", "lean-wallet-calls", "lean-quantization", "lean-stablehlo")
 HALF = replace(ENTRIES["lean-quantization"], proof="Quantization/Half.lean", theorem="half_int8")
 
 
@@ -24,7 +24,7 @@ def verify_inputs(root: Path, data: dict) -> None:
     """Bind the Lean instance to the two source fixtures independently of the UI."""
     peft = json.loads((root / "lean-lora/examples/conv1d/case.json").read_text())
     require(peft == dict(data["conv1d"], schema="lean-lora/v1"), "PEFT projection differs from the example")
-    batch = json.loads((root / "lean-packing/examples/transformers.json").read_text())
+    batch = json.loads((root / "lean-seq-packing/examples/transformers.json").read_text())
     trace = data["training"]
     require(batch["samples"] == data["samples"], "Transformers source samples differ")
     observed = batch["batch"]
@@ -34,7 +34,7 @@ def verify_inputs(root: Path, data: dict) -> None:
     require(len(trace) == len(inputs) == len(starts) and
             [e["prefix"] for e in trace] == [inputs[s:i+1] for i, s in enumerate(starts)],
             "wrong visible prefixes")
-    wallet = json.loads((root / "lean-wallet/examples/atomic.json").read_text())
+    wallet = json.loads((root / "lean-wallet-calls/examples/atomic.json").read_text())
     occurrences = [(i, int(row["transactionIndex"], 16))
                    for row in wallet["evidence"]["journal"] for i in row["callIndices"]]
     require(list(enumerate(data["calls"])) == occurrences, "wallet attribution differs from supplied journal")

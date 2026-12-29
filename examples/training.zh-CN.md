@@ -7,8 +7,8 @@
 ## 从样例看原因
 
 1. 取 [LoRA 的 Conv1D 记录](../PROJECTS.md#lean-lora)。适配器秩为 2，缩放为 3/2。权重按转置布局存储。合并后还原成逻辑顺序，两行是 `[−7/2, −1, −5/2]` 和 `[15/2, −1/2, −1/2]`，偏置是 `[1/2, −1]`。
-2. 分别保存两行。[DCP 风格复制计划](../PROJECTS.md#lean-reshard)让一个进程读取第 0、1 列，另一个读取第 2 列。把后者的两次读取都改为源列 1，仍然满足目的位置全覆盖和源地址不越界。
-3. 使用[打包记录](../PROJECTS.md#lean-packing)里的三个样本 `[11, 12, 13]`、`[21]`、`[31, 32]`。在样本内位置 `p` 读取投影输入 `[2, −1, p]`。这个探针只依赖位置。一般性定理允许编码器读取完整可见前缀。
+2. 分别保存两行。[DCP 风格复制计划](../PROJECTS.md#lean-resharding)让一个进程读取第 0、1 列，另一个读取第 2 列。把后者的两次读取都改为源列 1，仍然满足目的位置全覆盖和源地址不越界。
+3. 使用[打包记录](../PROJECTS.md#lean-seq-packing)里的三个样本 `[11, 12, 13]`、`[21]`、`[31, 32]`。在样本内位置 `p` 读取投影输入 `[2, −1, p]`。这个探针只依赖位置。一般性定理允许编码器读取完整可见前缀。
 
 | 输入词元 | 样本内位置 | 下一个目标 | 正确输出 0 | 错列输出 0 |
 |---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ python3 factory.py --root ../work --jobs 1 demo finetune
 完整重放黄页时，再克隆其余三个交互案例的依赖。
 
 ```sh
-python3 factory.py --root ../work clone --https lean-wallet lean-stablehlo lean-quantization
+python3 factory.py --root ../work clone --https lean-wallet-calls lean-stablehlo lean-quantization
 python3 -m factory.gallery --root ../work --out ../gallery-run.json
 cmp evidence/gallery.json ../gallery-run.json
 ```

@@ -80,7 +80,7 @@ const cases = [
     format: (d,i) => t("Call " + i + " → transaction index " + d, "调用 " + i + " → 区块内交易序号 " + d),
     mark: (d,i) => t("Call ", "调用 ") + i, description: () => t("Calls 0 and 1 share a journal entry", "外部日志将调用 0 和 1 归入同一交易"),
     legend: ["Teal · Same transaction", "青色 · 同一交易"],
-    proof: project("lean-wallet").proofUrl
+    proof: project("lean-wallet-calls").proofUrl
   },
   {
     name: ["Orders", "订单"], title: ["Which wallet call delivered the order?", "钱包里的哪次调用对应这份订单？"],

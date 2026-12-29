@@ -15,7 +15,7 @@ GROUPS = {"new": ("New", "新建"), "extended": ("Extended", "扩展"), "existin
 
 
 def chinese_readme(name: str) -> str:
-    if name in ("lean-crypto-automation", "lean-ml-dsa-codec", "lean-ml-kem-ntt"):
+    if name in ("lean-crypto-tactics", "lean-ml-dsa-codec", "lean-ml-kem-ntt"):
         return "docs/zh.md"
     return "README.zh-CN.md"
 

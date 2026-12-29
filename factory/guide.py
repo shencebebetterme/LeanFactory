@@ -48,7 +48,7 @@ ENTRIES = {
         "Eight short labs. See why 512 GPU addresses need at least nine binary probes.",
         "八个教学实验。从 512 个 GPU 地址入手，证明至少需要九组二值探针。",
         "different_addresses = 504"),
-    "lean-packing": Entry(
+    "lean-seq-packing": Entry(
         "training", "Packing/Equivalence.lean", "packing_equivalence",
         "examples/transformers.json", "lake exe packing examples/transformers.json",
         "Check cu_seqlens, position resets, causal attention and shifted loss against separate unpadded samples.",
@@ -60,7 +60,7 @@ ENTRIES = {
         "Check a PEFT LoRA merge in either weight layout. Exact outputs agree, but the FP16 example gives 6144 vs 6148.",
         "检查两种权重布局下的 PEFT LoRA 合并。精确算术下输出等价，FP16 样例却得到 6144 和 6148。",
         '"scale":"3/2"'),
-    "lean-reshard": Entry(
+    "lean-resharding": Entry(
         "training", "Reshard/Distributed.lean", "checkRanks_local_reassembles",
         "examples/dcp.json", "lake exe reshard replay examples/dcp.json examples/values.json",
         "Reconstruct checkpoint shards by global coordinate. Replay six PyTorch DCP reads from two writers to three readers.",
@@ -117,13 +117,13 @@ ENTRIES = {
         "Find the minimum expert capacity that prevents drops under bounded integer score changes.",
         "给定整数分数扰动范围，求保证路由不丢任务的最小统一专家容量。",
         '"epsilon":1'),
-    "lean-wallet": Entry(
+    "lean-wallet-calls": Entry(
         "web3", "Wallet/Audit.lean", "confirmed_attribution",
         "examples/atomic.json", "lake exe wallet examples/atomic.json",
         "Check EIP-5792 capability negotiation, atomicRequired and fallback. Account for three calls across two receipts.",
         "核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪三次调用如何对应两份回执。",
         '"receipts":2'),
-    "lean-intents": Entry(
+    "lean-erc7683": Entry(
         "web3", "Intents/Check.lean", "checked_accounting",
         "examples/filled.json", "lake exe intents examples/filled.json",
         "Replay an ERC-7683 resolver order. This escrow model pays 101 and returns 9 only under the order constraints.",
@@ -147,7 +147,7 @@ ENTRIES = {
         "Locate the first malformed Prague request and see how a type-only entry affects the commitment input.",
         "定位首个格式错误的 Prague 请求，比较只有类型字节的记录在 RPC 与承诺输入中的处理。",
         "EmptyExecutionRequest"),
-    "lean-crypto-automation": Entry(
+    "lean-crypto-tactics": Entry(
         "implementation", "CryptoAutomation/Table.lean", "range",
         "tests/Tables.lean", "lake env lean tests/Tables.lean",
         "Turn a finite table check into a proof and test the first row where a bad claim fails.",
@@ -179,11 +179,11 @@ class Counterexample:
 
 
 COUNTERS = {
-    "lean-reshard": Counterexample(
+    "lean-resharding": Counterexample(
         "lake exe reshard check examples/shifted.json", 1, '"reason":"changed_read"',
         "Every destination has one writer, but the second shard copies the wrong source cells.",
         "每个位置都只写了一次，第二个分片却重复读取了源数据的前半段。"),
-    "lean-packing": Counterexample(
+    "lean-seq-packing": Counterexample(
         "lake exe packing examples/unmasked-boundary.json", 1, '"expected":-100',
         "The first token of the next sample becomes a training target across the boundary.",
         "下一个样本的首 token 被当作上一个样本的预测目标。"),
@@ -191,11 +191,11 @@ COUNTERS = {
         "lake exe lora examples/bad/hidden-weight.json", 1, '"witness_input":["0","0","1"]',
         "The supplied input hides a wrong coefficient. A basis vector exposes it.",
         "给定输入未触及错误权重，换成基向量就能发现。"),
-    "lean-wallet": Counterexample(
+    "lean-wallet-calls": Counterexample(
         "lake exe wallet examples/unsafe-fallback.json", 1, '"reason":"serial_fallback"',
         "A client attempts separate transactions despite a mandatory atomic batch.",
         "调用方要求原子执行，客户端却尝试拆成独立交易。"),
-    "lean-intents": Counterexample(
+    "lean-erc7683": Counterexample(
         "lake exe intents examples/wrong-recipient.json", 1, '"reason":"invalidTransition"',
         "The amounts balance, but the payment goes to the wrong recipient.",
         "金额平衡，收款人却与订单不符。"),
@@ -212,16 +212,16 @@ ROUTES = {
                    ("lean-ai-labs", "lean-dlpack", "lean-moe-routing")),
     "finetune": Route("Pack examples, merge a LoRA adapter and reload the checkpoint",
                       "打包样本、合并 LoRA 适配器，再换分片加载权重",
-                      ("lean-packing", "lean-lora", "lean-reshard")),
+                      ("lean-seq-packing", "lean-lora", "lean-resharding")),
     "release": Route("Follow a checkpoint through conversion, repair and routing",
                      "从权重文件一路读到格式转换、修复与路由",
                      ("lean-safetensors", "lean-mxfp4-convert", "lean-quant-audit", "lean-moe-routing")),
     "ledger": Route("Read wallet traces, orders and share accounting",
                     "从钱包批次读到订单结算、预算与金库份额",
-                    ("lean-wallet", "lean-intents", "lean-agent-payments", "lean-erc-vaults")),
+                    ("lean-wallet-calls", "lean-erc7683", "lean-agent-payments", "lean-erc-vaults")),
     "source": Route("Go from finite tables to an implementation proof",
                     "从有限查表读到实现正确性证明",
-                    ("lean-crypto-automation", "lean-ml-dsa-codec", "lean-ml-kem-ntt")),
+                    ("lean-crypto-tactics", "lean-ml-dsa-codec", "lean-ml-kem-ntt")),
 }
 
 

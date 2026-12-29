@@ -4,12 +4,12 @@
     "theorems": 58
   },
   "revisions": {
-    "lean-lora": "8672d04ab10740c70f4638162dc808b8775cea96",
-    "lean-packing": "40dcd75c2bd843bf999dbeee76994bfb82c2f802",
-    "lean-quantization": "8344cfbba8ccc2520caba4788a80451295a5ef85",
-    "lean-reshard": "725b22ea4f2636a3c09579db333473e5e878832a",
-    "lean-stablehlo": "7f0b4305106b8c9bcb384eb9efc404fb68674446",
-    "lean-wallet": "bae4f45a8aef89a80aba58b74dd02c41698d0629"
+    "lean-lora": "2440b53f886183afd0c0aa5fbded9b5e34cfcef4",
+    "lean-quantization": "e5de9909e497565362a5014043924a3bdb13fd01",
+    "lean-resharding": "6e13f6ffad96d5d778f5e8294478ebeed001d1f7",
+    "lean-seq-packing": "d10e733dc3bb9fb8bb8a98c7c45d95556f78bd09",
+    "lean-stablehlo": "8ce6efa609569a7c08135e06b6bbecbf3f85600f",
+    "lean-wallet-calls": "5921a26eb3374214fce9998dd92a405fdb7ea1fa"
   },
   "rounding": {
     "line": 52,

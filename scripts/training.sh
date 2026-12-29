@@ -8,7 +8,7 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export LEAN_PATH="$scratch"
-for name in lean-reshard lean-packing lean-lora lean-wallet lean-quantization lean-stablehlo; do
+for name in lean-resharding lean-seq-packing lean-lora lean-wallet-calls lean-quantization lean-stablehlo; do
     LEAN_PATH+=":$root/$name/.lake/build/lib/lean"
 done
 for name in Training TrainingCase; do
@@ -18,4 +18,4 @@ sed -e 's/^-- IMPORTS$/import TrainingCase/' -e 's/-- MODULES/`Training, `Traini
     factory/audit.lean.in > "$scratch/Audit.lean"
 lean -DwarningAsError=true "$scratch/Audit.lean"
 leanchecker Training TrainingCase
-lean -DwarningAsError=true --run examples/EmitDirectory.lean "$root/lean-wallet/examples/atomic.json"
+lean -DwarningAsError=true --run examples/EmitDirectory.lean "$root/lean-wallet-calls/examples/atomic.json"
