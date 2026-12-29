@@ -228,7 +228,15 @@ function additionalProfile(entry) {
   const explanation = node("p", "hint", entry[lang()]);
   const types = node("pre", "types", statementsFor(entry));
   const codes = t("Issue ", "发证 ") + entry.issued + t(" · Verify ", " · 核验 ") + entry.verified;
-  info.append(explanation, nav, commandLine(entry.commands, 0, codes), refutationHint(entry), types);
+  info.append(explanation, nav, commandLine(entry.commands, 0, codes));
+  if (entry.pair) {
+    info.append(node("p", "hint", t(
+      "Compare a second valid capture, then verify the recorded failure. All six swapped proofs exit 2.",
+      "换一份合法记录对比，再验证实测反例。六种错配组合都返回 2。")),
+      commandLine(entry.pair.peer, 0, t("Independent observation", "另一份实测记录")),
+      commandLine(entry.pair.fault, 1, entry.pair.diagnostic));
+  }
+  info.append(refutationHint(entry), types);
   block.append(toggle, info);
   return block;
 }
@@ -308,7 +316,7 @@ function details(p) {
 const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "");
 function matches(p) {
   const c = p.certificate;
-  const extra = c.profiles.flatMap(row => [row.label, row.en, row.zh, row.rule, row.result, row.fault.en, row.fault.zh,
+  const extra = c.profiles.flatMap(row => [row.label, row.en, row.zh, row.rule, row.result, row.fault.en, row.fault.zh, row.pair?.diagnostic || "",
     ...row.inputs.map(i => i.path)]);
   const text = normalize([...extra,c.rule,c.en,c.zh,c.fault.en,c.fault.zh,c.result,c.record,c.witness,...c.inputs.map(i=>i.path),p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
     p.counter?.en,p.counter?.zh,p.counter?.example,p.integration?.theorem,p.integration?.proof,

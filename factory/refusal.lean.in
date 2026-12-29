@@ -1,0 +1,15 @@
+/- This proof concerns the failed observation itself and the exact compiled
+   acceptance proposition. Substitute *all* local input definitions, since a
+   recording can include a policy or another parameter outside its payload. -/
+open Lean in
+elab "recordedAcceptance" : term => do
+  let env ← getEnv
+  let .thmInfo w ← getConstInfo `WITNESS_NAME | throwError "missing acceptance theorem"
+  return w.type.replace fun e =>
+    if e.isConst && ((env.getModuleIdxFor? e.constName!).map fun i =>
+       env.header.moduleNames[i.toNat]!) == some `FactoryReplay then
+      some (mkConst (`FactoryFault ++ e.constName!) e.constLevels!)
+    else none
+
+theorem rejection : ¬recordedAcceptance := by
+  REFUSAL_TACTIC

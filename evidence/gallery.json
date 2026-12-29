@@ -9,9 +9,9 @@
     "theorems": 58
   },
   "revisions": {
-    "lean-lora": "9dabab7c2a8bdca5bb5103716f5b0efceb5bd4fd",
+    "lean-lora": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
     "lean-quantization": "92136b6727f4c9e7e29d3097522c65701ec7ac29",
-    "lean-resharding": "46a64c0edb1526185ebbdb79d234a42ea67c21df",
+    "lean-resharding": "c703530be3ae6d9425bdab9c54789408254c2dbd",
     "lean-seq-packing": "bdd51d06ec699646c83382dc7d91b059a1b38678",
     "lean-stablehlo": "fb86038aaea7bfc04dd2972f31827e533fb26a15",
     "lean-wallet-calls": "452e953be922ef9673237260530c80497d070bf1"

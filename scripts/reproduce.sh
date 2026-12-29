@@ -44,7 +44,7 @@ python3 "$root/lean-reorg/scripts/bridge.py" | python3 -m json.tool > "$out/reor
 cmp evidence/reorg.json "$out/reorg.json"
 python3 -m factory.implementation --root "$root" --evm-envelope --out "$out/implementation.json"
 cmp evidence/implementation.json "$out/implementation.json"
-echo "Certificate checks, six joint proofs and the fork replay passed. All ten records match."
+echo "Certificate checks, joint proofs and the fork replay passed. All ten records match."
 ./scripts/substitute.sh "$root" "$out/case"
 python3 factory.py list > "$out/suites.txt"
 python3 factory.py --root "$root" --jobs "$jobs" suite --logs "$out/suites"

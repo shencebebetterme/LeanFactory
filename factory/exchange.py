@@ -8,7 +8,9 @@ import re
 import subprocess
 import tempfile
 
-from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock, read_json
+from .certificates import sha
+from .paired import bound_file, wrap_certificate
+from .projects import equal_json, parse_json, HERE, TOOLCHAIN, Failure, check_revision, command, read_lock, read_json
 
 NAMES = ("lean-collectives", "lean-moe-routing")
 
@@ -70,6 +72,43 @@ def verified_source(folder: Path, scratch: Path, case: str, model: Path, trace: 
     return f"namespace {case}\n{body}\nend {case}\n", hashlib.sha256(source).hexdigest()
 
 
+def verify_workers(comm: Path, moe: Path, scratch: Path) -> dict:
+    """Independently issue both claims on each measured Gloo capture."""
+    records, declarations = {}, []
+    for name, file, expected in (
+        ("two", "workers", None), ("empty", "workers-alt", None),
+        ("wrongRead", "workers-bad", "worker_input"), ("wrongWrite", "workers-output-bad", "worker_output"),
+        ("four", "extended/redistributed", None),
+    ):
+        relative = "examples/" + file + ".json"
+        raw = bound_file(moe, relative)
+        wire = parse_json(raw, relative)["transport"]
+        path = scratch / (name + ".json")
+        path.write_bytes(json.dumps(wire, separators=(",", ":"), sort_keys=True).encode())
+        delivery = run(comm, [".lake/build/bin/collectives", str(path)], 0)
+        source, digest = verified_source(comm, scratch, name, path, path, delivery, transport=True)
+        declarations.append(source)
+        proof = scratch / (name + "Layer.lean")
+        cli = ["python3", "-S", "scripts/workers.py", relative]
+        status = int(expected is not None)
+        report = run(moe, [*cli, "--write", str(proof)], status)
+        fresh = proof.read_bytes()
+        repeated = run(moe, [*cli, "--verify", str(proof)], status)
+        if (not equal_json(repeated, report) or report["error"] != expected or report["accepted"] is not (not status)
+                or proof.read_bytes() != fresh or report["proof_sha256"] != sha(fresh)
+                or report["input_sha256"] != sha(raw)):
+            raise Failure(f"worker verdict disagrees for {name}")
+        imports, layer = wrap_certificate(name, fresh)
+        if imports != ["import Moe.Workers"]:
+            raise Failure(f"unexpected worker proof imports for {name}")
+        declarations.append(layer)
+        records[name] = dict(source=relative, model=report, collectives=delivery,
+                              transportSHA256=sha(path.read_bytes()), wireProofSHA256=digest)
+    (scratch / "WorkerCase.lean").write_text("import Collectives\nimport Moe.Workers\n" +
+                                             "\n".join(declarations))
+    return records
+
+
 def generate(root: Path) -> dict:
     root = root.resolve()
     pins = {p.name: p for p in read_lock()}
@@ -110,16 +149,18 @@ def generate(root: Path) -> dict:
             raise Failure("changed different response slots")
         (scratch / "ExpertCase.lean").write_text(
             "import Collectives\nimport Moe\n" + "\n".join(certificates))
+        workers = verify_workers(comm, moe, scratch)
         log = command(HERE, "./scripts/exchange.sh", str(root), tmp)
         audit = re.findall(r"^LEANFACTORY_AUDIT (\d+) (\d+)$", log, re.M)
-        if len(audit) != 1 or audit[0][0] != "2":
+        if len(audit) != 1 or audit[0][0] != "4":
             raise Failure(f"missing expert replay audit\n{log}")
     for name in NAMES:
         check_revision(root / name, pins[name])
     return dict(toolchain=TOOLCHAIN, revisions={n: pins[n].revision for n in NAMES},
                 transportSHA256=cases["observed"]["transportSHA256"],
                 change=changes["bothEnds"], cases=cases,
-                audit=dict(modules=2, certificates=len(certificates), theorems=int(audit[0][1])))
+                workers=workers, audit=dict(modules=4, certificates=len(certificates) + len(workers) * 2,
+                                           theorems=int(audit[0][1])))
 
 
 if __name__ == "__main__":

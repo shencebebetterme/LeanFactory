@@ -10,6 +10,7 @@ from factory.certificates import CASES, alternate, dependency_check
 from factory.projects import HERE, Failure, command, read_json, read_lock
 from factory.controls import CONTROLS, intervention_check
 from factory.profiles import PROFILES
+from factory.pair_cases import PAIRS
 from factory.scorecard import additional, certificates, evaluate, evaluate_profiles, reports
 
 
@@ -22,10 +23,10 @@ class Scorecard(unittest.TestCase):
         self.assertEqual(len(data), 24)
         all_rows = list(proofs.values()) + list(additional(captures).values())
         bindings = [(r.get("name") or r["project"], i["path"]) for r in all_rows for i in r["inputs"]]
-        self.assertEqual((len(all_rows), len(bindings), len(set(bindings))), (40, 55, 54))
+        self.assertEqual((len(all_rows), len(bindings), len(set(bindings))), (40 + len(PAIRS), 55 + len(PAIRS), 54 + len(PAIRS)))
         self.assertEqual(sum(len(p["inputs"]) for p in data.values()), 36)
         self.assertEqual(sum(c["theorems"] for c in data.values()), 224)
-        self.assertEqual(sum(len(c["compared"]) for c in captures.values()), 98)
+        self.assertEqual(sum(len(c["compared"]) for c in captures.values()), 98 + sum(len(p.files) for p in PAIRS.values()))
         self.assertEqual(sum(c["theorems"] for c in captures.values()), 328)
         self.assertEqual(sum(p["control"]["theorems"] for p in proofs.values()), 147)
         for name, card in data.items():
@@ -72,11 +73,11 @@ class Scorecard(unittest.TestCase):
         _, captures = reports()
         rows = additional(captures)
         self.assertEqual(list(rows), list(PROFILES))
-        self.assertEqual(len(rows), 16)
-        self.assertEqual(sum(len(r["inputs"]) for r in rows.values()), 19)
-        self.assertEqual(sum(r["theorems"] for r in rows.values()), 117)
-        self.assertEqual(sum(r["control"]["theorems"] for r in rows.values()), 129)
-        self.assertEqual(len({(r["project"], i["path"]) for r in rows.values() for i in r["inputs"]}), 19)
+        self.assertEqual(len(rows), 16 + len(PAIRS))
+        self.assertEqual(sum(len(r["inputs"]) for r in rows.values()), 19 + len(PAIRS))
+        self.assertEqual(sum(r["theorems"] for k, r in rows.items() if k not in PAIRS), 117)
+        self.assertEqual(sum(r["control"]["theorems"] for k, r in rows.items() if k not in PAIRS), 129)
+        self.assertEqual(len({(r["project"], i["path"]) for r in rows.values() for i in r["inputs"]}), 19 + len(PAIRS))
         self.assertEqual(sum(r["rejection"] is not None for r in rows.values()), 7)
         self.assertFalse(rows["viem-blocked"]["observation"]["valid"])
         self.assertEqual((rows["viem-blocked"]["issued"], rows["viem-blocked"]["verified"]), (1, 0))

@@ -6,6 +6,7 @@ from dataclasses import asdict
 import json
 
 from .gallery import gallery
+from .contrasts import contrasts
 from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
 from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock, read_json
 from .settlement import observations
@@ -101,8 +102,18 @@ def certificate_lines(c: dict) -> list[str]:
             f"**Kernel control · 内核反例** {entry['fault']['en']}<br>{entry['fault']['zh']}", "",
             "```lean", f"{entry['rule']} : {entry['ruleType']}", "",
             f"{entry['witness']} : {entry['witnessType']}", "",
-            f"{entry['result']} : {entry['resultType']}", "```", "", "</details>", "",
+            f"{entry['result']} : {entry['resultType']}", "```", "",
         ])
+        if pair := entry.get("pair"):
+            lines.extend([
+                "**Second observation · 第二份独立记录**", "", "```sh", pair["peer"], "```", "",
+                f"**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `{pair['diagnostic']}`", "",
+                "```sh", pair["fault"], "```", "",
+                "Lean proves the two accepted records differ, trailing whitespace leaves the first value "
+                "unchanged and the failed observation violates the original check.<br>",
+                "Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，失败记录不满足原验收条件。", "",
+            ])
+        lines.extend(["</details>", ""])
     return lines
 
 
@@ -172,7 +183,7 @@ def homepage(rows: dict, zh: bool) -> str:
             f"本仓库锁定各库的版本，提供统一命令，支持在本地[复验 {paths} 组证明](evidence/README.md)。"
             "你可以追溯每条结论的输入和假设，重跑反例，检查输入改变后结论是否仍然成立。",
             "",
-            "[运行手册](PROJECTS.md) · [从框架重新采集](evidence/SOURCES.md) · "
+            "[运行手册](PROJECTS.md) · [正反例对照](evidence/COMPARISONS.md) · [从框架重新采集](evidence/SOURCES.md) · "
             f"[下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
         ]
     else:
@@ -183,7 +194,7 @@ def homepage(rows: dict, zh: bool) -> str:
             f"This repository pins each library version and provides a single CLI to [replay {paths} proofs locally](evidence/README.md). "
             "Trace a result to its inputs and assumptions, then run a counterexample to see which change breaks the claim.",
             "",
-            "[Run guide](PROJECTS.md) · [Recapture framework data](evidence/SOURCES.md) · "
+            "[Run guide](PROJECTS.md) · [Compare recordings](evidence/COMPARISONS.md) · [Recapture framework data](evidence/SOURCES.md) · "
             f"[Download the offline guide]({archive}) and open [directory.html](directory.html)",
         ]
     lines = [BEGIN, "", *intro, "", "<details>",
@@ -232,7 +243,8 @@ def directory(rows: dict) -> str:
 
 def outputs() -> dict[str, str]:
     rows = cards()
-    result = {"PROJECTS.md": catalog(rows), "directory.html": directory(rows)}
+    result = {"PROJECTS.md": catalog(rows), "directory.html": directory(rows),
+              "evidence/COMPARISONS.md": contrasts(rows)}
     for zh, target in ((False, "README.md"), (True, "README.zh-CN.md")):
         original = (HERE / target).read_text()
         if original.count(BEGIN) != 1 or original.count(END) != 1 or original.index(BEGIN) > original.index(END):

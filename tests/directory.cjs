@@ -74,10 +74,12 @@ async function links(page) {
       assert.equal(entry.rule,blob+dep.file+"#L"+dep.line);
       assert.ok(entry.types.includes(dep.ruleType) && entry.types.includes(dep.resultType) && entry.types.includes(dep.witnessType));
       const inputs = r.inputs.map(i=>i.path).concat(r.rejection?[r.rejection.path]:[]);
+      if (r.pair) inputs.push(r.pair.inputs[0].path, r.pair.fault.path);
       assert.deepEqual(entry.inputs.sort(), inputs.map(path=>blob+path).sort());
     });
     assert.deepEqual(row.codes,runs.flatMap(e=>e.counterexample ?
-      [e.command, e.counterexample.command] : [e.command]).concat(cert.commands, extras.map(e=>e.commands)));
+      [e.command, e.counterexample.command] : [e.command]).concat(cert.commands,
+        extras.flatMap(e=>e.pair ? [e.commands,e.pair.commands,e.pair.fault.commands] : [e.commands])));
     assert.deepEqual(row.bad,runs.flatMap(e=>e.counterexample ? [blob + e.counterexample.example] : []));
   }
   await page.click("#lab");
@@ -118,8 +120,12 @@ async function browse(page) {
     const reason = await section.locator(".refutation").textContent();
     assert.match(reason, /^同时推翻验收条件和结论 · .+。$/u);
     if (entry.label==="MiniCollectives") assert.ok(reason.includes("保持最终和不变"));
-    await section.locator(".copy").click();
-    assert.equal(await page.evaluate(() => window.lastCommand),entry.commands);
+    const commands = entry.pair ? [entry.commands,entry.pair.commands,entry.pair.fault.commands] : [entry.commands];
+    assert.equal(await section.locator(".copy").count(),commands.length);
+    for (const [n,cmd] of commands.entries()) {
+      await section.locator(".copy").nth(n).click();
+      assert.equal(await page.evaluate(() => window.lastCommand),cmd);
+    }
   }
   for (const text of ["same final sums", "保持最终和不变"]) {
     await page.fill("#search", text);

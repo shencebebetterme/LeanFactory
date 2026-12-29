@@ -59,3 +59,12 @@ h3{font-size:15px;margin:17px 0 7px}
 footer{padding:17px 2px 36px}
 [hidden]{display:none!important}
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:12px}aside{position:static}#list{max-height:142px}.wrap{width:94%}header .wrap{padding:12px 2px}.stats{gap:13px}.stat b{font-size:21px}.hero{padding-top:17px}#source{max-height:52vh}#inputs button{font-size:12px}.find{padding:10px}.meta{font-size:13px}.brand strong{font-size:17px}}
+#check,.switch{font-size:14px;color:var(--dim)}
+.tableframe{max-width:100%;overflow:auto;margin:10px 0}
+#measurements{border-collapse:collapse;font:13px/1.5 var(--mono);text-align:left;width:100%;table-layout:fixed;min-width:490px;overflow-wrap:anywhere}
+#measurements th,#measurements td{border:1px solid var(--line);padding:7px;vertical-align:top}
+#measurements th:first-child{width:29%}
+#measurements thead,#measurements .other{background:#eff7f3}
+#measurements .different{background:#fff1e1;color:#8c391d}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+#all{width:16px;height:16px;accent-color:var(--teal)}

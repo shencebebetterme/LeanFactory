@@ -19,9 +19,20 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     await page.goto(url);
     assert.deepEqual(errs,[]);
     const manifest=JSON.parse(await page.locator("#data").textContent());
-    assert.equal(manifest.entries.length,40);
-    assert.equal(Object.keys(manifest.files).length,228);
-    assert.equal(await page.locator("#list button").count(),40);
+    const paired=manifest.entries.filter(e=>e.pair);
+    const report=JSON.parse(fs.readFileSync(join(home,"evidence/profiles.json"))).profiles;
+    assert.equal(paired.length,report.filter(r=>r.pair).length);
+    assert.ok(paired.length>=8);
+    assert.equal(manifest.entries.length,40+paired.length);
+    assert.equal(Object.keys(manifest.files).length,228+12*paired.length);
+    assert.equal(await page.locator("#list button").count(),manifest.entries.length);
+    for(const e of paired){
+      const r=report.find(row=>row.label===e.label),p=r.pair;
+      assert.deepEqual(e.pair.observations,[r.observation,p.observation,p.fault.observation]);
+      assert.equal(e.modules.length,9);
+      assert.equal(e.inputs.length,3);
+      assert.equal(manifest.files[e.modules[7]].sha,p.contrast.sha256);
+    }
     assert.ok((await page.locator("#title").textContent()).includes("MiniCollectives"));
     for(const [path,file] of Object.entries(manifest.files)){
       assert.equal(sha(Buffer.from(file.data,"base64")),file.sha);
@@ -35,6 +46,16 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
           const check=[];
           for(const item of document.querySelectorAll("#list button")){
             item.click();
+            if(active.pair){
+              const observed=document.getElementById("observed");
+              if(observed.hidden)throw new Error(active.key);
+              observed.open=true;
+              document.getElementById("all").click();
+              if(!document.querySelector("#measurements .different"))throw new Error(active.key);
+              const labels=[...document.querySelectorAll("#tabs button")].map(b=>b.textContent);
+              if(labels.length!==9||new Set(labels).size!==9)throw new Error(active.key);
+              document.getElementById("all").click();
+            }
             for(const b of document.querySelectorAll(".bar button")){
               if(![320,1440].includes(innerWidth)&&!b.getAttribute("data-file").includes("FactoryControl"))continue;
               b.click();
@@ -50,6 +71,10 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
         await page.click("#toggle");
       }
     }
+    await page.fill("#q","duplicate_charge");
+    assert.equal(await page.locator("#list button").count(),1);
+    assert.ok((await page.locator("#measurements").textContent()).includes("103"));
+    assert.ok((await page.locator("#child").textContent()).includes("settlement-duplicate.json"));
     await page.fill("#q","stride two");
     assert.equal(await page.locator("#list button").count(),2);
     for(const term of ["保持最终和","MiniCollectives","same final sums"]){
@@ -72,6 +97,7 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     const picked=await page.locator("#inputs button[aria-pressed=true]").getAttribute("data-file");
     assert.equal(sha(fs.readFileSync(await d.path())),manifest.files[picked].sha);
     assert.deepEqual(errs,[]);
-    console.log("40 records, 228 embedded files, 6 viewports, 2 languages and 2 byte-exact local downloads passed offline.");
+    console.log(manifest.entries.length,"records,",Object.keys(manifest.files).length,
+                "embedded files, 6 viewports, 2 languages and 2 byte-exact local downloads passed offline.");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

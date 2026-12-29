@@ -1,0 +1,13 @@
+  let refusal := `FactoryContrast.rejection
+  let fault := `FactoryFault ++ original
+  unless localToContrast refusal == some `FactoryContrast &&
+         localToContrast fault == some `FactoryContrast do
+    throwError "missing recorded refusal"
+  let .defnInfo _ ← getConstInfo fault | throwError "missing fault data"
+  let .thmInfo denial ← getConstInfo refusal | throwError "missing refusal proof"
+  unless denial.type.isAppOfArity ``Not 1 && denial.type.getUsedConstants.contains fault do
+    throwError "wrong refusal type"
+  Lean.Elab.Command.liftTermElabM do
+    unless ← Lean.Meta.withReducible (Lean.Meta.isDefEq (copyFrom `FactoryFault first.type)
+        denial.type.appArg!) do throwError "rejection of a different predicate"
+  logInfo "LEANFACTORY_REFUSAL 1"

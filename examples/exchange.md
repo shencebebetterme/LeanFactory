@@ -25,3 +25,19 @@ python3 factory.py --root ../work clone --https parallel
 python3 -m factory.exchange --root ../work --out ../exchange.json
 cmp evidence/exchange.json ../exchange.json
 ```
+
+## Check what the expert actually read
+
+[WorkerExchange](WorkerExchange.lean) adds an integer ReLU network. It uses model weights, routing inputs and physical slot observations. Three Gloo calls exchange counts, packets and tagged scalar replies. The transport checker independently decodes the int64 buffers. Lean proves that packing the worker data produces exactly those buffers on all five recordings.
+
+| Run | Wire | Expert | Consequence |
+|---|---|---|---|
+| `two` | Pass | Pass | Eight jobs on two workers produce `[4, 97, -1, 180]`. |
+| `empty` | Pass | Pass | One worker sends no tokens, the other receives no jobs. |
+| `four` | Pass | Pass | A four-worker placement preserves all eight restored scalars and all four totals. |
+| `wrongRead` | Pass | Reject | Worker 1 reads −1 in place of −2. ReLU maps both −9 and −10 to zero. All hidden values, wires, restored scalars and totals match `two`. |
+| `wrongWrite` | Pass | Reject | A local change from −11 to −10 moves the third total from −1 to 2. |
+
+The general theorem `joint` follows each live slot back to its token and expert. It locates the job tag and scalar at words `2i` and `2i+1` in the outgoing reply and proves that the scalar is restored at that job's index. The theorem `masked` exhibits a real packet whose feature differs from what the expert consumed.
+
+The two experiments issue 20 certificates across four modules and replay them with `leanchecker`. The [paired profile](../evidence/COMPARISONS.md) also tests proof substitution. The model assumes faithful and complete observations, trusted inputs and weights, and overflow-free integer execution. It excludes router training, network progress and floating-point experts.

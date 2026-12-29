@@ -2,9 +2,9 @@
 
 [Project reference](../PROJECTS.md) · [Version lock](../projects.json) · [English directory](../README.md) · [中文黄页](../README.zh-CN.md)
 
-The LeanFactory rename updated links and project introductions. The pinned revisions retain the same proof sources and fixtures. The framework captures in `recapture.json` come from the previous revisions (hub `e7304eb1e`).
+The [paired comparisons](COMPARISONS.md) cover 8 commands with two successful recordings and one measured failure each. Fresh runs at the locked commits match the [source manifest](recapture.json).
 
-LeanFactory 更名时更新了链接和项目介绍。新锁定版本的证明源码和样例数据未变，`recapture.json` 沿用上一版（总仓 `e7304eb1e`）的框架采集记录。
+[正反例对照](COMPARISONS.md)列出 8 条命令，每条各有两份通过记录和一份实测反例。锁定版本下重新采集的文件与[来源记录](recapture.json)一致。
 
 ## Reproduce from public sources
 
@@ -12,20 +12,20 @@ LeanFactory 更名时更新了链接和项目介绍。新锁定版本的证明�
 ./scripts/reproduce.sh ../proof-run --https
 ```
 
-Run from the hub with a fresh output path. This clones the locked commits, builds each library, locates the actual proof declarations, executes the examples, replays six joint proofs and a fork comparison, then compares ten deterministic records byte for byte. It saves checked Lean sources for the 24 project cases in `certificates/`, 16 other paths in `profiles/`, the router certificates in `case/` and the offline suite logs in `suites/`. All 24 projects run their own `scripts/check.sh`. The two RustCrypto packages use `--lean` to keep Cargo downloads out of the default run. The hub is audited separately to avoid a circular version pin.
+Run from the hub with a fresh output path. This clones the locked commits, builds each library, locates the actual proof declarations, executes the examples, replays the joint proofs and a fork comparison, then compares ten deterministic records byte for byte. It saves checked Lean sources for the 24 project cases in `certificates/`, 24 other paths in `profiles/`, the router certificates in `case/` and the offline suite logs in `suites/`. All 24 projects run their own `scripts/check.sh`. The two RustCrypto packages use `--lean` to keep Cargo downloads out of the default run. The hub is audited separately to avoid a circular version pin.
 
-在总仓库根目录执行以上命令，指定一个新目录。脚本公开克隆锁定的提交，构建各库，定位定理，重放演示和六条联合证明及分叉对照，逐字节核对十份报告，再运行全部 24 套离线测试。两个 RustCrypto 包使用 `--lean`。输出目录中的 `certificates/` 保存 24 份可读的 Lean 证明及各自反例，`profiles/` 保存 16 组补充复验，`case/` 保存路由证书，`suites/` 保存各仓测试日志。总仓库的证明单独统计。
+在总仓库根目录执行以上命令，指定一个新目录。脚本公开克隆锁定的提交，构建各库，定位定理，重放演示和联合证明及分叉对照，逐字节核对十份报告，再运行全部 24 套离线测试。两个 RustCrypto 包使用 `--lean`。输出目录中的 `certificates/` 保存 24 份可读的 Lean 证明及各自反例，`profiles/` 保存 24 组补充复验，`case/` 保存路由证书，`suites/` 保存各仓测试日志。总仓库的证明单独统计。
 
 | Record · 报告 | Rechecked locally · 验证范围 |
 |---|---|
-| [coverage.json](coverage.json) | 571 tracked library modules and 18,272 theorem declarations, including private and generated lemmas. 全部定理的传递公理依赖检查，计数包含私有和自动生成的引理。 |
+| [coverage.json](coverage.json) | 587 tracked library modules and 19,354 theorem declarations, including private and generated lemmas. 全部定理的传递公理依赖检查，计数包含私有和自动生成的引理。 |
 | [examples.json](examples.json) | 27 examples and 27 counterexamples. The runner checks exit status and any specified output fragment. 核对源码行、命令、退出码和指定输出片段。 |
 | [certificates.json](certificates.json) | Positive and negative checks for all 24 projects. 逐项重新生成、错配测试、依赖审计和内核复验。 |
-| [profiles.json](profiles.json) | 16 additional replays at five projects with 19 bound inputs, 117 certificate declarations and 129 control declarations. 七组教学反例另由原项目核验器复查。 |
+| [profiles.json](profiles.json) | 24 additional profiles across 13 projects. The first certificate and typed control in each contribute 208 and 189 declarations respectively. 另含 8 份对照正例和 15 份可独立复验的拒绝证书。 |
 | [gallery.json](gallery.json) | The [training proof](../examples/training.md) and its concrete case, two modules with 58 theorem declarations. The UI also displays recorded attention, rounding and wallet examples. [训练联合证明](../examples/training.zh-CN.md)及四张交互结果表。 |
 | [settlement.json](settlement.json) | The [paid delivery proof](../examples/settlement.md), one module with 27 theorem declarations. The checker replayed 17 pairs and rejected 132 byte changes while both individual checks still passed. [钱包与订单](../examples/settlement.zh-CN.md)对账及交易归属。 |
 | [handoff.json](handoff.json) | Nine modules in the [router replay](../examples/README.md). Swapping in a separately valid certificate fails the checkpoint comparison. [专家路由联测](../examples/README.zh-CN.md)拒绝独立有效但与本次权重不符的证书。 |
-| [exchange.json](exchange.json) | [Expert dispatch](../examples/exchange.md) with ten certificate checks, two modules and 54 declarations. [联合通信证明](../examples/exchange.zh-CN.md)核对收发和专家结果。 |
+| [exchange.json](exchange.json) | [Expert dispatch](../examples/exchange.md) and [worker reads](../examples/WorkerExchange.lean) with 20 certificate checks, 4 modules and 125 declarations. [联合通信证明](../examples/exchange.zh-CN.md)核对收发和专家结果。 |
 | [implementation.json](implementation.json) | Two [integration proofs](../integrations/README.md), six training cases and six wallet cases. [实测指南](../integrations/README.zh-CN.md)涵盖九个模块、229 条含自动生成引理的定理声明和原始文件摘要。同时复查[完整 EVM 确认及请求和回包](../examples/EvmEnvelope.lean)。 |
 | [reorg.json](reorg.json) | Re-mined Ganache transaction in synthetic wallet and x402 messages. 两次都能确认，只有第 4 块的日志属于给定规范链。 |
 
@@ -35,9 +35,9 @@ Counts are about declarations in these files. For the exact domain of a theorem,
 
 ## Offline proof reader · 离线证书阅读页
 
-After a full run, use a clean Git checkout of this hub and a fresh output directory. The ZIP contains the reader, 167 Lean files, 61 distinct inputs, the ten matched reports, the source comparison record and a checksum list. The reader works without network access. Links marked ↗ point to GitHub.
+After a full run, use a clean Git checkout of this hub and a fresh output directory. The ZIP contains the reader, 239 Lean files, 85 distinct inputs, the ten matched reports, the source comparison record and a checksum list. The reader works without network access. Links marked ↗ point to GitHub.
 
-全量复验后在干净的总仓 Git 检出中指定一个新目录。ZIP 包含双语阅读页、167 份 Lean 源码、61 份不同的输入、十份复验报告、来源核对记录和校验清单。阅读页可以离线使用，标有 ↗ 的链接指向 GitHub。
+全量复验后在干净的总仓 Git 检出中指定一个新目录。ZIP 包含双语阅读页、239 份 Lean 源码、85 份不同的输入、十份复验报告、来源核对记录和校验清单。阅读页可以离线使用，标有 ↗ 的链接指向 GitHub。
 
 ```sh
 python3 -m factory.bundle --run ../proof-run --out ../verified
@@ -61,7 +61,7 @@ These local runs used public clones at the pre-rename revisions. The default sui
 
 | Reader · 入口 | Actual runs · 实际执行 | What the result assumes · 适用范围 |
 |---|---|---|
-| [Hugging Face → DCP](https://github.com/shencebebetterme/lean-resharding/blob/46a64c0edb1526185ebbdb79d234a42ea67c21df/docs/hugging-face.md) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/46a64c0edb1526185ebbdb79d234a42ea67c21df/docs/hugging-face.zh-CN.md) | Hub 1.6.0, safetensors 0.7.0 and PyTorch 2.10.0 CPU. Three ranks, five indexed tensors, three requested. 85 observed words and 160 individual byte edits. 另一个两进程样例覆盖九种类型，保留 NaN 载荷和正负零。 | Dense whole weights per file and no casts. DCP still read the correct bytes after two index paths were swapped. 检查器单独核对物理文件和索引。 |
+| [Hugging Face → DCP](https://github.com/shencebebetterme/lean-resharding/blob/c703530be3ae6d9425bdab9c54789408254c2dbd/docs/hugging-face.md) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/c703530be3ae6d9425bdab9c54789408254c2dbd/docs/hugging-face.zh-CN.md) | Hub 1.6.0, safetensors 0.7.0 and PyTorch 2.10.0 CPU. Three ranks, five indexed tensors, three requested. 85 observed words and 160 individual byte edits. 另一个两进程样例覆盖九种类型，保留 NaN 载荷和正负零。 | Dense whole weights per file and no casts. DCP still read the correct bytes after two index paths were swapped. 检查器单独核对物理文件和索引。 |
 | [TRL → Llama → Gloo](https://github.com/shencebebetterme/lean-seq-packing/blob/bdd51d06ec699646c83382dc7d91b059a1b38678/docs/SFT.md) · [中文](https://github.com/shencebebetterme/lean-seq-packing/blob/bdd51d06ec699646c83382dc7d91b059a1b38678/docs/SFT.zh-CN.md) | TRL 0.26.2, Transformers 4.57.3 and PyTorch 2.8.0 CPU. 28 model runs, eight negative controls. 全 1 掩码使 21 个参数张量的梯度全部改变。双进程与逐样本计算的最大梯度差为 3.35e−8。 | Eager CPU attention, no dropout or cache. The TRL compatibility warning remains visible. 只核对被观测的可见范围、掩码和归一化，不外推至其他后端。 |
 | [viem → Anvil](https://github.com/shencebebetterme/lean-wallet-calls/blob/452e953be922ef9673237260530c80497d070bf1/integration/evm/README.md) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/452e953be922ef9673237260530c80497d070bf1/integration/evm/README.zh-CN.md) | viem 2.58.15, solc-js 0.8.35, OpenZeppelin 5.6.1 and Anvil 1.7.1. 37 local adapter batches and 28 SDK fallback batches, 138 transactions in total, plus three no-send checks. 另有 568 处变异测试。 | Test provider for native batches and real SDK fallback decisions. Anvil returned −32602, the SDK retried and the local policy rejected the retry. 记录执行与策略许可分别核对。 |
 
@@ -71,9 +71,9 @@ The [joint training case](../examples/ResumeCases.lean) uses its own smaller one
 
 ## Certificate audit · 证书审计
 
-The unit of assessment is a **specific command and theorem at a pinned commit**. All 24 projects have L4 evidence. The audit covers 40 L5 paths, including 16 supplementary runs in five projects. L1 requires a formal model and proofs. L2 adds an executable check and counterexamples. L3 binds the model to a real framework or a standard format. L4 adds a differential, observed failure or historical replay. L5 adds a documented CLI, predictable exit codes, input binding and a concrete certificate that the Lean kernel can replay. Related commands can have different levels.
+The unit of assessment is a **specific command and theorem at a pinned commit**. All 24 projects have L4 evidence. The audit covers 48 L5 paths, including 24 supplementary runs in 13 projects. L1 requires a formal model and proofs. L2 adds an executable check and counterexamples. L3 binds the model to a real framework or a standard format. L4 adds a differential, observed failure or historical replay. L5 adds a documented CLI, predictable exit codes, input binding and a concrete certificate that the Lean kernel can replay. Related commands can have different levels.
 
-每个评级限定在**锁定提交中的指定命令与定理**。下表 24 项都具备 L4 的实测证据，共有 40 条通过 L5 审计的路径，含五个项目的 16 组补充复验。L1 要求定义和证明，L2 增加可执行检查及反例，L3 对接真实框架或标准格式，L4 要求差分测试、实际故障或历史案例。在此基础上，L5 还要求稳定命令行、可检查的退出码、输入绑定以及 Lean 内核能重验的具体证书。评级只覆盖列出的能力。
+每个评级限定在**锁定提交中的指定命令与定理**。下表 24 项都具备 L4 的实测证据，共有 48 条通过 L5 审计的路径，含 13 个项目的 24 组补充复验。L1 要求定义和证明，L2 增加可执行检查及反例，L3 对接真实框架或标准格式，L4 要求差分测试、实际故障或历史案例。在此基础上，L5 还要求稳定命令行、可检查的退出码、输入绑定以及 Lean 内核能重验的具体证书。评级只覆盖列出的能力。
 
 ### Single-project replay · 单项复验
 
@@ -87,9 +87,9 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
   --artifacts ../checked-ring --report ../ring.json
 ```
 
-[The selector](../factory/certify.py) checks each pin before and after the run, reissues the proof and checks the full record against the published evidence. It never runs commands or Lean source from a report. The report lists the revision, issuer and verifier exit codes and both source digests. For fresh CPU observations, see the [single-project capture](SOURCES.md). The artifacts include `FactoryReplay.lean`, `FactoryControl.lean`, both audit modules and, in seven CPU experiments, a separate `Rejected.lean`.
+[The selector](../factory/certify.py) checks each pin before and after the run, reissues the proof and checks the full record against the published evidence. It never runs commands or Lean source from a report. The report lists the revision, issuer and verifier exit codes and both source digests. For fresh CPU observations, see the [single-project capture](SOURCES.md). The artifacts include `FactoryReplay.lean`, `FactoryControl.lean`, both audit modules and, in seven CPU experiments, a separate `Rejected.lean`. For [paired profiles](COMPARISONS.md), the artifacts also include the peer and refusal proofs, a reformatted variant, the comparison and its audit.
 
-[单项复验命令](../factory/certify.py)在执行前后核对锁定版本，重新签发证书并比较整条审计记录。报告中的命令和源码不会被执行。输出报告列出提交、发证和核验退出码，以及原证书和反证源码的摘要。可选[单项目复采](SOURCES.md)从 CPU 重新采集。输出目录会保存两份 Lean 源文件、两份审计模块，七组 CPU 实验另存实测拒绝证书。
+[单项复验命令](../factory/certify.py)在执行前后核对锁定版本，重新签发证书并比较整条审计记录。报告中的命令和源码不会被执行。输出报告列出提交、发证和核验退出码，以及原证书和反证源码的摘要。可选[单项目复采](SOURCES.md)从 CPU 重新采集。输出目录会保存两份 Lean 源文件、两份审计模块，七组 CPU 实验另存实测拒绝证书。[对照路径](COMPARISONS.md)另存第二份正例和拒绝证书、换行变体、联合证明及其审计。
 
 Use a repository, route or topic before the options. Omit `--profile` for every path in that selection or use `--profile primary` for one per project. A named profile selects only its owner and fails if the selection excludes it. Run `python3 factory.py certify --help` for all names. Exit 0 means the full expectation matched, including expected refusals. Exit 1 indicates a failed replay or invalid workspace. Argument errors return 2.
 
@@ -99,16 +99,16 @@ Use a repository, route or topic before the options. Omit `--profile` for every 
 
 1. Follow the project link below. The [reference](../PROJECTS.md) gives the exact files and commands, the general rule, checked fact and resulting theorem read from the compiled environment. Follow the linked library rule to inspect the general hypotheses.
 2. Run the [certificate audit](../factory/certificates.py). It issues one certificate per project, invokes the project verifier, checks the fresh source with `lean --trust=0`, checks transitive axioms and replays it with `leanchecker`. A separate domain fault must return 1 with the recorded diagnostic. No submitted candidate is compiled by the audit.
-3. Move the same files to a new path. Verification must still pass. Change one input at a time across 55 bindings to 54 distinct files, keeping the representation valid by adding a line feed or padding a Safetensors header. Issue and verify a new proof. Reject both cross-pairings. Truncate each original proof and append an executable marker in a separate trial. Both edits must be rejected with the expected diagnostic and the marker must stay absent.
+3. Move the same files to a new path. Verification must still pass. Change one input at a time across 71 bindings to 70 distinct files before the additional fault records, keeping the representation valid by adding a line feed or padding a Safetensors header. Issue and verify a new proof. Reject both cross-pairings. Truncate each original proof and append an executable marker in a separate trial. Both edits must be rejected with the expected diagnostic and the marker must stay absent.
 4. Read the [compiled dependency test](../factory/certificate.lean.in). The named result and the closed witness must both mention the chosen local data definition. The proof must retain direct references to the witness and library rule after reducing local bindings and lambda applications. Both the general rule and the result are checked for a premise matching the conclusion up to reducible aliases, including nested conjunctions and reversed equalities. An equivalence between identical propositions also fails. The closed witness cannot simply restate the result. This syntactic test cannot establish logical independence or detect every circular specification. The tables below describe the semantic checks and their limits.
 5. Inspect the [typed edits](../factory/controls.py) and [counterexamples](../factory/refutations.py). The [control module](../factory/control.lean.in) substitutes one named value in two compiled propositions. One proof negates the original check on the changed data. A second negates the claimed result on the same data. A third proves the inputs really differ. An [independent pass](../factory/intervention.lean.in) compares the exact compiled propositions. A proof that a universal statement fails has to supply an admissible instance or otherwise derive a contradiction.
 6. Review [additional commands](profiles.json). These additional replays face the same input, proof, dependency and [typed counterexample tests](../factory/profile_controls.py). Seven of the controls use the faulty CPU recording itself. In the Gloo case, the control also proves equality of the original inputs, reference and final sums. The blocked viem case returns 1 on issuance and 0 for verifying the refusal. For the seven CPU faults, both issuance and verification return 1 for the recorded fault. The driver requires exit 2 for a mismatched certificate, even when the supplied proof certifies a different rejection.
 
-逐项打开[运行手册](../PROJECTS.md)，可查原文件、精确命令、编译后读出的库定理、已验事实与结论，以及库定理源码。每个项目先独立签发和核对，再用 `lean --trust=0`、传递公理检查和 `leanchecker` 复验原始证明。另用语义反例核对退出码 1 和具体诊断。输入换路径仍须通过。55 次绑定涉及 54 份独立文件，每次只改一份，追加换行或填充 Safetensors 头，重新生成的证书须独立通过，两种新旧交叉组合均须拒绝。每份证明分别截断及追加带执行标记的源码，验证器须在执行外来源码前拒绝。证书错配的退出码随项目为 1 或 2，见[逐项记录](certificates.json)。
+逐项打开[运行手册](../PROJECTS.md)，可查原文件、精确命令、编译后读出的库定理、已验事实与结论，以及库定理源码。每个项目先独立签发和核对，再用 `lean --trust=0`、传递公理检查和 `leanchecker` 复验原始证明。另用语义反例核对退出码 1 和具体诊断。输入换路径仍须通过。除额外实测故障外，71 次绑定涉及 70 份独立文件，每次只改一份，追加换行或填充 Safetensors 头，重新生成的证书须独立通过，两种新旧交叉组合均须拒绝。每份证明分别截断及追加带执行标记的源码，验证器须在执行外来源码前拒绝。证书错配的退出码随项目为 1 或 2，见[逐项记录](certificates.json)。
 
 [编译依赖审计](../factory/certificate.lean.in)要求已验事实没有未消解的显式参数，该事实与结论都要引用指定记录，化简局部绑定和函数应用后，证明项仍须直接引用已验事实和库定理。库定理和证书结论都会检查前提，拒绝把结论原样或用可约别名放进前提，检查包括合取项及反向等式。两侧相同的等价式以及直接复述结论的已验事实也会被拒绝。语法检查无法自动识别所有逻辑等价或循环定义，因此还要逐项审查模型与原始输入。JSON、ABI 或张量文件的采集、解码和文件匹配使用可信程序。证书验证的是解析后的数据，不能认证数据来源。
 
-40 个案例都在编译后同时替换已验事实与目标结论里的同一个值。Lean 分别证明改动后原事实不成立、结论不成立、输入确有不同。另一检查器核对反证实际否定的命题。这样能识别只绑定了检查器、没有触及目标结论的改动。16 个补充命令也执行相同的错配、源码篡改和[反证测试](../factory/profile_controls.py)。其中七组反证直接使用 CPU 实测故障记录。Gloo 反证还证明了输入、参考结果及最终和没有变化。Viem 的拒绝案例发证返回 1，复验正确的拒绝证明返回 0。七组 CPU 实验的接口约定不同，发证和核验实测故障都应返回 1，证书错配须返回 2。即使两份证明都正确记录了故障，也不能互换。
+48 个案例都在编译后同时替换已验事实与目标结论里的同一个值。Lean 分别证明改动后原事实不成立、结论不成立、输入确有不同。另一检查器核对反证实际否定的命题。这样能识别只绑定了检查器、没有触及目标结论的改动。24 个补充命令也执行相同的错配、源码篡改和[反证测试](../factory/profile_controls.py)。其中七组反证直接使用 CPU 实测故障记录。Gloo 反证还证明了输入、参考结果及最终和没有变化。Viem 的拒绝案例发证返回 1，复验正确的拒绝证明返回 0。七组 CPU 实验的接口约定不同，发证和核验实测故障都应返回 1，证书错配须返回 2。即使两份证明都正确记录了故障，也不能互换。
 
 Three examples explain why the two tests matter. An incomplete first scan can leave the final chain index intact. A wrong inverse need not change an already stored expert response. A one-bit change in resolver return bytes leaves accounting over the same events intact. The controls prove these narrower equalities. The main counterexamples target the strict recovery stages, a restored value and a duplicated refund respectively.
 
@@ -117,11 +117,12 @@ Three examples explain why the two tests matter. An incomplete first scan can le
 | Evidence · 证据 | Result · 结果 |
 |---|---|
 | [Offline certificates](certificates.json) | 24 originals with 224 theorem declarations, 36 separately verified variants, 72 wrong input pairings, 48 source edits and 24 domain faults. 24 份原证书经内核复验，另核验 36 份变体。错配、改证书、改语义三类共 144 次拒绝。 |
-| [Additional replays](profiles.json) | 16 originals, 19 independently verified variants, 38 wrong input pairings, 32 source edits and seven CPU fault records. 额外的 19 次输入绑定中有一份 MXFP4 分块文件也用于主路径。 |
-| [Typed controls](../factory/controls.py) | 40 edited checks and 40 edited results refuted in Lean. The 24 primary controls have 147 declarations and the [16 additional controls](../factory/profile_controls.py) have 129, including generated lemmas. 同一改动直接作用于原始证明中的类型化记录。 |
-| Combined · 合计 | 40 paths, 55 bindings to 54 distinct files, 110 wrong pairings and 80 source edits. 40 条路径均双向交叉核验并拒绝截断与追加源码。两种 MXFP4 模式共用一份输入，故障记录单列。 |
-| CPU faults · 另列的故障记录 | Seven additional files and seven separately verified variants. All 14 pairs with a stale proof, 14 source edits and 14 exchanges between good and faulty records returned 2. 七份实测故障另验七份变体，双向错配、改证书、正反样本互换共 42 次，均能与业务拒绝区分。 |
-| [Optional source checks](SOURCES.md) | 24 projects, 98 files and 328 certificate declarations. [来源对照](recapture.json)含 21 份与离线版完全相同的证书和 3 份增加真实文件核对的证书。计数有重叠。 |
+| [Additional replays](profiles.json) | 24 initial proofs and 8 second successes on 35 bindings. 正反例之外的每次输入格式改动也必须独立通过核验。 |
+| [Typed controls](../factory/controls.py) | 48 edited checks and 48 edited results refuted in Lean. The 24 primary controls have 147 declarations and the [additional controls](../factory/profile_controls.py) have 189, including generated lemmas. 同一改动直接作用于原始证明中的类型化记录。 |
+| Bindings · 输入绑定 | 48 paths, 71 bindings to 70 distinct files, 142 rejected exchanges with whitespace or header variants and 112 rejected source edits. 计入对照正例，两种 MXFP4 模式共用一份输入，故障记录另列。 |
+| Signed failures · 拒绝证书 | 15 files, 15 separately verified variants, 30 rejected exchanges with those variants and 30 rejected source edits. 实测失败记录的正确拒绝证书也要复验。 |
+| [Crossed recordings](COMPARISONS.md) | 48 mismatches across 8 trios and 14 between the seven lab pairs. 所有不同记录之间的证书互换均返回 2。 |
+| [Optional source checks](SOURCES.md) | 24 projects, 131 files and 328 declarations in the 24 primary certificates. [来源对照](recapture.json)含 21 份与离线版完全相同的主证书和 3 份增加真实文件核对的主证书，另为每组对照记录重签三份证书。 |
 | [Wallet and order](../examples/EvmEnvelope.lean) | `delivery` has no remaining hypothesis for the parsed cases. The kernel checks two confirmations, a 324-byte request and all 3,840 response bytes. 回包末字节改变后仍可解析，但证明失败。 |
 
 ### Eight independent reviews · 八项独立复审
@@ -131,11 +132,11 @@ Three examples explain why the two tests matter. An incomplete first scan can le
 | [AdamW](../PROJECTS.md#lean-resharding) | Capture the optimizer state owner and compare shard-local updates after reassembly. 同形重排时核对动量、二阶矩、步数和参数组来源。 | 12 PyTorch DCP and positional cases, five divergent updates, 24 shard updates. 双逻辑 rank，信任完整导出及相同输入、随机状态和算术。 |
 | [Collectives](../PROJECTS.md#lean-collectives) | Check destination elements for all six operations, including the ordinary exchanges. 补齐此前没有逐元素约束的通信，核对非连续子组。 | 216 Gloo rounds, 142 element and 279 field edits. 已完成的有序整数通信，假定无溢出。 |
 | [Recovery](../PROJECTS.md#lean-reorg) | Derive the rebuilt index from retained-prefix, fork-separation and backfill conditions. 修复链身份与重复槽检查，严格模式不接受只比较末态。 | Ganache fork and 446 differential cases. 规范链、保留前缀和有序完整补扫可信。 |
-| [Parquet](../PROJECTS.md#lean-parquet) | Retain the supplied null count and skip flag. Read DataFusion metrics from the same execution. 保留原始计数与剪枝判定，直接读取本次查询的实际指标。 | DataFusion 55.0.0 reproduced four losses in eight midnight runs for #26451. DuckDB had 306 skips in 228 controls with no lost rows. 引擎计数限单文件单行组，离线计划单独复验。 |
+| [Parquet](../PROJECTS.md#lean-parquet) | Retain the supplied null count and skip flag. Read DataFusion metrics from the same execution. 保留原始计数与剪枝判定，直接读取本次查询的实际指标。 | DataFusion 55.0.0 reproduced four losses in eight midnight runs for #26451. DuckDB had 306 skips in 228 controls with no lost rows. 该主路径限单文件单行组，另有[多行组复验](COMPARISONS.md)。 |
 | [DDP](../PROJECTS.md#lean-seq-packing) | Derive the loss and all 64 gradient coordinates from source token pairs. 只改反向传播时损失仍相同，第 17 号坐标减半被检出。 | Two Gloo ranks, empty and tail windows, 28 TRL/Llama runs and eight controls. 实测证明限 8 × 8 探针和 10⁻¹² 网格。 |
 | [Dynamic shapes](../PROJECTS.md#lean-stablehlo) | Check exported MLIR dataflow and prove read correspondence. 绑定真实图与 guard，拒绝形状看似正确但接线错误的导出。 | Three JAX exports, 16 NumPy matches and 102 rejected shapes, 14 modified graphs. 限已建模的 reshape、broadcast 和 slice 图。 |
 | [Fees](../PROJECTS.md#lean-erc-vaults) | Bind the deposit, calls, reverts, logs and treasury balance. 补齐首笔存款及回滚，核验高水位、时间、舍入与费用不重复。 | 125 local EVM settlements, 21 reverts and 1,200 rational comparisons. 固定份额与费用策略由样例指定，超出 ERC-4626 自身要求。 |
-| [Experts](../PROJECTS.md#lean-moe-routing) | Derive restoration using worker permutations and inverses. 等值任务交换编号时最终向量相同，按任务身份拒绝。 | 15 Gloo cases plus one live fault. 信任稠密评分、门控和专家整数响应。 |
+| [Experts](../PROJECTS.md#lean-moe-routing) | Derive restoration using worker permutations and inverses. 等值任务交换编号时最终向量相同，按任务身份拒绝。 | 15 Gloo cases plus one live fault. 该主路径信任稠密评分、门控和专家整数响应。另有[专家本地输入复验](../examples/WorkerExchange.lean)。 |
 
 ### Sixteen additional projects · 其余十六项
 
@@ -183,12 +184,12 @@ The observations below were recorded before the license-only commits. The earlie
 | Experiment | Observation | Boundary |
 |---|---|---|
 | [GPT-OSS projection](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/b7f123321d0c1b7d7f24e9b47a570b13b7034541/examples/gpt_oss.json) | Converted and recovered 16,588,800 coefficients of layer 0, expert 0. Injecting the wrong scale layout changed 236,900 bytes. The Safetensors 0.8.0 check round-tripped all six fields of the test fixture. | A single projection and a specified layout. The incorrect layout was injected locally. |
-| [DLPack](https://github.com/shencebebetterme/lean-dlpack/blob/2f18153b5a75b55bad9f8417ba03db04e0a66c86/tests/numpy_diff.py) | NumPy 2.2.3 transferred 910 capsules with 14 dtypes and 10,780 address comparisons. | Host-supplied CPU allocation bounds. Native deleter behavior is outside the proof. |
+| [DLPack](https://github.com/shencebebetterme/lean-dlpack/blob/a99baaabe0e45a766a0a267c6b5a302c10f1f343/tests/numpy_diff.py) | NumPy 2.2.3 transferred 910 capsules with 14 dtypes and 10,780 address comparisons. | Host-supplied CPU allocation bounds. Native deleter behavior is outside the proof. |
 | [Deployment](https://github.com/shencebebetterme/lean-quant-audit/blob/fbb700c82e8a545f4a450b870c781e44f241e4f4/scripts/replay_quantization.py) | Six ONNX tests passed. Stored oneDNN prefill and decode increments matched after repair under all 24 primary orders. The MLAS comparison matched 2,002 recorded rows. | Local contributions from captured traces. Runtime fusion and kernel selection depend on the backend. |
-| [Routing](https://github.com/shencebebetterme/lean-moe-routing/blob/ab5f9e619ec1ee8e73d98b250fd49a64c46957d0/examples/onnx.json) | ONNX Runtime 1.24.4 CPU with optimizations both on and off and NumPy 2.4.3 matched 40 traces, 650 tokens and 2,470 assignments. | Integer scores and supplied responses. The error box is an input assumption. |
+| [Routing](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/onnx.json) | ONNX Runtime 1.24.4 CPU with optimizations both on and off and NumPy 2.4.3 matched 40 traces, 650 tokens and 2,470 assignments. | Integer scores and supplied responses. The error box is an input assumption. |
 | [GGML](https://github.com/shencebebetterme/lean-microscaling/blob/8672a562487d4cbe832f5152f710a57bfbd955ee/Microscaling/GGML/README.md) | 2,781 finite prefixes matched the pinned generic CPU path. A separate explicit FMA variant matched 2,782. A scale sweep covered 63,488 finite binary16 encodings. | The two paths model different rounding schedules. Neither result certifies a deployed binary. |
-| [Payments](https://github.com/shencebebetterme/lean-agent-payments/blob/c1291581da7b7a786d6a141d136da038288900f0/docs/durable.md) | The SQLite comparison covered 300 histories, 4,629 steps and six process exits. The SDK replay for recovery covered 66 histories and 4,857 events. | Synthetic requests, simulated settlement, trusted log and atomic receiver-side deduplication. |
-| [Vaults](https://github.com/shencebebetterme/lean-erc-vaults/blob/696560a84ab33b6acb750a116adc93f62fd13b17/docs/cancellation.md) | The ERC-7887 comparison covered 4,195 histories. The local Centrifuge v3.3.0 EVM run matched 130 calls, including 42 reverts. | Zero request ID and 1:1 rates, with local substitutes for external services. |
+| [Payments](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/docs/durable.md) | The SQLite comparison covered 300 histories, 4,629 steps and six process exits. The SDK replay for recovery covered 66 histories and 4,857 events. | Synthetic requests, simulated settlement, trusted log and atomic receiver-side deduplication. |
+| [Vaults](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/docs/cancellation.md) | The ERC-7887 comparison covered 4,195 histories. The local Centrifuge v3.3.0 EVM run matched 130 calls, including 42 reverts. | Zero request ID and 1:1 rates, with local substitutes for external services. |
 | [AI Labs](https://github.com/shencebebetterme/lean-ai-labs/blob/f8a0844a4d06e6664600ec0f2ce3d045dc32e2d8/tests/reference.py) | Independent Python computations matched 2,647 sample rows. The suite checked 18 guides and eight bilingual Lean snippets. | The browser replays saved examples. Each lesson states its own simplified model. |
 | [Router lab](../tests/browser.cjs) | Five viewport widths and both languages passed. The browser exercised 392,448 score cases and downloaded two Lean proofs. Both compiled. Changing the claimed winner caused a rejection. | JavaScript evaluates the display formulas. The downloaded Lean file checks its concrete row independently. |
 

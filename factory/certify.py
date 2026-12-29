@@ -52,6 +52,12 @@ class Selection:
                        proofSHA256=extra["proofSHA256"], controlSHA256=extra["control"]["sha256"])
             if extra["rejection"]:
                 row["faultProofSHA256"] = extra["rejection"]["proofSHA256"]
+            if "pair" in extra:
+                pair = extra["pair"]
+                row.update(peerProofSHA256=pair["proofSHA256"], contrastSHA256=pair["contrast"]["sha256"],
+                           faultInputSHA256=pair["fault"]["sha256"])
+                if "proofSHA256" in pair["fault"]:
+                    row["faultProofSHA256"] = pair["fault"]["proofSHA256"]
             rows.append(row)
         check_revision(folder, project)
         if not rows:

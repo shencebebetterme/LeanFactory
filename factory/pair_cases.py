@@ -1,0 +1,215 @@
+"""Independent runtime observations and the typed interventions they motivate."""
+from .anchors import link
+from .controls import Control
+from .paired import Pair
+
+
+def ex(*names: str):
+    return tuple("examples/" + name + ".json" for name in names)
+
+
+def by_field(field):
+    return f"intro h\n  exact absurd (congrArg (fun x => x.{field}) h) (by decide +kernel)"
+
+
+GROUPS = dict(verified=True, rows=21, groups=7)
+RESTORE = dict(cells=17, dropout_bits=40, optimizer_valid=True, parameters=4, rng_bytes=5056, samples=8)
+MIXED = dict(active=2, rows=6, adapters=2, checks=118, outputs=60, base_rows=2, output_mismatches=0)
+LIFETIME = dict(adoptions=1, aliases=2, copies=1, events=19, reads=4, refusals=1, releases=3, sessions=3,
+                word_mismatches=0)
+CUSTODY = dict(checked=21, logs=28, posted="115", prefixes=22, reverts=4, valid=True)
+
+PAIRS = {
+    "groups": Pair(
+        "lean-parquet", "python3 -S scripts/groups.py", *ex("groups-safe", "groups-alt", "groups-unsafe"),
+        '"lost": [3]', link("GroupReplay", "result", "sample", "checked", "Parquet.Multi.sound"),
+        dict(GROUPS, accepted=True, full=[3, 9, 10, 16], hits=[3, 9, 10, 16], kept=[1, 3, 5],
+             lost=[], scanRows=11, unjustified=[]),
+        dict(GROUPS, accepted=True, full=[12, 15], hits=[12, 15], kept=[1, 3, 4, 5], lost=[],
+             scanRows=14, unjustified=[]),
+        dict(GROUPS, accepted=False, full=[3, 9, 10, 16], hits=[9, 10, 16], kept=[3, 4, 5],
+             lost=[3], lostLocal=[[1, 1]], scanRows=11, unjustified=[1]),
+        "{python} scripts/capture_groups.py {out}",
+        "Compare DataFusion leaf rows with the ordered full scan for one timestamp filter. Two plans "
+        "keep three groups and read 11 rows, yet one loses row 3. Leaf execution is measured separately.",
+        "对照时间戳过滤下的 DataFusion 叶节点记录和有序全表结果。两个计划都保留三组、扫描 11 行，其中一个漏掉行号 3。叶节点单独执行采集。",
+        Control("Replace group 1 with group 4 of equal size, preserving both scan counters.",
+                "用等长的第 4 组替换第 1 组，保持两项扫描计数不变。",
+                """let kept := [3, 4, 5]
+  let scan := Parquet.Multi.materialize kept @.groups
+  { @ with kept, scan, hits := (Parquet.Multi.filterSQL @.query @.query.guard scan).map Prod.fst }""",
+                extra="""theorem countsStillAgree :
+    changed.coherent = true ∧ changed.leaf = GroupReplay.sample.leaf ∧
+    changed.filtered = GroupReplay.sample.filtered ∧ changed.lost = [3] := by decide +kernel"""),
+        "exact fun h => absurd h.1 (by decide +kernel)", captures=("examples/groups.parquet",),
+        distinct=by_field("kept")),
+    "continuation": Pair(
+        "lean-resharding", "python3 -S scripts/continuation.py",
+        *ex("continuation/replay", "continuation/reseeded", "continuation/rng-drift"),
+        "CPU RNG state mismatch",
+        link("ContinuationReplay", "result", "sample", "checked", "Reshard.Continuation.continuation"),
+        dict(RESTORE, valid=True, steps=3, first_weight_mismatch=None, theorem="ContinuationReplay.result"),
+        dict(RESTORE, valid=True, steps=2, first_weight_mismatch=None, theorem="ContinuationReplay.result"),
+        dict(RESTORE, valid=False, steps=3, first_weight_mismatch=1, detail="CPU RNG state mismatch",
+             theorem="ContinuationReplay.rejected"),
+        "{python} scripts/continuation_capture.py --out {out}",
+        "Resume a materialized sampler, CPU dropout, StepLR and AdamW under shared deterministic operations. "
+        "One stray random draw changes all 17 updated values on the first step.",
+        "在共同的确定性运算假设下恢复固定的采样顺序、CPU dropout、StepLR 和 AdamW。多抽一次随机数就改变首步全部 17 个更新值。",
+        Control("Reset the sampler cursor while keeping the named AdamW checkpoint.",
+                "参数和 AdamW 状态保持不变，只重置采样游标。",
+                "{ @ with restored := { @.restored with cursor := 0 } }",
+                extra="theorem named : Reshard.Optimizer.check changed.optimizer = true := by decide +kernel"),
+        """intro h
+  have ids := congrArg (fun xs : List Reshard.Continuation.Outcome => xs.map (·.batch.ids))
+    (h ⟨⟨id, id, id, 1, Nat.add, Nat.sub, Nat.mul, Nat.div, id, Nat.pow⟩,
+        fun g n => (List.replicate n 1, g), fun _ _ => 0, fun _ _ _ _ => 0⟩ 1)
+  exact absurd ids (by decide +kernel)""",
+        distinct=by_field("saved.order"),
+        captures=ex("continuation/cursor", "continuation/order", "continuation/scheduler")),
+    "mixed": Pair(
+        "lean-lora", "python3 -S scripts/verify_mixed.py", *ex("mixed", "mixed-reversed", "mixed-bad"),
+        "routing mismatch", link("Observed", "conclusion", "sample", "checked", "Lora.Mixed.sound"),
+        dict(MIXED, accepted=True, differences=0, route_mismatches=0),
+        dict(MIXED, accepted=True, differences=0, route_mismatches=0),
+        dict(MIXED, accepted=False, differences=2, route_mismatches=2,
+             probe=dict(actual="3/2", basis=0, expected="7/2", output=0, path="mixed", row=0)),
+        "{python} scripts/capture_mixed.py --out {out}",
+        "Check PEFT mixed adapters and the active stack on one linear layer. Two misrouted rows preserve "
+        "all 60 measured outputs. A basis input separates the rational maps, giving 3/2 versus 7/2.",
+        "检查单层 PEFT 混批和多适配器合并。两行错派仍保留全部 60 个实测输出，换成基向量后有理数映射分别给出 3/2 与 7/2。",
+        Control("Swap the first two adapter assignments without changing the observations.",
+                "互换前两行的适配器，保持观测输出不变。",
+                """{ @ with
+  dispatched := fun j => if j = 0 then @.dispatched 1 else if j = 1 then @.dispatched 0 else @.dispatched j
+  dispatchNames := fun j => if j = 0 then @.dispatchNames 1 else if j = 1 then @.dispatchNames 0 else @.dispatchNames j }""",
+                extra="""theorem heldFixed :
+    changed.inputs = Observed.sample.inputs ∧ changed.mixed = Observed.sample.mixed ∧
+    changed.isolated = Observed.sample.isolated ∧ changed.bank = Observed.sample.bank :=
+  ⟨rfl, rfl, rfl, rfl⟩"""),
+        "intro h\n  exact absurd (congrFun (h.1 0 (Lora.basis 0)) 0) (by decide +kernel)",
+        captures=ex("mixed-partial"), distinct=by_field("activeNames")),
+    "receipt-window": Pair(
+        "lean-reorg", "python3 -S scripts/receipts.py",
+        *ex("receipt-window", "receipt-narrow", "receipt-collision"), "receipt_log_index",
+        link("ReceiptReplay", "result", "sample", "checked", "Reorg.Receipts.audit_sound"),
+        dict(valid=True, blocks=4, transactions=4, receipts=4, reverted=1, receiptLogs=9, matched=4,
+             observed=4, fromBlock=4, toBlock=7, chainId=31337),
+        dict(valid=True, blocks=2, transactions=2, receipts=2, reverted=0, receiptLogs=6, matched=1,
+             observed=1, fromBlock=6, toBlock=7, chainId=31337),
+        dict(valid=False, reason="receipt_log_index", matched=6, observed=6, firstDifference=3,
+             detail=dict(block=5, transaction=1, receiptLogIndex=0, expectedLogIndex=3)),
+        "node scripts/capture-receipts.mjs {out}",
+        "Rebuild a filtered log window from complete transaction lists and receipts. Two transactions "
+        "in the same Ganache block expose receipt indices 0–2 where the range query returns 3–5.",
+        "从完整交易列表和收据重建过滤日志。Ganache 同一区块第二笔交易的收据给出编号 0–2，区间查询返回 3–5。",
+        Control("Drop the reverted transaction's log-free receipt.", "删除执行回退交易的无日志收据。",
+                """{ @ with blocks := @.blocks.modify 1 fun b =>
+  { b with receipts := b.receipts.dropLast } }""",
+                extra="""theorem sameIndex : changed.observed = ReceiptReplay.sample.observed ∧
+    changed.index = ReceiptReplay.sample.index := ⟨rfl, rfl⟩"""),
+        """intro h
+  have complete := h.coverage changed.blocks[1] (List.getElem_mem _)
+  obtain ⟨r, slot⟩ := complete.forward 1 changed.blocks[1].transactions[1] rfl
+  have impossible : none = some r := slot.located
+  contradiction""", distinct=by_field("query.first"), captures=ex("receipt-stale", "receipt-omission")),
+    "lifetime": Pair(
+        "lean-dlpack", "python3 -S tools/check_lifetime.py",
+        *ex("lifetime/numpy", "lifetime/numpy-alt", "lifetime/numpy-bad"), "copy_aliases_parent",
+        link("Observed", "conclusion", "sample", "checked", "DLPack.Lifetime.sound"),
+        dict(LIFETIME, valid=True, reads_after_release=2, callback_indices=[[8], [1], [2]]),
+        dict(LIFETIME, valid=True, reads_after_release=2, callback_indices=[[7], [1], [2]]),
+        dict(LIFETIME, valid=False, reads_after_release=0, callback_indices=[[13], [1], [2]],
+             session=0, index=2, error="copy_aliases_parent"),
+        "{python} tools/capture_lifetime.py --out {out}",
+        "Follow serial DLPack adoption, discard and refusal on NumPy CPU. Returning a view for a copy "
+        "delays the callback from event 8 to 13 even though all 16 words and the total of three callbacks agree.",
+        "跟踪 NumPy CPU 顺序接管、丢弃和拒收 DLPack。用视图代替复制会把回调从事件 8 推迟到 13，16 个读数和三次回调总数都不变。",
+        Control("Move the callback ahead of the last borrowed handle's release.",
+                "将回调提前到最后一个借用句柄丢弃之前。",
+                "@.modify 0 fun t => { t with events := t.events.take 7 ++ [.release, .drop ⟨1, 0⟩] ++ t.events.drop 9 }",
+                extra="""def snapshots (t : DLPack.Lifetime.Trace) :=
+  t.events.filterMap (fun | .read h ws => some (h, ws) | _ => none)
+
+theorem sameReads : snapshots changed[0] = snapshots Observed.sample[0] := by decide +kernel
+
+theorem sameCount : changed[0].events.count .release = Observed.sample[0].events.count .release :=
+  by decide +kernel"""),
+        """intro h
+  have dropped := (h changed[0] (List.getElem_mem _)).noEarly
+    (changed[0].events.take 7) (changed[0].events.drop 8) (by decide +kernel)
+    ⟨1, 0⟩ (by decide +kernel) rfl
+  exact absurd dropped (by decide +kernel)"""),
+    "workers": Pair(
+        "lean-moe-routing", "python3 -S scripts/workers.py", *ex("workers", "workers-alt", "workers-bad"),
+        "worker_input", link("WorkerReplay", "result", "sample", "checked", "Moe.Workers.Trace.sound"),
+        dict(accepted=True, error=None, ranks=2, experts=4, tokens=4, jobs=8, topK=2, features=3, hidden=2,
+             combined=[4, 97, -1, 180], restored=[-3, 2, -19, 21, 32, -11, -36, 36]),
+        dict(accepted=True, error=None, ranks=2, experts=4, tokens=3, jobs=3, topK=1, features=2, hidden=3,
+             combined=[-136, 12, -8], restored=[-34, -6, -4]),
+        dict(accepted=False, error="worker_input", ranks=2, experts=4, tokens=4, jobs=8, topK=2,
+             detail=dict(rank=1, localExpert=0, slot=1, component=0, job=5, offset=1, expected=-2, observed=-1),
+             features=3, hidden=2, combined=[4, 97, -1, 180], restored=[-3, 2, -19, 21, 32, -11, -36, 36]),
+        "{python} scripts/capture_workers.py --extended --export {out}",
+        "Check each expert's local inputs, weights and ReLU activations against an integer reference. "
+        "A wrong read survives three Gloo exchanges and leaves every combined value unchanged.",
+        "逐一核对专家读取的输入、本地权重和 ReLU 激活与整数参考实现。一次错读能通过三轮 Gloo 通信，所有合并值仍相同。",
+        Control("Increase one input of job 5 by one before the worker MLP.",
+                "任务 5 在进入专家前将第一个输入加一。",
+                """{ @ with workers := @.workers.modify 1 fun w =>
+  { w with rows := w.rows.modify 0 fun row =>
+    { row with slots := row.slots.modify 1 (Option.map fun c =>
+      { c with features := c.features.modify 0 (· + 1) }) } } }""",
+                extra="""theorem sameReturn : changed.wire = WorkerReplay.sample.wire ∧
+    changed.combined = WorkerReplay.sample.combined ∧ changed.restored = WorkerReplay.sample.restored :=
+  by decide +kernel"""),
+        "exact fun h => absurd h.2.2.2 (by decide +kernel)", distinct=by_field("combined"),
+        captures=ex("workers-output-bad", "extended/redistributed")),
+    "settlement-retry": Pair(
+        "lean-agent-payments", "python3 -S scripts/verify_settlement.py",
+        *ex("settlement-retry", "settlement-pending", "settlement-duplicate"), "duplicate_charge",
+        link("SettlementReplay", "insured", "sample", "checked", "Payments.Settlement.sound"),
+        dict(valid=True, attempts=9, crashes=6, denied=1, reservations=2, spent=74, charges=2,
+             chargedCents=74, acknowledgements=2),
+        dict(valid=True, attempts=4, crashes=2, denied=1, reservations=2, spent=74, charges=1,
+             chargedCents=29, acknowledgements=1),
+        dict(valid=False, error="duplicate_charge", index=6, acknowledgements=1, chargedCents=103, charges=3,
+             reservations=2, spent=74),
+        "python3 -S scripts/capture_settlement.py --out {out}",
+        "Check both SQLite journals after each process exit. A retry after a split commit records "
+        "103 cents against 74 reserved and a 100-cent cap. These are local test balances.",
+        "逐次退出后核对两份 SQLite 账本。拆分提交后重试，74 美分的预留实际记账 103 美分，超过 100 美分上限。仅用本地测试余额。",
+        Control("Append a second debit for the same job at cut 6, preserving the final snapshot.",
+                "在第 6 号断点为同一订单再扣一次，保留末次快照。",
+                """@.modify 6 fun f =>
+  let extra := (f.observed.charges.take 1).map (fun c => { c with tx := 3 })
+  { f with observed := { f.observed with charges := extra ++ f.observed.charges } }""",
+                extra="theorem sameFinal : changed.getLast? = SettlementReplay.sample.getLast? := by decide +kernel"),
+        "intro h\n  exact absurd (h.every changed[6] (List.getElem_mem _)).once (by decide +kernel)",
+        distinct=by_field("length")),
+    "custody": Pair(
+        "lean-erc-vaults", "python3 -S scripts/verify_custody.py",
+        *ex("custody.evm", "custody-late-fill.evm", "custody-double-refund.evm"), "refund transfer mismatch",
+        link("ConcreteVault.Custody", "result", "sample", "checked", "Vault.Custody.every_prefix"),
+        dict(CUSTODY, filled="51", refunds="64", shares="102"),
+        dict(CUSTODY, filled="59", refunds="56", shares="118"),
+        dict(valid=False, mismatch=7, part="refund transfer mismatch",
+             actual=dict(logs=3, receiverAssets="40"), expected=dict(logs=2, receiverAssets="20")),
+        "node tests/custody/capture.mjs {out}/custody.evm.json {out}/custody-late-fill.evm.json "
+        "{out}/custody-double-refund.evm.json",
+        "Reconcile all 22 prefixes of a Centrifuge deposit and cancellation with token transfers. "
+        "A test escrow duplicates a refund while the token supply still balances.",
+        "在 Centrifuge 存入和取消流程的 22 个前缀上逐一对账。测试托管合约重复退款时，代币总量仍守恒。",
+        Control("Pay the first 20-asset refund twice, preserving token supply.",
+                "首笔 20 单位的退款重复转账，代币总量仍守恒。",
+                """{ @ with steps := @.steps.modify 7 fun f =>
+  { f with call := { f.call with logs := f.call.logs.take 1 ++ f.call.logs },
+           after := { f.after with escrowAssets := 60, receiverAssets := 40 } } }""",
+                extra="""theorem sameFinal : changed.steps.getLast? = ConcreteVault.Custody.sample.steps.getLast? :=
+  by decide +kernel
+
+theorem stillConservesAssets :
+    let b := (Vault.Custody.journal changed 8).last
+    b.ownerAssets + b.escrowAssets + b.receiverAssets = b.assetSupply := by decide +kernel"""),
+        "intro h\n  exact absurd (h 8).1 (by decide +kernel)", create_directory=True),
+}

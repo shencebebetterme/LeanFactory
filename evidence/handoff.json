@@ -36,8 +36,8 @@
     "Replay"
   ],
   "revisions": {
-    "lean-dlpack": "2f18153b5a75b55bad9f8417ba03db04e0a66c86",
-    "lean-moe-routing": "ab5f9e619ec1ee8e73d98b250fd49a64c46957d0",
+    "lean-dlpack": "a99baaabe0e45a766a0a267c6b5a302c10f1f343",
+    "lean-moe-routing": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
     "lean-mxfp4-convert": "b7f123321d0c1b7d7f24e9b47a570b13b7034541",
     "lean-quant-audit": "fbb700c82e8a545f4a450b870c781e44f241e4f4"
   },

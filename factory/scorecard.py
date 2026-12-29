@@ -6,7 +6,8 @@ import re
 from .anchors import ANCHORS
 from .certificates import CASES, alternate, declaration, sha
 from .controls import CONTROLS, RESULT_PROOFS, control_source, template
-from .projects import HERE, TOOLCHAIN, Failure, command, read_lock, read_json
+from .projects import HERE, TOOLCHAIN, Failure, command, equal_json, read_lock, read_json
+from .pair_cases import PAIRS
 from .recapture import FILES, NAMES
 from .profile_controls import control as profile_change, include_observation
 from .profiles import LABS, PROFILES
@@ -36,7 +37,7 @@ def rows(report, names):
 
 
 def status(row, **expected):
-    return all(type(row[k]) is type(v) and row[k] == v for k, v in expected.items())
+    return all(k in row and equal_json(row[k], v) for k, v in expected.items())
 
 
 def validate_dependency(name, dep, anchor):
@@ -92,6 +93,8 @@ def evaluate(certs, live):
                 positive(cap["theorems"]) and digest(cap["proofSHA256"]) and
                 cap["compared"].keys() == set(FILES[name]) and
                 all(digest(d) for d in cap["compared"].values()), name)
+        expected = {k for k, p in PAIRS.items() if p.project == name}
+        require(cap.get("pairs", {}).keys() == expected and ("pairs" in cap) == bool(expected), name)
         same = name not in OTHER_INPUTS
         require((cap["proofSHA256"] == proof["sha256"]) == same and
                 (not same or cap["theorems"] == proof["theorems"]), name)
@@ -132,9 +135,11 @@ def certificates():
             files = [i["path"] for i in item["inputs"]]
             if item["rejection"]:
                 files.append(item["rejection"]["path"])
+            if label in PAIRS:
+                files.extend([PAIRS[label].second, PAIRS[label].bad])
             effect = profile_change(label)[0]
             paths.append(dict(fault=dict(en=effect.en, zh=effect.zh), label=label,
-                              **asdict(EXTRA_SCOPES[label]), commands=item["commands"],
+                              **asdict(EXTRA_SCOPES[label]), **pair_card(label, item), commands=item["commands"],
                               issued=item["issued"], verified=item["verified"], **locator,
                               inputs=[dict(path=f, url=blob+f) for f in files],
                               proofUrl=f"{blob}{locator['file']}#L{locator['line']}"))
@@ -161,12 +166,14 @@ def validate_sources(root: Path):
             command(folder, "git", "ls-files", "--error-unmatch", "--", path)
             return file.read_bytes()
         entries = [row] + [r for r in extra.values() if r["project"] == name]
-        for item in (i for r in entries for i in r["inputs"]):
+        peers = [r["pair"] for r in entries if "pair" in r]
+        for item in (i for r in entries + peers for i in r["inputs"]):
             raw = read(item["path"])
             require(sha(raw) == item["sha256"] and
                     sha(alternate(Path(item["path"]), raw)) == item["alternateSHA256"], name)
             count += 1
-        for rejection in (r["rejection"] for r in entries[1:] if r["rejection"]):
+        refusals = [r["rejection"] for r in entries[1:] if r["rejection"]]
+        for rejection in refusals + [peer["fault"] for peer in peers]:
             item, = rejection["inputs"]
             raw = read(item["path"])
             require(sha(raw) == item["sha256"] and
@@ -176,6 +183,47 @@ def validate_sources(root: Path):
             require(sha(read(path)) == expected, name + "/" + path)
     print(f"Verified {len(proofs) + len(extra)} certificate paths, {count} input bindings, "
           f"{faulty} additional fault recordings and {len(captures)} capture manifests")
+
+
+def validate_pair(label, row, capture):
+    spec = PAIRS[label]
+    pair = row["pair"]
+    fault, contrast = pair["fault"], pair["contrast"]
+    live = capture["pairs"][label]
+    cap = capture["compared"]
+    require(status(pair, leanchecker=True, originalOnPeer=2, peerOnOriginal=2,
+                   truncated=2, appendedSource=2, issued=0, verified=0, commands=spec.second_case.commands())
+            and positive(pair["theorems"]) and equal_json(pair["observation"], spec.other), label)
+    validate_dependency(label, pair["dependency"], spec.anchor)
+    require(equal_json(row["dependency"], pair["dependency"]), label + " same specialization")
+    require(spec.refusal and status(contrast, leanchecker=True, record=spec.anchor.record,
+                                   distinct=True, sameValue=True, rejection=True)
+            and positive(contrast["theorems"]) and contrast["theorems"] >= 8
+            and digest(contrast["sha256"]), label + " contrast")
+    expected = dict(path=spec.bad, command=spec.fault_command, commands=spec.negative.commands(), exit=1,
+                    diagnostic=spec.diagnostic,
+                    observation=spec.failure, sha256=cap[spec.bad], proofSHA256=fault["proofSHA256"])
+    require(equal_json(live, dict(first=row["proofSHA256"], second=pair["proofSHA256"], fault=expected))
+            and status(fault, **expected, verified=1, issued=1, wrongOnGood=2, goodOnFault=2,
+                       truncated=2, appendedSource=2), label + " refusal")
+    sources, inputs = {contrast["sha256"]}, set()
+    for evidence, case in [(row, spec.case), (pair, spec.second_case), (fault, spec.negative)]:
+        validate_pairs(label, case, evidence["proofSHA256"], evidence["inputs"])
+        item, = evidence["inputs"]
+        require(digest(evidence["proofSHA256"]) and item["sha256"] == cap[item["path"]], label)
+        sources.update([evidence["proofSHA256"], item["alternateProofSHA256"]])
+        inputs.update([item["sha256"], item["alternateSHA256"]])
+    require(len(sources) == 7 and len(inputs) == 6, label + " repeated digest")
+
+
+def pair_card(label, row):
+    """Pass only checked fields to the reader and catalog."""
+    if label not in PAIRS:
+        return {}
+    spec, pair = PAIRS[label], row["pair"]
+    return dict(pair=dict(peer=pair["commands"], fault=spec.negative.commands(),
+                          diagnostic=spec.diagnostic, observations=[
+                              row["observation"], pair["observation"], pair["fault"]["observation"]]))
 
 
 def evaluate_profiles(report, captures):
@@ -200,6 +248,9 @@ def evaluate_profiles(report, captures):
         validate_dependency(label, dep, link)
         validate_pairs(label, case, row["proofSHA256"], row["inputs"])
         require(all(i["sha256"] == cap[i["path"]] for i in row["inputs"]), label)
+        require(("pair" in row) == (label in PAIRS), label)
+        if label in PAIRS:
+            validate_pair(label, row, captures[name])
         rejection = row["rejection"]
         if label in LABS:
             path = case.files[0].removesuffix(".json") + "-bad.json"

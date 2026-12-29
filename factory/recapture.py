@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 
 from .certificates import CASES, invoke, issue, kernel_audit, sha
 from .comparisons import EXTRA, compare
+from .pair_cases import PAIRS
+from .paired import capture_pair
 from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, equal_json, read_lock, read_json
 
 # Preserve every acquisition target. Losing a secondary sample or swapping a
@@ -53,6 +55,8 @@ PRIMARY = {
     ),
 }
 FILES = {**PRIMARY, **EXTRA}
+for spec in PAIRS.values():
+    FILES[spec.project] += spec.files
 CORE = tuple(PRIMARY)
 NAMES = tuple(FILES)
 
@@ -165,14 +169,17 @@ def recapture(root, venvs, project):
             raise Failure("missing recapture implementation")
         if proof is None:
             proof = issue(folder, case, [folder / path for path in case.files], work / "emit")
-        if compared.keys() != set(FILES[name]):
+        pairs = {label: capture_pair(folder, venvs, work, label, spec, match)
+                 for label, spec in PAIRS.items() if spec.project == name}
+        if compared.keys() != set(FILES[name]) or len(compared) != len(FILES[name]):
             raise Failure(f"incomplete comparisons for {name}")
         source = proof.read_bytes()
         count, dependency = kernel_audit(folder, work, source)
     check_revision(folder, project)
     print(name, "recaptured", file=sys.stderr)
     return dict(name=name, revision=project.revision, compared=compared,
-                proofSHA256=sha(source), theorems=count, dependency=dependency)
+                proofSHA256=sha(source), theorems=count, dependency=dependency,
+                **({"pairs": pairs} if pairs else {}))
 
 
 def main():

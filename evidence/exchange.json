@@ -1,8 +1,8 @@
 {
   "audit": {
-    "certificates": 10,
-    "modules": 2,
-    "theorems": 54
+    "certificates": 20,
+    "modules": 4,
+    "theorems": 125
   },
   "cases": {
     "bothEnds": {
@@ -129,8 +129,236 @@
   },
   "revisions": {
     "lean-collectives": "6089090a79e95eb7e548f74d8c6ec1e434316036",
-    "lean-moe-routing": "ab5f9e619ec1ee8e73d98b250fd49a64c46957d0"
+    "lean-moe-routing": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8"
   },
   "toolchain": "leanprover/lean4:v4.35.0",
-  "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4"
+  "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4",
+  "workers": {
+    "empty": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 3,
+        "valid": true
+      },
+      "model": {
+        "accepted": true,
+        "combined": [
+          -136,
+          12,
+          -8
+        ],
+        "error": null,
+        "experts": 4,
+        "features": 2,
+        "hidden": 3,
+        "input_sha256": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",
+        "jobs": 3,
+        "proof_sha256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca",
+        "ranks": 2,
+        "restored": [
+          -34,
+          -6,
+          -4
+        ],
+        "tokens": 3,
+        "topK": 1
+      },
+      "source": "examples/workers-alt.json",
+      "transportSHA256": "9861a10a936a17668039be9726ea8b020cce5726e6cf552b0a551d3aa6937fc6",
+      "wireProofSHA256": "0783c6147e8296060eb7258a0f7a9c5fa6855687dfab5156ffe04fc07d8f727d"
+    },
+    "four": {
+      "collectives": {
+        "group": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rounds": 3,
+        "valid": true
+      },
+      "model": {
+        "accepted": true,
+        "combined": [
+          4,
+          97,
+          -1,
+          180
+        ],
+        "error": null,
+        "experts": 4,
+        "features": 3,
+        "hidden": 2,
+        "input_sha256": "39fb69184968b46d9cb749f6d46cb22f965201fe518d641c41cdb9a6389c66d6",
+        "jobs": 8,
+        "proof_sha256": "e3beb9479f2b9fe3b4db32c65c003cc247f90f5e81e6fdffb02581dbadbaf857",
+        "ranks": 4,
+        "restored": [
+          -3,
+          2,
+          -19,
+          21,
+          32,
+          -11,
+          -36,
+          36
+        ],
+        "tokens": 4,
+        "topK": 2
+      },
+      "source": "examples/extended/redistributed.json",
+      "transportSHA256": "0f0f41d2a3b17ea2a0580af499abf43e3a9a8334f0f2bcea6344944d2a92fafe",
+      "wireProofSHA256": "01d1557d8d1de3d4847059c528dac65390efed957d12d1aa5d0c4c7bb39938e2"
+    },
+    "two": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 3,
+        "valid": true
+      },
+      "model": {
+        "accepted": true,
+        "combined": [
+          4,
+          97,
+          -1,
+          180
+        ],
+        "error": null,
+        "experts": 4,
+        "features": 3,
+        "hidden": 2,
+        "input_sha256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+        "jobs": 8,
+        "proof_sha256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
+        "ranks": 2,
+        "restored": [
+          -3,
+          2,
+          -19,
+          21,
+          32,
+          -11,
+          -36,
+          36
+        ],
+        "tokens": 4,
+        "topK": 2
+      },
+      "source": "examples/workers.json",
+      "transportSHA256": "78367e67e7f7b93a0f2f32ffd3462e962d631aa6d73fa49e7eae6ef2143ed635",
+      "wireProofSHA256": "c4d52944727b3a71339df14d9e31a9fb6afde40252186601b491a4d88eed8140"
+    },
+    "wrongRead": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 3,
+        "valid": true
+      },
+      "model": {
+        "accepted": false,
+        "combined": [
+          4,
+          97,
+          -1,
+          180
+        ],
+        "detail": {
+          "component": 0,
+          "expected": -2,
+          "job": 5,
+          "localExpert": 0,
+          "observed": -1,
+          "offset": 1,
+          "rank": 1,
+          "slot": 1
+        },
+        "error": "worker_input",
+        "experts": 4,
+        "features": 3,
+        "hidden": 2,
+        "input_sha256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003",
+        "jobs": 8,
+        "proof_sha256": "d5be94b0ad2dcd7feeccacb1c872c05a2cc207b6ba202432d5d1274a10b97ee6",
+        "ranks": 2,
+        "restored": [
+          -3,
+          2,
+          -19,
+          21,
+          32,
+          -11,
+          -36,
+          36
+        ],
+        "tokens": 4,
+        "topK": 2
+      },
+      "source": "examples/workers-bad.json",
+      "transportSHA256": "78367e67e7f7b93a0f2f32ffd3462e962d631aa6d73fa49e7eae6ef2143ed635",
+      "wireProofSHA256": "c4d52944727b3a71339df14d9e31a9fb6afde40252186601b491a4d88eed8140"
+    },
+    "wrongWrite": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 3,
+        "valid": true
+      },
+      "model": {
+        "accepted": false,
+        "combined": [
+          4,
+          97,
+          2,
+          180
+        ],
+        "detail": {
+          "component": 0,
+          "expected": -11,
+          "job": 5,
+          "localExpert": 0,
+          "observed": -10,
+          "offset": 1,
+          "rank": 1,
+          "slot": 1
+        },
+        "error": "worker_output",
+        "experts": 4,
+        "features": 3,
+        "hidden": 2,
+        "input_sha256": "11f37743fc362c7e5cc7906359f9b0b9a235c360acccae3fb1daddfc0cec6ae1",
+        "jobs": 8,
+        "proof_sha256": "46939a448f5eed4f3f9962cd3d6912ffe5fb4e611b5585f94c808776c7e0357f",
+        "ranks": 2,
+        "restored": [
+          -3,
+          2,
+          -19,
+          21,
+          32,
+          -10,
+          -36,
+          36
+        ],
+        "tokens": 4,
+        "topK": 2
+      },
+      "source": "examples/workers-output-bad.json",
+      "transportSHA256": "fe3cad4f164d59f080d3745ac87bfbead3c9b4ec0a8d40487118da5efa892e56",
+      "wireProofSHA256": "9d895ccdd0217de4654141b24029934e880b86a3a5c6dcf84541c6f7d637b71e"
+    }
+  }
 }

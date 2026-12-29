@@ -1,6 +1,8 @@
 """Reviewed boundaries for the L5 paths. An entry covers a single named capability."""
 from dataclasses import dataclass
 
+from .pair_cases import PAIRS
+
 
 @dataclass(frozen=True)
 class Scope:
@@ -153,3 +155,5 @@ EXTRA_SCOPES = {
         "Exercise the row and tile proof on a small pair. The optional full replay uses all 16,588,800 weights in one expert projection.",
         "用小投影复验逐行和分块证明。可选的完整复验覆盖一个专家投影的全部 16,588,800 个权重。"),
 }
+
+EXTRA_SCOPES.update({label: Scope(spec.en, spec.zh) for label, spec in PAIRS.items()})

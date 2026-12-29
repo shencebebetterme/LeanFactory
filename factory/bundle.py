@@ -11,7 +11,9 @@ from .anchors import ANCHORS
 from .certificates import audit_source, dependency_check, invoke, sha
 from .controls import CONTROLS, intervention_check
 from .profile_controls import control
-from .profiles import PROFILES
+from .profiles import PROFILES, LABS
+from .pair_cases import PAIRS
+from .paired import contrast_source, contrast_audit
 from .projects import HERE, Failure, check_revision, command, read_lock
 from .scorecard import additional, certificates, reports
 
@@ -50,6 +52,13 @@ def modules(name, label, evidence):
     yield "ControlAudit.lean", sha(audit_source("FactoryControl", intervention_check(step, anchor)).encode())
     if evidence.get("rejection"):
         yield "Rejected.lean", evidence["rejection"]["proofSHA256"]
+    if label in PAIRS:
+        pair = evidence["pair"]
+        yield "Peer.lean", pair["proofSHA256"]
+        yield "Formatted.lean", evidence["inputs"][0]["alternateProofSHA256"]
+        yield "Refused.lean", pair["fault"]["proofSHA256"]
+        yield "FactoryContrast.lean", pair["contrast"]["sha256"]
+        yield "ContrastAudit.lean", sha(contrast_audit(PAIRS[label]).encode())
 
 
 def render(revision, entries, payload):
@@ -98,6 +107,14 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
             samples = list(evidence["inputs"])
             if evidence.get("rejection"):
                 samples.append(evidence["rejection"])
+            if label in PAIRS:
+                pair = evidence["pair"]
+                samples.extend([*pair["inputs"], pair["fault"]])
+                peer, formatted, refusal, comparison = (payload[f"proofs/{key}/{f}.lean"] for f in
+                    ["Peer", "Formatted", "Refused", "FactoryContrast"])
+                expected = contrast_source(PAIRS[label], peer, formatted, refusal)
+                if comparison != expected.encode():
+                    raise Failure(f"{label} comparison differs from its packaged observations")
             for sample in samples:
                 path = sample["path"]
                 raw = checked(folder, path, sample["sha256"])
@@ -110,11 +127,18 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
                                 inputs=inputs, dep=evidence["dependency"], url=detail["proofUrl"],
                                 en=detail["en"], zh=detail["zh"], change=detail["fault"],
                                 verify=evidence["verified"], issue=evidence.get("issued", 0),
-                                commands=detail["commands"]))
+                                commands=detail["commands"], pair=detail.get("pair")))
     counts = (len(entries), sum(x.startswith("proofs/") for x in payload), sum(x.startswith("inputs/") for x in payload))
-    if counts != (40, 167, 61):
-        raise Failure(f"bundle counts differ from the reader captions: {counts}")
-    payload["README.md"] = (READER / "README.md.in").read_text().replace("HUBREV", revision).encode()
+    paths = len(primary) + len(more)
+    files = 4 * paths + len(LABS) + 5 * len(PAIRS)
+    samples = len({(item["name"], file) for item in entries for file in item["inputs"]})
+    if counts != (paths, files, samples) or len({r["key"] for r in entries}) != paths:
+        raise Failure(f"inconsistent archive contents: {counts}")
+    readme = (READER / "README.md.in").read_text()
+    for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files,
+                       "NPAIR": len(PAIRS), "NDATA": samples}.items():
+        readme = readme.replace(key, str(value))
+    payload["README.md"] = readme.encode()
     payload["index.html"] = render(revision, entries, payload)
     payload["SHA256SUMS"] = "".join(f"{sha(payload[p])}  {p}\n" for p in sorted(payload)).encode()
     return payload

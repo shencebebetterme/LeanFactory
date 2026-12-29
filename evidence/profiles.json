@@ -1002,6 +1002,1349 @@
       "theorems": 9,
       "truncated": 2,
       "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/groups.py examples/groups-safe.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/groups.py examples/groups-safe.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "GroupReplay.checked",
+        "resultRefuted": "GroupReplay.result",
+        "sha256": "873f3f010dc767c4c21eba6a3ec39c77137fe06c99fed3c776dd70b67d364c09",
+        "target": "GroupReplay.sample",
+        "theorems": 7
+      },
+      "dependency": {
+        "file": "ParquetGroups.lean",
+        "line": 237,
+        "record": "GroupReplay.sample",
+        "result": "GroupReplay.result",
+        "resultType": "GroupReplay.sample.hits = GroupReplay.sample.expected \u2227\n  GroupReplay.sample.baseline = GroupReplay.sample.expected \u2227\n    GroupReplay.sample.duck = GroupReplay.sample.expected \u2227\n      (\u2200 (side : Parquet.Multi.Guard),\n          Parquet.Multi.filterSQL GroupReplay.sample.query side GroupReplay.sample.scan =\n            GroupReplay.sample.reference) \u2227\n        (\u2200 (g : Parquet.Multi.Chunk),\n            g \u2208 GroupReplay.sample.groups \u2192\n              \u2200 (r : Parquet.Multi.Row),\n                r \u2208 g.rows \u2192 (r.fst \u2208 List.map Prod.fst GroupReplay.sample.scan \u2194 g.index \u2208 GroupReplay.sample.kept)) \u2227\n          \u2200 (g : Parquet.Multi.Chunk),\n            g \u2208 GroupReplay.sample.groups \u2192\n              \u00acg.index \u2208 GroupReplay.sample.kept \u2192\n                \u2200 (x : Parquet.Cell),\n                  Parquet.covers g.input.stats x = true \u2192 \u00acParquet.selected GroupReplay.sample.query.predicate x = true",
+        "rule": "Parquet.Multi.sound",
+        "ruleType": "\u2200 {t : Parquet.Multi.Trace},\n  t.accept = true \u2192\n    t.hits = t.expected \u2227\n      t.baseline = t.expected \u2227\n        t.duck = t.expected \u2227\n          (\u2200 (side : Parquet.Multi.Guard), Parquet.Multi.filterSQL t.query side t.scan = t.reference) \u2227\n            (\u2200 (g : Parquet.Multi.Chunk),\n                g \u2208 t.groups \u2192\n                  \u2200 (r : Parquet.Multi.Row), r \u2208 g.rows \u2192 (r.fst \u2208 List.map Prod.fst t.scan \u2194 g.index \u2208 t.kept)) \u2227\n              \u2200 (g : Parquet.Multi.Chunk),\n                g \u2208 t.groups \u2192\n                  \u00acg.index \u2208 t.kept \u2192\n                    \u2200 (x : Parquet.Cell),\n                      Parquet.covers g.input.stats x = true \u2192 \u00acParquet.selected t.query.predicate x = true",
+        "witness": "GroupReplay.checked",
+        "witnessType": "GroupReplay.sample.accept = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "4c7265635186219cd5128da4e51674fbfdca4ee6a4ef6ec45a186c9b1a308106",
+          "alternateSHA256": "7fd7b228da6f37df1aab0aeb47929a509541a9207fa1f7d59430344c59a5f989",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/groups-safe.json",
+          "sha256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455"
+        }
+      ],
+      "issued": 0,
+      "label": "groups",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "full": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "groups": 7,
+        "hits": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "kept": [
+          1,
+          3,
+          5
+        ],
+        "lost": [],
+        "rows": 21,
+        "scanRows": 11,
+        "unjustified": [],
+        "verified": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/groups.py examples/groups-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/groups.py examples/groups-alt.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "GroupReplay.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "68ce5c86ecd86dcec0580309bbdb68cd26e54ce764cc671bd6e1a1dcfbca0869",
+          "theorems": 24
+        },
+        "dependency": {
+          "file": "ParquetGroups.lean",
+          "line": 237,
+          "record": "GroupReplay.sample",
+          "result": "GroupReplay.result",
+          "resultType": "GroupReplay.sample.hits = GroupReplay.sample.expected \u2227\n  GroupReplay.sample.baseline = GroupReplay.sample.expected \u2227\n    GroupReplay.sample.duck = GroupReplay.sample.expected \u2227\n      (\u2200 (side : Parquet.Multi.Guard),\n          Parquet.Multi.filterSQL GroupReplay.sample.query side GroupReplay.sample.scan =\n            GroupReplay.sample.reference) \u2227\n        (\u2200 (g : Parquet.Multi.Chunk),\n            g \u2208 GroupReplay.sample.groups \u2192\n              \u2200 (r : Parquet.Multi.Row),\n                r \u2208 g.rows \u2192 (r.fst \u2208 List.map Prod.fst GroupReplay.sample.scan \u2194 g.index \u2208 GroupReplay.sample.kept)) \u2227\n          \u2200 (g : Parquet.Multi.Chunk),\n            g \u2208 GroupReplay.sample.groups \u2192\n              \u00acg.index \u2208 GroupReplay.sample.kept \u2192\n                \u2200 (x : Parquet.Cell),\n                  Parquet.covers g.input.stats x = true \u2192 \u00acParquet.selected GroupReplay.sample.query.predicate x = true",
+          "rule": "Parquet.Multi.sound",
+          "ruleType": "\u2200 {t : Parquet.Multi.Trace},\n  t.accept = true \u2192\n    t.hits = t.expected \u2227\n      t.baseline = t.expected \u2227\n        t.duck = t.expected \u2227\n          (\u2200 (side : Parquet.Multi.Guard), Parquet.Multi.filterSQL t.query side t.scan = t.reference) \u2227\n            (\u2200 (g : Parquet.Multi.Chunk),\n                g \u2208 t.groups \u2192\n                  \u2200 (r : Parquet.Multi.Row), r \u2208 g.rows \u2192 (r.fst \u2208 List.map Prod.fst t.scan \u2194 g.index \u2208 t.kept)) \u2227\n              \u2200 (g : Parquet.Multi.Chunk),\n                g \u2208 t.groups \u2192\n                  \u00acg.index \u2208 t.kept \u2192\n                    \u2200 (x : Parquet.Cell),\n                      Parquet.covers g.input.stats x = true \u2192 \u00acParquet.selected t.query.predicate x = true",
+          "witness": "GroupReplay.checked",
+          "witnessType": "GroupReplay.sample.accept = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/groups.py examples/groups-unsafe.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/groups.py examples/groups-unsafe.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/groups.py examples/groups-unsafe.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "\"lost\": [3]",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "1d037e56059c57bded477132ddf42f208bed8c39ecb9f8f4c59031a6d982105c",
+              "alternateSHA256": "7d804e1667a6f6e29e8e17105ed1d5329406c3d766256ab2040e91548099693f",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/groups-unsafe.json",
+              "sha256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "full": [
+              3,
+              9,
+              10,
+              16
+            ],
+            "groups": 7,
+            "hits": [
+              9,
+              10,
+              16
+            ],
+            "kept": [
+              3,
+              4,
+              5
+            ],
+            "lost": [
+              3
+            ],
+            "lostLocal": [
+              [
+                1,
+                1
+              ]
+            ],
+            "rows": 21,
+            "scanRows": 11,
+            "unjustified": [
+              1
+            ],
+            "verified": true
+          },
+          "path": "examples/groups-unsafe.json",
+          "proofSHA256": "76bf7ab9f350bd5bd4a685bba97ed08a95aa66a40ae9cf15750c84fe3263ed98",
+          "sha256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "b443b259e8aacb7d3dbf81e86c1fbbc24fbb4fb5313f9b3db54ec905b9f680b5",
+            "alternateSHA256": "ff7f132f7070e2122253f52063db80f7010ec07b3629d7bd71b04a6122d565e8",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/groups-alt.json",
+            "sha256": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "full": [
+            12,
+            15
+          ],
+          "groups": 7,
+          "hits": [
+            12,
+            15
+          ],
+          "kept": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "lost": [],
+          "rows": 21,
+          "scanRows": 14,
+          "unjustified": [],
+          "verified": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064",
+        "theorems": 5,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-parquet",
+      "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
+      "rejection": null,
+      "revision": "2b3fa2b1b1b7aa7bf13d5c0ae3c460df36bb519c",
+      "stale": 2,
+      "theorems": 5,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/continuation.py examples/continuation/replay.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/continuation.py examples/continuation/replay.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ContinuationReplay.checked",
+        "resultRefuted": "ContinuationReplay.result",
+        "sha256": "fdaab3da182502f11b1bf0b9da5d79fccd80be2d767e22f08f1cbafe63f5e61a",
+        "target": "ContinuationReplay.sample",
+        "theorems": 7
+      },
+      "dependency": {
+        "file": "Reshard/Continuation.lean",
+        "line": 306,
+        "record": "ContinuationReplay.sample",
+        "result": "ContinuationReplay.result",
+        "resultType": "\u2200 (e : Reshard.Continuation.Engine) (fuel : Nat),\n  Reshard.Continuation.distributed ContinuationReplay.sample e fuel =\n    Reshard.Continuation.uninterrupted ContinuationReplay.sample e fuel",
+        "rule": "Reshard.Continuation.continuation",
+        "ruleType": "\u2200 {t : Reshard.Continuation.Record},\n  Reshard.Continuation.checkpointOK t = true \u2192\n    \u2200 (e : Reshard.Continuation.Engine) (fuel : Nat),\n      Reshard.Continuation.distributed t e fuel = Reshard.Continuation.uninterrupted t e fuel",
+        "witness": "ContinuationReplay.checked",
+        "witnessType": "Reshard.Continuation.checkpointOK ContinuationReplay.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "64a8f2c184082b0ab73ae8ca468d7221ebd096a9884854ff4cc1c10d7db057c8",
+          "alternateSHA256": "f8f5ce80dc170847ce3392ef6c3a8c88f58566d382a1b1be2ae337eb72a22d13",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/continuation/replay.json",
+          "sha256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d"
+        }
+      ],
+      "issued": 0,
+      "label": "continuation",
+      "leanchecker": true,
+      "observation": {
+        "cells": 17,
+        "dropout_bits": 40,
+        "first_weight_mismatch": null,
+        "optimizer_valid": true,
+        "parameters": 4,
+        "rng_bytes": 5056,
+        "samples": 8,
+        "steps": 3,
+        "theorem": "ContinuationReplay.result",
+        "valid": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/continuation.py examples/continuation/reseeded.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/continuation.py examples/continuation/reseeded.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "ContinuationReplay.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "b9663e41d2e5d69026397197472d5129c59eafe6ea9eb42d3c48696080cbc51e",
+          "theorems": 36
+        },
+        "dependency": {
+          "file": "Reshard/Continuation.lean",
+          "line": 306,
+          "record": "ContinuationReplay.sample",
+          "result": "ContinuationReplay.result",
+          "resultType": "\u2200 (e : Reshard.Continuation.Engine) (fuel : Nat),\n  Reshard.Continuation.distributed ContinuationReplay.sample e fuel =\n    Reshard.Continuation.uninterrupted ContinuationReplay.sample e fuel",
+          "rule": "Reshard.Continuation.continuation",
+          "ruleType": "\u2200 {t : Reshard.Continuation.Record},\n  Reshard.Continuation.checkpointOK t = true \u2192\n    \u2200 (e : Reshard.Continuation.Engine) (fuel : Nat),\n      Reshard.Continuation.distributed t e fuel = Reshard.Continuation.uninterrupted t e fuel",
+          "witness": "ContinuationReplay.checked",
+          "witnessType": "Reshard.Continuation.checkpointOK ContinuationReplay.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/continuation.py examples/continuation/rng-drift.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/continuation.py examples/continuation/rng-drift.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/continuation.py examples/continuation/rng-drift.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "CPU RNG state mismatch",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "cd0bc2b5f11c8945b0c9d4057aeaf73094d960ca32fd2801f6b954913fbed578",
+              "alternateSHA256": "3c903f0a7a2e7e386b146762214ae293430ed90f5326d8d6c6681f07d44f1993",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/continuation/rng-drift.json",
+              "sha256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "cells": 17,
+            "detail": "CPU RNG state mismatch",
+            "dropout_bits": 40,
+            "first_weight_mismatch": 1,
+            "optimizer_valid": true,
+            "parameters": 4,
+            "rng_bytes": 5056,
+            "samples": 8,
+            "steps": 3,
+            "theorem": "ContinuationReplay.rejected",
+            "valid": false
+          },
+          "path": "examples/continuation/rng-drift.json",
+          "proofSHA256": "dec890082550d5f66397471c00812c5f860f310b2b4485fc937ec6996b2c447d",
+          "sha256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "c9984e98f9175ed986d7e74bd0800a6f7e0213454ce54238eaff464e7ffdcc7b",
+            "alternateSHA256": "b628d65cff5c9d3c12b8c2596989f941968fa0511555545b561310c18c3b40be",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/continuation/reseeded.json",
+            "sha256": "1db1a2201602fa7fda69c2fbd77523b00515939519e53dd63b87c1cd828b5f2c"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "cells": 17,
+          "dropout_bits": 40,
+          "first_weight_mismatch": null,
+          "optimizer_valid": true,
+          "parameters": 4,
+          "rng_bytes": 5056,
+          "samples": 8,
+          "steps": 2,
+          "theorem": "ContinuationReplay.result",
+          "valid": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "496b5132bd08f7fa74641ce8e2b7b436edb7f601725f4add3a612faaacee048f",
+        "theorems": 10,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-resharding",
+      "proofSHA256": "3e47861089e5eaf870b34d7235d5f232b4c433e70493ee26261a461cfe1ba6c1",
+      "rejection": null,
+      "revision": "c703530be3ae6d9425bdab9c54789408254c2dbd",
+      "stale": 2,
+      "theorems": 10,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_mixed.py examples/mixed.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_mixed.py examples/mixed.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Observed.checked",
+        "resultRefuted": "Observed.conclusion",
+        "sha256": "f3c99186d06353d00c6fd3adb5ea8d857c162c62afc682122846a762da6347b6",
+        "target": "Observed.sample",
+        "theorems": 7
+      },
+      "dependency": {
+        "file": "Lora/Mixed.lean",
+        "line": 236,
+        "record": "Observed.sample",
+        "result": "Observed.conclusion",
+        "resultType": "Lora.Mixed.Spec Observed.sample",
+        "rule": "Lora.Mixed.sound",
+        "ruleType": "\u2200 {n m o i : Nat} {t : Lora.Mixed.Record n m o i}, Lora.Mixed.Matches t \u2192 Lora.Mixed.Spec t",
+        "witness": "Observed.checked",
+        "witnessType": "Lora.Mixed.Matches Observed.sample"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "c6a4848d84655def6358ad1cdae83f7e72ce15cb8927a2bad68b76accbc0bed4",
+          "alternateSHA256": "0a39c60aeb7d9d601fcc0f162f083ef7eb0e5de257e51a6a094883727463dcb1",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/mixed.json",
+          "sha256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd"
+        }
+      ],
+      "issued": 0,
+      "label": "mixed",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "active": 2,
+        "adapters": 2,
+        "base_rows": 2,
+        "checks": 118,
+        "differences": 0,
+        "output_mismatches": 0,
+        "outputs": 60,
+        "route_mismatches": 0,
+        "rows": 6
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_mixed.py examples/mixed-reversed.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_mixed.py examples/mixed-reversed.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "Observed.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "5ca028592816bdf8d5f639a57f7c658c0e982958760abd8ffe5852a173b2a2de",
+          "theorems": 79
+        },
+        "dependency": {
+          "file": "Lora/Mixed.lean",
+          "line": 236,
+          "record": "Observed.sample",
+          "result": "Observed.conclusion",
+          "resultType": "Lora.Mixed.Spec Observed.sample",
+          "rule": "Lora.Mixed.sound",
+          "ruleType": "\u2200 {n m o i : Nat} {t : Lora.Mixed.Record n m o i}, Lora.Mixed.Matches t \u2192 Lora.Mixed.Spec t",
+          "witness": "Observed.checked",
+          "witnessType": "Lora.Mixed.Matches Observed.sample"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/verify_mixed.py examples/mixed-bad.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify_mixed.py examples/mixed-bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify_mixed.py examples/mixed-bad.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "routing mismatch",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "1a940e936abb0ee582f9e6d0f5d296c98370d0ebffbe4e4a7c732f0dd2b00d6c",
+              "alternateSHA256": "5a8b6a6e861c34604b45443c9da8ac913b27e9a89a65287863d32e553d107314",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/mixed-bad.json",
+              "sha256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "active": 2,
+            "adapters": 2,
+            "base_rows": 2,
+            "checks": 118,
+            "differences": 2,
+            "output_mismatches": 0,
+            "outputs": 60,
+            "probe": {
+              "actual": "3/2",
+              "basis": 0,
+              "expected": "7/2",
+              "output": 0,
+              "path": "mixed",
+              "row": 0
+            },
+            "route_mismatches": 2,
+            "rows": 6
+          },
+          "path": "examples/mixed-bad.json",
+          "proofSHA256": "26ae3aa1cfa1492a64f716a818a1d63c816ea53d5e6c3e01b7e6c2f9e130f707",
+          "sha256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "55bd5dedd0e5bed68ab618690562d18f8b286ea57e19b0b2dd5b517131b33f8b",
+            "alternateSHA256": "d080e1b8729b72c4afd5c5e281ba30f17662d94d483da0252fdb5ca952627205",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/mixed-reversed.json",
+            "sha256": "8b213593f1aea5c13b1d13ee2ed1f0589f097b470e11bc89267763e7f28beb6b"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "active": 2,
+          "adapters": 2,
+          "base_rows": 2,
+          "checks": 118,
+          "differences": 0,
+          "output_mismatches": 0,
+          "outputs": 60,
+          "route_mismatches": 0,
+          "rows": 6
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472",
+        "theorems": 55,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-lora",
+      "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade",
+      "rejection": null,
+      "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
+      "stale": 2,
+      "theorems": 55,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/receipts.py examples/receipt-window.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/receipts.py examples/receipt-window.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ReceiptReplay.checked",
+        "resultRefuted": "ReceiptReplay.result",
+        "sha256": "e62c9807adfa0c3df516b36b247367ef29730fd6c0e7163dba773fc4d0cd216d",
+        "target": "ReceiptReplay.sample",
+        "theorems": 5
+      },
+      "dependency": {
+        "file": "Reorg/Receipts.lean",
+        "line": 147,
+        "record": "ReceiptReplay.sample",
+        "result": "ReceiptReplay.result",
+        "resultType": "Reorg.Receipts.Corresponds ReceiptReplay.sample",
+        "rule": "Reorg.Receipts.audit_sound",
+        "ruleType": "\u2200 {w : Reorg.Receipts.Window}, Reorg.Receipts.audit w = true \u2192 Reorg.Receipts.Corresponds w",
+        "witness": "ReceiptReplay.checked",
+        "witnessType": "Reorg.Receipts.audit ReceiptReplay.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "46b7ba0453c4813f4f9339d2eceaaba6107ebc33dda688cdf12e1b107af2af3b",
+          "alternateSHA256": "251154869ddde235dec8edb20d2c30a3ecd0afb00e5c7a1ca5855ffb090b3329",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/receipt-window.json",
+          "sha256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e"
+        }
+      ],
+      "issued": 0,
+      "label": "receipt-window",
+      "leanchecker": true,
+      "observation": {
+        "blocks": 4,
+        "chainId": 31337,
+        "fromBlock": 4,
+        "matched": 4,
+        "observed": 4,
+        "receiptLogs": 9,
+        "receipts": 4,
+        "reverted": 1,
+        "toBlock": 7,
+        "transactions": 4,
+        "valid": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/receipts.py examples/receipt-narrow.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/receipts.py examples/receipt-narrow.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "ReceiptReplay.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "dc053e7f4c505bdac3f360acfc5f1e0065c57a58c0249b5b83a7d7ab83d579fe",
+          "theorems": 14
+        },
+        "dependency": {
+          "file": "Reorg/Receipts.lean",
+          "line": 147,
+          "record": "ReceiptReplay.sample",
+          "result": "ReceiptReplay.result",
+          "resultType": "Reorg.Receipts.Corresponds ReceiptReplay.sample",
+          "rule": "Reorg.Receipts.audit_sound",
+          "ruleType": "\u2200 {w : Reorg.Receipts.Window}, Reorg.Receipts.audit w = true \u2192 Reorg.Receipts.Corresponds w",
+          "witness": "ReceiptReplay.checked",
+          "witnessType": "Reorg.Receipts.audit ReceiptReplay.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/receipts.py examples/receipt-collision.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/receipts.py examples/receipt-collision.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/receipts.py examples/receipt-collision.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "receipt_log_index",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "cfea1d78eb70c7682a5e6cf314492e14b21dd34fff737119b5098287e5492070",
+              "alternateSHA256": "a78f8e1442becbddcf52b89fac1e9e1ab63fb5182be7d4b85dffbdf1bace5658",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/receipt-collision.json",
+              "sha256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "detail": {
+              "block": 5,
+              "expectedLogIndex": 3,
+              "receiptLogIndex": 0,
+              "transaction": 1
+            },
+            "firstDifference": 3,
+            "matched": 6,
+            "observed": 6,
+            "reason": "receipt_log_index",
+            "valid": false
+          },
+          "path": "examples/receipt-collision.json",
+          "proofSHA256": "f4ef47ad65c2a33c4d72edabcc0318c3676808658021df051192d5221e9b22ce",
+          "sha256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "7b8995c50bd7701cb5508723c7fb5b75c0c88043be7d4d671156721dc1058d82",
+            "alternateSHA256": "ad887b405e613ed5cb3c2c188843f67398eaabff92ef32671418f857094923d8",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/receipt-narrow.json",
+            "sha256": "f1711352f29f7c8ccbad6156b9dad224b1200884ebd593e3cf3816a2979227ac"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "blocks": 2,
+          "chainId": 31337,
+          "fromBlock": 6,
+          "matched": 1,
+          "observed": 1,
+          "receiptLogs": 6,
+          "receipts": 2,
+          "reverted": 0,
+          "toBlock": 7,
+          "transactions": 2,
+          "valid": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7",
+        "theorems": 3,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-reorg",
+      "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc",
+      "rejection": null,
+      "revision": "8e439b482414fc2dee23c989840d7202feb8c998",
+      "stale": 2,
+      "theorems": 3,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy.json --write \"$out\"/Proof.lean &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Observed.checked",
+        "resultRefuted": "Observed.conclusion",
+        "sha256": "8e7ac5e6dac07089a854dcbce56dcc68741af1d8be0470473b33fb9b4aba731e",
+        "target": "Observed.sample",
+        "theorems": 11
+      },
+      "dependency": {
+        "file": "DLPack/Lifetime.lean",
+        "line": 561,
+        "record": "Observed.sample",
+        "result": "Observed.conclusion",
+        "resultType": "DLPack.Lifetime.SafeBatch Observed.sample",
+        "rule": "DLPack.Lifetime.sound",
+        "ruleType": "\u2200 {ts : List DLPack.Lifetime.Trace}, DLPack.Lifetime.check ts = none \u2192 DLPack.Lifetime.SafeBatch ts",
+        "witness": "Observed.checked",
+        "witnessType": "DLPack.Lifetime.check Observed.sample = none"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "b30fdce57a27c5276d8238dd8de392986a58f6392483c2499466466597f7021d",
+          "alternateSHA256": "d294c2731b6467db4bc8b328be31e2a2d7be25df917464029ed477d834831512",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/lifetime/numpy.json",
+          "sha256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b"
+        }
+      ],
+      "issued": 0,
+      "label": "lifetime",
+      "leanchecker": true,
+      "observation": {
+        "adoptions": 1,
+        "aliases": 2,
+        "callback_indices": [
+          [
+            8
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "copies": 1,
+        "events": 19,
+        "reads": 4,
+        "reads_after_release": 2,
+        "refusals": 1,
+        "releases": 3,
+        "sessions": 3,
+        "valid": true,
+        "word_mismatches": 0
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-alt.json --write \"$out\"/Proof.lean &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-alt.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "Observed.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "09a6abd46b3b6ac690d0e7130353bb17ea43396cd073570fc3ac9b114f080d25",
+          "theorems": 16
+        },
+        "dependency": {
+          "file": "DLPack/Lifetime.lean",
+          "line": 561,
+          "record": "Observed.sample",
+          "result": "Observed.conclusion",
+          "resultType": "DLPack.Lifetime.SafeBatch Observed.sample",
+          "rule": "DLPack.Lifetime.sound",
+          "ruleType": "\u2200 {ts : List DLPack.Lifetime.Trace}, DLPack.Lifetime.check ts = none \u2192 DLPack.Lifetime.SafeBatch ts",
+          "witness": "Observed.checked",
+          "witnessType": "DLPack.Lifetime.check Observed.sample = none"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "copy_aliases_parent",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "bbd481ad33d890c59ad9598a98622f0c38fe1260b236b01bd8e1b90da6b44922",
+              "alternateSHA256": "9f9d081dc9cb3d64e9525e966ca4266451c28800f81ee2d9476fc0c009cdcc15",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/lifetime/numpy-bad.json",
+              "sha256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "adoptions": 1,
+            "aliases": 2,
+            "callback_indices": [
+              [
+                13
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "copies": 1,
+            "error": "copy_aliases_parent",
+            "events": 19,
+            "index": 2,
+            "reads": 4,
+            "reads_after_release": 0,
+            "refusals": 1,
+            "releases": 3,
+            "session": 0,
+            "sessions": 3,
+            "valid": false,
+            "word_mismatches": 0
+          },
+          "path": "examples/lifetime/numpy-bad.json",
+          "proofSHA256": "3b378b4934cbcb0d7541131496846ab650407275529f04ff8e250b7b52c7bd5c",
+          "sha256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "e6e1cced09bef239f4a202a5b950987c74403a60eb19de64209890974d12d730",
+            "alternateSHA256": "891707ba825a0dba174a04673e466f309ec7068471704f90abc6c4b0773a5f88",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/lifetime/numpy-alt.json",
+            "sha256": "0abea62078a8d52260cace2c6f6d4a34cb24ba35d155a1cab57c77a77e27009a"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "adoptions": 1,
+          "aliases": 2,
+          "callback_indices": [
+            [
+              7
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "copies": 1,
+          "events": 19,
+          "reads": 4,
+          "reads_after_release": 2,
+          "refusals": 1,
+          "releases": 3,
+          "sessions": 3,
+          "valid": true,
+          "word_mismatches": 0
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea",
+        "theorems": 3,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-dlpack",
+      "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5",
+      "rejection": null,
+      "revision": "a99baaabe0e45a766a0a267c6b5a302c10f1f343",
+      "stale": 2,
+      "theorems": 3,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/workers.py examples/workers.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/workers.py examples/workers.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "WorkerReplay.checked",
+        "resultRefuted": "WorkerReplay.result",
+        "sha256": "479d802f93329cef20f3639cb7ae99874d5086299d24e73bdf39d5493925405b",
+        "target": "WorkerReplay.sample",
+        "theorems": 7
+      },
+      "dependency": {
+        "file": "Moe/Workers.lean",
+        "line": 494,
+        "record": "WorkerReplay.sample",
+        "result": "WorkerReplay.result",
+        "resultType": "WorkerReplay.sample.combined = WorkerReplay.sample.single \u2227\n  WorkerReplay.sample.restored = List.map WorkerReplay.sample.response WorkerReplay.sample.work \u2227\n    WorkerReplay.sample.inverse.Perm (List.range WorkerReplay.sample.wire.length) \u2227\n      WorkerReplay.sample.observed.Perm (List.map WorkerReplay.sample.expected WorkerReplay.sample.work.zipIdx)",
+        "rule": "Moe.Workers.Trace.sound",
+        "ruleType": "\u2200 {t : Moe.Workers.Trace},\n  t.verdict = Moe.Workers.Verdict.ok \u2192\n    t.combined = t.single \u2227\n      t.restored = List.map t.response t.work \u2227\n        t.inverse.Perm (List.range t.wire.length) \u2227 t.observed.Perm (List.map t.expected t.work.zipIdx)",
+        "witness": "WorkerReplay.checked",
+        "witnessType": "WorkerReplay.sample.verdict = Moe.Workers.Verdict.ok"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "6f57d1deedeef7187334891e98427ad805b01408a9d0123fc45eccabc4f0a057",
+          "alternateSHA256": "ce61400cca99bca0a26df0ff47bfd0fbbab448be56a3a3c221043c6556da7ae2",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/workers.json",
+          "sha256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7"
+        }
+      ],
+      "issued": 0,
+      "label": "workers",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "combined": [
+          4,
+          97,
+          -1,
+          180
+        ],
+        "error": null,
+        "experts": 4,
+        "features": 3,
+        "hidden": 2,
+        "jobs": 8,
+        "ranks": 2,
+        "restored": [
+          -3,
+          2,
+          -19,
+          21,
+          32,
+          -11,
+          -36,
+          36
+        ],
+        "tokens": 4,
+        "topK": 2
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/workers.py examples/workers-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/workers.py examples/workers-alt.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "WorkerReplay.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "7c58eab1b60dfc555dcf6f8d9a0267f6c22ed83a0392324a76c6ec59e6240a0b",
+          "theorems": 21
+        },
+        "dependency": {
+          "file": "Moe/Workers.lean",
+          "line": 494,
+          "record": "WorkerReplay.sample",
+          "result": "WorkerReplay.result",
+          "resultType": "WorkerReplay.sample.combined = WorkerReplay.sample.single \u2227\n  WorkerReplay.sample.restored = List.map WorkerReplay.sample.response WorkerReplay.sample.work \u2227\n    WorkerReplay.sample.inverse.Perm (List.range WorkerReplay.sample.wire.length) \u2227\n      WorkerReplay.sample.observed.Perm (List.map WorkerReplay.sample.expected WorkerReplay.sample.work.zipIdx)",
+          "rule": "Moe.Workers.Trace.sound",
+          "ruleType": "\u2200 {t : Moe.Workers.Trace},\n  t.verdict = Moe.Workers.Verdict.ok \u2192\n    t.combined = t.single \u2227\n      t.restored = List.map t.response t.work \u2227\n        t.inverse.Perm (List.range t.wire.length) \u2227 t.observed.Perm (List.map t.expected t.work.zipIdx)",
+          "witness": "WorkerReplay.checked",
+          "witnessType": "WorkerReplay.sample.verdict = Moe.Workers.Verdict.ok"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/workers.py examples/workers-bad.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/workers.py examples/workers-bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/workers.py examples/workers-bad.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "worker_input",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "15d44b3a14861bfb9b97395470d39112027797d94730383f185d3a5b05912c54",
+              "alternateSHA256": "effdc6ab38bc6d515e3365313d8b6af14146f852dd68e8c07c8c46187ecbf019",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/workers-bad.json",
+              "sha256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "combined": [
+              4,
+              97,
+              -1,
+              180
+            ],
+            "detail": {
+              "component": 0,
+              "expected": -2,
+              "job": 5,
+              "localExpert": 0,
+              "observed": -1,
+              "offset": 1,
+              "rank": 1,
+              "slot": 1
+            },
+            "error": "worker_input",
+            "experts": 4,
+            "features": 3,
+            "hidden": 2,
+            "jobs": 8,
+            "ranks": 2,
+            "restored": [
+              -3,
+              2,
+              -19,
+              21,
+              32,
+              -11,
+              -36,
+              36
+            ],
+            "tokens": 4,
+            "topK": 2
+          },
+          "path": "examples/workers-bad.json",
+          "proofSHA256": "d5be94b0ad2dcd7feeccacb1c872c05a2cc207b6ba202432d5d1274a10b97ee6",
+          "sha256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "4d310d73542e37dcaca74d2bcd8c86ac7480b5c3ab9d68e4ee7ab9b5d21b5013",
+            "alternateSHA256": "4326d55cca9e438666e1e8d6a6a0e288fe48b34f27b310046e7c98b3c52897ba",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/workers-alt.json",
+            "sha256": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "combined": [
+            -136,
+            12,
+            -8
+          ],
+          "error": null,
+          "experts": 4,
+          "features": 2,
+          "hidden": 3,
+          "jobs": 3,
+          "ranks": 2,
+          "restored": [
+            -34,
+            -6,
+            -4
+          ],
+          "tokens": 3,
+          "topK": 1
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca",
+        "theorems": 5,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-moe-routing",
+      "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
+      "rejection": null,
+      "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
+      "stale": 2,
+      "theorems": 5,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_settlement.py examples/settlement-retry.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_settlement.py examples/settlement-retry.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "SettlementReplay.checked",
+        "resultRefuted": "SettlementReplay.insured",
+        "sha256": "041d66772bed45d197f6e15695b8ae208f26b6542d5077a31b53e9bc2f4c7941",
+        "target": "SettlementReplay.sample",
+        "theorems": 7
+      },
+      "dependency": {
+        "file": "Payments/SettlementSafety.lean",
+        "line": 320,
+        "record": "SettlementReplay.sample",
+        "result": "SettlementReplay.insured",
+        "resultType": "Payments.Settlement.SafeTrace SettlementReplay.limits SettlementReplay.prior SettlementReplay.requests\n  SettlementReplay.sample",
+        "rule": "Payments.Settlement.sound",
+        "ruleType": "\u2200 {p : Payments.AP2.Policy} {u : Payments.AP2.Usage} {requests : List Payments.Checkout.Submission}\n  {frames : List Payments.Settlement.Frame},\n  Payments.Settlement.accepts p u requests frames = true \u2192 Payments.Settlement.SafeTrace p u requests frames",
+        "witness": "SettlementReplay.checked",
+        "witnessType": "Payments.Settlement.accepts SettlementReplay.limits SettlementReplay.prior SettlementReplay.requests\n    SettlementReplay.sample =\n  true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "3e667012d687e635efd5f49f254a913b9e8d4b4efcd10d0e7a5891f711756f48",
+          "alternateSHA256": "25ffc3736e06447db1d1a479af3674f2777ac05e3895d7b4bfc6eb74a3636417",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/settlement-retry.json",
+          "sha256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a"
+        }
+      ],
+      "issued": 0,
+      "label": "settlement-retry",
+      "leanchecker": true,
+      "observation": {
+        "acknowledgements": 2,
+        "attempts": 9,
+        "chargedCents": 74,
+        "charges": 2,
+        "crashes": 6,
+        "denied": 1,
+        "reservations": 2,
+        "spent": 74,
+        "valid": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_settlement.py examples/settlement-pending.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_settlement.py examples/settlement-pending.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "SettlementReplay.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "9fbcaac06bcf908e75278643cc9014b34d227d5eb4ffee2e1684fd38666038fd",
+          "theorems": 23
+        },
+        "dependency": {
+          "file": "Payments/SettlementSafety.lean",
+          "line": 320,
+          "record": "SettlementReplay.sample",
+          "result": "SettlementReplay.insured",
+          "resultType": "Payments.Settlement.SafeTrace SettlementReplay.limits SettlementReplay.prior SettlementReplay.requests\n  SettlementReplay.sample",
+          "rule": "Payments.Settlement.sound",
+          "ruleType": "\u2200 {p : Payments.AP2.Policy} {u : Payments.AP2.Usage} {requests : List Payments.Checkout.Submission}\n  {frames : List Payments.Settlement.Frame},\n  Payments.Settlement.accepts p u requests frames = true \u2192 Payments.Settlement.SafeTrace p u requests frames",
+          "witness": "SettlementReplay.checked",
+          "witnessType": "Payments.Settlement.accepts SettlementReplay.limits SettlementReplay.prior SettlementReplay.requests\n    SettlementReplay.sample =\n  true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/verify_settlement.py examples/settlement-duplicate.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify_settlement.py examples/settlement-duplicate.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify_settlement.py examples/settlement-duplicate.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "duplicate_charge",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "adf02d5f879dec1fd66bfe4b7726ae8d6f2fac3a72f1b12069f1eee8bce565f0",
+              "alternateSHA256": "d338b4a73b81a75b6508961e6bd769bb57da571cc0780367d5e2b7a0a0c013b0",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/settlement-duplicate.json",
+              "sha256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "acknowledgements": 1,
+            "chargedCents": 103,
+            "charges": 3,
+            "error": "duplicate_charge",
+            "index": 6,
+            "reservations": 2,
+            "spent": 74,
+            "valid": false
+          },
+          "path": "examples/settlement-duplicate.json",
+          "proofSHA256": "06281e85e8c918dc0fce96f3338d6139a56633f9c534d67ae24fc69d4853b6a1",
+          "sha256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "16c488731f688cea5a2624bda4aa841a9973e7e9bdf97a28bc162cf95fe317ca",
+            "alternateSHA256": "04309f800cdd68614fbe650fe073ee38fbe317d5a64f51ec12d9f6522cf2c16d",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/settlement-pending.json",
+            "sha256": "8fe58da9e849829eb26c771726dd3661ebcda147c6ee23704250bd73e94a19c9"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "acknowledgements": 1,
+          "attempts": 4,
+          "chargedCents": 29,
+          "charges": 1,
+          "crashes": 2,
+          "denied": 1,
+          "reservations": 2,
+          "spent": 74,
+          "valid": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b",
+        "theorems": 5,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-agent-payments",
+      "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2",
+      "rejection": null,
+      "revision": "b2500a1cb320f191173dca551a3c958f5b65c515",
+      "stale": 2,
+      "theorems": 5,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_custody.py examples/custody.evm.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_custody.py examples/custody.evm.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ConcreteVault.Custody.checked",
+        "resultRefuted": "ConcreteVault.Custody.result",
+        "sha256": "91498977a91ee93518849b40a69f52bbb0a45fe7f76f1acf486e5ef4622622bf",
+        "target": "ConcreteVault.Custody.sample",
+        "theorems": 9
+      },
+      "dependency": {
+        "file": "Vault/Custody/History.lean",
+        "line": 120,
+        "record": "ConcreteVault.Custody.sample",
+        "result": "ConcreteVault.Custody.result",
+        "resultType": "\u2200 (n : Nat), Vault.Custody.Balanced (Vault.Custody.journal ConcreteVault.Custody.sample n)",
+        "rule": "Vault.Custody.every_prefix",
+        "ruleType": "\u2200 {r : Vault.Custody.Record},\n  Vault.Custody.check r = true \u2192 \u2200 (n : Nat), Vault.Custody.Balanced (Vault.Custody.journal r n)",
+        "witness": "ConcreteVault.Custody.checked",
+        "witnessType": "Vault.Custody.check ConcreteVault.Custody.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "078268723966e84873d3cd375dda6db3d792c15afb2bc440ff752d63333c8f2c",
+          "alternateSHA256": "d84762dbdb62137e6d47bdce8f5a65fa9b3238d97d6dc6f328808ebe8a63779e",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/custody.evm.json",
+          "sha256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549"
+        }
+      ],
+      "issued": 0,
+      "label": "custody",
+      "leanchecker": true,
+      "observation": {
+        "checked": 21,
+        "filled": "51",
+        "logs": 28,
+        "posted": "115",
+        "prefixes": 22,
+        "refunds": "64",
+        "reverts": 4,
+        "shares": "102",
+        "valid": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_custody.py examples/custody-late-fill.evm.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_custody.py examples/custody-late-fill.evm.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "ConcreteVault.Custody.sample",
+          "rejection": true,
+          "sameValue": true,
+          "sha256": "88eb9d501de4c588bfd9cc3ebb63ee29cbeb4dc1d65fdc9baa0bf634eabce1ed",
+          "theorems": 20
+        },
+        "dependency": {
+          "file": "Vault/Custody/History.lean",
+          "line": 120,
+          "record": "ConcreteVault.Custody.sample",
+          "result": "ConcreteVault.Custody.result",
+          "resultType": "\u2200 (n : Nat), Vault.Custody.Balanced (Vault.Custody.journal ConcreteVault.Custody.sample n)",
+          "rule": "Vault.Custody.every_prefix",
+          "ruleType": "\u2200 {r : Vault.Custody.Record},\n  Vault.Custody.check r = true \u2192 \u2200 (n : Nat), Vault.Custody.Balanced (Vault.Custody.journal r n)",
+          "witness": "ConcreteVault.Custody.checked",
+          "witnessType": "Vault.Custody.check ConcreteVault.Custody.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "refund transfer mismatch",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "90e476408c86f329b92fed4cc24671c94df9b14c41d33b1a584d58ff9e000f38",
+              "alternateSHA256": "b31829a942abbdb0e2567906381711035d6b68c4f4bff217b48a682716872d0f",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/custody-double-refund.evm.json",
+              "sha256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "actual": {
+              "logs": 3,
+              "receiverAssets": "40"
+            },
+            "expected": {
+              "logs": 2,
+              "receiverAssets": "20"
+            },
+            "mismatch": 7,
+            "part": "refund transfer mismatch",
+            "valid": false
+          },
+          "path": "examples/custody-double-refund.evm.json",
+          "proofSHA256": "2605b251641e02228c3ae5a02284e1d972338af435c9893d7b9b75b66f8e36b3",
+          "sha256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "e8adb2ebe78f6e5aef9616a04ef27d07c8a579c73621abeb83ee225c9f63168e",
+            "alternateSHA256": "8f00cc7d95aedb6c556f07d9bc8154290b4c83f604034973a5f33305217f50a3",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/custody-late-fill.evm.json",
+            "sha256": "2cdd216860a8bd8468d3ebbea6225711494c7ac103b17d7835eab5ee78f2a539"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "checked": 21,
+          "filled": "59",
+          "logs": 28,
+          "posted": "115",
+          "prefixes": 22,
+          "refunds": "56",
+          "reverts": 4,
+          "shares": "118",
+          "valid": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4",
+        "theorems": 5,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-erc-vaults",
+      "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913",
+      "rejection": null,
+      "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
+      "stale": 2,
+      "theorems": 5,
+      "truncated": 2,
+      "verified": 0
     }
   ],
   "toolchain": "leanprover/lean4:v4.35.0"

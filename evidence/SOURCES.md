@@ -6,6 +6,12 @@ The offline reproduction checks the files in Git. The default optional run goes 
 
 离线流程验证 Git 中的文件。默认复采十个实际来源，扩展模式对照全部 24 个项目。首组使用[锁定版本](../projects.json)、八套独立的 Python 环境和两套本地 EVM 工具。不需要公链、GPU 或凭据。采集器写入临时目录，或在内存中将实测结果与原样例比对。差异会导致失败，应先查明原因再更新样例。
 
+## Paired observations · 三份记录对照
+
+For the [paired paths](COMPARISONS.md) the driver also runs the capture commands in the [registry](../factory/pair_cases.py), compares all the new files, and issues two success certificates and one refusal from each fresh recording set. The ordinary proof audit checks these against [profiles.json](profiles.json). Source matching checks reproducibility of the observations and exporter. Decoding, runtime behavior and model assumptions remain outside this comparison.
+
+[对照路径](COMPARISONS.md)还会按[命令表](../factory/pair_cases.py)复采，逐字节核对全部相关文件，并从新记录重签两份正例和一份拒绝证书。常规审计将这些证书与[路径报告](profiles.json)交叉核对。采集结果可复现，仍需信任输入解码、运行时和模型假设。
+
 ## One project · 只跑一个项目
 
 For the four-rank example in the [audit](README.md), run the following from the hub. The last command compares 16 files against both the pinned Git blobs and the working files, then checks the regenerated primary certificate. Run [the targeted certificate audit](README.md) to inspect the separate ring proof and its counterexample. The target and output paths below may be changed.
@@ -72,9 +78,9 @@ The labs use a separate environment, a host C linker and the Clang bundled with 
 | [StableHLO](../PROJECTS.md#lean-stablehlo) | Export JAX MLIR again, compare the graph, verify accepting and rejecting profiles. 重新导出 MLIR 并核对图、通过和拒绝两项部署配置。 |
 | [Arrow](../PROJECTS.md#lean-apache-arrow) | Train and run the Wine example, check IPC indices and ordered Parquet partitions. 重放 Wine 推理，核对分区顺序和 IPC 索引，故障路径有 90 个错位。 |
 
-This first group accounts for 43 files and 189 declarations from ten generated certificates. The first seven checks regenerate exactly the [offline certificate](certificates.json) for their project. The last three replay a different, file-backed example using the same library rule. The input list records fixture comparisons, including comparisons performed inside the pinned producer. A matching file establishes reproducibility under the named setup. The kernel checks the extracted values. Collection, parsing and runtime behavior remain external.
+This first group accounts for 66 files and 189 declarations in the ten primary certificates. The first seven checks regenerate exactly the [offline certificate](certificates.json) for their project. The last three replay a different, file-backed example using the same library rule. The input list records fixture comparisons, including comparisons performed inside the pinned producer. A matching file establishes reproducibility under the named setup. The kernel checks the extracted values. Collection, parsing and runtime behavior remain external.
 
-首组核对 43 份文件，审计十份证书中的 189 条声明。表中前七项生成的证书与对应[离线证书](certificates.json)逐字节一致。后三项使用同一库定理，另验带文件来源的样例。文件列表包含采集程序内部完成的比对。这些记录说明在指定环境下可以复现。内核验证提取后的值，采集、解析与运行时实现仍在证明之外。
+首组核对 66 份文件，审计十份主证书中的 189 条声明。表中前七项生成的证书与对应[离线证书](certificates.json)逐字节一致。后三项使用同一库定理，另验带文件来源的样例。文件列表包含采集程序内部完成的比对。这些记录说明在指定环境下可以复现。内核验证提取后的值，采集、解析与运行时实现仍在证明之外。
 
 ## Additional source checks · 其余十四项
 
@@ -140,6 +146,6 @@ cmp evidence/recapture.json ../all-sources.json
 | [ML-KEM](../PROJECTS.md#lean-ml-kem-ntt) | Reconstruct three public serialization records and compare 3,552 bytes to the saved ACVP preview. 用已保存的公开向量核对三个字节序列。 |
 | [Qwen](../PROJECTS.md#lean-safetensors) | Run both graph layouts and interventions. Re-extract two complete BF16 rows and the corresponding ONNX I8 columns. 从原模型重新生成两份报告和两行记录并逐字节核对。 |
 
-Across both groups, [the report](recapture.json) records 98 files and 328 certificate declarations. In 21 cases the producer comparison is followed by an identical offline proof. Three file-backed cases have different proof bytes. Some inputs are specified by the test itself, such as a query, policy, requested operation, or public standard vector. Independent decoding or re-execution tests the relationship between those inputs and the observed result. It does not establish the authenticity of third-party files. Counts for this optional report overlap with the [offline run](certificates.json).
+Across both groups, [the report](recapture.json) records 131 files and 328 declarations in the primary certificates. In 21 cases the producer comparison is followed by an identical offline proof. Three file-backed cases have different proof bytes. Some inputs are specified by the test itself, such as a query, policy, requested operation, or public standard vector. Independent decoding or re-execution tests the relationship between those inputs and the observed result. It does not establish the authenticity of third-party files. Counts for this optional report overlap with the [offline run](certificates.json).
 
-两组共记录 98 份文件和 328 条证书声明。21 项在来源对照后生成的证明与离线版完全相同，另有三项带文件的证明不同。查询、策略、请求操作或公开标准向量等可由测试直接给定。独立解码或重新执行检验这些输入与实测结果的关系，不能认证第三方文件的来源。可选对照与离线证书计数有重叠，不能相加。
+两组共记录 131 份文件和 328 条主证书声明。21 项在来源对照后生成的证明与离线版完全相同，另有三项带文件的证明不同。查询、策略、请求操作或公开标准向量等可由测试直接给定。独立解码或重新执行检验这些输入与实测结果的关系，不能认证第三方文件的来源。可选对照与离线证书计数有重叠，不能相加。

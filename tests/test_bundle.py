@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 from factory.bundle import RECORDS, archive, checked, collect, modules, render, sha, write
 from factory.projects import HERE, Failure
+from factory.pair_cases import PAIRS
 from factory.scorecard import additional, reports
 
 
@@ -17,7 +18,7 @@ class Bundle(unittest.TestCase):
         main, live = reports()
         paths = [(name, "primary", row) for name, row in main.items()]
         paths += [(row["project"], label, row) for label, row in additional(live).items()]
-        self.assertEqual(len(paths), 40)
+        self.assertEqual(len(paths), 40 + len(PAIRS))
         count = 0
         for name, label, evidence in paths:
             expected = dict(modules(name, label, evidence))
@@ -25,8 +26,14 @@ class Bundle(unittest.TestCase):
             self.assertNotEqual(expected["Audit.lean"], expected["ControlAudit.lean"])
             if evidence.get("rejection"):
                 self.assertEqual(expected["Rejected.lean"], sha(evidence["rejection"]["source"].encode()))
+            if label in PAIRS:
+                self.assertEqual(len(expected), 9)
+                self.assertEqual(expected["Refused.lean"], evidence["pair"]["fault"]["proofSHA256"])
+                self.assertEqual(expected["FactoryContrast.lean"], evidence["pair"]["contrast"]["sha256"])
+                self.assertEqual(expected["Peer.lean"], evidence["pair"]["proofSHA256"])
+                self.assertEqual(expected["Formatted.lean"], evidence["inputs"][0]["alternateProofSHA256"])
             count += len(expected)
-        self.assertEqual(count, 167)
+        self.assertEqual(count, 167 + 9 * len(PAIRS))
 
     def test_symlinks_and_mismatches(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,7 @@
 """Typed changes for the supplemental profiles, including actual faulty CPU runs."""
 from .controls import CONTROLS, RESULT_PROOFS, Control
 from .projects import Failure
+from .pair_cases import PAIRS
 
 # Use the negative capture itself. The fixed input grids in MiniGPU,
 # MiniFloat and MiniCompiler are part of their Lean definitions.
@@ -78,6 +79,8 @@ REFUTE = {
 
 
 def control(label):
+    if label in PAIRS:
+        return PAIRS[label].edit, PAIRS[label].refute
     if label in NEGATIVES:
         en, zh, proof, held = NEGATIVES[label]
         same = ""
