@@ -28,6 +28,10 @@ cmp evidence/handoff.json ../case/report.json
 
 [五条输入](inputs.json) 中，第 2、3 条都从专家 0 切到了专家 1。固定专家探针向量和单位门控系数后，输出由 15627/32 变为 −23022/32。修复后五条输入全部与参考值一致。完整数字见[逐行对照表](README.md#five-recorded-tokens)。
 
+## 没被选中的响应也可能是错的
+
+第一个 token 选中 E0。只把这个 token 对应的 E2 响应加 **1/32**，被选中的分数、工作节点读数、合并输出都不变。单独的分发检查仍然通过。联合检查还要求整张响应表与给定权重对应，因而能发现这个差异。[`Replay.unobserved`](Replay.lean) 证明了两种判定，输出目录中的 `Dispatch.json` 和 `Unobserved.json` 可直接对比。`Replay.reported` 将记录中的最终输出与转换后的仿射计算相连。
+
 ## 证明与实测的分界
 
 - [Bridge.lean](Bridge.lean) 直接使用部署内核与 MoE 库证明上述得分和选择规则。对任意支持的形状，分块缩放数据的 DLPack 地址合法且与转换器一致。三个专家时，修复后的选择、仿射结果和有效缩放字节均与源数据一致。
@@ -37,3 +41,7 @@ cmp evidence/handoff.json ../case/report.json
 - [Replay.lean](Replay.lean) 导入四份生成的证书，核对修复方案、DLPack 视图、错误字节和分发网格。`Replay.final_values` 用转换后的实际仿射计算替换传给分发器的响应表。[脚本](../scripts/bridge.sh) 审计公理依赖并用 `leanchecker` 重放全部九个模块。
 
 定理从有类型的输入开始，采用精确算术。文件解析、系统读写、编译器、实际硬件与后端选择、浮点累加、完整模型推理均在证明范围之外。工作节点响应及分发记录由本地实验生成。
+
+## 实际替换证书
+
+四仓库复现结束后，在总仓库运行 `./scripts/substitute.sh ../work ../case`。脚本用改过的记录导出一份能独立通过的 Lean 证书，再把它放入临时目录中替换原来的证书。只有联合证明在 `Replay.input_tables` 拒绝响应表时，测试才会通过。缺少工具或其他 Lean 报错都会让测试失败。

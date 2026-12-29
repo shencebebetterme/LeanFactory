@@ -36,6 +36,11 @@ class Records(unittest.TestCase):
         values = report["experts"]["responses_x32"]
         self.assertEqual(report["changed"], [1, 2])
         self.assertTrue(report["stale_dispatch_rejected"])
+        hidden = report["unobserved"]
+        self.assertTrue(hidden["dispatch_valid"])
+        self.assertFalse(hidden["table_matches"])
+        self.assertNotEqual(hidden["expert"], report["rows"][hidden["token"]]["reference_expert"])
+        self.assertEqual(hidden["delta"], 1)
         self.assertEqual([r["input"] for r in report["rows"]], inputs)
         for i, (x, row) in enumerate(zip(inputs, report["rows"], strict=True)):
             wide, paired = [], []

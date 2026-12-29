@@ -222,12 +222,23 @@ def replay(root: Path, work: Path):
     require(not run(moe, ".lake/build/bin/moe", data=stale, code=1)["valid"], "stale dispatch passed")
     certificate(moe, "moe", work / "Dispatch.json", check)
 
+    # A valid dispatch witnesses only the responses it used. Reproduce
+    # Replay.unobserved, changing one cell outside the selected routes.
+    other = dict(check, responses=[row.copy() for row in check["responses"]])
+    other["responses"][0][2] += 1
+    isolated = run(moe, ".lake/build/bin/moe", data=other)
+    require(isolated["valid"] and isolated["combined"] == ref["combined"]
+            and isolated["observed"] == ref["observed"], "unused response became observable")
+    require(other["responses"][0] != values, "alteration failed to change the checkpoint table")
+    (work / "Unobserved.json").write_text(json.dumps(other, indent=2) + "\n")
+
     records = [dict(input=x, wide=w, paired=p, fixed=f, reference_expert=a[0],
                     paired_expert=b[0], outputs_x32=[u,v,t])
                for x,w,p,f,a,b,u,v,t in zip(rows, baseline, narrow, repaired,
                    ref["selected"], raw["selected"], ref["combined"], raw["combined"],
                    fixed["combined"], strict=True)]
     return dict(experts=converted, changed=changes, rows=records, stale_dispatch_rejected=True,
+                unobserved=dict(token=0, expert=2, delta=1, dispatch_valid=True, table_matches=False),
                 joint=reconcile(root, work),
                 replayed=["Handoff", "Bridge", "Batch", "Checkpoint", "Addresses", "Mismatch",
                           "Split", "Dispatch", "Replay"])

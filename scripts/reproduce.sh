@@ -28,6 +28,7 @@ python3 -m factory.handoff --root "$root" --out "$out/case" > "$out/handoff.json
 cmp evidence/handoff.json "$out/case/report.json"
 cmp "$out/handoff.json" "$out/case/report.json"
 echo 'The joint proof and both evidence files match.'
+./scripts/substitute.sh "$root" "$out/case"
 python3 factory.py list new extended > "$out/suites.txt"
 while read -r group project revision; do
     echo "Checking $group project $project"

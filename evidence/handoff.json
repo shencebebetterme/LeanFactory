@@ -22,7 +22,7 @@
       "target.blocks": 49152,
       "target.scales": 3072
     },
-    "theorem_declarations": 219
+    "theorem_declarations": 227
   },
   "replayed": [
     "Handoff",
@@ -193,5 +193,12 @@
       ]
     }
   ],
-  "stale_dispatch_rejected": true
+  "stale_dispatch_rejected": true,
+  "unobserved": {
+    "delta": 1,
+    "dispatch_valid": true,
+    "expert": 2,
+    "table_matches": false,
+    "token": 0
+  }
 }

@@ -46,6 +46,10 @@ The [input rows](inputs.json) use the same synthetic expert probe. We hold the a
 | 0, 0, 1, 255 | 2 | 2 | 2 | −41186 / −41186 / −41186 |
 | 0, 0, 1, 1 | 1 | 1 | 1 | −23022 / −23022 / −23022 |
 
+### An unused response can still be wrong
+
+The first token selects E0. Change only the supplied response of E2 for that token by **1/32**. Every selected score, worker reading and combined output is unchanged. The dispatch checker correctly accepts that isolated record. The joint check also binds every supplied response to the typed checkpoint and therefore detects the change. [`Replay.unobserved`](Replay.lean) proves both verdicts. Compare `Dispatch.json` and `Unobserved.json` in the output directory. `Replay.reported` checks the stored claims against the actual converted affine calculation.
+
 ## What is checked
 
 1. [Bridge.lean](Bridge.lean) derives the score formulas using the deployment kernel and the MoE library's exact top-1 order. It proves that the DLPack byte view of the tiled scales is in bounds and agrees with the converter's layout for every supported shape. For three experts, acceptance implies equality of the selected affine row and all its scale reads.
@@ -55,3 +59,7 @@ The [input rows](inputs.json) use the same synthetic expert probe. We hold the a
 5. [Replay.lean](Replay.lean) imports four generated certificates. It checks the normalized split plan with residual L1 mass 126, the DLPack view, the bad byte theorem and the grid for the recorded scores. `Replay.final_values` substitutes the converted affine computation for the supplied response table. [The script](../scripts/bridge.sh) checks transitive axioms and replays all nine modules using `leanchecker`.
 
 These theorems concern typed data and exact arithmetic. File decoding, OS reads, compiler behavior, runtime kernel choice, hardware, floating-point accumulation, training and whole-model inference are outside the proof. Worker responses and grid observations are constructed offline. The replay checks correspondence to the generated artifacts in this run.
+
+## Try substituting a certificate
+
+After the four-project replay, run `./scripts/substitute.sh ../work ../case` from the hub. The script generates a valid Lean certificate from the altered record and checks it in isolation. It then substitutes that certificate in a temporary directory. The test passes only when the joint proof rejects the response table at `Replay.input_tables`. A missing tool or unrelated Lean error fails the test.

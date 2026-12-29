@@ -1,6 +1,6 @@
 # Lean Factory
 
-[中文说明](README.zh-CN.md) · [Project map](PROJECTS.md) · [Joint proof](examples/README.md) · [Recorded audit](evidence/coverage.json)
+[中文说明](README.zh-CN.md) · [Project map](PROJECTS.md) · [Joint proof](examples/README.md) · [Recorded audit](evidence/README.md) · [Related work and priorities (中文)](DIRECTIONS.zh-CN.md)
 
 **Can a single byte reroute a token?** At input `[255,255,127,0]`, two experts tie after a pairwise 16-bit operation. Increase the third byte by one and the paired kernel chooses expert 1. The wide reference still picks expert 0. The affine output changes from **488.34375** to **−719.4375**.
 

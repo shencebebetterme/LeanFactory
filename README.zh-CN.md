@@ -1,6 +1,6 @@
 # Lean Factory
 
-[English](README.md) · [项目索引](PROJECTS.md) · [联合证明](examples/README.zh-CN.md) · [审计记录](evidence/coverage.json)
+[English](README.md) · [项目索引](PROJECTS.md) · [联合证明](examples/README.zh-CN.md) · [审计记录](evidence/README.md) · [方向取舍与相邻工作](DIRECTIONS.zh-CN.md)
 
 **一个字节能改变专家路由吗？** 输入为 `[255,255,127,0]` 时，配对计算中的 16 位饱和让两个专家同分。把第三个字节加一，配对路径就改选专家 1，参考计算仍选专家 0。仿射输出从 **488.34375** 变成 **−719.4375**。
 
