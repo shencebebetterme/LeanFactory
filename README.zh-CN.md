@@ -10,7 +10,7 @@
 
 这里收录 **24 个独立 Lean 项目**。跨仓库实验涵盖[训练恢复](examples/training.zh-CN.md)、[钱包与订单](examples/settlement.zh-CN.md)和[专家路由](examples/README.zh-CN.md)。项目名打开已验证版本的中文说明，定理名直达源码，运行链接给出样例、命令和预期结果。
 
-24 个项目各有一条通过 [L5 审计](evidence/README.md)的路径，另列 16 组[补充复验](evidence/profiles.json)。在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，也可[从框架重新采集](evidence/SOURCES.md)。
+24 个项目共 40 条路径通过 [L5 审计](evidence/README.md)，含 16 组[补充复验](evidence/profiles.json)。在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，也可[从框架重新采集](evidence/SOURCES.md)。
 
 ## 推荐阅读路线
 
@@ -92,6 +92,18 @@ python3 factory.py --root ../work --jobs 1 demo finetune
 - `demo` 构建所选项目，核对文档中的命令、退出码和诊断信息。新建和扩展项目另有一条预期拒绝的输入。
 - `check` 构建并审计相应的 Lean 库。开发中可用 `--working-tree` 检查本地修改，新库文件需先暂存。`demo` 和 `check` 都可以用 `--report results.json` 把结果写入新文件。
 - `suite --logs ../fresh-logs` 运行单仓测试。需要筛选时，把名称放在 `--logs` 之前。请只对可信代码运行检查。
+
+## 单独复核一条结论
+
+两次四进程 Gloo 运行得到了完全相同的最终和，但第二次传错了中间值。下面的命令只需下载一个项目。它会核对新生成的证据与已提交的记录，再由 Lean 证明有故障的记录同时违背检查条件和传递语义。
+
+```sh
+python3 factory.py --root ../one-checkout clone lean-ai-labs --https
+python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCollectives \
+  --artifacts ../checked-ring --report ../ring.json
+```
+
+打开 `../checked-ring/MiniCollectives/FactoryControl.lean` 可读反证。请指定新的输出路径。省略 `--profile` 会复核所选项目的全部已列路径，使用 `--profile primary` 则只复核每个项目的主路径。[退出码与实测记录](evidence/README.md)说明如何区分业务拒绝与验证失败。
 
 ## 复现全部项目
 

@@ -45,6 +45,7 @@ async function links(page) {
     extra:[...d.querySelectorAll(".profile")].map(block => ({
       label:block.dataset.profile, rule:block.querySelector(".profile-rule").href,
       inputs:[...block.querySelectorAll(".profile-input")].map(i => i.href),
+      control:block.querySelector(".refutation").textContent,
       types:block.querySelector(".types").textContent
     })),
     rule:d.querySelector(".rule").href, claims:d.querySelector(".types").textContent,
@@ -63,15 +64,16 @@ async function links(page) {
     const dep = cert.dependency;
     assert.equal(row.rule,blob + dep.file + "#L" + dep.line);
     assert.deepEqual(row.inputs, cert.inputs.map(i=>blob+i.path));
-    assert.ok(row.claims.includes(dep.witnessType) && row.claims.includes(dep.resultType));
+    assert.ok(row.claims.includes(dep.ruleType) && row.claims.includes(dep.witnessType) && row.claims.includes(dep.resultType));
     const extras = profiles.filter(entry=>entry.project===row.name);
     assert.deepEqual(row.extra.map(e=>e.label), extras.map(e=>e.label));
     row.extra.forEach((entry,i) => {
       const r = extras[i];
+      assert.match(entry.control, /^Refutes both the check and the result · .+\.$/u);
       const dep = r.dependency;
       assert.equal(entry.rule,blob+dep.file+"#L"+dep.line);
-      assert.ok(entry.types.includes(dep.resultType) && entry.types.includes(dep.witnessType));
-      const inputs = Object.keys(r.inputs).concat(r.rejection?[r.rejection.path]:[]);
+      assert.ok(entry.types.includes(dep.ruleType) && entry.types.includes(dep.resultType) && entry.types.includes(dep.witnessType));
+      const inputs = r.inputs.map(i=>i.path).concat(r.rejection?[r.rejection.path]:[]);
       assert.deepEqual(entry.inputs.sort(), inputs.map(path=>blob+path).sort());
     });
     assert.deepEqual(row.codes,runs.flatMap(e=>e.counterexample ?
@@ -113,8 +115,15 @@ async function browse(page) {
     const section = detail.locator("[data-profile=" + entry.label + "]");
     await section.locator("button.claim-toggle").click();
     assert.equal(await section.locator(".profile-info").isVisible(),true);
+    const reason = await section.locator(".refutation").textContent();
+    assert.match(reason, /^同时推翻验收条件和结论 · .+。$/u);
+    if (entry.label==="MiniCollectives") assert.ok(reason.includes("保持最终和不变"));
     await section.locator(".copy").click();
     assert.equal(await page.evaluate(() => window.lastCommand),entry.commands);
+  }
+  for (const text of ["same final sums", "保持最终和不变"]) {
+    await page.fill("#search", text);
+    assert.deepEqual(await visible(page), ["lean-ai-labs"]);
   }
   await page.fill("#search","PACKING normalized");
   assert.deepEqual(await visible(page),["lean-seq-packing"]);

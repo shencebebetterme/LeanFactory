@@ -74,6 +74,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Collectives.accepted_semantics : ∀ {t : Collectives.Trace}, Collectives.accept t = true → Collectives.Verified t
+
 Replay.verdict : Collectives.accept Replay.capture = true
 
 Replay.semantics : Collectives.Verified Replay.capture
@@ -134,6 +136,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+MiniAutodiff.Capture.check_iff : ∀ (c : MiniAutodiff.Capture.Record), MiniAutodiff.Capture.check c = true ↔ MiniAutodiff.Capture.Accurate c
+
 Recorded.replay : MiniAutodiff.Capture.check Recorded.c = true
 
 Recorded.valid : MiniAutodiff.Capture.Accurate Recorded.c
@@ -164,7 +168,11 @@ python3 -S scripts/experiments.py examples/observations/MiniGPU.json --verify "$
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Use row-major reads.<br>按行读取。
+
 ```lean
+MiniGPU.Capture.sound : ∀ {r : MiniGPU.Capture.Record}, MiniGPU.Capture.Matches r → MiniGPU.Capture.Spec r
+
 Observed.checked : MiniGPU.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniGPU.Capture.Spec Observed.sample
@@ -189,7 +197,11 @@ python3 -S scripts/experiments.py examples/observations/MiniTensor.json --verify
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Transpose the observed basis output.<br>转置实测基向量输出。
+
 ```lean
+MiniTensor.Capture.sound : ∀ {r : MiniTensor.Capture.Record}, MiniTensor.Capture.Matches r → MiniTensor.Capture.Spec r
+
 Observed.checked : MiniTensor.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniTensor.Capture.Spec Observed.sample
@@ -214,7 +226,11 @@ python3 -S scripts/experiments.py examples/observations/MiniFloat.json --verify 
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Round after perturbing each magnitude.<br>幅值扰动后再舍入。
+
 ```lean
+MiniFloat.Capture.sound : ∀ {r : MiniFloat.Capture.Record}, MiniFloat.Capture.Matches r → MiniFloat.Capture.Spec r
+
 Observed.checked : MiniFloat.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniFloat.Capture.Spec Observed.sample
@@ -239,7 +255,11 @@ python3 -S scripts/experiments.py examples/observations/MiniCompiler.json --veri
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Use an arithmetic shift.<br>使用算术右移。
+
 ```lean
+MiniCompiler.Capture.sound : ∀ {r : MiniCompiler.Capture.Record}, MiniCompiler.Capture.Matches r → MiniCompiler.Capture.Spec r
+
 Observed.checked : MiniCompiler.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniCompiler.Capture.Spec Observed.sample
@@ -264,7 +284,11 @@ python3 -S scripts/experiments.py examples/observations/MiniCollectives.json --v
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Use stride two with the same final sums.<br>保持最终和不变，使用步长二。
+
 ```lean
+MiniCollectives.Capture.sound : ∀ {r : MiniCollectives.Capture.Record}, MiniCollectives.Capture.Matches r → MiniCollectives.Capture.Spec r
+
 Observed.checked : MiniCollectives.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniCollectives.Capture.Spec Observed.sample
@@ -289,7 +313,11 @@ python3 -S scripts/experiments.py examples/observations/MiniAttention.json --ver
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Omit the cross-chunk rescaling.<br>遗漏跨分块重缩放。
+
 ```lean
+MiniAttention.Capture.sound : ∀ {r : MiniAttention.Capture.Record}, MiniAttention.Capture.Matches r → MiniAttention.Capture.Spec r
+
 Observed.checked : MiniAttention.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniAttention.Capture.Spec Observed.sample
@@ -314,7 +342,11 @@ python3 -S scripts/experiments.py examples/observations/MiniKVCache.json --verif
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Write the shared page in place.<br>原地改写共享页。
+
 ```lean
+MiniKVCache.Capture.sound : ∀ {r : MiniKVCache.Capture.Record}, MiniKVCache.Capture.Matches r → MiniKVCache.Capture.Spec r
+
 Observed.checked : MiniKVCache.Capture.Matches Observed.sample
 
 Observed.conclusion : MiniKVCache.Capture.Spec Observed.sample
@@ -388,6 +420,16 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Packing.Measured.source_mean : ∀ {w : Packing.Accumulation.Window} {o : Packing.Accumulation.Observation} {p : Packing.Measured.Probe} {k : Nat},
+  Packing.Measured.check w o p = true →
+    o.update = true →
+      ∀ {xs : List Int},
+        (xs = p.single ∨ ∃ r, r ∈ p.ranks ∧ xs = r.values) →
+          k < 65 →
+            0 < (Packing.Measured.sourceScores w k).length ∧
+              (Packing.Measured.sourceScores w k).sum / ↑(Packing.Measured.sourceScores w k).length =
+                ↑(Packing.Measured.coordinate xs k)
+
 MeasuredReplay.accepted : Packing.Measured.check MeasuredReplay.source MeasuredReplay.observed MeasuredReplay.probe = true
 
 MeasuredReplay.sourceMean : ∀ {xs : List Int},
@@ -454,6 +496,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Lora.Peft.certified : ∀ {t : Lora.Case} {p : Lora.Peft.Payload}, Lora.Peft.check t p = true → Lora.Peft.Spec t p
+
 linked : Lora.Peft.check record captured = true
 
 capturedMerge : Lora.Peft.Spec record captured
@@ -533,6 +577,18 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Reshard.Optimizer.next_sharded : ∀ {t : Reshard.Optimizer.Trace} {Context : Type},
+  Reshard.Optimizer.check t = true →
+    ∀ (a : Reshard.Optimizer.Arithmetic) (g : Context → Reshard.Optimizer.Snapshot → Reshard.Optimizer.Key → Nat → Nat)
+      (ctx : Context),
+      Reshard.Optimizer.lookup
+          (List.map
+            (fun q =>
+              (Reshard.Optimizer.advanceLoaded a g ctx
+                  (Reshard.Optimizer.lookup (List.map Reshard.Optimizer.Loaded.assemble t.loaded)) q).assemble)
+            t.loaded) =
+        Reshard.Optimizer.advance a g ctx (Reshard.Optimizer.lookup t.saved)
+
 ResumeCapture.accepted : Reshard.Optimizer.check ResumeCapture.record = true
 
 ResumeCapture.reassembled : ∀ {C : Type} (a : Reshard.Optimizer.Arithmetic) (g : C → Reshard.Optimizer.Snapshot → Reshard.Optimizer.Key → Nat → Nat)
@@ -604,6 +660,10 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Parquet.accepted_preserves_positions : ∀ (p : Parquet.Expr) (gs : List Parquet.Group),
+  gs.all (Parquet.valid p) = true →
+    ∀ (base : optParam Nat 0), Parquet.positions p true gs base = Parquet.positions p false gs base
+
 accepted : plan.all (Parquet.valid query) = true
 
 rowIds : Parquet.positions query true plan = Parquet.positions query false plan
@@ -662,6 +722,10 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Arrow.Replay.uniqueTake : ∀ {x y : Arrow.Keyed.Table} {v : Arrow.Keyed.Verdict} {order : List Nat},
+  Arrow.Replay.withTake x y = some (v, order) →
+    ∀ (other : List Nat), Arrow.Keyed.gather other y.logical.ids = List.map some x.logical.ids ↔ other = order
+
 ArrowKeyedCase.checkedTake : Arrow.Replay.withTake ArrowKeyedCase.source ArrowKeyedCase.candidate =
   some (ArrowKeyedCase.verdict, ArrowKeyedCase.takeIndices)
 
@@ -723,6 +787,16 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+SafeTensors.BF16.Summary.changes : ∀ (s : SafeTensors.BF16.Summary),
+  s.check = true →
+    s.denominator64 s.v = SafeTensors.BF16.unit64 →
+      ∀ (words : List Nat),
+        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency →
+          (∀ (w : Nat), w ∈ words → s.Accurate w) →
+            s.division32.differences s.direct words = s.ideal ∧
+              s.division32.differences s.wide words = s.division64 ∧
+                s.division32.differences s.reciprocal32 words = s.reciprocal
+
 PublishedINT8.valid : PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true
 
 PublishedINT8.changes : ∀ (s : SafeTensors.BF16.Summary),
@@ -760,7 +834,15 @@ python3 -S examples/qwen_int8_block.py --input docs/qwen-int8-block.json --json 
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Flip bit 0 of the first ONNX byte.<br>翻转首个 ONNX 字节的最低位。
+
 ```lean
+SafeTensors.BF16.Block.count : ∀ (b : SafeTensors.BF16.Block),
+  b.Valid →
+    b.changes b.model.direct = b.predicted b.model.direct ∧
+      b.changes b.model.wide = b.predicted b.model.wide ∧
+        b.changes b.model.reciprocal32 = b.predicted b.model.reciprocal32
+
 QwenBlock.validated : QwenBlock.row.Valid
 
 QwenBlock.changes : QwenBlock.row.changes QwenBlock.row.model.direct = 3 ∧
@@ -786,7 +868,15 @@ python3 -S examples/qwen_int8_block.py --input docs/qwen-int8-block-wide.json --
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Flip bit 0 of the first ONNX byte.<br>翻转首个 ONNX 字节的最低位。
+
 ```lean
+SafeTensors.BF16.Block.count : ∀ (b : SafeTensors.BF16.Block),
+  b.Valid →
+    b.changes b.model.direct = b.predicted b.model.direct ∧
+      b.changes b.model.wide = b.predicted b.model.wide ∧
+        b.changes b.model.reciprocal32 = b.predicted b.model.reciprocal32
+
 QwenBlock.validated : QwenBlock.row.Valid
 
 QwenBlock.changes : QwenBlock.row.changes QwenBlock.row.model.direct = 0 ∧
@@ -840,6 +930,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+DLPack.Handoff.same_reads : ∀ {h : DLPack.Handoff}, h.check = none → h.SameReads
+
 Evidence.decision : Evidence.transfer.check = none
 
 Evidence.allReads : Evidence.transfer.SameReads
@@ -898,6 +990,14 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+ModelConversion.accepted_bf16 : ∀ {s : ModelConversion.Shape} {a : ModelConversion.Source s} {t : ModelConversion.Target s},
+  ModelConversion.audit a t = none →
+    ∀ (x : ModelConversion.Activation s.cols),
+      x.invalid = none →
+        x.Valid ∧
+          (∀ (r : s.SrcBias), t.affineBF16 (s.liveBias r) x = a.affineBF16 r x) ∧
+            ∀ (r : s.DstBias), s.biasOf r = none → t.affineBF16 r x = 0
+
 CheckedPair.decision : ModelConversion.audit (CheckedPair.src.source CheckedPair.dims) (CheckedPair.dst.target CheckedPair.dims) = none
 
 CheckedPair.outputs : ∀ (x : ModelConversion.Activation CheckedPair.dims.cols),
@@ -935,7 +1035,17 @@ python3 -S scripts/check_pair.py --row-words --verify-lean "$out"/Proof.lean exa
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Flip the first scale bit in the destination tile.<br>翻转目标分块的首个尺度位。
+
 ```lean
+ModelConversion.accepted_bf16 : ∀ {s : ModelConversion.Shape} {a : ModelConversion.Source s} {t : ModelConversion.Target s},
+  ModelConversion.audit a t = none →
+    ∀ (x : ModelConversion.Activation s.cols),
+      x.invalid = none →
+        x.Valid ∧
+          (∀ (r : s.SrcBias), t.affineBF16 (s.liveBias r) x = a.affineBF16 r x) ∧
+            ∀ (r : s.DstBias), s.biasOf r = none → t.affineBF16 r x = 0
+
 CheckedPair.decision : ModelConversion.audit (CheckedPair.src.source CheckedPair.dims) (CheckedPair.dst.target CheckedPair.dims) = none
 
 CheckedPair.outputs : ∀ (x : ModelConversion.Activation CheckedPair.dims.cols),
@@ -997,6 +1107,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+StableHLO.Profile.Request.same_reads : ∀ {r : StableHLO.Profile.Request}, r.Preserves → r.SameReads
+
 checked : request.Preserves
 
 reads : request.SameReads
@@ -1055,6 +1167,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+MX.GGML.Capture.accepted : ∀ {c : MX.GGML.Capture} {r : MX.GGML.Summary}, c.replay = MX.GGML.Verdict.accepted r → c.Verified r
+
 GGMLReplay.verdict : GGMLReplay.capture.replay = MX.GGML.Verdict.accepted GGMLReplay.report
 
 GGMLReplay.evidence : GGMLReplay.capture.Verified GGMLReplay.report
@@ -1113,6 +1227,13 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Quantization.Measured.Trace.word_at : ∀ {t : Quantization.Measured.Trace} {ys : Vector Int 256} {m : Int} {s i : Nat} {x : Int},
+  t.accept ys m s = true →
+    t.inputs[i]? = some x →
+      have y := Quantization.clip (-128) 127 ((Quantization.wordScale32 (x - t.iz) m s).toInt + t.oz);
+      t.reference[i]? = some y ∧
+        t.disabled[i]? = some y ∧ t.enabled[i]? = some y ∧ (t.target.bind fun x => x[i]?) = some y
+
 MeasuredReplay.checked : MeasuredReplay.trace.accept MeasuredReplay.table 1696777204 38 = true
 
 MeasuredReplay.deployment : ∀ {i : Nat} {x : Int},
@@ -1178,6 +1299,9 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+DeploymentAudit.Capture.agrees : ∀ {c : DeploymentAudit.Capture} {a b : DeploymentAudit.Archive} {cost : Nat},
+  a.check b cost = true → c.fits a = true → c.Agrees a b
+
 ProjectionEvidence.sampled : ProjectionEvidence.capture.fits ProjectionEvidence.original = true
 
 ProjectionEvidence.observations : ProjectionEvidence.capture.Agrees ProjectionEvidence.original ProjectionEvidence.repaired
@@ -1237,6 +1361,9 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Moe.EP.Trace.restored_exact : ∀ {t : Moe.EP.Trace} {rs : List Moe.EP.Rank},
+  t.accept rs = true → t.restored = List.map (Moe.EP.Trace.read t.responses) t.work
+
 Captured.verdict : Captured.trace.accept Captured.ranks = true
 
 Captured.restored : Captured.trace.restored = List.map (Moe.EP.Trace.read Captured.trace.responses) Captured.trace.work
@@ -1297,6 +1424,11 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Reorg.recovery_sound : ∀ {chainId : Nat} {blocks : List Reorg.Block} {events : List Reorg.Action},
+  Reorg.checkRecovery chainId blocks events = true →
+    Reorg.recordingValid chainId blocks events = true ∧
+      Reorg.Stages blocks events ∧ Reorg.replay events = Reorg.rebuild blocks
+
 accepted : Reorg.checkRecovery chainId blocks events = true
 
 consistent : Reorg.recordingValid chainId blocks events = true ∧
@@ -1377,6 +1509,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Wallet.Evm.Capture.evidence : ∀ {x : Wallet.Evm.Capture}, x.valid = true → x.Evidence
+
 accepted : sample.valid = true
 
 certified : sample.Evidence ∧
@@ -1416,7 +1550,11 @@ python3 scripts/verify.py --wallet examples/sdk/atomic.json "$out"/Proof.lean
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Remove the mined receipt journal.<br>移除已打包交易的收据日志。
+
 ```lean
+Wallet.Recording.evidence : ∀ {x : Wallet.Recording}, x.valid = true → x.Evidence
+
 accepted : sample.valid = true
 
 certified : sample.Evidence ∧
@@ -1449,7 +1587,11 @@ python3 scripts/verify.py --viem examples/viem/method-not-found.json "$out"/Proo
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Replace the observed SDK status 600 with 200.<br>把实测 SDK 状态 600 改为 200。
+
 ```lean
+Wallet.Evm.FallbackRun.evidence : ∀ {x : Wallet.Evm.FallbackRun}, x.executionMatches = true → x.Evidence
+
 executed : sample.executionMatches = true
 
 certified : sample.Evidence ∧
@@ -1481,7 +1623,11 @@ python3 scripts/verify.py --viem examples/viem/anvil.json "$out"/Proof.lean
 
 Issue · 发证 1 · Verify · 核验 0
 
+**Kernel control · 内核反例** Replace the observed SDK status 600 with 200.<br>把实测 SDK 状态 600 改为 200。
+
 ```lean
+Wallet.Evm.FallbackRun.evidence : ∀ {x : Wallet.Evm.FallbackRun}, x.executionMatches = true → x.Evidence
+
 executed : sample.executionMatches = true
 
 certified : sample.Evidence ∧
@@ -1538,6 +1684,9 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Intents.checked_prefixes : ∀ {α : Type} [inst : DecidableEq α] {encode : Intents.ABI.Chunks → α} {doc : Intents.EncodedRecord α},
+  Intents.checkWith encode doc = Intents.Verdict.accepted → Intents.PrefixAccounting doc.order doc.events
+
 ConcreteIntent.accepted : Intents.checkWith Intents.ABI.pack ConcreteIntent.observed = Intents.Verdict.accepted
 
 ConcreteIntent.every_prefix : Intents.PrefixAccounting ConcreteIntent.observed.order ConcreteIntent.observed.events
@@ -1596,6 +1745,9 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Payments.Checkout.report_safe : ∀ (p : Payments.AP2.Policy) (prior : Payments.AP2.Usage) (xs : List Payments.Checkout.Submission),
+  Payments.AP2.Within p prior → Payments.Checkout.SafeReport p prior xs (Payments.Checkout.report p prior xs)
+
 ConcreteCheckout.agrees : Payments.Checkout.report ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions =
   ConcreteCheckout.observed
 
@@ -1656,6 +1808,10 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Vault.Accrual.Abi.treasury_balance : ∀ (r : Vault.Accrual.Rates) (time capital : Nat) (ts : List Vault.Accrual.Tick),
+  (List.map Vault.Accrual.Abi.receipts (Vault.Accrual.Abi.calls r (Vault.Accrual.start time capital) ts)).sum =
+    Vault.Accrual.Abi.finalTreasury (Vault.Accrual.readings r time capital ts)
+
 ConcreteVault.Accrual.recorded : Vault.Accrual.Abi.deposit ConcreteVault.Accrual.capital = ConcreteVault.Accrual.deposit ∧
   Vault.Accrual.Abi.calls ConcreteVault.Accrual.rates ConcreteVault.Accrual.initial ConcreteVault.Accrual.ticks =
     ConcreteVault.Accrual.observedCalls
@@ -1717,6 +1873,8 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+Prague.Electra.payload_sound : ∀ {xs : List Prague.Entry}, Prague.Electra.diagnose xs = none → Prague.Electra.PayloadEvidence xs
+
 accepted : Prague.Electra.diagnose groups = none
 
 certified : Prague.Electra.PayloadEvidence groups
@@ -1747,7 +1905,12 @@ python3 scripts/verify.py examples/evm-encode.json "$out"/Proof.lean --observed 
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Shorten the first encoded request.<br>截短第一组编码请求。
+
 ```lean
+Prague.Electra.Production.encode_sound : ∀ {p : Prague.Electra.Payload} {observed : List Prague.Entry},
+  Prague.Electra.Production.encode p = some observed → Prague.Electra.Production.Encoded p observed
+
 accepted : Prague.Electra.Production.encode subject = some observed
 
 certified : Prague.Electra.Production.Encoded subject observed
@@ -1772,7 +1935,12 @@ python3 scripts/verify.py examples/evm-produce.json "$out"/Proof.lean --observed
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Discard the pending consolidation.<br>丢弃等待中的合并请求。
+
 ```lean
+Prague.Electra.Production.produce_sound : ∀ {i : Prague.Electra.Production.Batch} {o : Prague.Electra.Production.Output},
+  Prague.Electra.Production.produce i = some o → Prague.Electra.Production.Produced i o
+
 accepted : Prague.Electra.Production.produce subject = some observed
 
 certified : Prague.Electra.Production.Produced subject observed
@@ -1797,7 +1965,12 @@ python3 scripts/verify.py examples/evm-queues.json "$out"/Proof.lean --observed 
 
 Issue · 发证 0 · Verify · 核验 0
 
+**Kernel control · 内核反例** Add one to the first withdrawal excess.<br>将首块的提款超额值加一。
+
 ```lean
+Prague.Electra.Production.queues_sound : ∀ {i : Prague.Electra.Production.History} {r : Prague.Electra.Production.Report},
+  Prague.Electra.Production.queues i = some r → Prague.Electra.Production.Certified i r
+
 accepted : Prague.Electra.Production.queues subject = some observed
 
 certified : Prague.Electra.Production.Certified subject observed
@@ -1852,6 +2025,12 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+CryptoAutomation.Shuffle.check_iff : ∀ (m : List Nat),
+  CryptoAutomation.Shuffle.check m = true ↔
+    m.length = 16 ∧
+      ∀ (α : Type) (x : Nat → α) (i : Nat),
+        i < 16 → CryptoAutomation.Shuffle.reads m x i = some (x (CryptoAutomation.Shuffle.otherHalf i))
+
 Recorded.verdict : CryptoAutomation.Shuffle.check Recorded.lanes = true
 
 Recorded.exchange : ∀ (α : Type) (x : Nat → α) (i : Nat),
@@ -1911,6 +2090,9 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+MlDsa.Rust.canonical : ∀ (s : MlDsa.Level) {bs : MlDsa.Bytes} {f : MlDsa.Rust.Fields},
+  MlDsa.Rust.decode s bs = some f → MlDsa.Rust.encode s f = bs
+
 Recorded.verdict : (MlDsa.Rust.decode Recorded.level Recorded.wire).isSome = true
 
 Recorded.result : ∃ fields,
@@ -1970,6 +2152,14 @@ Exit 0 · 退出码 0
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
 ```lean
+MlKem.Object.PackingReplay.both_encoders : ∀ {k : Nat} (rows : Fin k → MlKem.Poly) (rho : Vector MlKem.PublicKey.Octet 32) (rest : MlKem.Object.Encoder.Region),
+  2 ≤ k →
+    k ≤ 4 →
+      MlKem.Object.PackingReplay.observed MlKem.Object.Encoder.serialize rows rho rest =
+          some (MlKem.Object.PackingReplay.expected rows rho) ∧
+        MlKem.Object.PackingReplay.observed MlKem.Object.SsePack.serialize rows rho rest =
+          some (MlKem.Object.PackingReplay.expected rows rho)
+
 Recorded.encoded : MlKem.Object.PackingReplay.expected Recorded.rows Recorded.rho = Recorded.wire
 
 Recorded.result : ∀ (rest : MlKem.Object.Encoder.Region),

@@ -5,7 +5,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 import sys
+from subprocess import TimeoutExpired
 
+from factory.certify import Selection, select_profile
+from factory.profiles import PROFILES
 from factory.guide import ROUTES, TOPICS, select
 from factory.tour import demo, format_demo, suite
 from factory.projects import HERE, TOOLCHAIN, Failure, audit, checkout, read_lock
@@ -21,6 +24,7 @@ def main() -> int:
         ("clone", "clone missing checkouts without overwriting any existing ones"),
         ("check", "build and audit every tracked library module"),
         ("demo", "locate representative proofs and run the directory examples"),
+        ("certify", "reissue and challenge the selected input-bound certificates"),
         ("suite", "run the selected projects' local test suites"),
     ]:
         sub = subs.add_parser(cmd, help=description)
@@ -32,7 +36,11 @@ def main() -> int:
             sub.add_argument("--working-tree", action="store_true", help="allow dirty or unpinned trees")
         if cmd == "suite":
             sub.add_argument("--logs", type=Path, required=True, help="fresh directory for test logs")
-        if cmd in ("check", "demo"):
+        if cmd == "certify":
+            sub.add_argument("--profile", choices=["all", "primary", *PROFILES], default="all",
+                             help="primary only, one named replay, or all paths of the selected projects")
+            sub.add_argument("--artifacts", type=Path, help="new directory for checked Lean sources")
+        if cmd in ("check", "demo", "certify"):
             sub.add_argument("--report", type=Path, help="save a new JSON report, including any failures")
     opts = parser.parse_args()
     if opts.jobs < 1:
@@ -43,15 +51,22 @@ def main() -> int:
             print(f"{p.group:9} {p.name:34} {p.revision}")
         return 0
     output_file = getattr(opts, "report", None)
-    if output_file and output_file.exists():
+    if output_file and (output_file.exists() or output_file.is_symlink()):
         parser.error("report already exists, choose a fresh file")
     root = opts.root.resolve()
+    if opts.cmd == "certify":
+        selected = select_profile(selected, opts.profile)
+        if opts.artifacts is not None and output_file is not None and opts.artifacts.resolve() == output_file.resolve():
+            parser.error("use different report and artifact paths")
+        selection = Selection(root, opts.profile, opts.artifacts)
     if opts.cmd == "suite":
         opts.logs.mkdir()
 
     def run(p):
         if opts.cmd == "clone":
             return checkout(root, p, opts.https)
+        if opts.cmd == "certify":
+            return selection.run(p)
         if opts.cmd == "demo":
             return demo(root / p.name, p)
         if opts.cmd == "suite":
@@ -65,7 +80,7 @@ def main() -> int:
             name = tasks[task]
             try:
                 result = task.result()
-            except (Failure, OSError, ValueError, KeyError) as e:
+            except (Failure, OSError, ValueError, KeyError, TimeoutExpired) as e:
                 failed[name] = str(e)
                 print(f"FAIL  {name}  {e}", file=sys.stderr, flush=True)
                 continue
@@ -76,6 +91,9 @@ def main() -> int:
             elif opts.cmd == "demo":
                 result, outputs = result
                 detail = format_demo(result, outputs, show_output=not output_file)
+            elif opts.cmd == "certify":
+                detail = ", ".join(f"{r['label']} (issue {r['issued']}, verify {r['verified']})"
+                                   for r in result["paths"])
             passed[name] = result
             print(f"OK    {name:34} {detail}", flush=True)
     print(f"{len(passed)}/{len(selected)} passed")
@@ -92,5 +110,5 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (Failure, OSError, ValueError, KeyError) as exc:
+    except (Failure, OSError, ValueError, KeyError, TimeoutExpired) as exc:
         sys.exit(f"error: {exc}")

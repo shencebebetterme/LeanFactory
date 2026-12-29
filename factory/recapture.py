@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from .certificates import CASES, invoke, issue, kernel_audit, sha
 from .comparisons import EXTRA, compare
-from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock, read_json
+from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, equal_json, read_lock, read_json
 
 # Preserve every acquisition target. Losing a secondary sample or swapping a
 # failing witness for a second success must invalidate even the offline index.
@@ -66,7 +66,10 @@ def recapture(root, venvs, project):
     compared = {}
 
     def match(relative, raw):
-        if raw != invoke(folder, ["git", "show", "HEAD:" + relative]):
+        path = folder / relative
+        if (path.is_symlink() or not path.resolve().is_relative_to(folder.resolve())
+                or raw != invoke(folder, ["git", "show", "HEAD:" + relative])
+                or raw != path.read_bytes()):
             raise Failure(f"{name}: capture differs at {relative}")
         compared[relative] = sha(raw)
 
@@ -178,7 +181,10 @@ def main():
     cli.add_argument("--venvs", type=Path, help="alternate parent of project-specific Python environments")
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=2)
-    cli.add_argument("--all", action="store_true", help="include 14 additional comparisons and the Qwen CPU run")
+    scope = cli.add_mutually_exclusive_group()
+    scope.add_argument("--all", action="store_true", help="include all 24 comparisons and the Qwen CPU run")
+    scope.add_argument("--project", action="append", choices=NAMES,
+                       help="only recapture this project, repeat to select several")
     cli.add_argument("--check", action="store_true", help="require the committed results for this selection")
     args = cli.parse_args()
     if args.jobs < 1 or args.out.exists() or args.out.is_symlink():
@@ -189,17 +195,22 @@ def main():
                       OPENBLAS_NUM_THREADS="1", GLOO_SOCKET_IFNAME="lo")
     projects = {p.name: p for p in read_lock()}
     names = NAMES if args.all else CORE
+    if args.project:
+        names = tuple(name for name in NAMES if name in args.project)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         jobs = [pool.submit(recapture, root, venvs, projects[name]) for name in names]
         result = dict(toolchain=TOOLCHAIN, projects=[job.result() for job in jobs])
     if args.check:
         expected = read_json(HERE / "evidence/recapture.json")
         expected["projects"] = [r for r in expected["projects"] if r["name"] in names]
-        if expected != result:
+        if not equal_json(expected, result):
             raise Failure("fresh replays differ from the checked-in capture report")
     with args.out.open("x") as out:
         print(json.dumps(result, indent=2, sort_keys=True), file=out)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (Failure, OSError, ValueError, KeyError) as exc:
+        sys.exit(f"error: {exc}")

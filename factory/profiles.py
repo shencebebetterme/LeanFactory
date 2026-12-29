@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 import subprocess
@@ -11,8 +11,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 from .anchors import Anchor, ANCHORS, link
-from .certificates import Case, alternate, invoke, kernel_audit, sha
-from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock
+from .certificates import Case, control_audit, file_checks, invoke, kernel_audit, sha
+from .controls import template
+from .profile_controls import NEGATIVES, control, include_observation
+from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, equal_json, parse_json, read_lock
 
 
 @dataclass(frozen=True)
@@ -92,7 +94,7 @@ def bound_file(folder, path):
     return raw
 
 
-def rejected_lab(folder, name, scratch, case):
+def rejected_lab(folder, name, scratch, case, original):
     """Replay a second, faulty observation. The CLI checks ¬ Matches even when exiting 1."""
     path = case.files[0].removesuffix(".json") + "-bad.json"
     raw = bound_file(folder, path)
@@ -103,12 +105,23 @@ def rejected_lab(folder, name, scratch, case):
     count, differences = LABS[name]
     if report != checked:
         raise Failure(f"rejected report changed during verification for {name}")
-    expect_values(json.loads(checked), dict(lab=name, accepted=False, checks=count, differences=differences))
+    expect_values(parse_json(checked, name), dict(lab=name, accepted=False, checks=count, differences=differences))
     result = bad.read_bytes()
     if result.count("theorem rejected : ¬ Matches sample := by decide +kernel".encode()) != 1:
         raise Failure(f"missing kernel rejection for {name}")
     invoke(folder, case.argv(case.verify, [folder / case.files[0]], bad), case.mismatch, case.reason)
-    return dict(path=path, sha256=sha(raw), proofSHA256=sha(result), differences=differences, exit=1)
+    invoke(folder, case.argv(case.verify, files, original), case.mismatch, case.reason)
+    # Exit 1 is the correct prediction for this sample. It is distinct from
+    # a mismatch, which must return 2 even if the altered bytes still parse.
+    refusal = replace(case, files=(path,), emit_status=1, verify_status=1)
+    sub = scratch / "fault"
+    sub.mkdir()
+    pairs, replayed = file_checks(folder, refusal, files, [raw], sub, bad)
+    if replayed != checked or bad.read_bytes() != result:
+        raise Failure(f"rejected proof changed during relocation for {name}")
+    return dict(path=path, sha256=sha(raw), proofSHA256=sha(result), source=result.decode(),
+                differences=differences, exit=1, verified=1, inputs=pairs, truncated=case.mismatch,
+                appendedSource=case.mismatch, wrongGoodProof=case.mismatch, wrongBadProof=case.mismatch)
 
 
 def check_profile(root, pins, label, artifacts):
@@ -126,38 +139,33 @@ def check_profile(root, pins, label, artifacts):
         if proof.is_symlink() or not proof.is_file() or proof.stat().st_size == 0:
             raise Failure(f"no fresh proof for {label}")
         source = proof.read_bytes()
-        copies = [scratch / f.name for f in paths]
-        for path, raw in zip(copies, data, strict=True):
-            path.write_bytes(raw)
-        checked = invoke(folder, case.argv(case.verify, copies, proof))
-        expect_values(json.loads(checked if case.stdout else output), profile.expect)
+        pairs, checked = file_checks(folder, case, paths, data, scratch, proof)
+        expect_values(parse_json(checked if case.stdout else output, label), profile.expect)
         if project.name == "lean-eth-requests":
-            measured = json.loads(data[1])
-            if measured != {"input": json.loads(data[0]), "observed": json.loads(output)}:
+            measured = parse_json(data[1], case.files[1])
+            expected = {"input": parse_json(data[0], case.files[0]), "observed": parse_json(output, label)}
+            if not equal_json(measured, expected):
                 raise Failure(f"{label} response differs from its captured output")
         if project.name == "lean-safetensors":
-            expect_values(json.loads(checked), dict(**profile.expect, input_sha256=sha(data[0]),
+            expect_values(parse_json(checked, label), dict(**profile.expect, input_sha256=sha(data[0]),
                                                      source_sha256=sha(source)))
         count, dependency = kernel_audit(folder, scratch, source, profile.anchor)
-        for path, raw in zip(copies, data, strict=True):
-            path.write_bytes(alternate(path, raw))
-            invoke(folder, case.argv(case.verify, copies, proof), case.mismatch, case.reason)
-            path.write_bytes(raw)
-        other = scratch / "Modified.lean"
-        marker = scratch / "executed"
-        other.write_bytes(source + f'\n#eval IO.FS.writeFile "{marker}" "executed"\n'.encode())
-        invoke(folder, case.argv(case.verify, paths, other), case.mismatch, case.reason)
-        if marker.exists() or proof.read_bytes() != source or [p.read_bytes() for p in paths] != data:
-            raise Failure(f"unsafe verification in {label}")
-        rejected = rejected_lab(folder, label, scratch, case) if label in LABS else None
+        rejected = rejected_lab(folder, label, scratch, case, proof) if label in LABS else None
+        # Only a proof freshly generated by the pinned issuer and verified on
+        # the bad recording may supply data for the typed intervention.
+        negative = (scratch / "Rejected.lean").read_bytes() if rejected else None
+        step, tactic = control(label)
+        text = include_observation(template(step, profile.anchor, tactic), negative)
+        counterexample = control_audit(folder, scratch, step, profile.anchor, text)
         if artifacts is not None:
             out = artifacts / label
             out.mkdir()
-            for filename in ("FactoryReplay.lean", "Audit.lean", *(["Rejected.lean"] if rejected else [])):
+            for filename in ("FactoryReplay.lean", "Audit.lean", "FactoryControl.lean", "ControlAudit.lean",
+                             *(["Rejected.lean"] if rejected else [])):
                 (out / filename).write_bytes((scratch / filename).read_bytes())
     print(label, "verified", file=sys.stderr)
     return dict(label=label, project=project.name, revision=project.revision,
-                inputs={name: sha(raw) for name, raw in zip(case.files, data, strict=True)},
+                inputs=pairs, control=counterexample, truncated=case.mismatch,
                 commands=case.commands(), issued=case.emit_status, verified=0, stale=case.mismatch,
                 appendedSource=case.mismatch, observation=profile.expect, rejection=rejected,
                 proofSHA256=sha(source), theorems=count, leanchecker=True, dependency=dependency)
@@ -165,6 +173,8 @@ def check_profile(root, pins, label, artifacts):
 
 def run(root, jobs, artifacts=None):
     pins = {project.name: project for project in read_lock()}
+    if set(NEGATIVES) != set(LABS):
+        raise Failure("missing faulty lab capture")
     group = sorted({p.project for p in PROFILES.values()})
     if artifacts is not None:
         artifacts.mkdir()

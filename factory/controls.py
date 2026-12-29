@@ -119,20 +119,22 @@ theorem retainedAccounting : Intents.PrefixAccounting swapped.order swapped.even
 
 
 def control_source(name):
-    step, anchor = CONTROLS[name], ANCHORS[name]
+    return template(CONTROLS[name], ANCHORS[name], RESULT_PROOFS[name])
+
+
+def template(step, anchor, proof):
     target = step.target or anchor.record
     return ((HERE / "factory/control.lean.in").read_text()
             .replace("WITNESS_NAME", anchor.witness)
             .replace("RESULT_NAME", anchor.result)
-            .replace("RESULT_PROOF", RESULT_PROOFS[name])
+            .replace("RESULT_PROOF", proof)
             .replace("EDIT_TARGET", target)
             .replace("EDIT_VALUE", step.edit.replace("@", target))
             .replace("EDIT_PROOF", step.tactic)
             .replace("EDIT_EXTRA", step.extra))
 
 
-def intervention_check(name):
-    step, anchor = CONTROLS[name], ANCHORS[name]
+def intervention_check(step, anchor):
     return ((HERE / "factory/intervention.lean.in").read_text()
             .replace("EDIT_TARGET", step.target or anchor.record)
             .replace("RESULT_NAME", anchor.result)

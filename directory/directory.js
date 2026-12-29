@@ -201,6 +201,15 @@ function commandLine(cmd, status, signal) {
   return pane;
 }
 
+function statementsFor(c) {
+  return [c.rule + " : " + c.ruleType, c.witness + " : " + c.witnessType,
+    c.result + " : " + c.resultType].join("\n\n");
+}
+
+function refutationHint(c) {
+  return node("p", "hint refutation", t("Refutes both the check and the result · ", "同时推翻验收条件和结论 · ") + c.fault[lang()]);
+}
+
 function additionalProfile(entry) {
   const block = node("div", "profile");
   block.dataset.profile = entry.label;
@@ -217,10 +226,9 @@ function additionalProfile(entry) {
   nav.append(link(entry.rule + " ↗", entry.proofUrl, "profile-rule"));
   entry.inputs.forEach(i => nav.append(link(i.path + " ↗", i.url, "profile-input")));
   const explanation = node("p", "hint", entry[lang()]);
-  const types = node("pre", "types", entry.witness + " : " + entry.witnessType +
-    "\n\n" + entry.result + " : " + entry.resultType);
+  const types = node("pre", "types", statementsFor(entry));
   const codes = t("Issue ", "发证 ") + entry.issued + t(" · Verify ", " · 核验 ") + entry.verified;
-  info.append(explanation, nav, commandLine(entry.commands, 0, codes), types);
+  info.append(explanation, nav, commandLine(entry.commands, 0, codes), refutationHint(entry), types);
   block.append(toggle, info);
   return block;
 }
@@ -276,9 +284,7 @@ function details(p) {
   c.inputs.forEach(i => paths.append(link(i.path + " ↗", i.url, "input")));
   paths.append(link(t("Source check ↗", "来源核对 ↗"),
     data.base + "/blob/main/evidence/SOURCES.md", "recapture"));
-  const statements = node("pre", "types",
-    c.witness + " : " + c.witnessType + "\n\n" + c.result + " : " + c.resultType +
-    "\n\ndef changed := " + c.fault.edit);
+  const statements = node("pre", "types", statementsFor(c) + "\n\ndef changed := " + c.fault.edit);
   statements.hidden = true;
   statements.id = "claims-" + p.name;
   const toggle = button(t("Compiled statements", "编译后的命题"), "claim-toggle", () => {
@@ -288,7 +294,7 @@ function details(p) {
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", statements.id);
   cert.append(heading, node("p", "hint", c[lang()]), paths, commandLine(c.commands, 0),
-    node("p", "hint", t("Refutes both the check and the result · ", "同时推翻验收条件和结论 · ") + c.fault[lang()]), toggle, statements);
+    refutationHint(c), toggle, statements);
   if (c.profiles.length) {
     cert.append(node("p", "also", t("Additional replays", "补充复验")));
     c.profiles.forEach(entry => cert.append(additionalProfile(entry)));
@@ -302,7 +308,7 @@ function details(p) {
 const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "");
 function matches(p) {
   const c = p.certificate;
-  const extra = c.profiles.flatMap(row => [row.label, row.en, row.zh, row.rule, row.result,
+  const extra = c.profiles.flatMap(row => [row.label, row.en, row.zh, row.rule, row.result, row.fault.en, row.fault.zh,
     ...row.inputs.map(i => i.path)]);
   const text = normalize([...extra,c.rule,c.en,c.zh,c.fault.en,c.fault.zh,c.result,c.record,c.witness,...c.inputs.map(i=>i.path),p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
     p.counter?.en,p.counter?.zh,p.counter?.example,p.integration?.theorem,p.integration?.proof,

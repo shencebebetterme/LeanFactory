@@ -10,7 +10,7 @@
 
 Explore **24 independent Lean projects**. Joint proofs cover [training](examples/training.md), [wallets and orders](examples/settlement.md), and [expert routing](examples/README.md). Each project opens at the checked commit. Follow a theorem to its source or choose **Run** for an example, command and expected result.
 
-The [L5 audit](evidence/README.md) covers one path per project and lists 16 [additional replays](evidence/profiles.json). The [reference](PROJECTS.md) lists its assumptions, inputs and certificate command. You can also [recapture framework records](evidence/SOURCES.md).
+The [L5 audit](evidence/README.md) covers 40 paths in 24 projects, including 16 [additional replays](evidence/profiles.json). The [reference](PROJECTS.md) lists each path’s assumptions, inputs and certificate command. You can also [recapture framework records](evidence/SOURCES.md).
 
 ## Reading routes
 
@@ -92,6 +92,18 @@ Use a repository name, a route from the table above, a topic (`training`, `data`
 - `demo` builds each selected package and checks the documented commands, exit codes and diagnostic text. New and extended projects include a rejected input.
 - `check` builds and audits the selected Lean libraries. Use `--working-tree` only for local development. Stage new sources before auditing. Both `demo` and `check` accept `--report results.json` for a fresh output file.
 - `suite --logs ../fresh-logs` runs the projects' local suites. Use the selection before the flag. Only run code you trust.
+
+## Challenge one result
+
+Two four-rank Gloo runs produce identical final sums. The second sends the wrong intermediate values. This check downloads just one project, compares the fresh evidence with the committed record and proves in Lean that the faulty trace breaks both the check and the delivery claim.
+
+```sh
+python3 factory.py --root ../one-checkout clone lean-ai-labs --https
+python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCollectives \
+  --artifacts ../checked-ring --report ../ring.json
+```
+
+Open `../checked-ring/MiniCollectives/FactoryControl.lean` to inspect the fault. Use fresh output paths. Omit `--profile` to check every listed path in the selection or use `--profile primary` for one per project. [Exit codes and evidence](evidence/README.md) explain how a verified refusal is reported.
 
 ## Reproduce the portfolio
 

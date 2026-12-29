@@ -18,6 +18,7 @@
         "result": "Replay.semantics",
         "resultType": "Collectives.Verified Replay.capture",
         "rule": "Collectives.accepted_semantics",
+        "ruleType": "\u2200 {t : Collectives.Trace}, Collectives.accept t = true \u2192 Collectives.Verified t",
         "witness": "Replay.verdict",
         "witnessType": "Collectives.accept Replay.capture = true"
       },
@@ -65,6 +66,7 @@
         "result": "rowIds",
         "resultType": "Parquet.positions query true plan = Parquet.positions query false plan",
         "rule": "Parquet.accepted_preserves_positions",
+        "ruleType": "\u2200 (p : Parquet.Expr) (gs : List Parquet.Group),\n  gs.all (Parquet.valid p) = true \u2192\n    \u2200 (base : optParam Nat 0), Parquet.positions p true gs base = Parquet.positions p false gs base",
         "witness": "accepted",
         "witnessType": "plan.all (Parquet.valid query) = true"
       },
@@ -112,6 +114,7 @@
         "result": "consistent",
         "resultType": "Reorg.recordingValid chainId blocks events = true \u2227\n  Reorg.Stages blocks events \u2227 Reorg.replay events = Reorg.rebuild blocks",
         "rule": "Reorg.recovery_sound",
+        "ruleType": "\u2200 {chainId : Nat} {blocks : List Reorg.Block} {events : List Reorg.Action},\n  Reorg.checkRecovery chainId blocks events = true \u2192\n    Reorg.recordingValid chainId blocks events = true \u2227\n      Reorg.Stages blocks events \u2227 Reorg.replay events = Reorg.rebuild blocks",
         "witness": "accepted",
         "witnessType": "Reorg.checkRecovery chainId blocks events = true"
       },
@@ -159,6 +162,7 @@
         "result": "ResumeCapture.reassembled",
         "resultType": "\u2200 {C : Type} (a : Reshard.Optimizer.Arithmetic) (g : C \u2192 Reshard.Optimizer.Snapshot \u2192 Reshard.Optimizer.Key \u2192 Nat \u2192 Nat)\n  (x : C),\n  Reshard.Optimizer.lookup\n      (List.map\n        (fun q =>\n          (Reshard.Optimizer.advanceLoaded a g x\n              (Reshard.Optimizer.lookup (List.map Reshard.Optimizer.Loaded.assemble ResumeCapture.record.loaded))\n              q).assemble)\n        ResumeCapture.record.loaded) =\n    Reshard.Optimizer.advance a g x (Reshard.Optimizer.lookup ResumeCapture.record.saved)",
         "rule": "Reshard.Optimizer.next_sharded",
+        "ruleType": "\u2200 {t : Reshard.Optimizer.Trace} {Context : Type},\n  Reshard.Optimizer.check t = true \u2192\n    \u2200 (a : Reshard.Optimizer.Arithmetic) (g : Context \u2192 Reshard.Optimizer.Snapshot \u2192 Reshard.Optimizer.Key \u2192 Nat \u2192 Nat)\n      (ctx : Context),\n      Reshard.Optimizer.lookup\n          (List.map\n            (fun q =>\n              (Reshard.Optimizer.advanceLoaded a g ctx\n                  (Reshard.Optimizer.lookup (List.map Reshard.Optimizer.Loaded.assemble t.loaded)) q).assemble)\n            t.loaded) =\n        Reshard.Optimizer.advance a g ctx (Reshard.Optimizer.lookup t.saved)",
         "witness": "ResumeCapture.accepted",
         "witnessType": "Reshard.Optimizer.check ResumeCapture.record = true"
       },
@@ -206,6 +210,7 @@
         "result": "MeasuredReplay.sourceMean",
         "resultType": "\u2200 {xs : List Int},\n  (xs = MeasuredReplay.probe.single \u2228 \u2203 r, r \u2208 MeasuredReplay.probe.ranks \u2227 xs = r.values) \u2192\n    \u2200 {k : Nat},\n      k < 65 \u2192\n        0 < (Packing.Measured.sourceScores MeasuredReplay.source k).length \u2227\n          (Packing.Measured.sourceScores MeasuredReplay.source k).sum /\n              \u2191(Packing.Measured.sourceScores MeasuredReplay.source k).length =\n            \u2191(Packing.Measured.coordinate xs k)",
         "rule": "Packing.Measured.source_mean",
+        "ruleType": "\u2200 {w : Packing.Accumulation.Window} {o : Packing.Accumulation.Observation} {p : Packing.Measured.Probe} {k : Nat},\n  Packing.Measured.check w o p = true \u2192\n    o.update = true \u2192\n      \u2200 {xs : List Int},\n        (xs = p.single \u2228 \u2203 r, r \u2208 p.ranks \u2227 xs = r.values) \u2192\n          k < 65 \u2192\n            0 < (Packing.Measured.sourceScores w k).length \u2227\n              (Packing.Measured.sourceScores w k).sum / \u2191(Packing.Measured.sourceScores w k).length =\n                \u2191(Packing.Measured.coordinate xs k)",
         "witness": "MeasuredReplay.accepted",
         "witnessType": "Packing.Measured.check MeasuredReplay.source MeasuredReplay.observed MeasuredReplay.probe = true"
       },
@@ -253,6 +258,7 @@
         "result": "ConcreteVault.Accrual.reconciled",
         "resultType": "(List.map Vault.Accrual.Abi.receipts ConcreteVault.Accrual.observedCalls).sum =\n  Vault.Accrual.Abi.finalTreasury ConcreteVault.Accrual.observed",
         "rule": "Vault.Accrual.Abi.treasury_balance",
+        "ruleType": "\u2200 (r : Vault.Accrual.Rates) (time capital : Nat) (ts : List Vault.Accrual.Tick),\n  (List.map Vault.Accrual.Abi.receipts (Vault.Accrual.Abi.calls r (Vault.Accrual.start time capital) ts)).sum =\n    Vault.Accrual.Abi.finalTreasury (Vault.Accrual.readings r time capital ts)",
         "witness": "ConcreteVault.Accrual.recorded",
         "witnessType": "Vault.Accrual.Abi.deposit ConcreteVault.Accrual.capital = ConcreteVault.Accrual.deposit \u2227\n  Vault.Accrual.Abi.calls ConcreteVault.Accrual.rates ConcreteVault.Accrual.initial ConcreteVault.Accrual.ticks =\n    ConcreteVault.Accrual.observedCalls"
       },
@@ -309,6 +315,7 @@
         "result": "Captured.restored",
         "resultType": "Captured.trace.restored = List.map (Moe.EP.Trace.read Captured.trace.responses) Captured.trace.work",
         "rule": "Moe.EP.Trace.restored_exact",
+        "ruleType": "\u2200 {t : Moe.EP.Trace} {rs : List Moe.EP.Rank},\n  t.accept rs = true \u2192 t.restored = List.map (Moe.EP.Trace.read t.responses) t.work",
         "witness": "Captured.verdict",
         "witnessType": "Captured.trace.accept Captured.ranks = true"
       },
@@ -365,6 +372,7 @@
         "result": "reads",
         "resultType": "request.SameReads",
         "rule": "StableHLO.Profile.Request.same_reads",
+        "ruleType": "\u2200 {r : StableHLO.Profile.Request}, r.Preserves \u2192 r.SameReads",
         "witness": "checked",
         "witnessType": "request.Preserves"
       },
@@ -412,6 +420,7 @@
         "result": "capturedMerge",
         "resultType": "Lora.Peft.Spec record captured",
         "rule": "Lora.Peft.certified",
+        "ruleType": "\u2200 {t : Lora.Case} {p : Lora.Peft.Payload}, Lora.Peft.check t p = true \u2192 Lora.Peft.Spec t p",
         "witness": "linked",
         "witnessType": "Lora.Peft.check record captured = true"
       },
@@ -504,6 +513,7 @@
         "result": "certified",
         "resultType": "sample.Evidence \u2227\n  sample.attempted = [0, 1, 2] \u2227\n    sample.committed = [0, 1, 2] \u2227\n      sample.skipped = [] \u2227\n        sample.logOwners = [0, 0, 1, 1] \u2227\n          sample.confirmed = true \u2227\n            sample.trace.transactionByCall =\n              [some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\",\n                some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\",\n                some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\"]",
         "rule": "Wallet.Evm.Capture.evidence",
+        "ruleType": "\u2200 {x : Wallet.Evm.Capture}, x.valid = true \u2192 x.Evidence",
         "witness": "accepted",
         "witnessType": "sample.valid = true"
       },
@@ -551,6 +561,7 @@
         "result": "ConcreteIntent.every_prefix",
         "resultType": "Intents.PrefixAccounting ConcreteIntent.observed.order ConcreteIntent.observed.events",
         "rule": "Intents.checked_prefixes",
+        "ruleType": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {encode : Intents.ABI.Chunks \u2192 \u03b1} {doc : Intents.EncodedRecord \u03b1},\n  Intents.checkWith encode doc = Intents.Verdict.accepted \u2192 Intents.PrefixAccounting doc.order doc.events",
         "witness": "ConcreteIntent.accepted",
         "witnessType": "Intents.checkWith Intents.ABI.pack ConcreteIntent.observed = Intents.Verdict.accepted"
       },
@@ -598,6 +609,7 @@
         "result": "Recorded.valid",
         "resultType": "MiniAutodiff.Capture.Accurate Recorded.c",
         "rule": "MiniAutodiff.Capture.check_iff",
+        "ruleType": "\u2200 (c : MiniAutodiff.Capture.Record), MiniAutodiff.Capture.check c = true \u2194 MiniAutodiff.Capture.Accurate c",
         "witness": "Recorded.replay",
         "witnessType": "MiniAutodiff.Capture.check Recorded.c = true"
       },
@@ -645,6 +657,7 @@
         "result": "ArrowKeyedCase.uniqueTake",
         "resultType": "\u2200 (other : List Nat),\n  Arrow.Keyed.gather other ArrowKeyedCase.candidate.logical.ids = List.map some ArrowKeyedCase.source.logical.ids \u2194\n    other = ArrowKeyedCase.takeIndices",
         "rule": "Arrow.Replay.uniqueTake",
+        "ruleType": "\u2200 {x y : Arrow.Keyed.Table} {v : Arrow.Keyed.Verdict} {order : List Nat},\n  Arrow.Replay.withTake x y = some (v, order) \u2192\n    \u2200 (other : List Nat), Arrow.Keyed.gather other y.logical.ids = List.map some x.logical.ids \u2194 other = order",
         "witness": "ArrowKeyedCase.checkedTake",
         "witnessType": "Arrow.Replay.withTake ArrowKeyedCase.source ArrowKeyedCase.candidate =\n  some (ArrowKeyedCase.verdict, ArrowKeyedCase.takeIndices)"
       },
@@ -692,6 +705,7 @@
         "result": "PublishedINT8.changes",
         "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    \u2200 (words : List Nat),\n      SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n        (\u2200 (w : Nat), w \u2208 words \u2192 s.Accurate w) \u2192\n          s.division32.differences s.direct words = s.ideal \u2227\n            s.division32.differences s.wide words = s.division64 \u2227\n              s.division32.differences s.reciprocal32 words = s.reciprocal",
         "rule": "SafeTensors.BF16.Summary.changes",
+        "ruleType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s.check = true \u2192\n    s.denominator64 s.v = SafeTensors.BF16.unit64 \u2192\n      \u2200 (words : List Nat),\n        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n          (\u2200 (w : Nat), w \u2208 words \u2192 s.Accurate w) \u2192\n            s.division32.differences s.direct words = s.ideal \u2227\n              s.division32.differences s.wide words = s.division64 \u2227\n                s.division32.differences s.reciprocal32 words = s.reciprocal",
         "witness": "PublishedINT8.valid",
         "witnessType": "PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true"
       },
@@ -748,6 +762,7 @@
         "result": "Evidence.allReads",
         "resultType": "Evidence.transfer.SameReads",
         "rule": "DLPack.Handoff.same_reads",
+        "ruleType": "\u2200 {h : DLPack.Handoff}, h.check = none \u2192 h.SameReads",
         "witness": "Evidence.decision",
         "witnessType": "Evidence.transfer.check = none"
       },
@@ -795,6 +810,7 @@
         "result": "CheckedPair.outputs",
         "resultType": "\u2200 (x : ModelConversion.Activation CheckedPair.dims.cols),\n  x.invalid = none \u2192\n    x.Valid \u2227\n      (\u2200 (r : CheckedPair.dims.SrcBias),\n          (CheckedPair.dst.target CheckedPair.dims).affineBF16 (CheckedPair.dims.liveBias r) x =\n            (CheckedPair.src.source CheckedPair.dims).affineBF16 r x) \u2227\n        \u2200 (r : CheckedPair.dims.DstBias),\n          CheckedPair.dims.biasOf r = none \u2192 (CheckedPair.dst.target CheckedPair.dims).affineBF16 r x = 0",
         "rule": "ModelConversion.accepted_bf16",
+        "ruleType": "\u2200 {s : ModelConversion.Shape} {a : ModelConversion.Source s} {t : ModelConversion.Target s},\n  ModelConversion.audit a t = none \u2192\n    \u2200 (x : ModelConversion.Activation s.cols),\n      x.invalid = none \u2192\n        x.Valid \u2227\n          (\u2200 (r : s.SrcBias), t.affineBF16 (s.liveBias r) x = a.affineBF16 r x) \u2227\n            \u2200 (r : s.DstBias), s.biasOf r = none \u2192 t.affineBF16 r x = 0",
         "witness": "CheckedPair.decision",
         "witnessType": "ModelConversion.audit (CheckedPair.src.source CheckedPair.dims) (CheckedPair.dst.target CheckedPair.dims) = none"
       },
@@ -842,6 +858,7 @@
         "result": "GGMLReplay.evidence",
         "resultType": "GGMLReplay.capture.Verified GGMLReplay.report",
         "rule": "MX.GGML.Capture.accepted",
+        "ruleType": "\u2200 {c : MX.GGML.Capture} {r : MX.GGML.Summary}, c.replay = MX.GGML.Verdict.accepted r \u2192 c.Verified r",
         "witness": "GGMLReplay.verdict",
         "witnessType": "GGMLReplay.capture.replay = MX.GGML.Verdict.accepted GGMLReplay.report"
       },
@@ -889,6 +906,7 @@
         "result": "MeasuredReplay.deployment",
         "resultType": "\u2200 {i : Nat} {x : Int},\n  MeasuredReplay.trace.inputs[i]? = some x \u2192\n    have y :=\n      Quantization.clip (-128) 127\n        ((Quantization.wordScale32 (x - MeasuredReplay.trace.iz) 1696777204 38).toInt + MeasuredReplay.trace.oz);\n    MeasuredReplay.trace.reference[i]? = some y \u2227\n      MeasuredReplay.trace.disabled[i]? = some y \u2227\n        MeasuredReplay.trace.enabled[i]? = some y \u2227 (MeasuredReplay.trace.target.bind fun x => x[i]?) = some y",
         "rule": "Quantization.Measured.Trace.word_at",
+        "ruleType": "\u2200 {t : Quantization.Measured.Trace} {ys : Vector Int 256} {m : Int} {s i : Nat} {x : Int},\n  t.accept ys m s = true \u2192\n    t.inputs[i]? = some x \u2192\n      have y := Quantization.clip (-128) 127 ((Quantization.wordScale32 (x - t.iz) m s).toInt + t.oz);\n      t.reference[i]? = some y \u2227\n        t.disabled[i]? = some y \u2227 t.enabled[i]? = some y \u2227 (t.target.bind fun x => x[i]?) = some y",
         "witness": "MeasuredReplay.checked",
         "witnessType": "MeasuredReplay.trace.accept MeasuredReplay.table 1696777204 38 = true"
       },
@@ -936,6 +954,7 @@
         "result": "ProjectionEvidence.observations",
         "resultType": "ProjectionEvidence.capture.Agrees ProjectionEvidence.original ProjectionEvidence.repaired",
         "rule": "DeploymentAudit.Capture.agrees",
+        "ruleType": "\u2200 {c : DeploymentAudit.Capture} {a b : DeploymentAudit.Archive} {cost : Nat},\n  a.check b cost = true \u2192 c.fits a = true \u2192 c.Agrees a b",
         "witness": "ProjectionEvidence.sampled",
         "witnessType": "ProjectionEvidence.capture.fits ProjectionEvidence.original = true"
       },
@@ -1010,6 +1029,7 @@
         "result": "ConcreteCheckout.accounted",
         "resultType": "Payments.Checkout.SafeReport ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions\n  ConcreteCheckout.observed",
         "rule": "Payments.Checkout.report_safe",
+        "ruleType": "\u2200 (p : Payments.AP2.Policy) (prior : Payments.AP2.Usage) (xs : List Payments.Checkout.Submission),\n  Payments.AP2.Within p prior \u2192 Payments.Checkout.SafeReport p prior xs (Payments.Checkout.report p prior xs)",
         "witness": "ConcreteCheckout.agrees",
         "witnessType": "Payments.Checkout.report ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions =\n  ConcreteCheckout.observed"
       },
@@ -1066,6 +1086,7 @@
         "result": "certified",
         "resultType": "Prague.Electra.PayloadEvidence groups",
         "rule": "Prague.Electra.payload_sound",
+        "ruleType": "\u2200 {xs : List Prague.Entry}, Prague.Electra.diagnose xs = none \u2192 Prague.Electra.PayloadEvidence xs",
         "witness": "accepted",
         "witnessType": "Prague.Electra.diagnose groups = none"
       },
@@ -1113,6 +1134,7 @@
         "result": "Recorded.exchange",
         "resultType": "\u2200 (\u03b1 : Type) (x : Nat \u2192 \u03b1) (i : Nat),\n  i < 16 \u2192 CryptoAutomation.Shuffle.reads Recorded.lanes x i = some (x (CryptoAutomation.Shuffle.otherHalf i))",
         "rule": "CryptoAutomation.Shuffle.check_iff",
+        "ruleType": "\u2200 (m : List Nat),\n  CryptoAutomation.Shuffle.check m = true \u2194\n    m.length = 16 \u2227\n      \u2200 (\u03b1 : Type) (x : Nat \u2192 \u03b1) (i : Nat),\n        i < 16 \u2192 CryptoAutomation.Shuffle.reads m x i = some (x (CryptoAutomation.Shuffle.otherHalf i))",
         "witness": "Recorded.verdict",
         "witnessType": "CryptoAutomation.Shuffle.check Recorded.lanes = true"
       },
@@ -1160,6 +1182,7 @@
         "result": "Recorded.result",
         "resultType": "\u2203 fields,\n  MlDsa.Rust.decode Recorded.level Recorded.wire = some fields \u2227 MlDsa.Rust.encode Recorded.level fields = Recorded.wire",
         "rule": "MlDsa.Rust.canonical",
+        "ruleType": "\u2200 (s : MlDsa.Level) {bs : MlDsa.Bytes} {f : MlDsa.Rust.Fields},\n  MlDsa.Rust.decode s bs = some f \u2192 MlDsa.Rust.encode s f = bs",
         "witness": "Recorded.verdict",
         "witnessType": "(MlDsa.Rust.decode Recorded.level Recorded.wire).isSome = true"
       },
@@ -1207,6 +1230,7 @@
         "result": "Recorded.result",
         "resultType": "\u2200 (rest : MlKem.Object.Encoder.Region),\n  MlKem.Object.PackingReplay.observed MlKem.Object.Encoder.serialize Recorded.rows Recorded.rho rest =\n      some Recorded.wire \u2227\n    MlKem.Object.PackingReplay.observed MlKem.Object.SsePack.serialize Recorded.rows Recorded.rho rest =\n      some Recorded.wire",
         "rule": "MlKem.Object.PackingReplay.both_encoders",
+        "ruleType": "\u2200 {k : Nat} (rows : Fin k \u2192 MlKem.Poly) (rho : Vector MlKem.PublicKey.Octet 32) (rest : MlKem.Object.Encoder.Region),\n  2 \u2264 k \u2192\n    k \u2264 4 \u2192\n      MlKem.Object.PackingReplay.observed MlKem.Object.Encoder.serialize rows rho rest =\n          some (MlKem.Object.PackingReplay.expected rows rho) \u2227\n        MlKem.Object.PackingReplay.observed MlKem.Object.SsePack.serialize rows rho rest =\n          some (MlKem.Object.PackingReplay.expected rows rho)",
         "witness": "Recorded.encoded",
         "witnessType": "MlKem.Object.PackingReplay.expected Recorded.rows Recorded.rho = Recorded.wire"
       },

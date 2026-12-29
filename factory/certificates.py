@@ -15,7 +15,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from .anchors import ANCHORS, Anchor
-from .controls import CONTROLS, RESULT_PROOFS, control_source, intervention_check
+from .controls import CONTROLS, RESULT_PROOFS, Control, control_source, intervention_check
 from .projects import AUDIT, HERE, TOOLCHAIN, Failure, Project, check_revision, command, modules, read_lock
 
 
@@ -30,6 +30,7 @@ class Case:
     reason: str = "certificate mismatch"
     filename: str = "PublishedINT8.lean"
     emit_status: int = 0
+    verify_status: int = 0
 
     def argv(self, template: str, files: list[Path], proof: Path) -> list[str]:
         # Only the local registry supplies commands. Never run commands from a report.
@@ -218,7 +219,7 @@ def issue(folder: Path, case: Case, files: list[Path], scratch: Path) -> Path:
     if not proof.is_file() or proof.is_symlink() or not proof.stat().st_size:
         raise Failure(f"{folder.name} did not emit a regular certificate")
     source = proof.read_bytes()
-    invoke(folder, case.argv(case.verify, files, proof))
+    invoke(folder, case.argv(case.verify, files, proof), case.verify_status)
     if proof.read_bytes() != source:
         raise Failure(f"{folder.name} changed proof while verifying")
     return proof
@@ -273,16 +274,15 @@ def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | No
     types = re.findall(rb"^LEANFACTORY_TYPES (.+)$", log, re.M)
     if len(types) != 1:
         raise Failure(f"{folder.name} missing compiled statements")
-    premise, claim = json.loads(types[0])
+    premise, claim, rule = json.loads(types[0])
     return int(matches[0]), dict(**declaration(folder, found[0].decode(), anchor),
-                                 witnessType=premise, resultType=claim)
+                                 witnessType=premise, resultType=claim, ruleType=rule)
 
 
-def control_audit(folder: Path, scratch: Path) -> dict:
+def control_audit(folder: Path, scratch: Path, step: Control, anchor: Anchor, source: str) -> dict:
     """Refute the compiled witness and the compiled result with the same edit."""
     module = "FactoryControl"
     probe = scratch / (module + ".lean")
-    source = control_source(folder.name)
     probe.write_text(source)
     paths = command(folder, "lake", "env", "printenv", "LEAN_PATH").strip()
     env = ["lake", "env", "env", "LEAN_PATH=" + str(scratch) + os.pathsep + paths]
@@ -290,20 +290,67 @@ def control_audit(folder: Path, scratch: Path) -> dict:
                           "-o", str(probe.with_suffix(".olean")), str(probe)])
     audit = scratch / "ControlAudit.lean"
     audit.write_text(AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module)
-                     + "\n" + intervention_check(folder.name))
+                     + "\n" + intervention_check(step, anchor))
     log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(audit)])
     matches = re.findall(rb"^LEANFACTORY_AUDIT 1 ([0-9]+)$", log, re.M)
     if (len(matches) != 1 or int(matches[0]) < 3 or
             log.splitlines().count(b"LEANFACTORY_REFUTATIONS 2") != 1):
         raise Failure(f"{folder.name} incomplete typed intervention: {log[-500:]}")
     invoke(folder, env + ["leanchecker", module])
-    step, anchor = CONTROLS[folder.name], ANCHORS[folder.name]
     return dict(target=step.target or anchor.record, sha256=sha(source.encode()), leanchecker=True,
                 theorems=int(matches[0]), refuted=anchor.witness, resultRefuted=anchor.result)
 
 
 def reject_case(folder: Path, case: Case, files: list[Path], scratch: Path) -> None:
     invoke(folder, case.argv(case.reject, files, scratch / "Rejected.lean"), 1, case.fault)
+
+
+def file_checks(folder: Path, case: Case, originals: list[Path], blobs: list[bytes],
+                scratch: Path, proof: Path) -> tuple[list[dict], bytes]:
+    """Test relocation, admissible alternative inputs, crossed proofs and inert source edits."""
+    source = proof.read_bytes()
+
+    def must_reject(files: list[Path], candidate: Path) -> None:
+        supplied = candidate.read_bytes()
+        invoke(folder, case.argv(case.verify, files, candidate), case.mismatch, case.reason)
+        if candidate.read_bytes() != supplied:
+            raise Failure(f"{folder.name} modified the mismatched certificate")
+
+    marker = scratch / "executed"
+    candidate = scratch / "Altered.lean"
+    candidate.write_bytes(source + f'\n#eval IO.FS.writeFile "{marker}" "executed"\n'.encode())
+    must_reject(originals, candidate)
+    if marker.exists():
+        raise Failure(f"{folder.name} executed the supplied proof")
+    candidate.write_bytes(source[:-1])
+    must_reject(originals, candidate)
+
+    # First verify after relocation. This keeps path changes from masquerading as byte binding.
+    copies = [scratch / "copy" / name for name in case.files]
+    for path, raw in zip(copies, blobs, strict=True):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    checked = invoke(folder, case.argv(case.verify, copies, proof), case.verify_status)
+    inputs = []
+    for index, (name, path, raw) in enumerate(zip(case.files, copies, blobs, strict=True)):
+        other = alternate(path, raw)
+        path.write_bytes(other)
+        # The alternate must be independently admissible, with a different, valid certificate.
+        replacement = issue(folder, case, copies, scratch / f"alternate{index}")
+        changed = replacement.read_bytes()
+        if changed == source:
+            raise Failure(f"{folder.name} reused the same proof after changing {name}")
+        must_reject(copies, proof)
+        path.write_bytes(raw)
+        must_reject(copies, replacement)
+        inputs.append(dict(path=name, sha256=sha(raw), alternateSHA256=sha(other),
+                           alternateProofSHA256=sha(changed),
+                           mutation="pad header" if path.suffix == ".safetensors" else "append LF",
+                           originalProofOnAlternate=case.mismatch, alternateProofOnOriginal=case.mismatch))
+    if ([path.read_bytes() for path in copies] != blobs or proof.read_bytes() != source
+            or [path.read_bytes() for path in originals] != blobs):
+        raise Failure(f"{folder.name} verification modified its inputs")
+    return inputs, checked
 
 
 def check_one(root: Path, project: Project, artifacts: Path | None = None) -> dict:
@@ -322,48 +369,11 @@ def check_one(root: Path, project: Project, artifacts: Path | None = None) -> di
         proof = issue(folder, case, originals, scratch / "original")
         source = proof.read_bytes()
         count, dependency = kernel_audit(folder, scratch, source)
-        control = control_audit(folder, scratch)
+        control = control_audit(folder, scratch, CONTROLS[project.name], ANCHORS[project.name],
+                                control_source(project.name))
         reject_case(folder, case, originals, scratch)
 
-        def must_reject(files: list[Path], candidate: Path) -> None:
-            supplied = candidate.read_bytes()
-            invoke(folder, case.argv(case.verify, files, candidate), case.mismatch, case.reason)
-            if candidate.read_bytes() != supplied:
-                raise Failure(f"{project.name} modified the mismatched certificate")
-
-        marker = scratch / "executed"
-        candidate = scratch / "Altered.lean"
-        candidate.write_bytes(source + f'\n#eval IO.FS.writeFile "{marker}" "executed"\n'.encode())
-        must_reject(originals, candidate)
-        if marker.exists():
-            raise Failure(f"{project.name} executed the supplied proof")
-        candidate.write_bytes(source[:-1])
-        must_reject(originals, candidate)
-
-        # First verify after relocation. This keeps path changes from masquerading as byte binding.
-        copies = [scratch / "copy" / name for name in case.files]
-        for path, raw in zip(copies, blobs, strict=True):
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(raw)
-        invoke(folder, case.argv(case.verify, copies, proof))
-        inputs = []
-        for index, (name, path, raw) in enumerate(zip(case.files, copies, blobs, strict=True)):
-            other = alternate(path, raw)
-            path.write_bytes(other)
-            # The alternate must be independently admissible, with a different, valid certificate.
-            replacement = issue(folder, case, copies, scratch / f"alternate{index}")
-            changed = replacement.read_bytes()
-            if changed == source:
-                raise Failure(f"{project.name} reused the same proof after changing {name}")
-            must_reject(copies, proof)
-            path.write_bytes(raw)
-            must_reject(copies, replacement)
-            inputs.append(dict(path=name, sha256=sha(raw), alternateSHA256=sha(other),
-                               alternateProofSHA256=sha(changed),
-                               mutation="pad header" if path.suffix == ".safetensors" else "append LF",
-                               originalProofOnAlternate=case.mismatch, alternateProofOnOriginal=case.mismatch))
-        if [path.read_bytes() for path in copies] != blobs or proof.read_bytes() != source:
-            raise Failure(f"{project.name} verification modified its inputs")
+        inputs, _ = file_checks(folder, case, originals, blobs, scratch, proof)
         if artifacts is not None:
             directory = artifacts / project.name
             directory.mkdir()

@@ -33,22 +33,31 @@ class Project:
         return f"https://github.com/{OWNER}/{self.name}"
 
 
-def read_json(path: Path):
+def parse_json(raw: str | bytes, source: str):
     """Reject ambiguous members and non-finite numbers in manifests and saved observations."""
     def obj(pairs):
         parsed = dict(pairs)
         if len(parsed) != len(pairs):
-            raise Failure(f"duplicate member in {path.name}")
+            raise Failure(f"duplicate member in {source}")
         return parsed
 
     def finite(value):
         n = float(value)
         if not math.isfinite(n):
-            raise Failure(f"non-finite number in {path.name}")
+            raise Failure(f"non-finite number in {source}")
         return n
 
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=obj,
+    return json.loads(raw, object_pairs_hook=obj,
                       parse_float=finite, parse_constant=finite)
+
+
+def read_json(path: Path):
+    return parse_json(path.read_text(encoding="utf-8"), path.name)
+
+
+def equal_json(a, b):
+    """Check the JSON values exactly, preserving array order and boolean versus integer types."""
+    return json.dumps(a, sort_keys=True, allow_nan=False) == json.dumps(b, sort_keys=True, allow_nan=False)
 
 
 def read_lock(path: Path = HERE / "projects.json") -> list[Project]:

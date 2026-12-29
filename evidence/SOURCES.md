@@ -6,6 +6,24 @@ The offline reproduction checks the files in Git. The default optional run goes 
 
 离线流程验证 Git 中的文件。默认复采十个实际来源，扩展模式对照全部 24 个项目。首组使用[锁定版本](../projects.json)、八套独立的 Python 环境和两套本地 EVM 工具。不需要公链、GPU 或凭据。采集器写入临时目录，或在内存中将实测结果与原样例比对。差异会导致失败，应先查明原因再更新样例。
 
+## One project · 只跑一个项目
+
+For the four-rank example in the [audit](README.md), run the following from the hub. The last command compares 16 files against both the pinned Git blobs and the working files, then checks the regenerated primary certificate. Run [the targeted certificate audit](README.md) to inspect the separate ring proof and its counterexample. The target and output paths below may be changed.
+
+以下命令从总仓库开始，只下载一个项目及其 CPU 依赖。可复用[单项复验](README.md)里的同一份干净检出。重采四进程 Gloo 等八项实验，将 16 份文件逐一与锁定提交和实际工作文件比较，重新验证主证书。用单项复验命令可另取环形通信的证书、故障记录和反证。
+
+```sh
+python3 factory.py --root ../one-checkout clone lean-ai-labs --https
+python3.13 -m venv ../one-env/lean-ai-labs/.venv
+../one-env/lean-ai-labs/.venv/bin/python -m pip install -r ../one-checkout/lean-ai-labs/requirements-cpu.txt
+python3 -m factory.recapture --root ../one-checkout --venvs ../one-env \
+  --project lean-ai-labs --check --out ../labs-live.json
+```
+
+Repeat `--project NAME` to select several projects. The driver uses the report order, ignores duplicate selections and rejects combining `--project` with `--all`. Other selections need their respective tools and inputs below. No report is written on a failed comparison.
+
+可重复指定 `--project 名称`，程序按报告顺序运行并去重，不能同时传 `--all`。其他项目需要下文对应的工具和输入。比较失败时不会写出成功报告。
+
 ## Setup · 环境
 
 Tested on Linux x86-64 with CPython 3.13.2, Node 24.15.0 and the Lean toolchain pinned in this repository. Run in the hub. Set `root` to the parent of the pinned clones, for example the `work` directory created by `scripts/reproduce.sh`. The Python environment location can be a separate fresh directory. Keep each project's package versions isolated.

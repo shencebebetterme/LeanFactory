@@ -86,7 +86,8 @@ def certificate_lines(c: dict) -> list[str]:
             links, "", "```sh", c["commands"], "```", "", "Exit 0 · 退出码 0", "",
             f"**Kernel control · 内核反例** {c['fault']['en']}<br>{c['fault']['zh']}", "",
             "<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>", "",
-            "```lean", f"{c['witness']} : {c['witnessType']}", "", f"{c['result']} : {c['resultType']}",
+            "```lean", f"{c['rule']} : {c['ruleType']}", "",
+            f"{c['witness']} : {c['witnessType']}", "", f"{c['result']} : {c['resultType']}",
             "```", "", "This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。", "",
             "```lean", "def changed := " + c["fault"]["edit"], "```", "", "</details>", ""]
     for entry in c["profiles"]:
@@ -97,7 +98,9 @@ def certificate_lines(c: dict) -> list[str]:
             f"[`{entry['rule']}`]({entry['proofUrl']}) · [Audit · 核验](evidence/profiles.json)", "",
             inputs, "", "```sh", entry["commands"], "```", "",
             f"Issue · 发证 {entry['issued']} · Verify · 核验 {entry['verified']}", "",
-            "```lean", f"{entry['witness']} : {entry['witnessType']}", "",
+            f"**Kernel control · 内核反例** {entry['fault']['en']}<br>{entry['fault']['zh']}", "",
+            "```lean", f"{entry['rule']} : {entry['ruleType']}", "",
+            f"{entry['witness']} : {entry['witnessType']}", "",
             f"{entry['result']} : {entry['resultType']}", "```", "", "</details>", "",
         ])
     return lines
@@ -168,11 +171,11 @@ def homepage(rows: dict, zh: bool) -> str:
              "[training](examples/training.md), [wallets and orders](examples/settlement.md), "
              "and [expert routing](examples/README.md). Each project opens at the checked commit. "
              "Follow a theorem to its source or choose **Run** for an example, command and expected result.")
-    assessment = ("24 个项目各有一条通过 [L5 审计](evidence/README.md)的路径，另列 16 组[补充复验](evidence/profiles.json)。"
+    assessment = ("24 个项目共 40 条路径通过 [L5 审计](evidence/README.md)，含 16 组[补充复验](evidence/profiles.json)。"
                   "在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，"
                   "也可[从框架重新采集](evidence/SOURCES.md)。" if zh else
-                  "The [L5 audit](evidence/README.md) covers one path per project and lists 16 [additional replays](evidence/profiles.json). "
-                  "The [reference](PROJECTS.md) lists its assumptions, inputs and certificate command. "
+                  "The [L5 audit](evidence/README.md) covers 40 paths in 24 projects, including 16 [additional replays](evidence/profiles.json). "
+                  "The [reference](PROJECTS.md) lists each path’s assumptions, inputs and certificate command. "
                   "You can also [recapture framework records](evidence/SOURCES.md).")
     lines = [BEGIN, "", intro, "", assessment, "", "## 推荐阅读路线" if zh else "## Reading routes", ""]
     for key, route in ROUTES.items():

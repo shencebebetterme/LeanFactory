@@ -15,7 +15,7 @@ run_cmd do
     unless owner n == some here do throwError "Missing local declaration {n}"
   let some library := owner rule | throwError "Unknown library theorem {rule}"
   if library == here then throwError "Local rule {rule}"
-  unless (← getConstInfo rule).isTheorem do throwError "Expected theorem {rule}"
+  let .thmInfo general ← getConstInfo rule | throwError "Expected theorem {rule}"
   let .defnInfo _ ← getConstInfo record | throwError "Expected data definition {record}"
   let .thmInfo checked ← getConstInfo witness | throwError "Missing witness {witness}"
   if checked.type.isForall then throwError "Witness {witness} has undischarged parameters"
@@ -42,24 +42,35 @@ run_cmd do
     Lean.Meta.withReducible do
       if (← Lean.Meta.whnf checked.type).isForall then
         throwError "Witness {witness} has undischarged parameters"
-      Lean.Meta.forallTelescopeReducing claim.type fun args conclusion => do
+      let compare (n : Name) (premise conclusion : Expr) : Lean.Meta.MetaM Unit := do
         let target ← Lean.Meta.whnf conclusion
-        let rec comparePremise (p : Expr) : Lean.Meta.MetaM Unit := do
+        let rec check (p : Expr) : Lean.Meta.MetaM Unit := do
           let t ← Lean.Meta.whnf p
           if ← Lean.Meta.isDefEq t target then
-            throwError "Claim {result} assumes its conclusion"
+            throwError "Claim {n} assumes its conclusion"
           if t.isAppOfArity ``And 2 then
-            comparePremise t.appFn!.appArg!
-            comparePremise t.appArg!
+            check t.appFn!.appArg!
+            check t.appArg!
           if t.isAppOfArity ``Eq 3 && target.isAppOfArity ``Eq 3 then
             if (← Lean.Meta.isDefEq t.appArg! target.appFn!.appArg!) &&
                (← Lean.Meta.isDefEq t.appFn!.appArg! target.appArg!) then
-              throwError "Claim {result} assumes its conclusion in reverse"
-        for arg in args do
-          let premise ← Lean.Meta.inferType arg
-          if ← Lean.Meta.isProp premise then comparePremise premise
+              throwError "Claim {n} assumes its conclusion in reverse"
+        check premise
+      -- A closed application can hide an identity rule. Inspect both the
+      -- specialization and its partially or fully instantiated library rule.
+      for (n, statement) in [(result, claim.type), (rule, general.type)] do
+        Lean.Meta.forallTelescopeReducing statement fun args conclusion => do
+          for arg in args do
+            let premise ← Lean.Meta.inferType arg
+            if ← Lean.Meta.isProp premise then compare n premise conclusion
+          let target ← Lean.Meta.whnf conclusion
+          if target.isAppOfArity ``Iff 2 then
+            compare n target.appFn!.appArg! target.appArg!
+            compare n target.appArg! target.appFn!.appArg!
+      compare result checked.type claim.type
     let premise ← Lean.Meta.ppExpr checked.type
     let statement ← Lean.Meta.ppExpr claim.type
-    let types := Json.arr #[toJson premise.pretty, toJson statement.pretty]
+    let libraryType ← Lean.Meta.ppExpr general.type
+    let types := Json.arr #[toJson premise.pretty, toJson statement.pretty, toJson libraryType.pretty]
     logInfo m!"LEANFACTORY_TYPES {types.compress}"
   logInfo m!"LEANFACTORY_DEPENDENCY {library}"

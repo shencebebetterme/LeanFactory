@@ -5,10 +5,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from factory.anchors import Anchor
+from factory.anchors import ANCHORS, Anchor
 from factory.certificates import CASES, alternate, dependency_check
 from factory.projects import HERE, Failure, command, read_json, read_lock
-from factory.controls import intervention_check
+from factory.controls import CONTROLS, intervention_check
 from factory.profiles import PROFILES
 from factory.scorecard import additional, certificates, evaluate, evaluate_profiles, reports
 
@@ -20,6 +20,9 @@ class Scorecard(unittest.TestCase):
         self.assertEqual(set(data), {p.name for p in read_lock()})
         self.assertEqual(set(data), set(CASES))
         self.assertEqual(len(data), 24)
+        all_rows = list(proofs.values()) + list(additional(captures).values())
+        bindings = [(r.get("name") or r["project"], i["path"]) for r in all_rows for i in r["inputs"]]
+        self.assertEqual((len(all_rows), len(bindings), len(set(bindings))), (40, 55, 54))
         self.assertEqual(sum(len(p["inputs"]) for p in data.values()), 36)
         self.assertEqual(sum(c["theorems"] for c in data.values()), 224)
         self.assertEqual(sum(len(c["compared"]) for c in captures.values()), 98)
@@ -49,6 +52,7 @@ class Scorecard(unittest.TestCase):
             lambda c, l: c[0]["proof"].update(leanchecker=False),
             lambda c, l: c[0]["proof"].update(theorems=0),
             lambda c, l: c[0]["dependency"].update(rule="True.intro"),
+            lambda c, l: c[0]["dependency"].update(ruleType="  "),
             lambda c, l: c[0]["dependency"].update(resultType="True"),
             lambda c, l: c[0]["inputs"][0].update(originalProofOnAlternate=0),
             lambda c, l: c[0]["inputs"][0].update(alternateProofSHA256=c[0]["proof"]["sha256"]),
@@ -71,18 +75,32 @@ class Scorecard(unittest.TestCase):
         self.assertEqual(len(rows), 16)
         self.assertEqual(sum(len(r["inputs"]) for r in rows.values()), 19)
         self.assertEqual(sum(r["theorems"] for r in rows.values()), 117)
+        self.assertEqual(sum(r["control"]["theorems"] for r in rows.values()), 129)
+        self.assertEqual(len({(r["project"], i["path"]) for r in rows.values() for i in r["inputs"]}), 19)
         self.assertEqual(sum(r["rejection"] is not None for r in rows.values()), 7)
         self.assertFalse(rows["viem-blocked"]["observation"]["valid"])
         self.assertEqual((rows["viem-blocked"]["issued"], rows["viem-blocked"]["verified"]), (1, 0))
         original = read_json(HERE / "evidence/profiles.json")
         for change in [
             lambda rs: rs["MiniFloat"]["rejection"].update(exit=True),
+            lambda rs: rs["MiniGPU"]["rejection"].update(verified=0),
+            lambda rs: rs["MiniCompiler"]["rejection"].update(wrongBadProof=1),
+            lambda rs: rs["MiniCollectives"]["rejection"].update(wrongGoodProof=1),
+            lambda rs: rs["MiniKVCache"]["rejection"].update(truncated=1),
+            lambda rs: rs["MiniTensor"]["rejection"]["inputs"][0].update(originalProofOnAlternate=1),
+            lambda rs: rs["MiniAttention"]["rejection"]["inputs"][0].update(sha256="0" * 64),
             lambda rs: rs["MiniGPU"]["inputs"].clear(),
+            lambda rs: rs["MiniGPU"]["rejection"].update(source="irrelevant"),
+            lambda rs: rs["MiniTensor"]["control"].update(resultRefuted="Observed.checked"),
+            lambda rs: rs["row-words"]["control"].update(leanchecker=False),
+            lambda rs: rs["wallet"]["inputs"][0].update(alternateProofOnOriginal=0),
+            lambda rs: rs["qwen-wide"]["inputs"][0].update(alternateProofSHA256=rs["qwen-wide"]["proofSHA256"]),
             lambda rs: rs["viem-blocked"]["observation"].update(valid=True),
             lambda rs: rs["viem-blocked"].update(issued=0),
             lambda rs: rs["qwen"]["observation"].update(division64_differences=False),
             lambda rs: rs["qwen-wide"].update(inputs=rs["qwen"]["inputs"]),
             lambda rs: rs["queues"]["dependency"].update(rule="True.intro"),
+            lambda rs: rs["encode"]["dependency"].update(ruleType=False),
             lambda rs: rs["produce"].update(commands="echo success"),
             lambda rs: rs["encode"].update(verified=False),
             lambda rs: rs["row-words"].update(leanchecker=False),
@@ -118,10 +136,10 @@ class Scorecard(unittest.TestCase):
                 return command(HERE, "env", "LEAN_PATH=" + tmp, "lean", "--root=" + tmp,
                                "-o", str(path.with_suffix(".olean")), str(path))
 
-            lean("Rule", "theorem sound (n : Nat) (h : n = 7) : 7 = n := h.symm\n")
+            lean("Rule", "theorem sound (n : Nat) (h : Nat.succ n = 8) : 7 = n := (Nat.succ.inj h).symm\n")
             check = "import Lean\nimport FactoryReplay\n" + dependency_check(
                 Anchor("claim", "sample", "accepted", "sound"))
-            def probe(accepted=": sample = 7 := rfl", claim=": 7 = sample := sound sample accepted"):
+            def probe(accepted=": Nat.succ sample = 8 := rfl", claim=": 7 = sample := sound sample accepted"):
                 lean("FactoryReplay", "import Rule\ndef sample : Nat := 7\n"
                      "abbrev Alias (n : Nat) := 7 = n\n"
                      f"theorem accepted {accepted}\n"
@@ -131,28 +149,45 @@ class Scorecard(unittest.TestCase):
             with self.assertRaisesRegex(Failure, "omits its witness"):
                 probe(claim=": 7 = sample := sound sample rfl")
             with self.assertRaisesRegex(Failure, "omits its rule"):
-                probe(claim=": 7 = sample := accepted.symm")
+                probe(claim=": 7 = sample := (Nat.succ.inj accepted).symm")
             with self.assertRaisesRegex(Failure, "Claim claim omits its record"):
                 probe(claim=": 7 = 7 := sound sample accepted")
             with self.assertRaisesRegex(Failure, "Witness accepted omits its record"):
-                probe(accepted=": (7 : Nat) = 7 := rfl")
+                probe(accepted=": (8 : Nat) = 8 := rfl")
             with self.assertRaisesRegex(Failure, "undischarged parameters"):
-                probe(accepted="(h : sample = 7) : sample = 7 := h",
+                probe(accepted="(h : Nat.succ sample = 8) : Nat.succ sample = 8 := h",
                       claim=": 7 = sample := sound sample (accepted rfl)")
             with self.assertRaisesRegex(Failure, "assumes its conclusion"):
                 probe(claim="(_h : 7 = sample) : 7 = sample := sound sample accepted")
             with self.assertRaisesRegex(Failure, "assumes its conclusion"):
                 probe(claim="(_h : Alias sample) : 7 = sample := sound sample accepted")
             with self.assertRaisesRegex(Failure, "discards|omits its rule"):
-                probe(claim=": 7 = sample := by\n  have _unused := sound sample accepted\n  exact accepted.symm")
+                probe(claim=": 7 = sample := by\n  have _unused := sound sample accepted\n  exact (Nat.succ.inj accepted).symm")
             with self.assertRaisesRegex(Failure, "discards|omits its witness"):
-                probe(claim=": 7 = sample := (fun _ : sample = 7 => sound sample rfl) accepted")
+                probe(claim=": 7 = sample := (fun _ : Nat.succ sample = 8 => sound sample rfl) accepted")
             with self.assertRaisesRegex(Failure, "assumes its conclusion"):
                 probe(claim="(_h : True ∧ Alias sample) : 7 = sample := sound sample accepted")
             with self.assertRaisesRegex(Failure, "assumes its conclusion in reverse"):
                 probe(claim="(_h : sample = 7) : 7 = sample := sound sample accepted")
             with self.assertRaisesRegex(Failure, "discards data|omits its record"):
                 probe(claim=": 7 = (fun _ : Nat => 7) sample := sound sample accepted")
+
+            # Closed proofs can instantiate misleading general library rules.
+            for ty, body in [
+                ("(h : Nat.succ n = 8) : Nat.succ n = 8 := h",
+                 "congrArg Nat.pred (sound sample accepted)"),
+                (": Nat.succ n = 8 ↔ Nat.succ n = 8 := Iff.rfl",
+                 "congrArg Nat.pred ((sound sample).mp accepted)"),
+                ("(h : True ∧ Nat.succ n = 8) : 8 = Nat.succ n := h.2.symm",
+                 "congrArg Nat.pred (sound sample ⟨trivial, accepted⟩).symm"),
+            ]:
+                lean("Rule", f"theorem sound (n : Nat) {ty}\n")
+                with self.subTest(ty=ty), self.assertRaisesRegex(Failure, "Claim sound assumes its conclusion"):
+                    probe(claim=": sample = 7 := " + body)
+            lean("Rule", "theorem sound (n : Nat) (h : n = 7) : Nat.succ n = 8 := congrArg Nat.succ h\n")
+            with self.assertRaisesRegex(Failure, "Claim claim assumes its conclusion"):
+                probe(accepted=": sample = 7 := rfl",
+                      claim=": sample = 7 := Nat.succ.inj (sound sample accepted)")
 
     def test_control_rejects_a_different_true_theorem(self):
         # All three controls are true, but only the first one negates the
@@ -174,7 +209,7 @@ end FactoryControl
             def run(proposition, audit):
                 src.write_text(base.replace("PROPOSITION", proposition) + audit)
                 return command(HERE, "lean", "--trust=0", "-DwarningAsError=true", str(src))
-            check = intervention_check("lean-ai-labs")
+            check = intervention_check(CONTROLS["lean-ai-labs"], ANCHORS["lean-ai-labs"])
             self.assertIn("LEANFACTORY_REFUTATIONS 2", run("changed + 1 = 8", check))
             for wrong in ("changed = 7", "changed + 1 = 6"):
                 run(wrong, "")
