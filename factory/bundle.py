@@ -155,7 +155,7 @@ def main():
     if args.out.exists() or args.out.is_symlink():
         cli.error("choose a fresh output directory")
     if not (HERE / ".git").exists() or command(HERE, "git", "status", "--porcelain"):
-        raise Failure("use a clean lean-portfolio checkout to pin the reader's source links")
+        raise Failure("use a clean LeanFactory checkout to pin the reader's source links")
     revision = command(HERE, "git", "rev-parse", "--verify", "HEAD").strip()
     payload = collect(args.run.resolve(), (args.root or args.run / "work").resolve(), revision)
     write(args.out, payload)

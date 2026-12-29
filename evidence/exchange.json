@@ -128,8 +128,8 @@
     "sender": 1
   },
   "revisions": {
-    "lean-collectives": "a6560f293dd2f159ce8b1eb6dae21c5432d11f7c",
-    "lean-moe-routing": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566"
+    "lean-collectives": "6089090a79e95eb7e548f74d8c6ec1e434316036",
+    "lean-moe-routing": "ab5f9e619ec1ee8e73d98b250fd49a64c46957d0"
   },
   "toolchain": "leanprover/lean4:v4.35.0",
   "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4"

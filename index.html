@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-<title>一个字节能改变专家路由吗？ · Lean Portfolio</title>
+<title>一个字节能改变专家路由吗？ · LeanFactory</title>
 <style>:root {
   --ink: #10213a; --sub: #53637a; --blue: #1558cc; --line: #dbe2ec;
   --green: #007768; --orange: #bb420e; --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -177,9 +177,9 @@ footer.shell {padding:24px 0 35px;color:var(--sub);font-size:13px}
       <path fill="#1558cc" d="M0 0h10v10H0zm12 0h10v10H12zm12 0h10v10H24zM0 12h10v10H0zm0 12h10v10H0zm12 0h10v10H12zm12 0h10v10H24z"/>
       <path fill="#e55328" d="M12 12h10v10H12z"/>
     </svg>
-    <a id="directory" href="directory.html">Lean Portfolio</a><small> / </small><span class="sub">MoE</span>
+    <a id="directory" href="directory.html">LeanFactory</a><small> / </small><span class="sub">MoE</span>
   </div>
-  <nav><a href="https://github.com/shencebebetterme/lean-portfolio/tree/main/examples" data-en="Proofs on GitHub ↗">在 GitHub 查看证明 ↗</a>
+  <nav><a href="https://github.com/shencebebetterme/LeanFactory/tree/main/examples" data-en="Proofs on GitHub ↗">在 GitHub 查看证明 ↗</a>
     <button id="language" type="button" lang="en">English</button>
   </nav>
 </div></header>
@@ -228,7 +228,7 @@ footer.shell {padding:24px 0 35px;color:var(--sub);font-size:13px}
         <div class="band"><code>510</code><div><i></i></div><code>128</code></div>
       </div>
       <p data-en="Two ordered pairs sum to 509. One sums to 510. Counting the allowed values of c and d gives (2 × 64 + 128) × 256 = 65,536 out of 256⁴ rows.">和为 509 的有两对输入，和为 510 的只有一对。计入 c 和 d，共有 (2 × 64 + 128) × 256 = 65,536 个反例，全部输入有 256⁴ 个。</p>
-      <a href="https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/Handoff.lean">Handoff.enumerated ↗</a>
+      <a href="https://github.com/shencebebetterme/LeanFactory/blob/main/examples/Handoff.lean">Handoff.enumerated ↗</a>
     </article>
     <article>
       <h2 data-en="Why do two passes work?">为什么拆成两次就能恢复？</h2>
@@ -237,7 +237,7 @@ footer.shell {padding:24px 0 35px;color:var(--sub);font-size:13px}
       <div class="equation"><code>63 × (a + b)</code><b id="low"></b></div>
       <div class="equation answer"><code>127 × (a + b)</code><b id="full"></b></div>
       <p data-en="Even at a + b = 510, the two products are at most 32,640 and 32,130. Both fit. The repaired scores agree with the reference for every byte row.">即使 a + b = 510，两项也只达到 32,640 和 32,130。两项均能容纳，所有输入上的修复得分都等于参考值。</p>
-      <a href="https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/Batch.lean">Handoff.batch_consistent ↗</a>
+      <a href="https://github.com/shencebebetterme/LeanFactory/blob/main/examples/Batch.lean">Handoff.batch_consistent ↗</a>
     </article>
   </section>
   <aside>
@@ -252,7 +252,7 @@ footer.shell {padding:24px 0 35px;color:var(--sub);font-size:13px}
     </div>
   </aside>
 </main>
-<footer class="shell"><span>Lean Portfolio &nbsp; / &nbsp; Lean 4.35.0</span><code>lean RouterCase.lean</code></footer>
+<footer class="shell"><span>LeanFactory &nbsp; / &nbsp; Lean 4.35.0</span><code>lean RouterCase.lean</code></footer>
 <noscript>请启用 JavaScript。Enable JavaScript to change the input.</noscript>
 <script type="application/json" id="data">{"rows":[{"input":[255,255,127,0]},{"input":[255,255,128,0]},{"input":[254,255,192,17]},{"input":[0,0,1,255]},{"input":[0,0,1,1]}],"responses":[15627,-23022,-41186]}</script>
 <script type="text/plain" id="proof">import Std
@@ -421,7 +421,7 @@ function proofText(row) {
   const v = compute(row);
   const name = "⟨" + row.join(", ") + "⟩";
   return el("proof").textContent.trimEnd() + "\n\n" + [
-    "-- Concrete case selected in the offline Lean Portfolio page.",
+    "-- Concrete case selected in the offline LeanFactory page.",
     "namespace RouterCase",
     "open Handoff",
     "def input : Row := " + name,
@@ -518,7 +518,7 @@ function language() {
   }
   el("language").textContent = en ? "中文" : "English";
   el("language").lang = en ? "zh-Hans" : "en";
-  document.title = document.querySelector("h1").textContent + " · Lean Portfolio";
+  document.title = document.querySelector("h1").textContent + " · LeanFactory";
   labels.forEach((names, i) => el("btn-" + i).textContent = t(...names));
   for (const id of names) {
     el("n-" + id).setAttribute("aria-label", t("字节 ", "Byte ") + id);

@@ -5,168 +5,168 @@
       "dirty": false,
       "modules": 1,
       "name": "lean-collectives",
-      "revision": "a6560f293dd2f159ce8b1eb6dae21c5432d11f7c",
+      "revision": "6089090a79e95eb7e548f74d8c6ec1e434316036",
       "theorems": 89
     },
     {
       "dirty": false,
       "modules": 1,
       "name": "lean-parquet",
-      "revision": "d7409d3d741213cfa7847e04bffa8d962731dea3",
+      "revision": "174e5dc735dce53ce6f70297eb41e8ae832447bd",
       "theorems": 168
     },
     {
       "dirty": false,
       "modules": 5,
       "name": "lean-reorg",
-      "revision": "2f5661f8282d3b4d9f6d41a8546f05c4d616c14e",
+      "revision": "ad50e856f47e737455c675657b9d0c49555cdec5",
       "theorems": 109
     },
     {
       "dirty": false,
       "modules": 18,
       "name": "lean-resharding",
-      "revision": "cae6772deed2d8537b8418984a0937ead5b42931",
+      "revision": "46a64c0edb1526185ebbdb79d234a42ea67c21df",
       "theorems": 319
     },
     {
       "dirty": false,
       "modules": 19,
       "name": "lean-seq-packing",
-      "revision": "b954e609f5f86f77d7654e86680ff47a917c7f77",
+      "revision": "bdd51d06ec699646c83382dc7d91b059a1b38678",
       "theorems": 441
     },
     {
       "dirty": false,
       "modules": 32,
       "name": "lean-erc-vaults",
-      "revision": "7d6b5fc294c9186021085d73c98309c2faa2b207",
+      "revision": "696560a84ab33b6acb750a116adc93f62fd13b17",
       "theorems": 1388
     },
     {
       "dirty": false,
       "modules": 12,
       "name": "lean-moe-routing",
-      "revision": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566",
+      "revision": "ab5f9e619ec1ee8e73d98b250fd49a64c46957d0",
       "theorems": 276
     },
     {
       "dirty": false,
       "modules": 41,
       "name": "lean-stablehlo",
-      "revision": "d6d40d8276515fb05a810761f3de6b046d87fe55",
+      "revision": "fb86038aaea7bfc04dd2972f31827e533fb26a15",
       "theorems": 1346
     },
     {
       "dirty": false,
       "modules": 8,
       "name": "lean-lora",
-      "revision": "958f3220d787da78baba040b922064b3d786ccff",
+      "revision": "9dabab7c2a8bdca5bb5103716f5b0efceb5bd4fd",
       "theorems": 95
     },
     {
       "dirty": false,
       "modules": 17,
       "name": "lean-wallet-calls",
-      "revision": "56d27992c702175073e4348d1801edaaa120acc0",
+      "revision": "452e953be922ef9673237260530c80497d070bf1",
       "theorems": 482
     },
     {
       "dirty": false,
       "modules": 7,
       "name": "lean-erc7683",
-      "revision": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
+      "revision": "560f1919b851ba5afbb0ff60c67d13b05cc7e867",
       "theorems": 360
     },
     {
       "dirty": false,
       "modules": 35,
       "name": "lean-ai-labs",
-      "revision": "d262cf83c90456449ac7bafe664464ced4383759",
+      "revision": "f8a0844a4d06e6664600ec0f2ce3d045dc32e2d8",
       "theorems": 591
     },
     {
       "dirty": false,
       "modules": 39,
       "name": "lean-apache-arrow",
-      "revision": "a375c66c4a07b7a750b2895303c8b7109fb3f52d",
+      "revision": "00d7299b91bdf2a176946e57d325e589b3ca17d4",
       "theorems": 1490
     },
     {
       "dirty": false,
       "modules": 39,
       "name": "lean-safetensors",
-      "revision": "e12743b500bab53581501ebbebb59abaac7caff1",
+      "revision": "b430660d30b0847fc02667126a3174f2c5169017",
       "theorems": 1577
     },
     {
       "dirty": false,
       "modules": 10,
       "name": "lean-dlpack",
-      "revision": "27c4b4b095608813eeaca165b0566a3f207de90a",
+      "revision": "2f18153b5a75b55bad9f8417ba03db04e0a66c86",
       "theorems": 430
     },
     {
       "dirty": false,
       "modules": 11,
       "name": "lean-mxfp4-convert",
-      "revision": "e5cc4aa63218b83cac869d3abfebf6686d23f7af",
+      "revision": "b7f123321d0c1b7d7f24e9b47a570b13b7034541",
       "theorems": 410
     },
     {
       "dirty": false,
       "modules": 55,
       "name": "lean-microscaling",
-      "revision": "50a073d1b4421382bf1457f2d1a9a3611f726a3b",
+      "revision": "8672a562487d4cbe832f5152f710a57bfbd955ee",
       "theorems": 1622
     },
     {
       "dirty": false,
       "modules": 79,
       "name": "lean-quantization",
-      "revision": "80a0762caa76248488e14ea2bf269e8315626941",
+      "revision": "92136b6727f4c9e7e29d3097522c65701ec7ac29",
       "theorems": 3072
     },
     {
       "dirty": false,
       "modules": 11,
       "name": "lean-quant-audit",
-      "revision": "84115752e0b092d2825ec52550498cca8dfedb4e",
+      "revision": "fbb700c82e8a545f4a450b870c781e44f241e4f4",
       "theorems": 381
     },
     {
       "dirty": false,
       "modules": 19,
       "name": "lean-agent-payments",
-      "revision": "3aa769c524b6d03cdff7f883cd6a3ef109b03c08",
+      "revision": "c1291581da7b7a786d6a141d136da038288900f0",
       "theorems": 827
     },
     {
       "dirty": false,
       "modules": 16,
       "name": "lean-eth-requests",
-      "revision": "22a67c9c13f231588c930cefdee2b6b5b156b5b6",
+      "revision": "cfbc1033c8621f286d52f76ee70d6d376075c26c",
       "theorems": 502
     },
     {
       "dirty": false,
       "modules": 12,
       "name": "lean-crypto-tactics",
-      "revision": "dd063b95d8e9b47a1d501bbdfdd2bffaa7157df4",
+      "revision": "a7aa78a741852d194e173ec69c8e1e6b222d63eb",
       "theorems": 224
     },
     {
       "dirty": false,
       "modules": 19,
       "name": "lean-ml-dsa-codec",
-      "revision": "5a496bdff7cf75208bd3d501a5c75f6ae38bf463",
+      "revision": "1fc776d7c3184afa87307752991aa765a600fa76",
       "theorems": 468
     },
     {
       "dirty": false,
       "modules": 65,
       "name": "lean-ml-kem-ntt",
-      "revision": "c3de70ddcfd96cb2a8e6045a3eaceb2dfe70f225",
+      "revision": "01326e63b2fca69f607035170e34a090504c33c7",
       "theorems": 1605
     }
   ],

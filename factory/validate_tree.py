@@ -52,7 +52,7 @@ def pinned_link(root: Path, projects: dict, href: str) -> None:
 
 def check_docs(root: Path, pins: dict) -> None:
     prefix = f"https://github.com/{OWNER}/"
-    archive = prefix + "lean-portfolio/archive/refs/heads/main.zip"
+    archive = prefix + "LeanFactory/archive/refs/heads/main.zip"
     links = {gallery()["roundingUrl"], gallery()["attentionUrl"]}
     for folder in (HERE, HERE / "examples", HERE / "evidence", HERE / "integrations"):
         for document in folder.glob("*.md"):
@@ -104,7 +104,7 @@ def check(root: Path, yaml_module):
             if not (folder / target).is_file():
                 raise Failure(f"missing {project.name}/{target}")
         for doc in ("README.md", chinese_readme(project.name)):
-            if f"https://github.com/{OWNER}/lean-portfolio" not in (folder / doc).read_text():
+            if f"https://github.com/{OWNER}/LeanFactory" not in (folder / doc).read_text():
                 raise Failure(f"missing portfolio backlink in {folder / doc}")
         if (folder / "LICENSE").read_bytes() != (HERE / "LICENSE").read_bytes():
             raise Failure(f"unexpected license text in {folder}")

@@ -87,9 +87,9 @@ function show(){
 }
 function draw(){
  document.documentElement.lang=en?"en":"zh-CN";
- document.title="Lean Portfolio · "+tr("证书与反证","Proofs and controls");
+ document.title="LeanFactory · "+tr("证书与反证","Proofs and controls");
  $("toggle").textContent=tr("English","中文");
- link("hub","lean-portfolio  "+data.rev.slice(0,9)+" ↗","https://github.com/shencebebetterme/lean-portfolio/tree/"+data.rev);
+ link("hub","LeanFactory  "+data.rev.slice(0,9)+" ↗","https://github.com/shencebebetterme/LeanFactory/tree/"+data.rev);
  $("headline").textContent=tr("40 组 Lean 证书与反证","40 Lean proofs and counterexamples");
  $("subtitle").textContent=tr("选一条路径，核对它使用的输入、前提和结论。","Inspect the inputs, assumptions and result of a selected proof.");
  $("stats").replaceChildren();

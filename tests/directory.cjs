@@ -162,9 +162,9 @@ async function experiments(page) {
       base + item.proof + "#L" + item.line;
   };
   const targets=[
-    "https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/TrainingCase.lean",
+    "https://github.com/shencebebetterme/LeanFactory/blob/main/examples/TrainingCase.lean",
     proof("lean-quantization"),proof("lean-stablehlo"),proof("lean-wallet-calls"),
-    "https://github.com/shencebebetterme/lean-portfolio/blob/main/examples/SettlementLink.lean"
+    "https://github.com/shencebebetterme/LeanFactory/blob/main/examples/SettlementLink.lean"
   ];
   for (let i=0;i<tablesToInspect.length;i++) {
     await page.locator("#steps button").nth(i).click();

@@ -4,12 +4,12 @@
     "theorems": 229
   },
   "revisions": {
-    "lean-erc7683": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
-    "lean-lora": "958f3220d787da78baba040b922064b3d786ccff",
-    "lean-resharding": "cae6772deed2d8537b8418984a0937ead5b42931",
-    "lean-safetensors": "e12743b500bab53581501ebbebb59abaac7caff1",
-    "lean-seq-packing": "b954e609f5f86f77d7654e86680ff47a917c7f77",
-    "lean-wallet-calls": "56d27992c702175073e4348d1801edaaa120acc0"
+    "lean-erc7683": "560f1919b851ba5afbb0ff60c67d13b05cc7e867",
+    "lean-lora": "9dabab7c2a8bdca5bb5103716f5b0efceb5bd4fd",
+    "lean-resharding": "46a64c0edb1526185ebbdb79d234a42ea67c21df",
+    "lean-safetensors": "b430660d30b0847fc02667126a3174f2c5169017",
+    "lean-seq-packing": "bdd51d06ec699646c83382dc7d91b059a1b38678",
+    "lean-wallet-calls": "452e953be922ef9673237260530c80497d070bf1"
   },
   "sha256": {
     "training/ddp.safetensors": "d6b7c393c077b14059975c75457c67501060ec2d22bfab8f02650a5a65c89cf9",

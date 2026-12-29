@@ -356,7 +356,7 @@ function filters() {
 
 function translate() {
   document.documentElement.lang = ui.en ? "en" : "zh-Hans";
-  document.title = t("Project directory", "项目黄页") + " · Lean Portfolio";
+  document.title = t("Project directory", "项目黄页") + " · LeanFactory";
   all("[data-en]").forEach(n => {
     if (!n.dataset.zh) n.dataset.zh = n.textContent;
     n.textContent = n.dataset[lang()];

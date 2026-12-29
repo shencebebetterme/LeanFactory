@@ -1,8 +1,8 @@
-# Lean Portfolio · 40 组证书与反证
+# LeanFactory · 40 组证书与反证
 
 打开 [index.html](index.html)，可离线检索、阅读或导出原始字节。默认案例是四进程 Gloo。错误的环形通信仍给出相同的总和，但中间传递已违反语义。每条路径列出通用定理、已验事实、结论和同一改动下的反证。
 
-- 24 个仓库使用 [projects.json](projects.json) 的提交，总仓版本为 [HUBREV](https://github.com/shencebebetterme/lean-portfolio/tree/HUBREV)。
+- 24 个仓库使用 [projects.json](projects.json) 的提交，总仓版本为 [HUBREV](https://github.com/shencebebetterme/LeanFactory/tree/HUBREV)。
 - `proofs/` 下的目录以仓库名或补充路径名命名。每组包括原证书、反证和两份审计模块。七个 CPU 故障另含 `Rejected.lean`。
 - `inputs/` 保留仓库相对路径。40 个案例共引用 54 份文件，七份故障记录另列。每份文件都与锁定的 Git 对象逐字节比对。
 - [主路径](evidence/certificates.json)、[补充路径](evidence/profiles.json)和[来源核对](evidence/recapture.json)列出每份证明的摘要、错配测试与实测证据。两条 MXFP4 复验使用相同的输入文件。
@@ -11,7 +11,7 @@
 ## Reissue from the pinned checkouts · 从锁定版本重新签发
 
 ```sh
-git clone https://github.com/shencebebetterme/lean-portfolio.git checked-hub
+git clone https://github.com/shencebebetterme/LeanFactory.git checked-hub
 cd checked-hub
 git checkout --detach HUBREV
 python3 factory.py --root ../one-checkout clone lean-ai-labs --https
@@ -35,7 +35,7 @@ To rebuild the reader from a full run in the same clean hub checkout, use the tw
 python3 -m factory.bundle --run ../proof-run --out ../verified
 ```
 
-Open [index.html](index.html) offline and choose English. The reader embeds all 167 Lean sources and 61 distinct input files. The default case shows a faulty four-rank Gloo trace with unchanged final sums. Open the general rule, the witness and the result to inspect their assumptions. Each control refutes the witness and the result at the same edited value. The additional rejected samples are actual CPU observations. Every input came from the pinned Git commit and matched the checked working copy. The committed [source notes](https://github.com/shencebebetterme/lean-portfolio/blob/HUBREV/evidence/SOURCES.md) explain optional upstream runs.
+Open [index.html](index.html) offline and choose English. The reader embeds all 167 Lean sources and 61 distinct input files. The default case shows a faulty four-rank Gloo trace with unchanged final sums. Open the general rule, the witness and the result to inspect their assumptions. Each control refutes the witness and the result at the same edited value. The additional rejected samples are actual CPU observations. Every input came from the pinned Git commit and matched the checked working copy. The committed [source notes](https://github.com/shencebebetterme/LeanFactory/blob/HUBREV/evidence/SOURCES.md) explain optional upstream runs.
 
 The archive includes public samples, proofs, the ten matched reports and a separate record of optional source checks. Packaging rechecks those ten reports, Git inputs and the proof files. It does not establish which commands were run or repeat the optional source checks. Checking them requires the pinned libraries and Lean toolchain. It excludes model weights, build caches and external dependencies. Run `sha256sum -c SHA256SUMS` inside the extracted folder for an integrity check. For independent verification, regenerate the files from trusted checkouts using the commands above. The checksum list does not establish provenance.
 

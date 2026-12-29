@@ -18,7 +18,7 @@
       },
       "name": "lean-collectives",
       "proofSHA256": "93dc1aa4cf54791571c047512ccad387fc328c82a669fb07e68df1284b07e88b",
-      "revision": "a6560f293dd2f159ce8b1eb6dae21c5432d11f7c",
+      "revision": "6089090a79e95eb7e548f74d8c6ec1e434316036",
       "theorems": 4
     },
     {
@@ -40,7 +40,7 @@
       },
       "name": "lean-resharding",
       "proofSHA256": "755003f0d9abc39b0470804d2bf6f24900b083f665b18b303dc76123fafb9bd3",
-      "revision": "cae6772deed2d8537b8418984a0937ead5b42931",
+      "revision": "46a64c0edb1526185ebbdb79d234a42ea67c21df",
       "theorems": 5
     },
     {
@@ -64,7 +64,7 @@
       },
       "name": "lean-seq-packing",
       "proofSHA256": "8b3b69d4a0fe51d29de469d793592be06895853235cb008d561478c8e1b373cd",
-      "revision": "b954e609f5f86f77d7654e86680ff47a917c7f77",
+      "revision": "bdd51d06ec699646c83382dc7d91b059a1b38678",
       "theorems": 6
     },
     {
@@ -89,7 +89,7 @@
       },
       "name": "lean-moe-routing",
       "proofSHA256": "27d6ab7c1e3a1f778a2298dcff83689842a4cfc04e0a20d458f6692518e9cc93",
-      "revision": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566",
+      "revision": "ab5f9e619ec1ee8e73d98b250fd49a64c46957d0",
       "theorems": 5
     },
     {
@@ -110,7 +110,7 @@
       },
       "name": "lean-erc-vaults",
       "proofSHA256": "5406272594eeb25393ea60493821e321ffd7fd5375acd59ccefd0ea85e8c226c",
-      "revision": "7d6b5fc294c9186021085d73c98309c2faa2b207",
+      "revision": "696560a84ab33b6acb750a116adc93f62fd13b17",
       "theorems": 9
     },
     {
@@ -132,7 +132,7 @@
       },
       "name": "lean-reorg",
       "proofSHA256": "0127ffba4d218f30815fc92520aec454e0d8ff3065733e150dc5b13a2d27fa74",
-      "revision": "2f5661f8282d3b4d9f6d41a8546f05c4d616c14e",
+      "revision": "ad50e856f47e737455c675657b9d0c49555cdec5",
       "theorems": 3
     },
     {
@@ -153,7 +153,7 @@
       },
       "name": "lean-parquet",
       "proofSHA256": "027ffa39ee215e3676982096e8eeb486a3012df9f074c8285929d2029ae677c3",
-      "revision": "d7409d3d741213cfa7847e04bffa8d962731dea3",
+      "revision": "174e5dc735dce53ce6f70297eb41e8ae832447bd",
       "theorems": 8
     },
     {
@@ -175,7 +175,7 @@
       },
       "name": "lean-stablehlo",
       "proofSHA256": "7368a166def7d62e8bf869b83ea03eff5f517d33354c9a460d19119ba498909d",
-      "revision": "d6d40d8276515fb05a810761f3de6b046d87fe55",
+      "revision": "fb86038aaea7bfc04dd2972f31827e533fb26a15",
       "theorems": 6
     },
     {
@@ -195,7 +195,7 @@
       },
       "name": "lean-apache-arrow",
       "proofSHA256": "02bbb5eda99969163e3a16957ee5bd6f6fcc43f3d98ccae67a85e284faa2195e",
-      "revision": "a375c66c4a07b7a750b2895303c8b7109fb3f52d",
+      "revision": "00d7299b91bdf2a176946e57d325e589b3ca17d4",
       "theorems": 140
     },
     {
@@ -230,7 +230,7 @@
       },
       "name": "lean-ai-labs",
       "proofSHA256": "f7361a91be65de50cdb6eb983fc196979827a153941d4008d36fe20a02c8162c",
-      "revision": "d262cf83c90456449ac7bafe664464ced4383759",
+      "revision": "f8a0844a4d06e6664600ec0f2ce3d045dc32e2d8",
       "theorems": 3
     },
     {
@@ -256,7 +256,7 @@
       },
       "name": "lean-lora",
       "proofSHA256": "937b7dc4290a7fd79f15a59aa3774f76ec0fd1e1bfb441616de6703f52667540",
-      "revision": "958f3220d787da78baba040b922064b3d786ccff",
+      "revision": "9dabab7c2a8bdca5bb5103716f5b0efceb5bd4fd",
       "theorems": 23
     },
     {
@@ -282,7 +282,7 @@
       },
       "name": "lean-wallet-calls",
       "proofSHA256": "d10ca66ea86c7521298405e3ddedad3de3728b8c1bba068a9f23fa3f03e0ce4f",
-      "revision": "56d27992c702175073e4348d1801edaaa120acc0",
+      "revision": "452e953be922ef9673237260530c80497d070bf1",
       "theorems": 13
     },
     {
@@ -304,7 +304,7 @@
       },
       "name": "lean-erc7683",
       "proofSHA256": "c5b97f8748856d2bae3525c03c7acd4ebcb55f070aae2b9967e4c396169f33e6",
-      "revision": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
+      "revision": "560f1919b851ba5afbb0ff60c67d13b05cc7e867",
       "theorems": 12
     },
     {
@@ -325,7 +325,7 @@
       },
       "name": "lean-agent-payments",
       "proofSHA256": "d54945a390e98b19d2a1884d577a2ab376334e24a94c103260ccef77d5c2f04a",
-      "revision": "3aa769c524b6d03cdff7f883cd6a3ef109b03c08",
+      "revision": "c1291581da7b7a786d6a141d136da038288900f0",
       "theorems": 6
     },
     {
@@ -351,7 +351,7 @@
       },
       "name": "lean-eth-requests",
       "proofSHA256": "40000a036cd09a4b590c98fc41dec897270d7d3bd9dfa84c701d5830441212e7",
-      "revision": "22a67c9c13f231588c930cefdee2b6b5b156b5b6",
+      "revision": "cfbc1033c8621f286d52f76ee70d6d376075c26c",
       "theorems": 3
     },
     {
@@ -372,7 +372,7 @@
       },
       "name": "lean-dlpack",
       "proofSHA256": "bced86dad00f566f3f0fae2ea5f3683fd61573d3b6475fb1a9d11570e70745a0",
-      "revision": "27c4b4b095608813eeaca165b0566a3f207de90a",
+      "revision": "2f18153b5a75b55bad9f8417ba03db04e0a66c86",
       "theorems": 6
     },
     {
@@ -395,7 +395,7 @@
       },
       "name": "lean-mxfp4-convert",
       "proofSHA256": "e8d760b2e1de08d51be2fd7df21a57581a3d57613ccae44de2eed90fe5d9e42f",
-      "revision": "e5cc4aa63218b83cac869d3abfebf6686d23f7af",
+      "revision": "b7f123321d0c1b7d7f24e9b47a570b13b7034541",
       "theorems": 6
     },
     {
@@ -417,7 +417,7 @@
       },
       "name": "lean-microscaling",
       "proofSHA256": "0200512fb02462ab21b9b5202a096972d6a5d1fa5035403d0d52789ca6f77cf8",
-      "revision": "50a073d1b4421382bf1457f2d1a9a3611f726a3b",
+      "revision": "8672a562487d4cbe832f5152f710a57bfbd955ee",
       "theorems": 4
     },
     {
@@ -441,7 +441,7 @@
       },
       "name": "lean-quantization",
       "proofSHA256": "413b8c5565378e42ca3a8002d419b0c7acfd6c80d26dc93fbb1df11b248a71a6",
-      "revision": "80a0762caa76248488e14ea2bf269e8315626941",
+      "revision": "92136b6727f4c9e7e29d3097522c65701ec7ac29",
       "theorems": 13
     },
     {
@@ -463,7 +463,7 @@
       },
       "name": "lean-quant-audit",
       "proofSHA256": "4bc3833e1e0571c4a2860689822fc77d570fd8d5862431218739f9d46a5ba6df",
-      "revision": "84115752e0b092d2825ec52550498cca8dfedb4e",
+      "revision": "fbb700c82e8a545f4a450b870c781e44f241e4f4",
       "theorems": 11
     },
     {
@@ -484,7 +484,7 @@
       },
       "name": "lean-crypto-tactics",
       "proofSHA256": "cd75c3661e23e4dabd936161078e6e2ba906b4fc574bc27fb52f55d3b274455f",
-      "revision": "dd063b95d8e9b47a1d501bbdfdd2bffaa7157df4",
+      "revision": "a7aa78a741852d194e173ec69c8e1e6b222d63eb",
       "theorems": 3
     },
     {
@@ -506,7 +506,7 @@
       },
       "name": "lean-ml-dsa-codec",
       "proofSHA256": "ea24a8fbb675b0412e83dd944d675ac14e0971ebcef0c3c78aeac89f5a65ce17",
-      "revision": "5a496bdff7cf75208bd3d501a5c75f6ae38bf463",
+      "revision": "1fc776d7c3184afa87307752991aa765a600fa76",
       "theorems": 3
     },
     {
@@ -528,7 +528,7 @@
       },
       "name": "lean-ml-kem-ntt",
       "proofSHA256": "0dffa9346d5aa9d2ff6c55e05d82bdee7d3d08edc706f430b62eb4ca216b8b39",
-      "revision": "c3de70ddcfd96cb2a8e6045a3eaceb2dfe70f225",
+      "revision": "01326e63b2fca69f607035170e34a090504c33c7",
       "theorems": 10
     },
     {
@@ -551,7 +551,7 @@
       },
       "name": "lean-safetensors",
       "proofSHA256": "e431eeefbfd6561c533e3ada03f1a7e2e8f0766c72acf07b064aae79ef805b93",
-      "revision": "e12743b500bab53581501ebbebb59abaac7caff1",
+      "revision": "b430660d30b0847fc02667126a3174f2c5169017",
       "theorems": 26
     }
   ],

@@ -30,7 +30,7 @@ function proofText(row) {
   const v = compute(row);
   const name = "⟨" + row.join(", ") + "⟩";
   return el("proof").textContent.trimEnd() + "\n\n" + [
-    "-- Concrete case selected in the offline Lean Portfolio page.",
+    "-- Concrete case selected in the offline LeanFactory page.",
     "namespace RouterCase",
     "open Handoff",
     "def input : Row := " + name,
@@ -127,7 +127,7 @@ function language() {
   }
   el("language").textContent = en ? "中文" : "English";
   el("language").lang = en ? "zh-Hans" : "en";
-  document.title = document.querySelector("h1").textContent + " · Lean Portfolio";
+  document.title = document.querySelector("h1").textContent + " · LeanFactory";
   labels.forEach((names, i) => el("btn-" + i).textContent = t(...names));
   for (const id of names) {
     el("n-" + id).setAttribute("aria-label", t("字节 ", "Byte ") + id);

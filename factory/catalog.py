@@ -164,7 +164,7 @@ def homepage(rows: dict, zh: bool) -> str:
 
     count = len(rows)
     paths = sum(1 + len(row["certificate"]["profiles"]) for row in rows.values())
-    archive = f"https://github.com/{OWNER}/lean-portfolio/archive/refs/heads/main.zip"
+    archive = f"https://github.com/{OWNER}/LeanFactory/archive/refs/heads/main.zip"
     if zh:
         intro = [
             f"LeanFactory 汇集了 **{count} 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。",
@@ -216,7 +216,7 @@ def directory(rows: dict) -> str:
                 settlement=observations(), recordings=recordings(),
                 version=TOOLCHAIN.split(":v")[-1],
                 routes={k: asdict(v) for k, v in ROUTES.items()},
-                base=f"https://github.com/{OWNER}/lean-portfolio")
+                base=f"https://github.com/{OWNER}/LeanFactory")
     parts = {
         "STYLE": (HERE / "directory/style.css").read_text(),
         "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"),

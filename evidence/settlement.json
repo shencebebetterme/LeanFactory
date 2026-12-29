@@ -141,8 +141,8 @@
   },
   "rejectedCalldataMutations": 132,
   "revisions": {
-    "lean-erc7683": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
-    "lean-wallet-calls": "56d27992c702175073e4348d1801edaaa120acc0"
+    "lean-erc7683": "560f1919b851ba5afbb0ff60c67d13b05cc7e867",
+    "lean-wallet-calls": "452e953be922ef9673237260530c80497d070bf1"
   },
   "toolchain": "leanprover/lean4:v4.35.0"
 }
