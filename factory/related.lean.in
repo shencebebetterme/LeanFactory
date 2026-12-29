@@ -1,0 +1,17 @@
+/- Rebuild the types of the original witness and the named result, substituting
+   every local definition in the new capture, including auxiliary parameters. -/
+open Lean in
+private def observedType (ns decl : Name) : Elab.Term.TermElabM Expr := do
+  let env ← getEnv
+  let .thmInfo fact ← getConstInfo decl | throwError "missing theorem {decl}"
+  return fact.type.replace fun e =>
+    if e.isConst && ((env.getModuleIdxFor? e.constName!).map fun i =>
+        env.header.moduleNames[i.toNat]!) == some `FactoryReplay then
+      some (mkConst (ns ++ e.constName!) e.constLevels!)
+    else none
+
+elab "observedCheck" ns:ident : term => observedType ns.getId `WITNESS_NAME
+elab "observedResult" ns:ident : term => observedType ns.getId `RESULT_NAME
+
+set_option maxRecDepth 64000
+set_option maxHeartbeats 16000000

@@ -22,6 +22,14 @@ Switch between different runs and different encodings of A. Lean checks that com
 
 The `wallet-delivery` and `receipt-window` entries share an [Anvil proof](proofs/branch/Branch.lean) and [eleven certificate checks](proofs/branch/BranchCases.lean). The packager derives one [stale response](inputs/derived/stale.json) from two pinned captures by replacing only the observed logs. It also strips leading zeroes from both the first receipt log and the matching result in the [short payload case](inputs/derived/short.json). It checks both records against the [recorded digests](evidence/branch.json).
 
+## A refusal with a true result · 检查拒绝而原结论成立
+
+[漏掉一层重排](index.html#kv-decode/related/4/4)后，证明仍能保证事件流与逐请求解码相等。另一个命题证明该层路由错误。看 [VNNI 权重交换](index.html#vnni/related/1/1)时，可以选择第二份配套输入，观察相同输出如何变成相差 6,885。点击“定位此格”保存当前行列的链接。八条路径允许在“更多实测”下检查配套输入。
+
+[Skipping a gather](index.html?lang=en#kv-decode/related/4/4) preserves per-request stream equality and violates routing. In the [VNNI swap](index.html?lang=en#vnni/related/1/1), a second input changes matching outputs into a gap of 6,885. The **Further results** view covers eight commands. Use **Link to cell** to bookmark an input and proof pairing.
+
+`RelatedN.lean` 是配套记录的证书，`FactoryRelated.lean` 和 `RelatedAudit.lean` 核对主命题应用到这些记录后的真假。Each extra recording has an individual certificate. The two combined modules prove and audit the original statements on each recording. The result for an input is independent of the cell selected in its row. A mismatched certificate returns 2.
+
 ## Reissue from the pinned checkouts · 从锁定版本重新签发
 
 ```sh

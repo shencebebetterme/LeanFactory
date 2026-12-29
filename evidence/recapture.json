@@ -22,6 +22,7 @@
       "name": "lean-collectives",
       "pairs": {
         "overlap": {
+          "contrastSHA256": "e6f7b6a0a9f80dae810da0b8fdf0b86cd1c01e83e465528de5fc9cada01b64a1",
           "fault": {
             "command": "python3 -S scripts/overlap.py examples/overlap-cycle.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/overlap.py examples/overlap-cycle.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/overlap.py examples/overlap-cycle.json --verify \"$out\"/Proof.lean",
@@ -119,6 +120,20 @@
             "sha256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e"
           },
           "first": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "a8aa26293408c3a820fb76c804bb4397c673958d9142e3183cbdef0c038c26d1",
+              "proofSHA256": "8b95b3038bbbf9d6f9d88686949b6e14bfc8d89766b67930dad61d4cda5381c6"
+            },
+            "Formatted": {
+              "inputSHA256": "81293ac455f07e23d3e2fc7e1e25806c73aaa32c567104dcf3e7d7c6fde49928",
+              "proofSHA256": "ffe2dff318c304e7520f8d31ca152bf50cd25c15ab606d0ce629bb8b1c293ca5"
+            },
+            "Reordered": {
+              "inputSHA256": "a6ecfae42236f466db632570eae4bc11d954ae80e222338dc1efd528d9cf8463",
+              "proofSHA256": "845f2c0fafe30badef7da6d39aeddcc52bf1350cd9e54a452c69c626efd2f7a9"
+            }
+          },
           "second": "b75b4939b2115c2af347ca4bf361b69269456585139e7d8e3b43c618da2e57cf"
         }
       },
@@ -152,6 +167,7 @@
       "name": "lean-resharding",
       "pairs": {
         "continuation": {
+          "contrastSHA256": "35b00f74b7d8c528f61c2fe0c945f47c86a459fb73e25ad5ef729aa6501ffc4a",
           "fault": {
             "command": "python3 -S scripts/continuation.py examples/continuation/rng-drift.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/continuation.py examples/continuation/rng-drift.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/continuation.py examples/continuation/rng-drift.json --verify \"$out\"/Proof.lean",
@@ -175,6 +191,68 @@
             "sha256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081"
           },
           "first": "b3063f3f9e8ca1518abdf024c66f0bb9c3fe8e0b6dde7c77fbd520af21f65007",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "d72e9f1f225f55b26caf6b5f2fda1de13359b682e66b4ac34760d89b19126087",
+              "proofSHA256": "7a2850698318642898055e0018ab9eba5e7b672679610cfceb0290007d8e04b9"
+            },
+            "Formatted": {
+              "inputSHA256": "f8f5ce80dc170847ce3392ef6c3a8c88f58566d382a1b1be2ae337eb72a22d13",
+              "proofSHA256": "adab951ecfe5457631f1247cf7969647f73ead887be4443f2aec6bc205cfcb4b"
+            },
+            "Reordered": {
+              "inputSHA256": "fea610c1a81296b57662a01b6b2984db43d2ac3925149258c1edf7c78f9f972f",
+              "proofSHA256": "99e5fc3c4573a99bbaa69929cc5e6745749acc03fe495a4ef8fdcd29a3095e06"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "cells": 17,
+                "detail": "sampler cursor mismatch",
+                "first_weight_mismatch": 1,
+                "optimizer_valid": true,
+                "steps": 3,
+                "valid": false
+              },
+              "path": "examples/continuation/cursor.json",
+              "proofSHA256": "6f8fe4ff85ae1051331207f7b611677ea3543628677c92850e288eb5d7114518",
+              "sha256": "d00cebb4082119e96ed376a910e00b92774c80c5fe683650e2032004765f0b38",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "cells": 17,
+                "detail": "sampler order mismatch",
+                "first_weight_mismatch": 1,
+                "optimizer_valid": true,
+                "steps": 3,
+                "valid": false
+              },
+              "path": "examples/continuation/order.json",
+              "proofSHA256": "20c6f1437beb70d42a35acf2a130e4bb04119e118913d0b80970aed403b412dd",
+              "sha256": "0c685c2116c2b40760ceae1671a1b2e593706530429f7a82d87fcd6a4b8767eb",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "cells": 17,
+                "detail": "StepLR state mismatch",
+                "first_weight_mismatch": 2,
+                "optimizer_valid": true,
+                "steps": 3,
+                "valid": false
+              },
+              "path": "examples/continuation/scheduler.json",
+              "proofSHA256": "ff6d41ef2c41c08d624e68ab2cf79d0a4043fea9e5b4f02574049e384358cd56",
+              "sha256": "eba83d914060d78bec18e59bd3c8a37f1ebba03d99c6b70a2899fd12ed9f4a53",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "02c12d03ecfcdae78a59bbaab4f9325ac8b9cdc0fab914e812e5ea26ed3034c4",
           "second": "6bfd051c28e33b8739c2272827c581b251c68e1054cfcf337dd26681754fd204"
         }
       },
@@ -212,6 +290,7 @@
       "name": "lean-seq-packing",
       "pairs": {
         "kv-decode": {
+          "contrastSHA256": "354aafcfdbd577832e9fa556ceaf0b354783e6e06db5a6b176ed6d49a2ec60f1",
           "fault": {
             "command": "python3 -S scripts/kv.py examples/kv/stale.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/kv.py examples/kv/stale.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/kv.py examples/kv/stale.json --verify \"$out\"/Proof.lean",
@@ -246,6 +325,158 @@
             "sha256": "af1d2436d5415cafe554a9e71b13079e127bde8f9722d34470d54a747a95a8ee"
           },
           "first": "fde4cfa9b924eb4ae735dcb019851b3188dffd159554cc0a9a62058fad5aa99c",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "29a7af1b7a8126383e36c77a708aaff761396ad9b21eb2980e5925df731d1aec",
+              "proofSHA256": "a5e103ffb2ab6a930ec92f1606e82cc6208788991f5489aa82c05587488b2e43"
+            },
+            "Formatted": {
+              "inputSHA256": "102fd77a9b10a9c51ae0a25d99545934f6e26c65a20d23d57b5aebaa1a0b44fa",
+              "proofSHA256": "b11d79729837c69c1466921735c7525fd00e29e6adcdc1035752c849f093c95b"
+            },
+            "Reordered": {
+              "inputSHA256": "b018120ede2d3e7c3912a6e5fc2de3e06728bddd9c7c50c004c3c74b24ebe6d7",
+              "proofSHA256": "510ab1504f0a065637cec7eee42ce0d8f78a89e32ce7fbe266315c46d07ae1e9"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "error": "attention_support",
+                "first": {
+                  "actual": [
+                    0,
+                    2,
+                    3
+                  ],
+                  "expected": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "frame": 1,
+                  "layer": 0,
+                  "query": 3,
+                  "request": 0,
+                  "row": 1
+                },
+                "greedy_changes": 0,
+                "logit_changes": 22,
+                "logits": 80,
+                "valid": false
+              },
+              "path": "examples/kv/hole.json",
+              "proofSHA256": "32871118c94109cdf576037d17bdc6d063bcaa423f85f158d45a3e0d927fe34e",
+              "sha256": "0328f6abdd00ca549369a754910609d28af8f55ffea96c140781ee0af1b0ea8a",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "error": "position",
+                "first": {
+                  "actual": 1,
+                  "expected": 0,
+                  "frame": 0,
+                  "query": 0,
+                  "request": 1,
+                  "row": 1
+                },
+                "greedy_changes": 0,
+                "logit_changes": 0,
+                "logits": 80,
+                "valid": false
+              },
+              "path": "examples/kv/positions.json",
+              "proofSHA256": "0cc3532400a23cc44079098bce71537eea86dc0c101025f59881732c05b783a3",
+              "sha256": "1fc01b524ff306a9d4a079150fdc2e8c3545984ad5878c91fbe5c5b8a1329342",
+              "verified": 1
+            },
+            {
+              "issued": 0,
+              "observation": {
+                "cache_words": 96,
+                "frames": 2,
+                "greedy_changes": 0,
+                "layers": 2,
+                "logit_changes": 0,
+                "logits": 32,
+                "queries": 4,
+                "requests": 2,
+                "valid": true
+              },
+              "path": "examples/kv/equal.json",
+              "proofSHA256": "15a977869ce9a927f2918eea639b37175a8701320cf6a9a03c8844c39786c176",
+              "sha256": "36fcaa6f666d8546904496eba691917edec85aa1865080b49ea786f122217cbb",
+              "verified": 0
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "cache_words": 96,
+                "error": "layer_gather",
+                "first": {
+                  "actual": [],
+                  "expected": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "field": "key",
+                  "frame": 1,
+                  "layer": 1
+                },
+                "greedy_changes": 0,
+                "layers": 2,
+                "logit_changes": 0,
+                "logits": 32,
+                "requests": 2,
+                "valid": false
+              },
+              "path": "examples/kv/skipped.json",
+              "proofSHA256": "894492000d750b05089424da7ec7bc942498be45894c2c2c0306b891ba1a0ae0",
+              "sha256": "5ce5416ccab00ff98866ec26f36767074b56b2830060a84ddf25281273d1a9b3",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "cache_words": 96,
+                "error": "layer_gather",
+                "first": {
+                  "actual": [
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "expected": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "field": "key",
+                  "frame": 1,
+                  "layer": 1
+                },
+                "greedy_changes": 0,
+                "layers": 2,
+                "logit_changes": 0,
+                "logits": 32,
+                "requests": 2,
+                "valid": false
+              },
+              "path": "examples/kv/wrong.json",
+              "proofSHA256": "5750ad8c9f723864db67166f5c9e50b8a1e498cfa636dfb27ff2c6b4aa7dbd4e",
+              "sha256": "ea88e90e43910dc028703db7a7a488473957d834fd5130d57c79885fd18f7331",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "6212999fc483dbc3e3817f118af2db8d158a016cf3844f175fe80ee7c0b8f367",
           "second": "5b02c92ff8728c9b3bace62b7d7e225397ea3dd6c346a68c4344731e414f2690"
         }
       },
@@ -281,6 +512,7 @@
       "name": "lean-moe-routing",
       "pairs": {
         "workers": {
+          "contrastSHA256": "a406f1c7d64a0dc6a9677029185cd98fedfc6e2901a74fdf48d6f18ff20ba9e9",
           "fault": {
             "command": "python3 -S scripts/workers.py examples/workers-bad.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/workers.py examples/workers-bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/workers.py examples/workers-bad.json --verify \"$out\"/Proof.lean",
@@ -328,6 +560,74 @@
             "sha256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003"
           },
           "first": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "2cb7cbbae2dbb55c02e4e9839dd7f2123a48a3a821211020ddb6bc83c5f9aae9",
+              "proofSHA256": "09a1e2b10c364f469031ca12e66ffec3cd8f63a4c71e19d59a83ed2a878c40c1"
+            },
+            "Formatted": {
+              "inputSHA256": "ce61400cca99bca0a26df0ff47bfd0fbbab448be56a3a3c221043c6556da7ae2",
+              "proofSHA256": "6f57d1deedeef7187334891e98427ad805b01408a9d0123fc45eccabc4f0a057"
+            },
+            "Reordered": {
+              "inputSHA256": "9394cda0e140aedb1f34e85fb023a75af500c42ffce07d33fb7af1d436532885",
+              "proofSHA256": "b8787e5361aff5866dc3e1d849b3a23b72db094139ae9b7f833613bcbb9d121c"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "combined": [
+                  4,
+                  97,
+                  2,
+                  180
+                ],
+                "detail": {
+                  "component": 0,
+                  "expected": -11,
+                  "job": 5,
+                  "localExpert": 0,
+                  "observed": -10,
+                  "offset": 1,
+                  "rank": 1,
+                  "slot": 1
+                },
+                "error": "worker_output",
+                "jobs": 8,
+                "ranks": 2
+              },
+              "path": "examples/workers-output-bad.json",
+              "proofSHA256": "46939a448f5eed4f3f9962cd3d6912ffe5fb4e611b5585f94c808776c7e0357f",
+              "sha256": "11f37743fc362c7e5cc7906359f9b0b9a235c360acccae3fb1daddfc0cec6ae1",
+              "verified": 1
+            },
+            {
+              "issued": 0,
+              "observation": {
+                "accepted": true,
+                "combined": [
+                  4,
+                  97,
+                  -1,
+                  180
+                ],
+                "error": null,
+                "experts": 4,
+                "jobs": 8,
+                "ranks": 4,
+                "tokens": 4,
+                "topK": 2
+              },
+              "path": "examples/extended/redistributed.json",
+              "proofSHA256": "e3beb9479f2b9fe3b4db32c65c003cc247f90f5e81e6fdffb02581dbadbaf857",
+              "sha256": "39fb69184968b46d9cb749f6d46cb22f965201fe518d641c41cdb9a6389c66d6",
+              "verified": 0
+            }
+          ],
+          "relatedSHA256": "bc680fd7e3e579bcbec46465b2f04909ec3a5476897e1fed4e27ca683befae11",
           "second": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca"
         }
       },
@@ -357,6 +657,7 @@
       "name": "lean-erc-vaults",
       "pairs": {
         "custody": {
+          "contrastSHA256": "6f10700f6dd46c9b078bcc46b8a28c124e0e6b7118740302e56289a91aa3cc42",
           "fault": {
             "command": "python3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json --verify \"$out\"/Proof.lean",
@@ -380,6 +681,20 @@
             "sha256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2"
           },
           "first": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "9608b80e6a56c6dfb421facf9760828aeb698599949c9c20befb41dbf3bcdd85",
+              "proofSHA256": "dced802569189f549a637b2c2969c9b177502c66f1dd6f8a8ea9ef0554121ec4"
+            },
+            "Formatted": {
+              "inputSHA256": "d84762dbdb62137e6d47bdce8f5a65fa9b3238d97d6dc6f328808ebe8a63779e",
+              "proofSHA256": "078268723966e84873d3cd375dda6db3d792c15afb2bc440ff752d63333c8f2c"
+            },
+            "Reordered": {
+              "inputSHA256": "a71ef9dd4bba9d44e1f0becb14bd252f8385e03ba5077acafe3a7f953f6d4139",
+              "proofSHA256": "614b4358208bb9f30eaefe00cda2940a5750f17c1dc18d3ea140a8a8b0fed7b9"
+            }
+          },
           "second": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4"
         }
       },
@@ -412,6 +727,7 @@
       "name": "lean-reorg",
       "pairs": {
         "receipt-window": {
+          "contrastSHA256": "40dc566f553403e4b19e7ea1237430e20f7a023788570d45eb223cc98eba5b02",
           "fault": {
             "command": "python3 -S scripts/receipts.py examples/receipt-collision.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/receipts.py examples/receipt-collision.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/receipts.py examples/receipt-collision.json --verify \"$out\"/Proof.lean",
@@ -435,6 +751,58 @@
             "sha256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b"
           },
           "first": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "812a183c8c9d593186d281097130c6ec75ce5eab83745f26b81a12663ffb9f91",
+              "proofSHA256": "93d4a105cf64b4c2beb5fd652891f052be0c1dad3439f2dc6e4192dfd8ca0408"
+            },
+            "Formatted": {
+              "inputSHA256": "251154869ddde235dec8edb20d2c30a3ecd0afb00e5c7a1ca5855ffb090b3329",
+              "proofSHA256": "46b7ba0453c4813f4f9339d2eceaaba6107ebc33dda688cdf12e1b107af2af3b"
+            },
+            "Reordered": {
+              "inputSHA256": "4ca75351c5ea3f98e92ca2ad003b94df905fa2124d6fcdd21b1690d852aa6cea",
+              "proofSHA256": "b00bf82d24584961288d021008472a7f682e9b207800616f3e09f2dc9e1cda09"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "firstDifference": 0,
+                "fromBlock": 4,
+                "matched": 4,
+                "observed": 4,
+                "reason": "foreign_log",
+                "receiptLogs": 9,
+                "toBlock": 7,
+                "valid": false
+              },
+              "path": "examples/receipt-stale.json",
+              "proofSHA256": "1cf283d37a348a7b4b1f707db6b27b824d95a2435f3543b22463d9a09cbc41a4",
+              "sha256": "1a4d19ad62d8b6cf109dc0c188b73efc049932228699485fe14a679ba1bb061b",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "actual": null,
+                "firstDifference": 2,
+                "fromBlock": 4,
+                "matched": 4,
+                "observed": 2,
+                "reason": "missing_log",
+                "receiptLogs": 9,
+                "toBlock": 7,
+                "valid": false
+              },
+              "path": "examples/receipt-omission.json",
+              "proofSHA256": "734a9bbeaa07f84c9dbc2b6ab901ea008c65a08ee05dcb78a8ee5bb9be2ae13e",
+              "sha256": "b7025f75cc5f7590cda98cb658f0ccaec9bf84d95028a046851446c74841d592",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "f1080228bb28f4ad4763047f1f8a9c6594541c5e049e9ff3127626699273bb42",
           "second": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7"
         }
       },
@@ -465,6 +833,7 @@
       "name": "lean-parquet",
       "pairs": {
         "groups": {
+          "contrastSHA256": "cb394c906cda8de15e152a564bf33467ba7483cad75e627412afc9964f5fe22d",
           "fault": {
             "command": "python3 -S scripts/groups.py examples/groups-unsafe.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/groups.py examples/groups-unsafe.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/groups.py examples/groups-unsafe.json --verify \"$out\"/Proof.lean",
@@ -510,6 +879,20 @@
             "sha256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e"
           },
           "first": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "8acbd9713b598b1be58b392fe3a053e2daafcb9814e124521d31dde967504608",
+              "proofSHA256": "2892273fcfcbae3a7d04dacaf5c29dbbfcd129c6dc9f56a3dd9740844f0e61a2"
+            },
+            "Formatted": {
+              "inputSHA256": "7fd7b228da6f37df1aab0aeb47929a509541a9207fa1f7d59430344c59a5f989",
+              "proofSHA256": "4c7265635186219cd5128da4e51674fbfdca4ee6a4ef6ec45a186c9b1a308106"
+            },
+            "Reordered": {
+              "inputSHA256": "b507ce7a54aa6263839645655c10a947f5e2a07c8d8a8e33ecc8274bc10355fd",
+              "proofSHA256": "f114bbd67952d7953813b0654a7c2d52de0865b9eb673024224fff850e6892a8"
+            }
+          },
           "second": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064"
         }
       },
@@ -540,6 +923,7 @@
       "name": "lean-stablehlo",
       "pairs": {
         "window": {
+          "contrastSHA256": "09af86de15d17cf7d96a1088c3453d44827cab6d64127a2e2079ccdf90d6ebce",
           "fault": {
             "command": "python3 -S tools/check_window.py examples/window/omitted.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S tools/check_window.py examples/window/omitted.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S tools/check_window.py examples/window/omitted.json --verify \"$out\"/Proof.lean",
@@ -604,6 +988,20 @@
             "sha256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417"
           },
           "first": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "c522e3de0051b21cc2dd3a400db59afd22c48b475cac353a27ec92249993f043",
+              "proofSHA256": "bb35ab35a311bfe93a24686217e4e652027f692ee924c6ba6a22c64b2c6c4551"
+            },
+            "Formatted": {
+              "inputSHA256": "b04928d6459af58ca8e930a52d4aa8ff8b4f823dbbdbd7ac3fc03b8e8fe74300",
+              "proofSHA256": "87481c6aff39660d71ace17b1edb6e787ec56bf40d2b28e95495e13792f2d495"
+            },
+            "Reordered": {
+              "inputSHA256": "1c178fa87c0c5a9d4230b31cba6e5ff3bea3113ab14a4a8d930656ce9e249c68",
+              "proofSHA256": "c1b520183557531bde2c7f4e938311f4a998aa403bdec378d4b75c37b6893edb"
+            }
+          },
           "second": "c034c55cb608eb4444266706d2d928f03614d28a2a3713f7c4f3eadaf2400ebb"
         }
       },
@@ -632,6 +1030,7 @@
       "name": "lean-apache-arrow",
       "pairs": {
         "nested": {
+          "contrastSHA256": "9291e2bc082fc0d97d8518072a5a34834c03725cd68ca954830082f114f4cb02",
           "fault": {
             "command": "python3 -S scripts/nested.py examples/nested-local.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/nested.py examples/nested-local.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/nested.py examples/nested-local.json --verify \"$out\"/Proof.lean",
@@ -691,6 +1090,20 @@
             "sha256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707"
           },
           "first": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "8879b0890ff37dd0cf28c1cfc0345547d4e505ec492fc0cbc1485409c432a10a",
+              "proofSHA256": "25439b77409f5702bf0825f86e297f1968b5b92f3ae4f093c0424af3d024626a"
+            },
+            "Formatted": {
+              "inputSHA256": "116a431ff882ae8c06d1a2d074ce7063912b3bab78bb1124fb5d3ce0199b6fd8",
+              "proofSHA256": "5c6a075a53b05eb94486d2dce4bc321bcf05e7c0055c61c658b77cdab2962ba9"
+            },
+            "Reordered": {
+              "inputSHA256": "a1c33028cbf513ade601cc36958a36c130f9c2442ade28843048824087b76806",
+              "proofSHA256": "50a0836384af127000c1e8bff5e8d8ba4b6380494c248d45460988ea6c46ff6d"
+            }
+          },
           "second": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c"
         }
       },
@@ -734,6 +1147,7 @@
       "name": "lean-ai-labs",
       "pairs": {
         "batchnorm": {
+          "contrastSHA256": "241971cc1df1d0164ff5741946d259f63ecbd023e407ca8f0690e35ddd274b17",
           "fault": {
             "command": "python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json --verify \"$out\"/Proof.lean",
@@ -765,6 +1179,20 @@
             "sha256": "c0b347fbb0369b19a118611e276a4d6f839fd9e641cd46d2dfecb9840b04565f"
           },
           "first": "c3e2b401fd6745a37a62642c894042bb13b85ddf1fc9712e7a95fcdf0b72a588",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "6506bccad5d9468dee8197ea83369290a8d17ac800f8e6c31b05862a91e38f3d",
+              "proofSHA256": "cf7cdbdd694d0cef4b77cf28600416c8f4bbff0a8263e36eaffe3c2dd85d093a"
+            },
+            "Formatted": {
+              "inputSHA256": "30081748999abf620fa1edfa9b0b7b8da9ad01cb853eb83863d177f7adba7046",
+              "proofSHA256": "5732cc48a3523d6010dcc10b2fdb304ce307f565b8c63b0cf46cbd0712d0db2d"
+            },
+            "Reordered": {
+              "inputSHA256": "9d6c3773ba4ae36ac169f9637e2190f2514c92c55c3089624ede31d194ed0e8e",
+              "proofSHA256": "ff4125a5141f7b8ca1d2ab4403ec63a5f15e478ce5e734444fd2e0857927d4ef"
+            }
+          },
           "second": "c0c48caaea4e6db1558e3f07da0bdf80c17d310df6eadaa4f2881aeda15a6d74"
         }
       },
@@ -800,6 +1228,7 @@
       "name": "lean-lora",
       "pairs": {
         "mixed": {
+          "contrastSHA256": "f236caff4d8b29a8cf27575df38f3e759c11da4fb4999c79925d56c1e37cbc4a",
           "fault": {
             "command": "python3 -S scripts/verify_mixed.py examples/mixed-bad.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify_mixed.py examples/mixed-bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify_mixed.py examples/mixed-bad.json --verify \"$out\"/Proof.lean",
@@ -830,6 +1259,43 @@
             "sha256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9"
           },
           "first": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "935038aa855a6be7d533106999e4aa56cd0d72d8d3434c67c10b7a6f2024ee8b",
+              "proofSHA256": "8c5e0b0023a83c5ca2ae7cc85ebc1aa431316549957f92d217447cc9939e7338"
+            },
+            "Formatted": {
+              "inputSHA256": "0a39c60aeb7d9d601fcc0f162f083ef7eb0e5de257e51a6a094883727463dcb1",
+              "proofSHA256": "c6a4848d84655def6358ad1cdae83f7e72ce15cb8927a2bad68b76accbc0bed4"
+            },
+            "Reordered": {
+              "inputSHA256": "b11ac39fe49ebf0e3a01937ba27220fb85dde3befc3a92bbe23f8381113ab3e0",
+              "proofSHA256": "c4113ae5d9f1485a65416ca9efb328d230951cb2c2f48046a0de141994af26d4"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "active": 2,
+                "first": {
+                  "actual": "['blue']",
+                  "at": "merge_order",
+                  "error": "merge order mismatch",
+                  "expected": "['amber', 'blue']"
+                },
+                "output_mismatches": 12,
+                "outputs": 60,
+                "route_mismatches": 0
+              },
+              "path": "examples/mixed-partial.json",
+              "proofSHA256": "b2a4edd6238d1684715acf3fa942cd65ff982f6c162209023e0e802fcf277be5",
+              "sha256": "26d13aeb93e8e08980d145b12b7bf1ad9f485ad63da0918037996eff9ba5c739",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "0e280eef0706b6d7dc2fa599360c7bec6e9594fe43ca5b61ff049ba13f6db312",
           "second": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472"
         }
       },
@@ -870,6 +1336,7 @@
       "name": "lean-wallet-calls",
       "pairs": {
         "wallet-delivery": {
+          "contrastSHA256": "291c26554d4ca502f4571cabb976711fde5309481721f94a1124aaaed980e37a",
           "fault": {
             "command": "python3 -S scripts/delivery.py examples/delivery/redirected.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/delivery.py examples/delivery/redirected.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/delivery.py examples/delivery/redirected.json --verify \"$out\"/Proof.lean",
@@ -917,6 +1384,20 @@
             "sha256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005"
           },
           "first": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "f710df6886ba558b00eba89e407e6e93e333720c2aa9dd0388bac678b58c4a66",
+              "proofSHA256": "ee3f4afe1bb5128e6f441623d187aa2d2ee2a1d44849fc146ee952e6ca719d0d"
+            },
+            "Formatted": {
+              "inputSHA256": "716c3a7db2581a0a9861e1487714e99b08fd599595f0af1c7dac856ef53a5dd6",
+              "proofSHA256": "d748b5aa9e0f7db640804d71ac343e31bd1e4918ec1e54903856a52ec5ce969b"
+            },
+            "Reordered": {
+              "inputSHA256": "3c077cdd4d22cfe4495771d187176050aebbe3152ac796be4b0dab68b35707ee",
+              "proofSHA256": "8ec9e84a5b9ec37e7a740142b980ac1a0d5840490820ee3f586d5f3dfd0cc417"
+            }
+          },
           "second": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913"
         }
       },
@@ -954,6 +1435,7 @@
       "name": "lean-erc7683",
       "pairs": {
         "intent-batch": {
+          "contrastSHA256": "73baabacec099f2871de91c2bc0e6057b1c58014441ebc96cef83f4a1df87ebc",
           "fault": {
             "command": "python3 -S scripts/check_batch.py examples/batch/reused.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/check_batch.py examples/batch/reused.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/check_batch.py examples/batch/reused.json --verify \"$out\"/Proof.lean",
@@ -994,6 +1476,208 @@
             "sha256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef"
           },
           "first": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "d4efc0cc8611676970c8c8b068b7abb219d3070fd616ab8319843afd991b2ec5",
+              "proofSHA256": "91dce590293ba35497e45238fbb558cdbc69fe27e6e396fbe2ffaa384521d23b"
+            },
+            "Formatted": {
+              "inputSHA256": "c161d7d70e9fc5720d41d4dd3bfab6ce1add3f445992c00fe5131f8ed107ae57",
+              "proofSHA256": "f1c2cdad2ca194873ab7aaef22b885e43a0f1423d065343394b6911203507a4d"
+            },
+            "Reordered": {
+              "inputSHA256": "d8d834094168ca20277f1ecd8eb33c44a1239bcc48452b490221937ca2c0af53",
+              "proofSHA256": "7173e129157de10b9a82d77cfdbc1a6cfaa2d2304d78168e759233922abc1604"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflict": {
+                  "claim": {
+                    "call": "8",
+                    "chainId": "10",
+                    "logIndex": "1"
+                  },
+                  "delivery": {
+                    "chainId": "137",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "orderId": "42"
+                  },
+                  "earlierPayment": null,
+                  "pay": {
+                    "chainId": "1",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "orderId": "42"
+                  }
+                },
+                "distinctClaims": 3,
+                "eventIndex": 4,
+                "individual": true,
+                "reason": "foreignDelivery"
+              },
+              "path": "examples/batch/swapped.json",
+              "proofSHA256": "061c3efb4e7bea1f040ac94e3fd918c520cd88b376ccb0dc08f51dfb3608a20d",
+              "sha256": "785dc8194dc17a74cbc4d4302f40011d0258b556adbb464fabc8f3dd9063955b",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflict": {
+                  "chainId": "1",
+                  "escrow": "0x1111111111111111111111111111111111111111",
+                  "expected": "9",
+                  "observed": "110"
+                },
+                "eventIndex": 4,
+                "individual": true,
+                "reason": "poolBalance"
+              },
+              "path": "examples/batch/stale.json",
+              "proofSHA256": "849638f74292df7fac15f16c01862639401b912b519f7f61e140434eebf2a32b",
+              "sha256": "25eb2e075878f8495158e09c23ffbd99df6fd2d8a0a4ca610256de34f1081468",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflict": {
+                  "amount": "64",
+                  "chainId": "1",
+                  "escrow": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                  "source": {
+                    "chainId": "1",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "orderId": "7"
+                  }
+                },
+                "eventIndex": 2,
+                "individual": true,
+                "orders": 2,
+                "payments": 2,
+                "reason": "poolCredit",
+                "refunds": 0
+              },
+              "path": "examples/pools/stale-credit.json",
+              "proofSHA256": "33cf305909dba08c72cd4b3385c6cac8e6bf9ffe87f50424e77c92fc57d3b8ae",
+              "sha256": "2f11c602d9e095171f45cb2662a63f5f3e87aaa50913fae5a9b6f7deff4cbe82",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflict": {
+                  "amount": "64",
+                  "chainId": "1",
+                  "escrow": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                  "source": {
+                    "chainId": "1",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "orderId": "7"
+                  }
+                },
+                "eventIndex": 2,
+                "individual": true,
+                "orders": 2,
+                "payments": 2,
+                "reason": "poolCredit",
+                "refunds": 0
+              },
+              "path": "examples/pools/actual-credit.json",
+              "proofSHA256": "328a39cb3441e09a4da7706dfde7c82ce89ad68587cebd6a375ea853d74e8676",
+              "sha256": "0deb9f21b7e69ab9bf928883c4d7ed54e2a1c5da581833705492c54ace965d11",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflict": {
+                  "amount": "64",
+                  "chainId": "1",
+                  "escrow": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                  "source": {
+                    "chainId": "1",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "orderId": "7"
+                  }
+                },
+                "eventIndex": 3,
+                "individual": true,
+                "orders": 2,
+                "payments": 2,
+                "reason": "poolCredit",
+                "refunds": 0
+              },
+              "path": "examples/pools/late-credit.json",
+              "proofSHA256": "d0d9a1460d6b7b479912b7f494286a58ced2c9d6a2511d4e9375cd1c83b18b99",
+              "sha256": "424380647ea929aa21687f71ccea9720e584c08927a48d9c2023ec3c6fc301fd",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflict": {
+                  "amount": "64",
+                  "chainId": "1",
+                  "escrow": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                  "source": {
+                    "chainId": "1",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "orderId": "7"
+                  }
+                },
+                "eventIndex": 4,
+                "individual": true,
+                "orders": 2,
+                "payments": 2,
+                "reason": "poolCredit",
+                "refunds": 1
+              },
+              "path": "examples/pools/refund-credit.json",
+              "proofSHA256": "94efa035afaf175948c5bff3aea5830a4c06fa30da3fc6adfd840de1953e4f13",
+              "sha256": "575af0e9c83ce935f512da64f119312d7b75fd7ebecc8b0afb1d0957a04c0239",
+              "verified": 1
+            },
+            {
+              "issued": 0,
+              "observation": {
+                "accepted": true,
+                "individual": true,
+                "orders": 2,
+                "payments": 2,
+                "pools": [
+                  {
+                    "chainId": "1",
+                    "escrow": "0x1111111111111111111111111111111111111111",
+                    "funded": "64",
+                    "paid": "64",
+                    "refunded": "0"
+                  },
+                  {
+                    "chainId": "137",
+                    "escrow": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                    "funded": "101",
+                    "paid": "101",
+                    "refunded": "0"
+                  }
+                ],
+                "reason": "accepted"
+              },
+              "path": "examples/pools/other-chain.json",
+              "proofSHA256": "3bfb4f2ba80ddd69170991d8685cc78b0a309b0e3da1bbb31ffa39c4a8eabeb4",
+              "sha256": "cb0176a2a2c8c5d5b7430a8be2e152b9bb2440035596316af1a6237936bc29ee",
+              "verified": 0
+            }
+          ],
+          "relatedSHA256": "09bb9b8c44a15c3ccae83e5abf075c09419bd7adab75efdb455a5e0c2a4e9645",
           "second": "5dd8dbf828796a984d14b8487e319260bf89f0a57f4d2c63f438bf868560d634"
         }
       },
@@ -1023,6 +1707,7 @@
       "name": "lean-agent-payments",
       "pairs": {
         "settlement-retry": {
+          "contrastSHA256": "256b98e96fc7db07f5cab54d9020d030b1bc93121a1fef42a51cb8a8b73caadc",
           "fault": {
             "command": "python3 -S scripts/verify_settlement.py examples/settlement-duplicate.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify_settlement.py examples/settlement-duplicate.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify_settlement.py examples/settlement-duplicate.json --verify \"$out\"/Proof.lean",
@@ -1043,6 +1728,20 @@
             "sha256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173"
           },
           "first": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "a1fe0a9f818f41a136f20b9f19aee67701a046ee81bcf40288eb91a3550509a8",
+              "proofSHA256": "b75fa89d50e57eeb0f4eb9b11d0672db54c6dd9806e627355fb99944ec20ac2c"
+            },
+            "Formatted": {
+              "inputSHA256": "25ffc3736e06447db1d1a479af3674f2777ac05e3895d7b4bfc6eb74a3636417",
+              "proofSHA256": "3e667012d687e635efd5f49f254a913b9e8d4b4efcd10d0e7a5891f711756f48"
+            },
+            "Reordered": {
+              "inputSHA256": "f71b2a5fe2f39b41e3bdb9b3b1e8b0dbc5250d722fa61493146f4687663adb10",
+              "proofSHA256": "3762f8e9161b912fcba73afcf6e13d758b0796494ff8f90a74d4630eb2f66fe7"
+            }
+          },
           "second": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b"
         }
       },
@@ -1077,6 +1776,7 @@
       "name": "lean-eth-requests",
       "pairs": {
         "request-fork": {
+          "contrastSHA256": "39fa105e0518b441ae34f8b597ab37c08742b00c5332258f774f90f09e2990be",
           "fault": {
             "command": "python3 -S scripts/fork.py examples/fork-stale.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/fork.py examples/fork-stale.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/fork.py examples/fork-stale.json --verify \"$out\"/Proof.lean",
@@ -1115,6 +1815,20 @@
             "sha256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4"
           },
           "first": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "2bf28433ef420bc6cd1ff5228377404b0eb660167c64cbb8e78564938a9956e0",
+              "proofSHA256": "06ade7d2aae73e14547cf72a1f2bd4965bb10bebf56e4764837587cf86de997f"
+            },
+            "Formatted": {
+              "inputSHA256": "ea32c51303656bc237dd6a334f6582787bf2a724f1982e85d6d1bf186acf188b",
+              "proofSHA256": "70d367316f45cf9dbfd384f7e033dc024749fa07399e405e5f10b2bb955aa560"
+            },
+            "Reordered": {
+              "inputSHA256": "aec62f1fe4db1915b0d9147f87b633f38199968eda835e9ce1f07c3d60e0a213",
+              "proofSHA256": "cd28317ea3ef0c5e78498434e42be9b4c08b777babd1cb67b248ec87fcbcfb1a"
+            }
+          },
           "second": "4017de4f8ea9378dd8b22e542dc0a764ef0947c4bd9c63d6cee439758b688495"
         }
       },
@@ -1144,6 +1858,7 @@
       "name": "lean-dlpack",
       "pairs": {
         "lifetime": {
+          "contrastSHA256": "aa36944c83b5645fb64c5b1dda536ad119eca515e645b8221f6e61d635987ed4",
           "fault": {
             "command": "python3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json --verify \"$out\"/Proof.lean",
@@ -1181,6 +1896,20 @@
             "sha256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0"
           },
           "first": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "2f7de927d033e953d307d45a576833f9b6f2bf1deb97adc2db0566265d98653e",
+              "proofSHA256": "5e7b3651ddc5f5d7a530200d0bdecc0accfceca1dd8dbd0dc824db287a780320"
+            },
+            "Formatted": {
+              "inputSHA256": "d294c2731b6467db4bc8b328be31e2a2d7be25df917464029ed477d834831512",
+              "proofSHA256": "b30fdce57a27c5276d8238dd8de392986a58f6392483c2499466466597f7021d"
+            },
+            "Reordered": {
+              "inputSHA256": "b934727d19964d11221067697fdf993ad52c67a48c61cb2b424243ddcb6b6205",
+              "proofSHA256": "9641f805f58529b95ec7779eed7edba95d8847565d067f6f59a0f978729378ff"
+            }
+          },
           "second": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea"
         }
       },
@@ -1212,6 +1941,7 @@
       "name": "lean-mxfp4-convert",
       "pairs": {
         "mxfp4-shards": {
+          "contrastSHA256": "8e4d748e70c6d19c13f13cf225f86b207f4f5c577edbf6ab01b343d947e575a0",
           "fault": {
             "command": "python3 -S scripts/check_shards.py examples/shards/misaligned.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/check_shards.py examples/shards/misaligned.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/check_shards.py examples/shards/misaligned.json --verify \"$out\"/Proof.lean",
@@ -1250,6 +1980,20 @@
             "sha256": "67dc0ca213353f9a584376231f25ea396dd3c7f199e53cffea969f197e819916"
           },
           "first": "b4eafd0a102238f8a4a6341582df699cb3aadfb12a18379cf8d7668cf3cba870",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "35b5ba47a2372160cd9839ebd1c227c206260b121494c54abc82c547eca2f708",
+              "proofSHA256": "842cf488882532358f1ae2168661514e3f748e825a9917322cde25ce3f10887d"
+            },
+            "Formatted": {
+              "inputSHA256": "d394b787ea74768b6e1123fda5ffc52d4478fe19e8653787adbca164d5790cbb",
+              "proofSHA256": "489a799d5e2c5047b380acee5b13103b5dda1c3fff7782e47aa53214bc47c729"
+            },
+            "Reordered": {
+              "inputSHA256": "74c4d8c685467a608a5aca1b75bda2a401d6a6a7548a0c056e9c98cce240698b",
+              "proofSHA256": "b6cf6f162836c0348811531ff41deaef45ecb850b3b3edc18d851adfc3e9eae6"
+            }
+          },
           "second": "efd15521d1e9be9715fdfdb23a8b17e41248ed3d5938bd65999b52ac98f5b486"
         }
       },
@@ -1280,6 +2024,7 @@
       "name": "lean-microscaling",
       "pairs": {
         "narrow": {
+          "contrastSHA256": "b633caf926b97fa97dc4bb6445c90da03994e5c5185f91be5309c8863478170d",
           "fault": {
             "command": "python3 -S scripts/narrow.py examples/narrow-below.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/narrow.py examples/narrow-below.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/narrow.py examples/narrow-below.json --verify \"$out\"/Proof.lean",
@@ -1312,6 +2057,20 @@
             "sha256": "d899fa070c12486599fa7be178dff594535d1faac5d1eced750156899dae6fc1"
           },
           "first": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "36b5a512d7a63a5d87883adc74fa154130fba4c06630c8ae3acd7015508c84a5",
+              "proofSHA256": "96be4cda68442839cb71beeb6c5d85bf060a239c4a249b8471cbc62fb746fa96"
+            },
+            "Formatted": {
+              "inputSHA256": "8d46f0191904b2e47985549ca58c86b6894804109317afa2dfcd4702a6577f11",
+              "proofSHA256": "9e74c993b8de6de4be17057cc81e477ea069000a00670e85eb592e39956eab46"
+            },
+            "Reordered": {
+              "inputSHA256": "f9054c06026d4f4eabd75d237c03fe99e491a1ca9906418083901cfec81f6cf3",
+              "proofSHA256": "59ef24cb93344dabcd714f8533c45a49c3eb7cb1470f467f1c1d7c43824291b7"
+            }
+          },
           "second": "4915c7b726d30685b94d732fb075caee3242c70097e00f9cb8539051d601d919"
         }
       },
@@ -1344,6 +2103,7 @@
       "name": "lean-quantization",
       "pairs": {
         "qdq-axis": {
+          "contrastSHA256": "d28bc7219c205e8dc48c531f2fb481cf671ac0a6a4524606f337ac88961d2cac",
           "fault": {
             "command": "python3 -S scripts/qdq_axis.py examples/axis/omitted.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/qdq_axis.py examples/axis/omitted.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/qdq_axis.py examples/axis/omitted.json --verify \"$out\"/Proof.lean",
@@ -1379,6 +2139,20 @@
             "sha256": "37a19dcdfdb17c63bff71b2eb3cd69ef543c275be820cff3bb8ccdee3de4a4bb"
           },
           "first": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "162546f3de87291535c8198461fb18036daf309a1cce42c221429613786c1b08",
+              "proofSHA256": "cac517178433f8f110afe8cac6f0417a79a8cda0b9140e30e2ebcf18ac2fdeb2"
+            },
+            "Formatted": {
+              "inputSHA256": "a512847e51c2b135e30de4a005f243367434a5bed652209fef0b02397a032bba",
+              "proofSHA256": "2f38c100c83f98292083df24fea06e805ed5549a1f4ee6f1a10db4b91279a5bb"
+            },
+            "Reordered": {
+              "inputSHA256": "e0a20b00a3e72d981093342e817b7232dad8997c321214fb0a0899422b7e75e3",
+              "proofSHA256": "274a0a3a618c83f0e90959d9e0826f3e43e08808f35155a3d9b7362c5c809007"
+            }
+          },
           "second": "37ffe1a07c8543841ff2059012b4b335f5bdf4e20607205cbe152708b6b8bdb8"
         }
       },
@@ -1411,6 +2185,7 @@
       "name": "lean-quant-audit",
       "pairs": {
         "vnni": {
+          "contrastSHA256": "28380a75ed7d5061629885471a5a36e953ff6e2a273d87b42ac0d991476da793",
           "fault": {
             "command": "python3 -S scripts/vnni.py examples/vnni-bad-count.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/vnni.py examples/vnni-bad-count.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/vnni.py examples/vnni-bad-count.json --verify \"$out\"/Proof.lean",
@@ -1440,6 +2215,69 @@
             "sha256": "2be4f9d99c7a20af5af49a6b1b63332ca357284e63528d3508575e5f4c816eac"
           },
           "first": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "8832f7943f7db3e3972059d047580558a4c02ccea63eaf064edab9fd7463e00f",
+              "proofSHA256": "876c08b64e7058e8dca149a01a2a4d0bda74a87e9a07c058df95ed7c3d8f0836"
+            },
+            "Formatted": {
+              "inputSHA256": "6706c5947434c38fecc5cf0905161a241d80bcaf0817861e6ac666d719fdc1fc",
+              "proofSHA256": "69059567234a96bf830b682bf0301173ba7a63ec7e23194995106cca4eb3ce04"
+            },
+            "Reordered": {
+              "inputSHA256": "1e9f6088de290e2c3a3113e42ebaadc77c46316d7e1da005fbeefe39dfba043c",
+              "proofSHA256": "241f783c572f1d0654d1fe8c513932e1d119e2809c62c5f0393acd0741cbb1d3"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "delta": 0,
+                "detail": {
+                  "expected": 127,
+                  "field": "packedW[0]",
+                  "observed": 100
+                },
+                "error": "weight packing",
+                "k": 37,
+                "layout": false,
+                "onnx": 37626,
+                "output": 37626,
+                "padded": 48,
+                "replay": true
+              },
+              "path": "examples/vnni-swap.json",
+              "proofSHA256": "f8d6cde4697b40fc85f1aee9a624b1cb1684e0dda28a5db02a03865f9e07aefe",
+              "sha256": "6afe0bda1f977be9ee78e0730da8071d8650cd37d36de9d7eb8e353f19f5ef80",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "delta": 6885,
+                "detail": {
+                  "expected": 127,
+                  "field": "packedW[0]",
+                  "observed": 100
+                },
+                "error": "weight packing",
+                "k": 37,
+                "layout": false,
+                "onnx": 906,
+                "output": 7791,
+                "padded": 48,
+                "replay": false
+              },
+              "path": "examples/vnni-probe.json",
+              "proofSHA256": "7a85636586c80d25f53d5c6b34498e99b004dde0e400a91e0a3d125b9b70f73b",
+              "sha256": "2e17d85e330d69c09ab8bed3f29c17fcb44b87241ace5866b9674dc445873e6d",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "8b7cc1b585d213dde7b154c7723c3365c902536a919dc0bf38494f4ab6cba048",
           "second": "937d5715bd6b2393f1e9043f89515cc973f6d050aeb46955784f95da4c20aa69"
         }
       },
@@ -1469,6 +2307,7 @@
       "name": "lean-crypto-tactics",
       "pairs": {
         "pixels": {
+          "contrastSHA256": "1959b1c5e6a5e81986eed1f65a917c8f8c4e1232a92df46d6645d5ed92f049aa",
           "fault": {
             "command": "python3 -S scripts/pixels.py examples/pixels/swapped.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/pixels.py examples/pixels/swapped.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/pixels.py examples/pixels/swapped.json --verify \"$out\"/Proof.lean",
@@ -1503,6 +2342,20 @@
             "sha256": "19dfe60ee98e642bd3dfa318f23763c1c654fe9e1ec7f03857549610a7def7cd"
           },
           "first": "be5855c71c30e5f6c529541756c4989f5af199c4e24e7f17770de2977230400b",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "0d1500b646f8eb6c2113594da8b829c78225aaabf1fb545307b96c016d206765",
+              "proofSHA256": "d19b8b587dcc1982eec9d801b6fad8040504fa27f5f1c69c4fa1dfb8ee2b8548"
+            },
+            "Formatted": {
+              "inputSHA256": "c9b60b141ddc33e1b472b3fcdb0947a1b525339ff480c4247b13b84bef2d93a0",
+              "proofSHA256": "dea828b3d0cd0751ae5abd13ef63f10b40b4b6854611b4b7a719c37a35321f3f"
+            },
+            "Reordered": {
+              "inputSHA256": "dcddfba4167da363f628ad91ecb2ee0d6890f2d23d6d1dacbb6839308e793556",
+              "proofSHA256": "d4805e3313a9308ff9fc5945da5fcfdd7f58df3850c9cfbde7145f6400acccc8"
+            }
+          },
           "second": "2ff9cd854705368c7b034be068b1bdec01e76fe8a82c9b9bbd8c5166d05a3ac5"
         }
       },
@@ -1533,6 +2386,7 @@
       "name": "lean-ml-dsa-codec",
       "pairs": {
         "public-transfer": {
+          "contrastSHA256": "e7b642d7274efe1250844b5517068c0889d4e419d135a84d84236f8c2291d445",
           "fault": {
             "command": "python3 -S scripts/transfer.py examples/transfer/lexical.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/transfer.py examples/transfer/lexical.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/transfer.py examples/transfer/lexical.json --verify \"$out\"/Proof.lean",
@@ -1557,6 +2411,20 @@
             "sha256": "2a2a7dbe7ee94c898da16d7d4c764159c0801afb12773621b8be535d72f0e447"
           },
           "first": "dbad538f5ce4b97897e6b2b786b2aea8deb13f9c3135b7b28bcc991b16c03bf9",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "fd62c7d3f378db89b02ba5511103aff4a576cf2ec5370e78dc49d9452d288d66",
+              "proofSHA256": "9dfdcbf23e3a221c9c921da6573646721dce195d1ec428bb0416e680419a7b50"
+            },
+            "Formatted": {
+              "inputSHA256": "504056f6dc6da6f95e0cb59b5ae8e251dc589d3cee18a7da70f7e10603adea60",
+              "proofSHA256": "e771bbaa692dc30183f3455760e78df3d80f873af65adc003acafc83cdf72755"
+            },
+            "Reordered": {
+              "inputSHA256": "5b7381d2fcdd9a3370979063bc33749d2c5d063bf041207f1d7d738dfbf2eea3",
+              "proofSHA256": "a12834a93578affa1c5d23686cc25489093b1e28ba15ec652ed0b8b812f80dee"
+            }
+          },
           "second": "fce70929052fee0c7786dc8b544acda155b0e936aa231135846b9b1b0aa4c9cf"
         }
       },
@@ -1587,6 +2455,7 @@
       "name": "lean-ml-kem-ntt",
       "pairs": {
         "vectored": {
+          "contrastSHA256": "8c3f878a11eccd47b7c3365f25b580e16b3142a9f39238327d133bd9678c4e8d",
           "fault": {
             "command": "python3 -S scripts/vectored.py examples/vectored/retry.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/vectored.py examples/vectored/retry.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/vectored.py examples/vectored/retry.json --verify \"$out\"/Proof.lean",
@@ -1619,6 +2488,20 @@
             "sha256": "48d7d98516acbbff4a4c8d7ba97cf5fbe469a27d0446a3b503baa3b84572e097"
           },
           "first": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "35af14439bbea1d9ddf66112d9880475095eace81b05cd141cf77c54740317b8",
+              "proofSHA256": "b65ccb20312aef224b78d49210bedb23bf331269b6fb35135db1ff9643037ab2"
+            },
+            "Formatted": {
+              "inputSHA256": "a20f633150f793bef40913638df28e03e84241397314415500a436bcaacf3319",
+              "proofSHA256": "9fd90d37a1f9b55df94f19f8a656f795dcde4467c092d81a337426903e50f56d"
+            },
+            "Reordered": {
+              "inputSHA256": "9a509cc21eda5d90dea20dc8c217e9a0c651b4553543762b9d05e27cc9087fee",
+              "proofSHA256": "4bae0ac5782bd310d942960186f6ff8ca5317c02b25549aee1c7be216acbc0da"
+            }
+          },
           "second": "6c750dc95432e44285b27940f40841d60eea3a1036505a7062dcf0dd1a26643a"
         }
       },
@@ -1652,6 +2535,7 @@
       "name": "lean-safetensors",
       "pairs": {
         "ties": {
+          "contrastSHA256": "5e1400d4a97914c61ddf4892ff3b6e928e2897c51c8ef3e70ed807c645551742",
           "fault": {
             "command": "python3 -S scripts/ties.py examples/ties/split.json",
             "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/ties.py examples/ties/split.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/ties.py examples/ties/split.json --verify \"$out\"/Proof.lean",
@@ -1685,6 +2569,73 @@
             "sha256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75"
           },
           "first": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "6a43a91a01e721b1f2d1ddd1d4962a10615731e4056d8f6b254fb347acbc6785",
+              "proofSHA256": "7048513df74f4bd499dbaa63eda5f5dfd5b0f87df38d7a2a4ffaa08d7ba280e2"
+            },
+            "Formatted": {
+              "inputSHA256": "0d5bdb041be18082284987513537dddda9ec40514cc15228bd107612960d1062",
+              "proofSHA256": "7fe6069e9071f1858c7bb87abd93e89cd9acac14bdb13709dcfcb289f08a5c0d"
+            },
+            "Reordered": {
+              "inputSHA256": "a51291eafdac905973e0e1ad42aca9a0efc0c662c3067810cb19e1d8da6cfd42",
+              "proofSHA256": "2974ab2eed479ee31224362e7ae542a3e6b6676a5206f5a958eaedcb1e2ade2f"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "cells": 8,
+                "counter_differences": 4,
+                "error": "view_offset",
+                "gradient_differences": 0,
+                "initial_differences": 0,
+                "losses": [
+                  "18",
+                  "18"
+                ],
+                "observed": true,
+                "offsets": [
+                  2,
+                  4
+                ],
+                "update_differences": 6
+              },
+              "path": "examples/ties/shifted.json",
+              "proofSHA256": "44ae3b0263f1a6334ef553c7c28221acba957d190ba633228fcabdd092754dc4",
+              "sha256": "9638bff1ac8cf7db3f953c5580609da71fe4e3adbcc150dd50cb6fe133171f90",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "cells": 8,
+                "counter_differences": 4,
+                "error": "view_offset",
+                "gradient_differences": 0,
+                "initial_differences": 0,
+                "losses": [
+                  "-383",
+                  "-383"
+                ],
+                "observed": true,
+                "offsets": [
+                  2,
+                  4
+                ],
+                "update_differences": 0
+              },
+              "path": "examples/ties/silent.json",
+              "proofSHA256": "44d1208fdaf8be2ac6f0aafd1e6d7a4286f22d573ff211f80618b797b58b910e",
+              "sha256": "b3f889119714b36d2eccc5f3f3368089b464a8ce9b9cf6532349b354e756ed4c",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "95a506e240aea2eb9b655ae692f3dfd2c3842b464bd55166a95abd0059264232",
           "second": "233c40309b84aca6f204d1e74c8797671396de761b38f5dc3bb4d9b4a065f188"
         }
       },

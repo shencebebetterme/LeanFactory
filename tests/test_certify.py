@@ -75,6 +75,23 @@ class Certify(unittest.TestCase):
             with self.assertRaisesRegex(Failure, "differs"):
                 runner.run(project)
 
+    @patch("factory.certify.check_revision")
+    @patch("factory.certify.command")
+    @patch("factory.certify.check_profile")
+    def test_related_refusal_with_true_result(self, fresh, build, revision):
+        project, = select_profile(read_lock(), "kv-decode")
+        runner = Selection(Path("."), "kv-decode", None)
+        fresh.return_value = runner.extra["kv-decode"]
+        row, = runner.run(project)["paths"]
+        group = fresh.return_value["pair"]["related"]
+        self.assertEqual(row["relatedProofSHA256"], group["audit"]["sha256"])
+        self.assertEqual(row["standaloneCount"], 10)
+        self.assertEqual([x["resultHolds"] for x in row["related"]], [False, False, True, True, True])
+        self.assertEqual([x["verified"] for x in row["related"]], [1, 1, 0, 1, 1])
+        for output, item in zip(row["related"], group["items"], strict=True):
+            self.assertEqual(output["inputSHA256"], item["sha256"])
+            self.assertEqual(output["proofSHA256"], item["proofSHA256"])
+
     def test_selected_recapture(self):
         from factory import recapture
         rows = read_json(HERE / "evidence/recapture.json")["projects"]

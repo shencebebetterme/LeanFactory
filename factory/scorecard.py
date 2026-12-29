@@ -9,6 +9,8 @@ from .controls import CONTROLS, RESULT_PROOFS, control_source, template
 from .projects import HERE, TOOLCHAIN, Failure, command, equal_json, read_lock, read_json
 from .json_forms import FORMS, INVALID, encodings, malformed
 from .pair_cases import PAIRS
+from .observations import OBSERVATIONS
+from .related import related_paths, signed_cases, survives
 from .recapture import FILES, NAMES
 from .profile_controls import control as profile_change, include_observation
 from .profiles import LABS, PROFILES
@@ -185,8 +187,10 @@ def validate_sources(root: Path):
                 check_json_sources(r["pair"], read(r["inputs"][0]["path"]))
         for path, expected in captures[name]["compared"].items():
             require(sha(read(path)) == expected, name + "/" + path)
+    n = sum(len(x.get("standalone", {})) for x in extra.values())
     print(f"Verified {len(proofs) + len(extra)} certificate paths, {count} input bindings, "
-          f"{faulty} additional fault recordings and {len(captures)} capture manifests")
+          f"{faulty} original refusals, {len(OBSERVATIONS)} companion recordings, "
+          f"{n} standalone replays and {len(captures)} capture manifests")
 
 
 def check_json_sources(pair, raw):
@@ -227,6 +231,70 @@ def validate_encodings(label, row, sources, inputs):
         inputs.add(item["sha256"])
 
 
+def validate_related(label, row, cap):
+    spec, pair = PAIRS[label], row["pair"]
+    cases = list(signed_cases(label, spec))
+    require(("related" in pair) == bool(cases), label + " related recordings")
+    if not cases:
+        return []
+    related = pair["related"]
+    items = related["items"]
+    require(len(items) == len(cases), label + " related recording count")
+    audit = related["audit"]
+    require(status(audit, leanchecker=True) and digest(audit["sha256"]) and
+            positive(audit["theorems"]) and audit["theorems"] >= 2 * len(items), label + " related audit")
+    names = [spec.first]
+    hashes = [row["proofSHA256"]]
+    verdicts = [0]
+    captures = []
+    for item, (ns, path, expected, holds) in zip(items, cases, strict=True):
+        code = expected.status
+        evidence = dict(path=path, sha256=cap[path], proofSHA256=item["proofSHA256"],
+                        issued=code, verified=code, observation=expected.fields)
+        require(digest(item["proofSHA256"]) and equal_json(item, dict(
+            **evidence, proof=ns + ".lean", resultHolds=holds, routingRefuted=survives(label, path))),
+            label + " mismatched companion " + path)
+        names.append(path)
+        hashes.append(item["proofSHA256"])
+        verdicts.append(code)
+        captures.append(evidence)
+    count = len(names)
+    require(len(set(hashes + [audit["sha256"], pair["proofSHA256"], pair["fault"]["proofSHA256"],
+                              pair["contrast"]["sha256"]])) == count + 4 and
+            len({cap[p] for p in [*names, spec.second, spec.bad]}) == count + 2, label + " reused capture")
+    grid = [dict(input=a, proofFor=b, inputSHA256=cap[a], proofSHA256=hashes[j],
+                 exit=verdicts[i] if i == j else 2)
+            for i, a in enumerate(names) for j, b in enumerate(names)]
+    require(equal_json(related["replays"], grid), label + " related cross-checks")
+    return captures
+
+
+def validate_standalone(label, row):
+    expected = {}
+    if label in LABS:
+        expected["Rejected.lean"] = row["rejection"]["proofSHA256"], False
+    if label in PAIRS:
+        pair = row["pair"]
+        expected["Peer.lean"] = pair["proofSHA256"], True
+        expected["Refused.lean"] = pair["fault"]["proofSHA256"], False
+        expected["Formatted.lean"] = row["inputs"][0]["alternateProofSHA256"], True
+        for name, i in zip(FORMS, (4, 8), strict=True):
+            expected[name + ".lean"] = pair["encodings"]["replays"][i]["proofSHA256"], True
+        for entry in pair.get("related", {}).get("items", []):
+            expected[entry["proof"]] = entry["proofSHA256"], entry["issued"] == 0
+    actual = row.get("standalone", {})
+    require(actual.keys() == expected.keys() and bool(expected) == ("standalone" in row) and
+            len({value[0] for value in expected.values()}) == len(expected), label + " standalone set")
+    for key, (checksum, linked) in expected.items():
+        entry = actual[key]
+        require(status(entry, sha256=checksum, dependencyChecked=linked, leanchecker=True)
+                and positive(entry["theorems"]), label + " standalone " + key)
+        if key == "Peer.lean":
+            require(entry["theorems"] == row["pair"]["theorems"], label + " peer count")
+        if key in ("Formatted.lean", "Compact.lean", "Reordered.lean"):
+            require(entry["theorems"] == row["theorems"], label + " re-encoding count")
+
+
 def validate_pair(label, row, capture):
     spec = PAIRS[label]
     pair = row["pair"]
@@ -246,9 +314,21 @@ def validate_pair(label, row, capture):
     expected = dict(path=spec.bad, command=spec.fault_command, commands=spec.negative.commands(), exit=1,
                     diagnostic=spec.diagnostic,
                     observation=spec.failure, sha256=cap[spec.bad], proofSHA256=fault["proofSHA256"])
-    require(equal_json(live, dict(first=row["proofSHA256"], second=pair["proofSHA256"], fault=expected))
-            and status(fault, **expected, verified=1, issued=1, wrongOnGood=2, goodOnFault=2,
-                       truncated=2, appendedSource=2), label + " refusal")
+    base = row["inputs"][0]
+    formats = dict(Formatted=dict(inputSHA256=base["alternateSHA256"],
+                                  proofSHA256=base["alternateProofSHA256"]))
+    data = pair["encodings"]["replays"]
+    require(len(data) == 9, label + " encoding count")
+    for name, i in zip(FORMS, (4, 8), strict=True):
+        formats[name] = {key: data[i][key] for key in ("inputSHA256", "proofSHA256")}
+    captured = dict(first=row["proofSHA256"], second=pair["proofSHA256"], fault=expected,
+                    contrastSHA256=contrast["sha256"], formats=formats)
+    if other := validate_related(label, row, cap):
+        captured["related"] = other
+        captured["relatedSHA256"] = pair["related"]["audit"]["sha256"]
+    require(equal_json(live, captured), label + " live inputs, certificates or comparison modules")
+    require(status(fault, **expected, verified=1, issued=1, wrongOnGood=2, goodOnFault=2,
+                   truncated=2, appendedSource=2), label + " refusal")
     sources, inputs = {contrast["sha256"]}, set()
     for evidence, case in [(row, spec.case), (pair, spec.second_case), (fault, spec.negative)]:
         validate_pairs(label, case, evidence["proofSHA256"], evidence["inputs"])
@@ -281,6 +361,9 @@ def evaluate_profiles(report, captures):
     pins = {p.name: p for p in read_lock()}
     require(EXTRA_SCOPES.keys() == PROFILES.keys(), "profile captions")
     require(PAIR_LIMITS.keys() == PAIRS.keys(), "paired proof boundaries")
+    require(set(OBSERVATIONS) == {(k, p) for k, spec in PAIRS.items() for p in related_paths(k, spec)}
+            and all(type(v.status) is int and v.status in (0, 1) and v.fields and v.zh and v.en
+                    for v in OBSERVATIONS.values()), "related input registry")
     entries = report["profiles"]
     require(report["toolchain"] == TOOLCHAIN and [r["label"] for r in entries] == list(PROFILES),
             "additional profiles")
@@ -315,6 +398,7 @@ def evaluate_profiles(report, captures):
                     rejection["proofSHA256"] != row["proofSHA256"], label)
         else:
             require(rejection is None, label)
+        validate_standalone(label, row)
         step, tactic = profile_change(label)
         # This is a string comparison only. Never compile source read from a manifest.
         source = include_observation(template(step, link, tactic),

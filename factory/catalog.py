@@ -184,7 +184,8 @@ def homepage(rows: dict, zh: bool) -> str:
             f"LeanFactory 汇集了 **{count} 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。",
             "",
             f"本仓库锁定各库的版本，提供统一命令，支持在本地[复验 {paths} 组证明](evidence/README.md)。"
-            "每个项目都有两份通过记录和一份失败记录可供对照。还可以用同一份记录的不同 JSON 编码，检查证书能否识别字节变化。",
+            "每个项目都能对照两份正例和一份反例。八条命令还有 24 份配套记录，"
+            "其中两次 KV 重排未通过检查，但 Lean 证明逐请求事件流依然相同。",
             "",
             "[运行手册](PROJECTS.md) · [正反例对照](evidence/COMPARISONS.md) · [从框架重新采集](evidence/SOURCES.md) · "
             f"[下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
@@ -195,7 +196,8 @@ def homepage(rows: dict, zh: bool) -> str:
             "data systems, Ethereum and cryptographic implementations.",
             "",
             f"This repository pins each library version and provides a single CLI to [replay {paths} proofs locally](evidence/README.md). "
-            "Each project includes two successful runs and one recorded failure. Compare their outcomes, then test whether the certificate detects changes to the JSON encoding of the same value.",
+            "Each library has two successful recordings and a failure. Eight commands include 24 more recordings. "
+            "Two KV cache runs fail the routing check while provably preserving per-request event streams.",
             "",
             "[Run guide](PROJECTS.md) · [Compare recordings](evidence/COMPARISONS.md) · [Recapture framework data](evidence/SOURCES.md) · "
             f"[Download the offline guide]({archive}) and open [directory.html](directory.html)",

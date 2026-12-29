@@ -101,6 +101,11 @@ class Paired(unittest.TestCase):
         validate_pair(label, primary, live[name])
         for edit in [
             lambda r, p, l: p.update(originalOnPeer=0),
+            lambda r, p, l: p["contrast"].update(sha256="f" * 64),
+            lambda r, p, l: l.update(contrastSHA256="e" * 64),
+            lambda r, p, l: l["formats"]["Formatted"].update(inputSHA256="1" * 64),
+            lambda r, p, l: l["formats"]["Compact"].update(proofSHA256="2" * 64),
+            lambda r, p, l: l["formats"].pop("Reordered"),
             lambda r, p, l: p["contrast"].update(compactValue=1),
             lambda r, p, l: p["contrast"].update(reorderedValue=False),
             lambda r, p, l: p["encodings"]["replays"][1].update(exit=0),

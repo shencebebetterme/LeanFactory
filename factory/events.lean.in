@@ -1,0 +1,30 @@
+namespace ObservedEvents
+
+/-- The test at a particular valid index follows from the whole scan. -/
+theorem allZipAt {α : Type u} {xs : List α} {test : α × Nat → Bool} {start i : Nat}
+    (pass : (xs.zipIdx start).all test = true) (hi : i < xs.length) :
+    test (xs[i], start + i) = true := by
+  induction xs generalizing start i with
+  | nil => exact False.elim (Nat.not_lt_zero _ hi)
+  | cons x xs ih =>
+    rw [List.zipIdx_cons, List.all_cons] at pass
+    cases head : test (x, start) <;> rw [head] at pass
+    · contradiction
+    cases i with
+    | zero => exact head
+    | succ i =>
+      rw [Nat.add_succ start i, ← Nat.succ_add start i]
+      exact ih (start := start + 1) pass (Nat.lt_of_succ_lt_succ hi)
+
+open Packing.KV
+
+theorem stream_of_all {t : Trace} (h : t.requests.zipIdx.all (fun (s, i) =>
+    decide (stream t i = independent t.layers s)) = true) :
+    ∀ i s, t.requests[i]? = some s → stream t i = independent t.layers s := by
+  intro i s hs
+  obtain ⟨hi, rfl⟩ := List.getElem?_eq_some_iff.mp hs
+  have eq := allZipAt h hi
+  rw [Nat.zero_add] at eq
+  exact of_decide_eq_true eq
+
+end ObservedEvents

@@ -24,13 +24,37 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     assert.equal(paired.length,report.filter(r=>r.pair).length);
     assert.equal(paired.length,24);
     assert.equal(manifest.entries.length,40+paired.length);
-    assert.equal(Object.keys(manifest.files).length,241+16*paired.length);
+    const extended=paired.filter(e=>e.related);
+    const companions=extended.flatMap(e=>e.related.items);
+    assert.equal(extended.length,8);
+    assert.equal(companions.length,24);
+    assert.equal(companions.filter(x=>!x.resultHolds).length,19);
+    assert.equal(companions.filter(x=>x.exit&&x.resultHolds&&x.routingRefuted).length,2);
+    assert.equal(companions.filter(x=>!x.exit).length,3);
+    assert.equal(extended.flatMap(e=>e.related.replays).length,156);
+    assert.equal(Object.keys(manifest.files).length,241+16*paired.length+2*(companions.length+extended.length));
     assert.equal(await page.locator("#list button").count(),manifest.entries.length);
     for(const e of paired){
       const r=report.find(row=>row.label===e.label),p=r.pair;
       assert.deepEqual(e.pair.observations,[r.observation,p.observation,p.fault.observation]);
-      assert.equal(e.modules.length,11);
-      assert.equal(e.inputs.length,3);
+      const n=p.related?.items.length||0;
+      assert.equal(e.modules.length,11+(n?2+n:0));
+      assert.equal(e.inputs.length,3+n);
+      assert.equal(!!e.related,!!p.related);
+      if(n){
+        assert.deepEqual(e.related.replays,p.related.replays);
+        assert.equal(manifest.files[e.related.source].sha,p.related.audit.sha256);
+        assert.ok(manifest.files[e.related.audit]);
+        p.related.items.forEach((x,i)=>{
+          const item=e.related.items[i];
+          assert.equal(manifest.files[item.proof].sha,x.proofSHA256);
+          assert.equal(manifest.files[item.input].sha,x.sha256);
+          assert.equal(item.exit,x.verified);
+          assert.equal(item.resultHolds,x.resultHolds);
+          assert.equal(item.routingRefuted,x.routingRefuted);
+          assert.deepEqual(item.observation,x.observation);
+        });
+      }
       assert.equal(manifest.files[e.modules[7]].sha,p.contrast.sha256);
       assert.deepEqual(e.replays,p.replays);
       assert.deepEqual(e.replays.map(x=>x.exit),[0,2,2,2,0,2,2,2,1]);
@@ -84,15 +108,31 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
               observed.open=true;
               document.getElementById("all").click();
               if(!document.querySelector("#measurements .different"))throw new Error(active.key);
-              for(const forms of [false,true]){
-                const mode=document.getElementById(forms?"by-json":"by-case");
+              if(document.getElementById("by-related").hidden===!!active.related)throw new Error("companion switch");
+              if(!document.getElementById("codes").textContent.includes(en?"Baseline A":"正例 A"))throw new Error("unlabeled status");
+              for(const view of (active.related?["case","json","related"]:["case","json"])){
+                const mode=document.getElementById("by-"+view);
+                const series=view==="json"?active.forms:view==="related"?active.related:active;
                 mode.click();
                 if(mode.getAttribute("aria-pressed")!=="true")throw new Error("missing mode");
                 const grid=[...document.querySelectorAll("#matrix button")];
-                if(grid.length!==9)throw new Error("missing verifier checks");
+                if(grid.length!==series.replays.length)throw new Error("missing verifier checks");
                 grid.forEach((b,k)=>{
                   b.click();
-                  const test=(forms?active.forms:active).replays[k];
+                  const test=series.replays[k];
+                  if(view==="related"){
+                    const idx=Math.floor(k/(active.related.items.length+1))-1;
+                    const row=active.related.items[idx];
+                    const note=document.getElementById("input-verdict").textContent;
+                    if(row&&(!note.includes(row[en?"en":"zh"])||!note.includes(JSON.stringify(row.observation,null,2))))throw new Error("wrong companion");
+                    if(idx===-1){
+                      const expected=(en?"Baseline A · ":"正例 A · ")+test.input;
+                      const raw=JSON.stringify(active.pair.observations[0],null,2);
+                      if(!note.includes(expected)||!note.includes(raw)||note.includes(active[en?"en":"zh"]))throw new Error("wrong A description");
+                    }
+                    if(row?.routingRefuted&&!note.includes(en?"routing fails":"路由条件不成立"))throw new Error("lost result");
+                    if(row&&!row.resultHolds&&!note.includes(en?"Result refuted":"原结论不成立"))throw new Error("lost refusal");
+                  }
                   if(+b.dataset.status!==test.exit||b.getAttribute("aria-pressed")!=="true")throw new Error(active.key);
                   const buttons=[...document.querySelectorAll("#selected-check button")];
                   if(buttons.length!==2)throw new Error("missing checked files");
@@ -100,11 +140,20 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
                     const path=buttons[i].dataset.file;
                     if(data.files[path].sha!==digest)throw new Error(path);
                     if(!document.getElementById("selected-check").textContent.includes(digest))throw new Error(digest);
+                    if(innerWidth===1440){
+                      buttons[i].click();
+                      const encoded=data.files[path].data;
+                      const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+                      if(document.getElementById("source").textContent!==new TextDecoder().decode(bytes))throw new Error("wrong preview "+path);
+                      const link=document.getElementById("get");
+                      if(!link.href.endsWith(encoded)||link.download!==path.split("/").at(-1))throw new Error("wrong download "+path);
+                      if(!document.getElementById("sha").textContent.includes(digest))throw new Error("wrong digest "+path);
+                    }
                   }
                 });
               }
               const labels=[...document.querySelectorAll("#tabs button")].map(b=>b.textContent);
-              if(labels.length!==(active.scan||active.branch?13:11)||new Set(labels).size!==labels.length)throw new Error(active.key);
+              if(labels.length!==active.modules.length+(active.scan||active.branch?2:0)||new Set(labels).size!==labels.length)throw new Error(active.key);
               document.getElementById("all").click();
             }
             for(const b of document.querySelectorAll(".bar button")){
@@ -123,6 +172,15 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
         await page.click("#toggle");
       }
     }
+    await page.fill("#q","layer_gather skipped.json");
+    assert.equal(await page.locator("#list button").count(),1);
+    await page.evaluate(()=>document.getElementById("observed").open=true);
+    await page.click("#by-related");
+    assert.match(await page.locator("#input-verdict").textContent(),/routing fails|路由条件不成立/);
+    await page.click("#selected-check button[data-file$='skipped.json']");
+    assert.equal(await page.locator("#file").textContent(),"skipped.json");
+    await page.click("#tabs button[data-file$='FactoryRelated.lean']");
+    assert.ok((await page.locator("#source").textContent()).includes("stream_of_all"));
     await page.fill("#q","reincluded-adopted.json");
     assert.equal(await page.locator("#list button").count(),2);
     await page.click("#inputs [data-file='inputs/derived/stale.json']");
@@ -149,6 +207,16 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     let [d]=await Promise.all([page.waitForEvent("download"),page.click("#get")]);
     assert.equal(d.suggestedFilename(),"FactoryControl.lean");
     assert.equal(sha(fs.readFileSync(await d.path())),manifest.files["proofs/MiniCollectives/FactoryControl.lean"].sha);
+    await page.goto(url+"?lang=en#kv-decode/related/4/3");
+    assert.ok(await page.locator("#observed").evaluate(el=>el.open));
+    assert.match(await page.locator("#input-verdict").textContent(),/routing fails/);
+    assert.match(await page.locator("#selected-check>strong").textContent(),/Exit 2/);
+    assert.equal(await page.getAttribute("#cell-link","href"),"#kv-decode/related/4/3");
+    await page.click("#toggle");
+    assert.match(await page.locator("#input-verdict").textContent(),/路由条件不成立/);
+    assert.equal(await page.getAttribute("#cell-link","href"),"#kv-decode/related/4/3");
+    await page.goto(url+"?lang=zh#kv-decode/related/999/-1");
+    assert.equal(await page.getAttribute("#cell-link","href"),"#kv-decode/related/4/4");
     await page.goto(url+"?lang=en#lean-lora");
     assert.equal(await page.getAttribute("html","lang"),"en");
     await page.locator("#inputs button[data-file$='.safetensors']").first().click();

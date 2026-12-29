@@ -11,6 +11,7 @@ from .anchors import Anchor
 from .certificates import Case, audit_source, clean_terms, file_checks, invoke, issue, kernel_audit, sha
 from .controls import Control
 from .json_forms import FORMS, encodings, malformed
+from .observations import OBSERVATIONS
 from .projects import HERE, Failure, command, equal_json, parse_json
 
 
@@ -126,14 +127,52 @@ def capture_pair(folder, venvs, work, name, spec, match):
         # Check the freshly generated proof on the tracked copy too.
         reply = invoke(folder, case.argv(case.verify, [folder / case.files[0]], proof))
         expect_values(parse_json(reply, case.files[0]), expected)
-        proves.append(sha(proof.read_bytes()))
+        proves.append(proof.read_bytes())
     if proves[0] == proves[1]:
         raise Failure(f"identical sources for distinct recordings of {name}")
     fault = fault_run(folder, spec, paths[2])
-    if spec.refusal:
-        refused = issue(folder, spec.negative, [paths[2]], out / "refusal")
-        fault["proofSHA256"] = sha(refused.read_bytes())
-    return dict(first=proves[0], second=proves[1], fault=fault)
+    if not spec.refusal:
+        raise Failure(f"missing refusal for {name}")
+    refused = issue(folder, spec.negative, [paths[2]], out / "refusal").read_bytes()
+    fault["proofSHA256"] = sha(refused)
+    # Reconstruct the joint source independently of the offline proof run.
+    # Only the original captured bytes may seed the three format variants.
+    raw = paths[0].read_bytes()
+    encoded = {"Formatted": raw + b"\n", **encodings(raw)}
+    formats = {}
+    sources = {}
+    for style, data in encoded.items():
+        source = out / (style + ".json")
+        source.write_bytes(data)
+        emitted = issue(folder, spec.case, [source], out / style).read_bytes()
+        if source.is_symlink() or source.read_bytes() != data:
+            raise Failure(f"changed {style} recording for {name}")
+        sources[style] = emitted
+        formats[style] = dict(inputSHA256=sha(data), proofSHA256=sha(emitted))
+    formatted = sources.pop("Formatted")
+    combined = contrast_source(spec, proves[1], formatted, refused, sources)
+    manifest = dict(first=sha(proves[0]), second=sha(proves[1]), fault=fault,
+                    formats=formats, contrastSHA256=sha(combined.encode()))
+    related, additional = [], []
+    for i, (path, rel) in enumerate(zip(paths, spec.files, strict=True)):
+        if (name, rel) not in OBSERVATIONS:
+            continue
+        item = OBSERVATIONS[name, rel]
+        code = item.status
+        case = replace(spec.case, files=(rel,), emit_status=code, verify_status=code)
+        proof = issue(folder, case, [path], out / f"additional{i}")
+        reply = invoke(folder, case.argv(case.verify, [folder / rel], proof), code)
+        expect_values(parse_json(reply, rel), item.fields)
+        additional.append(proof.read_bytes())
+        related.append(dict(path=rel, sha256=sha(path.read_bytes()), proofSHA256=sha(additional[-1]),
+                            issued=code, verified=code, observation=item.fields))
+    for path, rel in zip(paths, spec.files, strict=True):
+        if path.is_symlink() or path.resolve() != path:
+            raise Failure(f"input was redirected during recapture of {rel}")
+        match(rel, path.read_bytes())
+    if related:
+        manifest["related"] = related
+    return manifest, additional
 
 
 def wrap_certificate(namespace: str, raw: bytes) -> tuple[list[str], str]:
@@ -226,10 +265,11 @@ def verify_contrast(folder, scratch, spec, other: bytes, formatted: bytes, fault
                 resultRefuted=bool(spec.refusal))
 
 
-def replay_grid(folder: Path, work: Path, rows: list, proofs: tuple[bytes, bytes, bytes]) -> list[dict]:
+def replay_grid(folder: Path, work: Path, rows: list, proofs: tuple[bytes, ...]) -> list[dict]:
     """Rows supply a label, the raw input, its CLI mode and the expected observation."""
-    if len(rows) != 3 or len(proofs) != 3:
-        raise Failure("expected a three by three replay grid")
+    if (len(rows) < 2 or len(proofs) != len(rows) or len(set(proofs)) != len(rows) or
+            len({row[0] for row in rows}) != len(rows) or len({row[1] for row in rows}) != len(rows)):
+        raise Failure("expected distinct recordings and one proof per recording")
     work.mkdir()
     sample, certificate = work / "record.json", work / "Proof.lean"
     entries = []

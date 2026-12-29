@@ -1,6 +1,6 @@
 # Compare three recordings · 三份实测记录的对照
 
-**24 paths · 72 recordings · 48 JSON variants · 288 rejected swaps in two grids**
+**24 paths · 96 recordings · 48 JSON variants**
 
 Two distributed runs can return identical values even if one expert reads the wrong feature. Try the `workers` case below with two successful recordings and a failure. All three come with proofs. Run these commands from the hub using fresh paths.
 
@@ -68,6 +68,10 @@ Inspect `FactoryContrast.lean` and `ContrastAudit.lean` in the artifact director
 
 产物目录中的 `FactoryContrast.lean` 和 `ContrastAudit.lean` 可用于查看联合证明和审计。审计检查编译后的实际比较对象、定理依赖及被否定的命题。真实复采将新文件和 Git 对象逐一比较，重新签发三份证书。采集完整性、解码和锁定版本的导出器仍需信任。请先从可信版本重新生成源码，再编译。
 
+The [live run](SOURCES.md) regenerates the 72 format variants and builds the 32 comparison sources from fresh certificates. [The report check](../factory/scorecard.py) matches their digests with the offline run. Comparing the reports alone assumes trustworthy reports. Reproduce the sources and compare the bundle when checking an external copy.
+
+[框架复采](SOURCES.md)从新输入重签 72 份格式变体，再用新证书重建 32 份联合对照源码。[报告核验](../factory/scorecard.py)将摘要与离线复验结果逐项比较。若只读两份报告，仍需信任报告来源。收到外部副本时，应从可信检出重建并核对整包。
+
 ## Same data, different bytes · 同一记录，不同字节
 
 The second grid uses A, compact A and key-reversed A. Each has its own certificate. Although the Lean values agree, every off-diagonal pairing returns 2. The [input tests](../factory/json_forms.py) also cover empty input, arrays, null, invalid UTF-8, NaN, trailing values, truncation, duplicate keys, unknown fields and missing fields. Each must exit 2 on both issue and verify, and leave no certificate on issue. These cases test the pinned decoders on specific records. They cannot prove the correctness of an arbitrary JSON decoder.
@@ -90,6 +94,52 @@ Open a profile name for its test and the adjacent link for the proof or companio
 | [`mxfp4-shards`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/tests/safetensors_sdk.py) · [Details · 细节](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/tests/test_shards.py) | Reject signed zero in shapes or offsets, and unpaired Unicode surrogates, as the pinned SDK does.<br>与锁定的 SDK 对照，拒绝维度或偏移量中的负零及未配对 Unicode 代理码。 |
 | [`vnni`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/tests/test_vnni.py) · [Details · 细节](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/tests/VNNI.lean.in) | A weight packing fault already fails the CLI. The capture and joint proof also detect a second register change from 0 to 42.<br>权重打包错误已经使检查失败。在此基础上把寄存器从 0 改到 42，采集和联合证明仍能发现第二处错误。 |
 | [`intent-batch`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/tests/test_batch.py) · [Details · 细节](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/tests/PoolControls.lean.in) | Transfer 64 into a second registered pool. The local policy rejects that payment even if it arrives after the last debit. The same address on another chain is admissible.<br>给另一登记池转入 64，即使最后一次转出后才到账也要拒绝。另一条链的相同地址允许使用。 |
+
+## When the check fails but the result holds · 拒绝后原结论仍可成立
+
+The 24 additional recordings below come from eight of the same commands. The checks accept three. For 19 of the 21 refusals Lean refutes the original result. For two KV traces the stream of events is identical despite a missing or incorrect gather. The kernel proves stream equality and a routing violation together. In the VNNI swap, matching scalar outputs on one row leave a universal guarantee open. The row from the separate probe refutes it.
+
+下面的 24 份实测记录沿用已有的八条命令。检查器接受 3 份，拒绝 21 份。Lean 证明其中 19 份不满足原结论。另两份 KV 记录的每个请求都保留了事件流，但一层漏做或错做重排。VNNI 的权重交换在原输入上保持输出相同，另一份实测输入却足以推翻全称结论。
+
+`certify` checks each `RelatedN.lean` on its own and generates `FactoryRelated.lean` and `RelatedAudit.lean`. The [audit](../factory/related_check.lean.in) substitutes the new data into the compiled witness and result. It checks each proposition and whether it is affirmed or negated. The last column gives [observed fields and context](../factory/observations.py) from the CLI and recordings. Individual metrics need separate proofs to count as kernel conclusions.
+
+`certify` 单独复验每份 `RelatedN.lean`，再生成 `FactoryRelated.lean` 和 `RelatedAudit.lean`。[审计](../factory/related_check.lean.in)把新数据代入已编译的验收条件与结论，核对实际证明的命题及其肯定或否定方向。第二列是原配证书的签发和复验退出码。末列[实测字段与说明](../factory/observations.py)来自 CLI 和记录，具体数字是否有证明要看对应定理。
+
+```sh
+python3 factory.py --root ../kv clone lean-seq-packing --https
+python3 factory.py --root ../kv certify --profile kv-decode --artifacts ../kv-results
+```
+
+| Profile · 序号与记录 | Exit | Original result · 原结论 | Observation · 观测 |
+|---|---:|---|---|
+| `receipt-window` · 1<br>[`receipt-stale.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/receipt-stale.json) | 1 | Refuted · 不成立 | Both lists have 4 logs. The first transaction hash matches across old block 4 and receipt block 5.<br>两边都有 4 条日志。首笔交易哈希相同，旧分支把它记在第 4 块，收据则在第 5 块。 |
+| `receipt-window` · 2<br>[`receipt-omission.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/receipt-omission.json) | 1 | Refuted · 不成立 | The query returns 2 of 4 matching logs. The first omission is at index 2 in block 7.<br>查询只返回 4 条匹配日志中的 2 条，索引 2 处首次漏掉第 7 块的日志。 |
+| `kv-decode` · 1<br>[`kv/hole.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/hole.json) | 1 | Refuted · 不成立 | Layer 0 skips attention slot 1. This changes 22 of 80 logits while every greedy choice stays the same.<br>第 0 层注意力漏读槽位 1，80 个 logit 中有 22 个改变，贪心选择全部相同。 |
+| `kv-decode` · 2<br>[`kv/positions.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/positions.json) | 1 | Refuted · 不成立 | Left-padded request 1 starts at rotary position 1 despite a zero-based contract. All 80 logits agree.<br>左填充的请求 1 从旋转位置 1 开始，违反从 0 起算的约定，80 个 logit 仍全部相同。 |
+| `kv-decode` · 3<br>[`kv/equal.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/equal.json) | 0 | Holds · 成立 | Two requests share a prompt. Both layers swap their key and value rows correctly. All 32 logits agree.<br>两条请求的提示词相同、身份不同。两层都正确交换键和值的行，32 个 logit 全部相同。 |
+| `kv-decode` · 4<br>[`kv/skipped.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/skipped.json) | 1 | Stream equality holds, routing fails · 事件流等价，路由条件失效 | Layer 1 skips the row swap. All 96 cache words and 32 logits still match the correct run.<br>第 1 层漏掉行交换，96 个缓存字和 32 个 logit 仍与正确运行一致。 |
+| `kv-decode` · 5<br>[`kv/wrong.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/wrong.json) | 1 | Stream equality holds, routing fails · 事件流等价，路由条件失效 | Layer 1 gathers rows in order 0, 1 when the caller requests 1, 0. All 96 cache words and 32 logits agree.<br>第 1 层按 0、1 取行，调用方要求的顺序为 1、0。96 个缓存字和 32 个 logit 都相同。 |
+| `mixed` · 1<br>[`mixed-partial.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/mixed-partial.json) | 1 | Refuted · 不成立 | Both adapters are active. Merging only blue changes all 12 merged outputs with no routing errors.<br>两个适配器都已启用，只合并 blue 使合并后的 12 个输出全部改变，路由没有出错。 |
+| `continuation` · 1<br>[`continuation/cursor.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/continuation/cursor.json) | 1 | Refuted · 不成立 | The sampler cursor resets from 3 to 0. AdamW checks pass, yet 11 of 17 weights differ at step 1.<br>采样游标从 3 重置到 0，AdamW 核验通过。第 1 步的 17 个权重中有 11 个不同。 |
+| `continuation` · 2<br>[`continuation/order.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/continuation/order.json) | 1 | Refuted · 不成立 | Swapping sample IDs 5 and 4 changes weights at step 1 despite a matching AdamW checkpoint.<br>AdamW 检查点一致，交换样本 5 和 4 的顺序后，第 1 步权重就出现差异。 |
+| `continuation` · 3<br>[`continuation/scheduler.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/continuation/scheduler.json) | 1 | Refuted · 不成立 | A fresh StepLR delays the rate cut by one step. All 17 weights first diverge at step 2.<br>重新初始化 StepLR 让学习率晚一步降低。首步权重相同，第 2 步全部 17 个权重出现差异。 |
+| `ties` · 1<br>[`ties/shifted.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/ties/shifted.json) | 1 | Refuted · 不成立 | The head offset moves from 2 to 4. Loss and gradients agree, yet 6 of 8 cells differ after SGD.<br>输出头偏移从 2 移到 4。两边损失均为 18，梯度一致，SGD 更新后 8 个存储位置中有 6 个不同。 |
+| `ties` · 2<br>[`ties/silent.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/ties/silent.json) | 1 | Refuted · 不成立 | Weight decay masks the shift in SGD. Adding one to each parameter would expose 4 differing cells out of 8.<br>实测 SGD 步中权重衰减掩盖了偏移变化。若给每个参数加一，8 个存储位置中会有 4 个不同。 |
+| `vnni` · 1<br>[`vnni-swap.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/vnni-swap.json) | 1 | Refuted · 不成立 | Two input lanes hold 255. Swapping weights 127 and 100 still yields 37,626 in both C and ONNX.<br>打包权重 127 与 100 互换，布局出错。两个输入通道都为 255，C 与 ONNX 仍都输出 37,626。 |
+| `vnni` · 2<br>[`vnni-probe.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/vnni-probe.json) | 1 | Refuted · 不成立 | Setting input byte 0 to zero exposes the swap. C returns 7,791 and ONNX returns 906, a gap of 6,885.<br>将第 0 个输入字节从 255 改为 0 后，同一权重交换使 C 输出 7,791，ONNX 输出 906，相差 6,885。 |
+| `workers` · 1<br>[`workers-output-bad.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/workers-output-bad.json) | 1 | Refuted · 不成立 | Rank 1 returns −10 for job 5, one above the expected −11. Token 2's weighted sum rises from −1 to 2.<br>进程 1 对任务 5 返回 −10，比预期的 −11 多 1。词元 2 的加权和从 −1 变成 2。 |
+| `workers` · 2<br>[`extended/redistributed.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/extended/redistributed.json) | 0 | Holds · 成立 | Moving 4 experts from 2 ranks to 4 preserves all 8 job results and all 4 combined outputs.<br>将 4 个专家从 2 个进程重分配到 4 个进程，8 个任务结果和 4 个合并输出都保持不变。 |
+| `intent-batch` · 1<br>[`batch/swapped.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/batch/swapped.json) | 1 | Refuted · 不成立 | All 3 receipts are distinct, but the two orders numbered 42 swap receipts across chains 1 and 137.<br>3 份凭据各不相同，链 1 和链 137 上的两笔 42 号订单却互换了凭据。 |
+| `intent-batch` · 2<br>[`batch/stale.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/batch/stale.json) | 1 | Refuted · 不成立 | All 3 orders pass separately. At row 4 the cached balance on chain 1 is 110 while the orders require 9.<br>3 笔订单逐笔检查都通过。第 4 行链 1 的缓存余额为 110，订单所需余额仅为 9。 |
+| `intent-batch` · 3<br>[`pools/stale-credit.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/pools/stale-credit.json) | 1 | Refuted · 不成立 | Row 2 pays 64 into another registered pool on chain 1. A later cached zero hides the remaining 64.<br>第 2 行向链 1 的另一登记池支付 64，随后缓存中的零掩盖了该池剩余的 64。 |
+| `intent-batch` · 4<br>[`pools/actual-credit.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/pools/actual-credit.json) | 1 | Refuted · 不成立 | The pool accurately reports 64. The payment at row 2 still violates same-chain isolation.<br>收款池如实报告余额 64，第 2 行的付款仍违反同链登记池隔离规则。 |
+| `intent-batch` · 5<br>[`pools/late-credit.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/pools/late-credit.json) | 1 | Refuted · 不成立 | A pool pays out all 101 and correctly reports zero. Row 3 then sends it 64 after its last balance read.<br>托管池付清 101 后如实报告余额为零。最后一次读取余额后，第 3 行又向该池支付 64。 |
+| `intent-batch` · 6<br>[`pools/refund-credit.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/pools/refund-credit.json) | 1 | Refuted · 不成立 | Order 7 refunds 64 to its maker at row 4. That address is another registered pool on chain 1.<br>第 4 行给 7 号订单的发起人退款 64，收款地址是链 1 的另一登记池。 |
+| `intent-batch` · 7<br>[`pools/other-chain.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/pools/other-chain.json) | 0 | Holds · 成立 | The payment of 64 on chain 1 passes. The same address is registered as a pool only on chain 137.<br>链 1 上的 64 单位付款通过核验。相同地址只在链 137 登记为托管池。 |
+
+The three sets of replay tables total 588 checks. The 24 original trios and the JSON variants each reject 144 swaps. Pairing A with the other recordings above adds 156 checks including 124 rejected swaps. Totals include repeated checks of A. Each of the 412 mismatches returns 2.
+
+三种对照表共执行 588 次复验，包含对 A 的重复核验。前两种各拒绝 144 次错配。以上配套输入和 A 在各自命令下做 156 次复验，拒绝其中 124 次错配。全部 412 次错配均返回 2。
 
 ## Additional inputs · 配套输入
 

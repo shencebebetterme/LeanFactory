@@ -45,6 +45,10 @@ Inspect `FactoryContrast.lean` and `ContrastAudit.lean` in the artifact director
 
 产物目录中的 `FactoryContrast.lean` 和 `ContrastAudit.lean` 可用于查看联合证明和审计。审计检查编译后的实际比较对象、定理依赖及被否定的命题。真实复采将新文件和 Git 对象逐一比较，重新签发三份证书。采集完整性、解码和锁定版本的导出器仍需信任。请先从可信版本重新生成源码，再编译。
 
+The [live run](SOURCES.md) regenerates the 72 format variants and builds the 32 comparison sources from fresh certificates. [The report check](../factory/scorecard.py) matches their digests with the offline run. Comparing the reports alone assumes trustworthy reports. Reproduce the sources and compare the bundle when checking an external copy.
+
+[框架复采](SOURCES.md)从新输入重签 72 份格式变体，再用新证书重建 32 份联合对照源码。[报告核验](../factory/scorecard.py)将摘要与离线复验结果逐项比较。若只读两份报告，仍需信任报告来源。收到外部副本时，应从可信检出重建并核对整包。
+
 ## Same data, different bytes · 同一记录，不同字节
 
 The second grid uses A, compact A and key-reversed A. Each has its own certificate. Although the Lean values agree, every off-diagonal pairing returns 2. The [input tests](../factory/json_forms.py) also cover empty input, arrays, null, invalid UTF-8, NaN, trailing values, truncation, duplicate keys, unknown fields and missing fields. Each must exit 2 on both issue and verify, and leave no certificate on issue. These cases test the pinned decoders on specific records. They cannot prove the correctness of an arbitrary JSON decoder.
@@ -60,6 +64,29 @@ Open a profile name for its test and the adjacent link for the proof or companio
 | Test · 测试 | Boundary checked · 检查范围 |
 |---|---|
 @@BOUNDARIES@@
+
+## When the check fails but the result holds · 拒绝后原结论仍可成立
+
+The 24 additional recordings below come from eight of the same commands. The checks accept three. For 19 of the 21 refusals Lean refutes the original result. For two KV traces the stream of events is identical despite a missing or incorrect gather. The kernel proves stream equality and a routing violation together. In the VNNI swap, matching scalar outputs on one row leave a universal guarantee open. The row from the separate probe refutes it.
+
+下面的 24 份实测记录沿用已有的八条命令。检查器接受 3 份，拒绝 21 份。Lean 证明其中 19 份不满足原结论。另两份 KV 记录的每个请求都保留了事件流，但一层漏做或错做重排。VNNI 的权重交换在原输入上保持输出相同，另一份实测输入却足以推翻全称结论。
+
+`certify` checks each `RelatedN.lean` on its own and generates `FactoryRelated.lean` and `RelatedAudit.lean`. The [audit](../factory/related_check.lean.in) substitutes the new data into the compiled witness and result. It checks each proposition and whether it is affirmed or negated. The last column gives [observed fields and context](../factory/observations.py) from the CLI and recordings. Individual metrics need separate proofs to count as kernel conclusions.
+
+`certify` 单独复验每份 `RelatedN.lean`，再生成 `FactoryRelated.lean` 和 `RelatedAudit.lean`。[审计](../factory/related_check.lean.in)把新数据代入已编译的验收条件与结论，核对实际证明的命题及其肯定或否定方向。第二列是原配证书的签发和复验退出码。末列[实测字段与说明](../factory/observations.py)来自 CLI 和记录，具体数字是否有证明要看对应定理。
+
+```sh
+python3 factory.py --root ../kv clone lean-seq-packing --https
+python3 factory.py --root ../kv certify --profile kv-decode --artifacts ../kv-results
+```
+
+| Profile · 序号与记录 | Exit | Original result · 原结论 | Observation · 观测 |
+|---|---:|---|---|
+@@RELATED@@
+
+The three sets of replay tables total 588 checks. The 24 original trios and the JSON variants each reject 144 swaps. Pairing A with the other recordings above adds 156 checks including 124 rejected swaps. Totals include repeated checks of A. Each of the 412 mismatches returns 2.
+
+三种对照表共执行 588 次复验，包含对 A 的重复核验。前两种各拒绝 144 次错配。以上配套输入和 A 在各自命令下做 156 次复验，拒绝其中 124 次错配。全部 412 次错配均返回 2。
 
 ## Additional inputs · 配套输入
 

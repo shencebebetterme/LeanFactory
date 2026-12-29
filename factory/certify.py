@@ -58,6 +58,13 @@ class Selection:
                            faultInputSHA256=pair["fault"]["sha256"])
                 if "proofSHA256" in pair["fault"]:
                     row["faultProofSHA256"] = pair["fault"]["proofSHA256"]
+            if "standalone" in extra:
+                row["standaloneCount"] = len(extra["standalone"])
+            if related := extra.get("pair", {}).get("related"):
+                row["related"] = [dict(path=x["path"], inputSHA256=x["sha256"], proofSHA256=x["proofSHA256"],
+                                       issued=x["issued"], verified=x["verified"], resultHolds=x["resultHolds"],
+                                       routingRefuted=x["routingRefuted"]) for x in related["items"]]
+                row["relatedProofSHA256"] = related["audit"]["sha256"]
             rows.append(row)
         check_revision(folder, project)
         if not rows:

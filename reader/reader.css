@@ -86,3 +86,12 @@ footer{padding:17px 2px 36px}
 #grid-mode button{font-size:14px;padding:7px 11px}
 #grid-mode button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
 #matrix{table-layout:fixed;overflow-wrap:anywhere}
+#matrix.related{min-width:calc(29px * 9)}
+#matrix.related button{padding:6px 1px;font-variant-numeric:tabular-nums}
+#input-verdict{margin:8px 0;border-block:1px solid var(--line);padding:9px 0}
+#input-verdict b{font-size:13px;color:var(--dim);font-weight:500}
+#input-verdict strong{color:var(--ink);font-size:16px}
+#input-verdict p{margin:3px 0;overflow-wrap:anywhere}
+#input-verdict pre{max-height:220px;overflow:auto;background:white;padding:7px}
+#cell-link{display:inline-block;color:var(--teal);font-size:13px}
+@media(max-width:510px){#grid-mode button{padding:6px;font-size:13px}}

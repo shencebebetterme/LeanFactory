@@ -8,9 +8,9 @@ The offline reproduction checks the files in Git. The default optional run goes 
 
 ## Paired observations · 三份记录对照
 
-For the [paired paths](COMPARISONS.md) the driver also runs the capture commands in the [registry](../factory/pair_cases.py), compares all the new files, and issues two success certificates and one refusal from each fresh recording set. The ordinary proof audit checks these against [profiles.json](profiles.json). Source matching checks reproducibility of the observations and exporter. Decoding, runtime behavior and model assumptions remain outside this comparison.
+For the [paired paths](COMPARISONS.md) the driver also runs the capture commands in the [registry](../factory/pair_cases.py), compares all the new files, and issues two success certificates and one refusal from each fresh recording set. Eight of those commands also issue and verify proofs on 24 more fresh inputs. Their exit codes, selected fields, input digests and proof digests must agree with [profiles.json](profiles.json). The live run also reissues 72 format variants and independently reconstructs all 24 `FactoryContrast.lean` and eight `FactoryRelated.lean` modules from fresh certificates. The offline audit compares both sets of digests. The separate Parquet file and six block ranges feed the scan and fork cases. Source matching checks reproducibility of the observations and exporter. Decoding, runtime behavior and model assumptions remain outside this comparison.
 
-[对照路径](COMPARISONS.md)还会按[命令表](../factory/pair_cases.py)复采，逐字节核对全部相关文件，并从新记录重签两份正例和一份拒绝证书。常规审计将这些证书与[路径报告](profiles.json)交叉核对。采集结果可复现，仍需信任输入解码、运行时和模型假设。
+[对照路径](COMPARISONS.md)还会按[命令表](../factory/pair_cases.py)复采，逐字节核对全部相关文件，并从新记录重签两份正例和一份拒绝证书。其中八条命令还从 24 份新采集的配套记录签发证书并复验。审计将退出码、关键字段、输入摘要和证书摘要与[路径报告](profiles.json)交叉核对。复采还会从新输入重签 72 份格式变体，并从新证书重建全部 24 份 `FactoryContrast.lean` 和 8 份 `FactoryRelated.lean`，逐份与离线审计的摘要核对。另一个 Parquet 文件和六份区块区间记录用于扫描和分叉联合证明。采集结果可复现，仍需信任输入解码、运行时和模型假设。
 
 ## One project · 只跑一个项目
 

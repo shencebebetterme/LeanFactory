@@ -37,9 +37,9 @@ Counts are about declarations in these files. For the exact domain of a theorem,
 
 ## Offline proof reader · 离线证书阅读页
 
-After a full run, use a clean Git checkout of this hub and a fresh output directory. The ZIP contains the reader, 435 Lean files, 190 input paths including 48 JSON variants and two derived fork cases, the twelve matched reports, the source comparison record and a checksum list. The reader works without network access. Links marked ↗ point to GitHub.
+After a full run, use a clean Git checkout of this hub and a fresh output directory. The ZIP contains the reader, 475 Lean files, 214 input paths including 48 JSON variants and two derived fork cases, the twelve matched reports, the source comparison record and a checksum list. The reader works without network access. Links marked ↗ point to GitHub.
 
-全量复验后在干净的总仓 Git 检出中指定一个新目录。ZIP 包含双语阅读页、435 份 Lean 源码、190 个输入路径（含 48 份 JSON 变体和两份派生分叉记录）、十二份复验报告、来源核对记录和校验清单。阅读页可以离线使用，标有 ↗ 的链接指向 GitHub。
+全量复验后在干净的总仓 Git 检出中指定一个新目录。ZIP 包含双语阅读页、475 份 Lean 源码、214 个输入路径（含 48 份 JSON 变体和两份派生分叉记录）、十二份复验报告、来源核对记录和校验清单。阅读页可以离线使用，标有 ↗ 的链接指向 GitHub。
 
 ```sh
 python3 -m factory.bundle --run ../proof-run --out ../verified
@@ -48,9 +48,9 @@ python3 -m factory.bundle --run ../proof-run --verify ../verified/lean-proofs.zi
 (cd ../verified/lean-proofs && sha256sum -c SHA256SUMS)
 ```
 
-Open `../verified/lean-proofs/index.html`. Use `--root ..` for sibling checkouts from a `--local` run. [The packager](../factory/bundle.py) compares the twelve reports byte for byte and checks committed inputs against both Git and the working files. It regenerates the [stale response and short payload](../examples/branch.md) from two of those inputs. It checks the pinned proof and control digests, regenerates both audit modules for comparison, ignores unrelated files and compiles no submitted source. The reader starts with the four-rank ring. Select **Control** for the two refutations or **Fault proof** for the rejected observation. The browser can save the original files, including binary tensor data. Select a cell in either comparison table to inspect the files and hashes for different runs or different encodings of A. The two [scan](../examples/scan.md) entries include the Parquet input and the combined proof.
+Open `../verified/lean-proofs/index.html`. Use `--root ..` for sibling checkouts from a `--local` run. [The packager](../factory/bundle.py) compares the twelve reports byte for byte and checks committed inputs against both Git and the working files. It regenerates the [stale response and short payload](../examples/branch.md) from two of those inputs. It checks the pinned proof and control digests, regenerates both audit modules for comparison, ignores unrelated files and compiles no submitted source. The reader starts with the four-rank ring. Select **Control** for the two refutations or **Fault proof** for the rejected observation. The browser can save the original files, including binary tensor data. Select a cell to inspect both files and their hashes. Use **Further results** on eight commands to see which conclusions still hold on refusal. The two [scan](../examples/scan.md) entries include the Parquet input and the combined proof.
 
-打开 `../verified/lean-proofs/index.html`。若复验时用 `--local` 读取同级仓库，打包时加 `--root ..`。[打包器](../factory/bundle.py)逐字节核对十二份报告，核验已提交的输入与锁定 Git 对象和工作文件一致。它用其中两份输入重建[过期区间响应与短载荷](../examples/branch.zh-CN.md)。它核对证书和反证的摘要，重新构造两个审计模块再比较，忽略无关文件，不编译传入的源码。默认示例是四进程环形通信。选“反证”可读两个否定命题，选“故障证书”可读错误观测的证明。页面支持下载原始字节，含二进制张量。两张对照表可逐项查看不同记录与同一记录不同编码的文件和摘要。[跨仓扫描](../examples/scan.zh-CN.md)条目附原始 Parquet 文件和联合证明。
+打开 `../verified/lean-proofs/index.html`。若复验时用 `--local` 读取同级仓库，打包时加 `--root ..`。[打包器](../factory/bundle.py)逐字节核对十二份报告，核验已提交的输入与锁定 Git 对象和工作文件一致。它用其中两份输入重建[过期区间响应与短载荷](../examples/branch.zh-CN.md)。它核对证书和反证的摘要，重新构造两个审计模块再比较，忽略无关文件，不编译传入的源码。默认示例是四进程环形通信。选“反证”可读两个否定命题，选“故障证书”可读错误观测的证明。页面支持下载原始字节，含二进制张量。选择对照表中的状态码可查看原件和摘要。八条路径另有“更多实测”，可将 CLI 结果与原命题的真假分开阅读。[跨仓扫描](../examples/scan.zh-CN.md)条目附原始 Parquet 文件和联合证明。
 
 To check an external ZIP, point `--verify` at it from a trusted checkout of the same hub revision. This option compares exact bytes with a locally regenerated archive. It never extracts entries or relies on the sender's checksum file. Exit 0 means identical, 1 means different bytes and 2 means incorrect usage or failure to prepare the comparison. Changes to Python or zlib can also affect compression.
 
@@ -94,13 +94,20 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
   --artifacts ../checked-ring --report ../ring.json
 ```
 
-[The selector](../factory/certify.py) checks each pin before and after the run, reissues the proof and checks the full record against the published evidence. It never runs commands or Lean source from a report. The report lists the revision, issuer and verifier exit codes and both source digests. For fresh CPU observations, see the [single-project capture](SOURCES.md). The artifacts include `FactoryReplay.lean`, `FactoryControl.lean`, both audit modules and, in seven CPU experiments, a separate `Rejected.lean`. For [paired profiles](COMPARISONS.md), the artifacts also include the peer and refusal proofs, three JSON variants, the comparison and its audit.
+[The selector](../factory/certify.py) checks each pin before and after the run, reissues the proof and checks the full record against the published evidence. It never runs commands or Lean source from a report. The report lists the revision, issuer and verifier exit codes and both source digests. For fresh CPU observations, see the [single-project capture](SOURCES.md). The artifacts include `FactoryReplay.lean`, `FactoryControl.lean`, both audit modules and, in seven CPU experiments, a separate `Rejected.lean`. For [paired profiles](COMPARISONS.md), the artifacts also include the peer and refusal proofs, three JSON variants, the comparison and its audit. Eight profiles also save `RelatedN.lean`, `FactoryRelated.lean` and `RelatedAudit.lean`. Their compact JSON reports give the checker status and `resultHolds` separately.
 
-[单项复验命令](../factory/certify.py)在执行前后核对锁定版本，重新签发证书并比较整条审计记录。报告中的命令和源码不会被执行。输出报告列出提交、发证和核验退出码，以及原证书和反证源码的摘要。可选[单项目复采](SOURCES.md)从 CPU 重新采集。输出目录会保存两份 Lean 源文件、两份审计模块，七组 CPU 实验另存实测拒绝证书。[对照路径](COMPARISONS.md)另存第二份正例和拒绝证书、换行、紧凑、反转键序三种变体、联合证明及其审计。
+[单项复验命令](../factory/certify.py)在执行前后核对锁定版本，重新签发证书并比较整条审计记录。报告中的命令和源码不会被执行。输出报告列出提交、发证和核验退出码，以及原证书和反证源码的摘要。可选[单项目复采](SOURCES.md)从 CPU 重新采集。输出目录会保存两份 Lean 源文件、两份审计模块，七组 CPU 实验另存实测拒绝证书。[对照路径](COMPARISONS.md)另存第二份正例和拒绝证书、换行、紧凑、反转键序三种变体、联合证明及其审计。其中八条路径还会输出配套记录的独立证书和联合核验模块。报告将验收结果与原命题真假 `resultHolds` 分列。
 
 Use a repository, route or topic before the options. Omit `--profile` for every path in that selection or use `--profile primary` for one per project. A named profile selects only its owner and fails if the selection excludes it. Run `python3 factory.py certify --help` for all names. Exit 0 means the full expectation matched, including expected refusals. Exit 1 indicates a failed replay or invalid workspace. Argument errors return 2.
 
 仓库、路线或主题写在选项之前。省略 `--profile` 时复验所选范围内的全部路径，`--profile primary` 仅复验各项目的主路径。指定名称后只核对所属项目，若所选范围不含该项目则报错。运行 `python3 factory.py certify --help` 可查看所有名称。总退出码 0 表示全部结果都符合预期，包含正确拒绝。复验失败或工作目录不符合要求返回 1，参数错误返回 2。
+
+### Upgrading older records · 升级旧记录
+
+| Path · 路径 | Local compatibility check · 本地兼容性实测 |
+|---|---|
+| [KV cache](../PROJECTS.md#lean-seq-packing) | The old `swap.json` from `f45a28b` lacks per-layer `gathers`. Both new operations return 2 on it. Recapture with `scripts/capture_kv.py` and reissue from that output. The pinned example returns 0 for both operations. 旧记录缺少各层实际调用，发证、复验均退出 2。需重新采集，不能从计划顺序推定实际索引。 |
+| [DLPack](../PROJECTS.md#lean-dlpack) | An early-release recording from a local event edit still works. Its refusal proof from `a99baaa` lacks `conclusion`, so the new verifier returns 2. Reissue with `tools/check_lifetime.py`. Issue and verify now both return 1 and the certificate proves `¬ SafeBatch`. 提前释放的原始输入可以复用，缺少结论的旧自定义拒绝证书需重签。退出码 1 表示已核验的业务拒绝。 |
 
 ### How to challenge a claim · 如何复核结论
 
@@ -124,13 +131,15 @@ Three examples explain why the two tests matter. An incomplete first scan can le
 | Evidence · 证据 | Result · 结果 |
 |---|---|
 | [Offline certificates](certificates.json) | 24 originals with 224 theorem declarations, 36 separately verified variants, 72 wrong input pairings, 48 source edits and 24 domain faults. 24 份原证书经内核复验，另核验 36 份变体。错配、改证书、改语义三类共 144 次拒绝。 |
-| [Additional replays](profiles.json) | 40 initial proofs and 24 second successes on 67 bindings. 正反例之外的每次输入格式改动也必须独立通过核验。 |
+| [Additional replays](profiles.json) | 40 initial proofs and 24 second successes on 67 bindings. The other 24 captures are counted below. 正反例之外的每次输入格式改动也必须独立通过核验。 |
 | [Typed controls](../factory/controls.py) | 64 edited checks and 64 edited results refuted in Lean. The 24 primary controls have 147 declarations and the [additional controls](../factory/profile_controls.py) have 324, including generated lemmas. 同一改动直接作用于原始证明中的类型化记录。 |
 | Bindings · 输入绑定 | 64 paths, 103 bindings to 102 distinct files, 206 rejected exchanges with whitespace or header variants and 176 rejected source edits. 计入对照正例，两种 MXFP4 模式共用一份输入，故障记录另列。 |
-| Refusal proofs · 拒绝证书 | 31 files, 31 separately verified variants, 62 rejected exchanges with those variants and 62 rejected source edits. 实测失败记录的正确拒绝证书也要复验。 |
+| Trios and labs · 拒绝证书 | 31 files, 31 separately verified variants, 62 rejected exchanges with those variants and 62 rejected source edits. 实测失败记录的正确拒绝证书也要复验。 |
 | [Crossed recordings](COMPARISONS.md) | 216 replays under fixed filenames across 24 trios. All 144 swaps return 2. The seven lab pairs add 14 swaps. 实测反例另有 24 项验收反证和 24 项针对原结论的反证。 |
 | [JSON encoding](../factory/json_forms.py) | 48 derived inputs match their original typed records in Lean. Across 216 checks all 144 swaps return 2. 另有 240 份错误输入，发证和核验均退出 2，未签发证明。 |
-| [Optional source checks](SOURCES.md) | 24 projects, 201 files and 328 declarations in the 24 primary certificates. [来源对照](recapture.json)含 21 份与离线版完全相同的主证书和 3 份增加真实文件核对的主证书，另为每组对照记录重签三份证书。 |
+| [Further results](COMPARISONS.md) | 24 recordings from eight commands, 156 replays and 124 mismatches. Of 21 refusals, 19 refute the result. Two KV traces preserve stream equality despite invalid routing. 八组联合模块共 349 条定理声明，包含自动生成的引理。 |
+| [Standalone checks](../factory/standalone.py) | 151 separately compiled certificate sources with 1,535 theorem declarations. The 99 positive certificates also match the primary proof dependency and proposition types. 独立复验与联合证明使用同批证书，不重复计入路径数。 |
+| [Optional source checks](SOURCES.md) | 24 projects, 201 files and 328 declarations in the 24 primary certificates. [来源对照](recapture.json)含 21 份与离线版完全相同的主证书和 3 份增加真实文件核对的主证书，另从 72 份三方对照记录和 24 份配套记录重签证书。 |
 | [Wallet and order](../examples/EvmEnvelope.lean) | `delivery` has no remaining hypothesis for the parsed cases. The kernel checks two confirmations, a 324-byte request and all 3,840 response bytes. 回包末字节改变后仍可解析，但证明失败。 |
 
 ### Eight independent reviews · 八项独立复审

@@ -11,6 +11,7 @@ from .certificates import CASES, invoke, issue, kernel_audit, sha
 from .comparisons import EXTRA, compare
 from .pair_cases import PAIRS
 from .paired import capture_pair
+from .related import related_source
 from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, equal_json, read_lock, read_json
 
 # Preserve every acquisition target. Losing a secondary sample or swapping a
@@ -169,8 +170,13 @@ def recapture(root, venvs, project):
             raise Failure("missing recapture implementation")
         if proof is None:
             proof = issue(folder, case, [folder / path for path in case.files], work / "emit")
-        pairs = {label: capture_pair(folder, venvs, work, label, spec, match)
-                 for label, spec in PAIRS.items() if spec.project == name}
+        pairs = {}
+        for label, spec in PAIRS.items():
+            if spec.project == name:
+                manifest, proofs = capture_pair(folder, venvs, work, label, spec, match)
+                if proofs:
+                    manifest["relatedSHA256"] = sha(related_source(label, spec, proofs).encode())
+                pairs[label] = manifest
         if compared.keys() != set(FILES[name]) or len(compared) != len(FILES[name]):
             raise Failure(f"incomplete comparisons for {name}")
         source = proof.read_bytes()

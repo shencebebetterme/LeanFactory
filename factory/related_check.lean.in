@@ -1,0 +1,39 @@
+/- Determine the sign and the exact proposition independently of the emitter
+   and the tactics. A refusal need not refute the original result. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let owner := fun n => (env.getModuleIdxFor? n).map fun i =>
+    env.header.moduleNames[i.toNat]!
+  let cases : List (Name × Bool × Bool) := [RELATED_CASES]
+  for (ns, accepted, holds) in cases do
+    let record := ns ++ `RECORD_NAME
+    let .defnInfo _ ← getConstInfo record | throwError "missing observation {record}"
+    unless owner record == some `FactoryRelated do throwError "nonlocal observation {record}"
+    let check := fun (base localName : Name) (positive : Bool) => do
+      let name := ns ++ localName
+      unless owner base == some `FactoryReplay && owner name == some `FactoryRelated do
+        throwError "wrong module for {base} or {name}"
+      let .thmInfo before ← getConstInfo base | throwError "missing statement {base}"
+      let .thmInfo after ← getConstInfo name | throwError "missing theorem {name}"
+      let replacement := before.type.replace fun e =>
+        if e.isConst && owner e.constName! == some `FactoryReplay then
+          some (mkConst (ns ++ e.constName!) e.constLevels!)
+        else none
+      let expected := if positive then replacement else mkApp (mkConst ``Not) replacement
+      unless after.type.getUsedConstants.contains record do throwError "missing record at {name}"
+      Lean.Elab.Command.liftTermElabM do
+        unless ← Lean.Meta.withReducible (Lean.Meta.isDefEq expected after.type) do
+          throwError "wrong observed proposition or sign at {name}"
+        if accepted && base == `RESULT_NAME then
+          let body ← cleanReplayTerm after.value
+          unless (replayUses env `RULE_NAME (ns ++ `WITNESS_NAME) body).linked do
+            throwError "proof ignores its own witness at {name}"
+    if accepted then
+      check `WITNESS_NAME `WITNESS_NAME true
+      check `RESULT_NAME `RESULT_NAME true
+    else
+      check `WITNESS_NAME `checkFails false
+      check `RESULT_NAME `outcome holds
+      if holds then check `KVReplay.routed `KVReplay.notRouted false
+  logInfo m!"LEANFACTORY_RELATED {cases.length}"

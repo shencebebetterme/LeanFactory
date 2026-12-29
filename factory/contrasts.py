@@ -1,5 +1,7 @@
 """Generate the measured cases in the offline reader."""
 from .pair_cases import PAIRS
+from .observations import OBSERVATIONS
+from .related import signed_cases
 from .projects import HERE, OWNER, Failure
 
 
@@ -49,7 +51,7 @@ def contrasts(rows):
              for e in row["certificate"]["profiles"] if e.get("pair")}
     if cases.keys() != PAIRS.keys():
         raise Failure("paired profile set differs from the directory")
-    lines, boundaries, extra = [], [], []
+    lines, boundaries, extra, related = [], [], [], []
     count = 0
     for key, (name, r) in cases.items():
         a, b, f = (i["url"] for i in r["inputs"])
@@ -58,6 +60,14 @@ def contrasts(rows):
         if key in BOUNDARIES:
             test, detail, en, zh = BOUNDARIES[key]
             boundaries.append(f"| [`{key}`]({blob}/{test}) · [Details · 细节]({blob}/{detail}) | {en}<br>{zh} |")
+        for ns, path, item, holds in signed_cases(key, PAIRS[key]):
+            actual = ("Holds · 成立" if item.status == 0 else
+                      "Stream equality holds, routing fails · 事件流等价，路由条件失效" if holds else
+                      "Refuted · 不成立")
+            use = " · " + ns.removeprefix("Related")
+            file = path.removeprefix("examples/")
+            related.append(f"| `{key}`{use}<br>[`{file}`]({blob}/{path}) | {item.status} | {actual} | "
+                           f"{item.en}<br>{item.zh} |")
         files = PAIRS[key].captures
         if files:
             links = " · ".join(f"[`{p.removeprefix('examples/')}`]({blob}/{p})" for p in files)
@@ -67,10 +77,12 @@ def contrasts(rows):
                      f"[Fault · 反例]({f})<br>[`{r['rule']}`]({r['proofUrl']}) | {r['en']}<br>{r['zh']} | "
                      f"{limits['en']}<br>{limits['zh']} |")
     n = len(cases)
-    stats = f"**{n} paths · {3*n} recordings · {2*n} JSON variants · {12*n} rejected swaps in two grids**"
+    if len(related) != len(OBSERVATIONS):
+        raise Failure("missing companion observation")
+    stats = f"**{n} paths · {3*n+len(related)} recordings · {2*n} JSON variants**"
     text = (HERE / "factory/contrasts.md.in").read_text()
     if not BOUNDARIES.keys() <= cases.keys():
         raise Failure("boundary tests reference an unknown profile")
     return (text.replace("@@STATS@@", stats).replace("@@TABLE@@", "\n".join(lines))
             .replace("@@BOUNDARIES@@", "\n".join(boundaries)).replace("@@EXTRA@@", "\n".join(extra))
-            .replace("@@COUNT@@", str(count)))
+            .replace("@@COUNT@@", str(count)).replace("@@RELATED@@", "\n".join(related)))

@@ -15,6 +15,8 @@ from .profile_controls import control
 from .profiles import PROFILES, LABS
 from .json_forms import FORMS
 from .pair_cases import PAIRS
+from .observations import OBSERVATIONS
+from .related import related_source, related_audit
 from .paired import contrast_source, contrast_audit
 from .projects import HERE, Failure, check_revision, command, read_lock
 from .scan import SOURCES, assemble
@@ -64,6 +66,33 @@ def modules(name, label, evidence):
         yield "ContrastAudit.lean", sha(contrast_audit(PAIRS[label]).encode())
         for style, i in zip(FORMS, (4, 8), strict=True):
             yield style + ".lean", pair["encodings"]["replays"][i]["proofSHA256"]
+        if related := pair.get("related"):
+            for item in related["items"]:
+                yield item["proof"], item["proofSHA256"]
+            yield "FactoryRelated.lean", related["audit"]["sha256"]
+            yield "RelatedAudit.lean", sha(related_audit(label, PAIRS[label]).encode())
+
+
+def companion_assets(label, group, payload):
+    """Rebuild each signed comparison from the individual certificates going into the ZIP."""
+    spec = PAIRS[label]
+    items, sources = [], []
+    for row in group["items"]:
+        path = row["path"]
+        d = OBSERVATIONS[label, path]
+        proof = f"proofs/{label}/" + row["proof"]
+        raw = f"inputs/{spec.project}/{path}"
+        if sha(payload[raw]) != row["sha256"] or sha(payload[proof]) != row["proofSHA256"]:
+            raise Failure(f"{label} mismatched companion {path}")
+        sources.append(payload[proof])
+        items.append(dict(input=raw, proof=proof, en=d.en, zh=d.zh, exit=row["verified"],
+                          resultHolds=row["resultHolds"], routingRefuted=row["routingRefuted"],
+                          observation=row["observation"]))
+    source = f"proofs/{label}/FactoryRelated.lean"
+    if related_source(label, spec, sources).encode() != payload[source]:
+        raise Failure(f"{label} companion module differs from its packaged proofs")
+    return dict(items=items, replays=group["replays"], source=source,
+                audit=f"proofs/{label}/RelatedAudit.lean")
 
 
 def scan_assets(root, payload, entries):
@@ -196,12 +225,15 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
                 target = f"proofs/{key}/{filename}"
                 payload[target] = checked(run, src, digest)
                 sources.append(target)
+            related = None
             samples = list(evidence["inputs"])
             if evidence.get("rejection"):
                 samples.append(evidence["rejection"])
             if label in PAIRS:
                 pair = evidence["pair"]
                 samples.extend([*pair["inputs"], pair["fault"]])
+                if "related" in pair:
+                    samples.extend(pair["related"]["items"])
                 peer, formatted, refusal, comparison = (payload[f"proofs/{key}/{f}.lean"] for f in
                     ["Peer", "Formatted", "Refused", "FactoryContrast"])
                 variants = {style: payload[f"proofs/{key}/{style}.lean"] for style in FORMS}
@@ -226,15 +258,18 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
                     form_inputs.append(target)
                     form_proofs.append(f"proofs/{key}/{style}.lean")
                 forms = dict(inputs=form_inputs, proofs=form_proofs, **pair["encodings"])
+                if "related" in pair:
+                    related = companion_assets(label, pair["related"], payload)
             entries.append(dict(key=key, label=label, name=name, revision=project.revision, modules=sources,
                                 inputs=inputs, dep=evidence["dependency"], url=detail["proofUrl"],
                                 en=detail["en"], zh=detail["zh"], change=detail["fault"],
                                 verify=evidence["verified"], issue=evidence.get("issued", 0),
-                                commands=detail["commands"], pair=detail.get("pair"), forms=forms,
+                                commands=detail["commands"], pair=detail.get("pair"), forms=forms, related=related,
                                 replays=evidence["pair"]["replays"] if label in PAIRS else []))
     counts = (len(entries), sum(x.startswith("proofs/") for x in payload), sum(x.startswith("inputs/") for x in payload))
     paths = len(primary) + len(more)
     files = 4 * paths + len(LABS) + (5 + len(FORMS)) * len(PAIRS)
+    files += len(OBSERVATIONS) + 2 * len({k for k, path in OBSERVATIONS})
     samples = len({(item["name"], file) for item in entries for file in item["inputs"]})
     samples += len(FORMS) * len(PAIRS)
     if counts != (paths, files, samples) or len({r["key"] for r in entries}) != paths:
