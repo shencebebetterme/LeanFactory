@@ -4,16 +4,11 @@
 
 <!-- begin generated directory -->
 
-**24 open-source projects · [Replay 40 Lean 4 proofs](evidence/README.md)**
+LeanFactory brings together **24 open-source Lean 4 verification libraries** for AI infrastructure, data systems, Ethereum and cryptographic implementations.
 
-LeanFactory verifies specific properties of AI infrastructure, data systems, Ethereum and cryptographic implementations.
+This repository pins each library version and provides a single CLI to [replay 40 proofs locally](evidence/README.md). Trace a result to its inputs and assumptions, then run a counterexample to see which change breaks the claim.
 
-- **PyTorch training** · Both LoRA checkpoints passed the same probe. Why did one yield a loss of 3.121 and the other 3.984?
-- **Local Ethereum payments** · The receipt says success. Why did only 999 of the requested 1,000 units arrive?
-
-[See both experiments](integrations/README.md) · [Inputs and assumptions](PROJECTS.md) · [Recapture data](evidence/SOURCES.md) · [Download the guide](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip) and open [directory.html](directory.html)
-
-![Compare two LoRA heads at seven supervised positions](directory/preview-en.png)
+[Run guide](PROJECTS.md) · [Recapture framework data](evidence/SOURCES.md) · [Download the offline guide](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip) and open [directory.html](directory.html)
 
 <details>
 <summary>Reading routes</summary>
@@ -133,8 +128,10 @@ Open `../verified/lean-proofs/index.html` locally. The bilingual reader shows th
 
 Seven experiments connect independent libraries. The [validation record](evidence/README.md) gives the scope of each check.
 
-- [Restored training](integrations/README.md) compares PEFT output heads, DCP restore bytes and gradients on a packed batch, two CPU ranks and individual samples.
-- [Payment effects](integrations/README.md) follows the same transaction on two local chains. Both calls request 1000 units. Only 999 arrive on the second chain.
+- [PyTorch training](integrations/README.md) · Both LoRA checkpoints passed the same probe, yet their losses were 3.121 and 3.984. Trace the difference from restored weights to a packed Llama batch.
+- [Local Ethereum payments](integrations/README.md) · Both receipts reported success. Check the transfer logs to see why only 999 of the requested 1,000 units arrived on the second chain.
+
+![Compare two LoRA heads at seven supervised positions](directory/preview-en.png)
 
 - [Expert parallelism](examples/exchange.md) follows eight jobs across two Gloo ranks. Both endpoints agree on −5, but the expert should have returned −6. Ten certificate checks also expose a swapped job ID hidden by equal responses.
 - [Chain reorganization](evidence/reorg.json) follows one Ganache transaction from block 3 to block 4. The synthetic wallet and payment checks accept both records. Only the second log belongs to the supplied canonical chain.

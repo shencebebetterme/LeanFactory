@@ -4,16 +4,11 @@
 
 <!-- begin generated directory -->
 
-**24 个开源项目 · [复验 40 组 Lean 4 证明](evidence/README.md)**
+LeanFactory 汇集了 **24 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。
 
-用 Lean 4 验证 AI、数据系统、以太坊和密码学实现中的具体问题。
+本仓库锁定各库的版本，提供统一命令，支持在本地[复验 40 组证明](evidence/README.md)。你可以追溯每条结论的输入和假设，重跑反例，检查输入改变后结论是否仍然成立。
 
-- **PyTorch 训练** · 两个 LoRA 检查点都通过了同一项测试，为什么损失分别是 3.121 和 3.984？
-- **本地以太坊支付** · 转账 1,000，回执显示成功，为什么只到账 999？
-
-[查看两项实测](integrations/README.zh-CN.md) · [输入与假设](PROJECTS.md) · [重新采集](evidence/SOURCES.md) · [下载离线黄页](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)，解压后打开 [directory.html](directory.html)
-
-![比较两个 LoRA 输出层在 7 个监督位置的实际损失](directory/preview-zh.png)
+[运行手册](PROJECTS.md) · [从框架重新采集](evidence/SOURCES.md) · [下载离线黄页](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)，解压后打开 [directory.html](directory.html)
 
 <details>
 <summary>推荐阅读路线</summary>
@@ -133,8 +128,10 @@ python3 -m factory.bundle --run ../proof-run --out ../verified
 
 七个跨仓库实验都可以单独阅读。[验证记录](evidence/README.md)列出每项实测的适用范围。
 
-- [恢复训练](integrations/README.zh-CN.md)核对两份 PEFT 输出层和 DCP 的逐字节恢复，再对比打包训练、两进程 DDP 和独立样本的梯度。
-- [核对实际交付](integrations/README.zh-CN.md)对比两条本地链上同一笔交易的不同执行结果。请求金额都是 1000，第二次实际只转了 999。
+- [PyTorch 训练](integrations/README.zh-CN.md#恢复的是哪个适配器) · 两个 LoRA 检查点都通过了同一项测试，损失却分别是 3.121 和 3.984。从恢复的权重追到打包后的 Llama 批次，定位差异。
+- [本地以太坊支付](integrations/README.zh-CN.md#受益人是否收到-1000-个单位) · 两笔交易的回执都显示成功。核对转账日志，查看为什么第二条链上转账 1,000 却只到账 999。
+
+![比较两个 LoRA 输出层在 7 个监督位置的实际损失](directory/preview-zh.png)
 
 - [专家并行](examples/exchange.zh-CN.md)追踪两个 Gloo 进程之间的八项任务。收发两端都记录了 −5，专家实际应返回 −6。十次证书复验还识别出响应值相等时的任务编号错配。
 - [链重组](evidence/reorg.json)追踪同一笔 Ganache 交易从第 3 块到第 4 块重新入链。两次构造的钱包和支付记录都通过各自检查，只有第二条日志属于给定规范链。

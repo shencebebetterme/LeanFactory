@@ -167,31 +167,24 @@ def homepage(rows: dict, zh: bool) -> str:
     archive = f"https://github.com/{OWNER}/lean-portfolio/archive/refs/heads/main.zip"
     if zh:
         intro = [
-            f"**{count} 个开源项目 · [复验 {paths} 组 Lean 4 证明](evidence/README.md)**",
+            f"LeanFactory 汇集了 **{count} 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。",
             "",
-            "用 Lean 4 验证 AI、数据系统、以太坊和密码学实现中的具体问题。",
+            f"本仓库锁定各库的版本，提供统一命令，支持在本地[复验 {paths} 组证明](evidence/README.md)。"
+            "你可以追溯每条结论的输入和假设，重跑反例，检查输入改变后结论是否仍然成立。",
             "",
-            "- **PyTorch 训练** · 两个 LoRA 检查点都通过了同一项测试，为什么损失分别是 3.121 和 3.984？",
-            "- **本地以太坊支付** · 转账 1,000，回执显示成功，为什么只到账 999？",
-            "",
-            "[查看两项实测](integrations/README.zh-CN.md) · [输入与假设](PROJECTS.md) · "
-            f"[重新采集](evidence/SOURCES.md) · [下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
-            "",
-            "![比较两个 LoRA 输出层在 7 个监督位置的实际损失](directory/preview-zh.png)",
+            "[运行手册](PROJECTS.md) · [从框架重新采集](evidence/SOURCES.md) · "
+            f"[下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
         ]
     else:
         intro = [
-            f"**{count} open-source projects · [Replay {paths} Lean 4 proofs](evidence/README.md)**",
+            f"LeanFactory brings together **{count} open-source Lean 4 verification libraries** for AI infrastructure, "
+            "data systems, Ethereum and cryptographic implementations.",
             "",
-            "LeanFactory verifies specific properties of AI infrastructure, data systems, Ethereum and cryptographic implementations.",
+            f"This repository pins each library version and provides a single CLI to [replay {paths} proofs locally](evidence/README.md). "
+            "Trace a result to its inputs and assumptions, then run a counterexample to see which change breaks the claim.",
             "",
-            "- **PyTorch training** · Both LoRA checkpoints passed the same probe. Why did one yield a loss of 3.121 and the other 3.984?",
-            "- **Local Ethereum payments** · The receipt says success. Why did only 999 of the requested 1,000 units arrive?",
-            "",
-            "[See both experiments](integrations/README.md) · [Inputs and assumptions](PROJECTS.md) · "
-            f"[Recapture data](evidence/SOURCES.md) · [Download the guide]({archive}) and open [directory.html](directory.html)",
-            "",
-            "![Compare two LoRA heads at seven supervised positions](directory/preview-en.png)",
+            "[Run guide](PROJECTS.md) · [Recapture framework data](evidence/SOURCES.md) · "
+            f"[Download the offline guide]({archive}) and open [directory.html](directory.html)",
         ]
     lines = [BEGIN, "", *intro, "", "<details>",
              "<summary>推荐阅读路线</summary>" if zh else "<summary>Reading routes</summary>", ""]
