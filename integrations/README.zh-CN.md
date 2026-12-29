@@ -15,7 +15,7 @@ python3 -m factory.implementation --root ../work --out ../replayed.json
 cmp evidence/implementation.json ../replayed.json
 ```
 
-[验证脚本](../scripts/implementation.sh)编译跨仓库证明，从样例生成四个 Lean 模块，默认对八个新增模块进行公理审计，再逐个交给 `leanchecker` 复查。[重放程序](../factory/implementation.py)调用六个项目的命令行工具，核验反例、数值和文件摘要。无需下载模型、安装机器学习框架或启动区块链节点。
+[验证脚本](../scripts/implementation.sh)编译跨仓库证明，从样例生成四个 Lean 模块，默认对九个新增模块进行公理审计，再逐个交给 `leanchecker` 复查。[重放程序](../factory/implementation.py)调用六个项目的命令行工具，核验反例、数值和文件摘要。无需下载模型、安装机器学习框架或启动区块链节点。
 
 ## 恢复的是哪个适配器
 
@@ -45,15 +45,17 @@ cmp evidence/implementation.json ../replayed.json
 | [Gateway](wallet/fixtures/full.json) | 1000 | 1000 | 0 | 通过 |
 | [ShortGateway](wallet/fixtures/short.json) | 1000 | 999 | 1 | 拒绝 |
 
-两条独立的本地链在同一地址放置不同网关实现。交易哈希相同，区块哈希不同。两份回执都显示成功，原来的调用数据检查都能匹配第 1 号请求。[EvmLink](../examples/EvmLink.lean) 进一步要求该位置存在成功的嵌套 `transferFrom`，且回执中只有一条来自交付代币的日志，内容与订单吻合。[EvmCases](../examples/EvmCases.lean) 将解析后的值交给内核，证明两份钱包记录都显示确认成功，订单履约后托管金额全部结清，少付时任何下标都无法通过。给定 resolver 请求与返回值的 ABI 编码正确，内核还证明两份记录都匹配同一个调用和交易哈希。默认由 [CheckEvm](../examples/CheckEvm.lean) 执行完整 EVM 检查及 ABI 比对。另有四个**人工改动**的反例，分别改变嵌套参数、事件金额、事件归属和跟踪器日志。
+两条独立的本地链在同一地址放置不同网关实现。交易哈希相同，区块哈希不同。两份回执都显示成功，原来的调用数据检查都能匹配第 1 号请求。[EvmLink](../examples/EvmLink.lean) 进一步要求该位置存在成功的嵌套 `transferFrom`，且回执中只有一条来自交付代币的日志，内容与订单吻合。[EvmCases](../examples/EvmCases.lean) 将解析后的值交给内核，证明两份钱包记录都显示确认成功，订单履约后托管金额全部结清，少付时任何下标都无法通过。内核还核验 resolver 请求与返回值的 ABI 编码，并证明两份记录都匹配同一个调用和交易哈希。默认由 [CheckEvm](../examples/CheckEvm.lean) 执行完整 EVM 检查及 ABI 比对。另有四个**人工改动**的反例，分别改变嵌套参数、事件金额、事件归属和跟踪器日志。
 
 仅足额记录被转交给另一条本地结算链。Solidity resolver 返回的 3840 字节与独立的 viem 样例一致。[订单](wallet/fixtures/order.json)托管 110，支付 101，退款 9。另行核验[结算日志](wallet/fixtures/origin.json)和[目标链余额](wallet/fixtures/destination.json)。将少付记录和成功订单配对只用于反例，未实际结算该记录。
 
 实验假设采集、转发、代币行为和最终性可信。网关及交付判定属于本例的附加条件。[EIP-5792](https://eips.ethereum.org/EIPS/eip-5792) 和 ERC-7683 均未规定这套网关实现。测试用 `anvil_setCode` 在固定地址注入运行时代码，全程使用本地 IPC、临时账户、零手续费和合成代币。没有连接公链、真实钱包或跨链桥。
 
-### 可选的完整回执证明
+### 完整确认与单字节反例
 
-[额外模块](../examples/EvmEnvelope.lean)将两份记录从调用帧、日志到交易输入的完整确认判定，以及 324 字节的 resolver 请求也交给内核核验。此时足额与少付判定的联合定理只保留一个字节比对前提。程序对原始返回值与订单推导出的 3840 字节做完整比较。该模块在本机峰值约 8 GiB，建议留出 10 GiB 可用内存。它单独审计，输出的主报告保持一致。
+[EvmEnvelope.delivery](../examples/EvmEnvelope.lean) 没有未满足的前提。默认复验两份完整确认、324 字节请求和 3,840 字节回包。读入器根据 ABI 字段宽度切分实测回包，检查拼接后能还原原字符串，再嵌入每段原始字符。Lean 将各段与应有编码逐一比较，进而证明拼接后的字符串相等。钱包与订单项目的校验器还从三份原始 JSON 分别重建证书。解析与 RPC 采集仍属可信输入。
+
+加 `--evm-envelope` 会在临时副本中只改回包末字节，要求解析成功、内核在逐段比较处拒绝证明。完整复现默认运行这个反例，九模块报告保持一致。
 
 ```sh
 python3 -m factory.implementation --root ../work --evm-envelope --out ../envelope.json

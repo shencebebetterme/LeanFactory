@@ -10,6 +10,7 @@ const root = resolve(__dirname, "..");
 const url = pathToFileURL(join(root,"directory.html")).href;
 const examples = JSON.parse(readFileSync(join(root,"evidence/examples.json"))).projects;
 const {tables,rounding,attention} = JSON.parse(readFileSync(join(root,"evidence/gallery.json")));
+const certificates = JSON.parse(readFileSync(join(root,"evidence/certificates.json"))).projects;
 const names = examples.map(e => e.name);
 const visible = page => page.locator(".project").evaluateAll(rows => rows.map(el => el.dataset.name));
 
@@ -40,6 +41,8 @@ async function links(page) {
     name:d.dataset.name, proofs:[...d.querySelectorAll("a.proof")].map(el=>el.href),
     examples:[...d.querySelectorAll(".files a:last-child")].map(el=>el.href), repo:d.querySelector(".meta a").href,
     codes:[...d.querySelectorAll("code")].map(el=>el.textContent),
+    rule:d.querySelector(".rule").href, claims:d.querySelector(".types").textContent,
+    inputs:[...d.querySelectorAll(".input")].map(el=>el.href),
     bad:[...d.querySelectorAll(".badlink")].map(el=>el.href)
   })));
   for (const row of rows) {
@@ -50,8 +53,13 @@ async function links(page) {
     const runs = entry.integration ? [entry.integration,entry] : [entry];
     assert.deepEqual(row.proofs,runs.map(e=>blob + e.proof + "#L" + e.line));
     assert.deepEqual(row.examples,runs.map(e=>blob + e.example));
+    const cert = certificates.find(e=>e.name===row.name);
+    const dep = cert.dependency;
+    assert.equal(row.rule,blob + dep.file + "#L" + dep.line);
+    assert.deepEqual(row.inputs, cert.inputs.map(i=>blob+i.path));
+    assert.ok(row.claims.includes(dep.witnessType) && row.claims.includes(dep.resultType));
     assert.deepEqual(row.codes,runs.flatMap(e=>e.counterexample ?
-      [e.command, e.counterexample.command] : [e.command]));
+      [e.command, e.counterexample.command] : [e.command]).concat(cert.commands));
     assert.deepEqual(row.bad,runs.flatMap(e=>e.counterexample ? [blob + e.counterexample.example] : []));
   }
   await page.click("#lab");
@@ -69,8 +77,19 @@ async function browse(page) {
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
     configurable:true, value:{writeText: async s => {window.lastCommand=s;}}
   }));
-  await page.locator(".copy").last().click();
+  await page.locator(".cert .copy").click();
+  assert.equal(await page.evaluate(() => window.lastCommand),
+    certificates.find(e=>e.name==="lean-erc7683").commands);
+  await page.locator(".claim-toggle").press("Enter");
+  assert.equal(await page.locator(".types").isVisible(), true);
+  assert.equal(await page.locator(".claim-toggle").getAttribute("aria-expanded"), "true");
+  await page.locator(".copy").nth(1).click();
   assert.equal(await page.evaluate(() => window.lastCommand), "lake exe intents examples/wrong-recipient.json");
+  for (const word of ["Trace.restored_exact","采集和策略选择","adapter_config.json"]) {
+    await page.fill("#search",word);
+    assert.deepEqual(await visible(page),[{"Trace.restored_exact":"lean-moe-routing",
+      "采集和策略选择":"lean-microscaling","adapter_config.json":"lean-lora"}[word]]);
+  }
   await page.fill("#search","PACKING normalized");
   assert.deepEqual(await visible(page),["lean-seq-packing"]);
   await page.fill("#search","移位");

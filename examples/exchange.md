@@ -12,7 +12,9 @@ Two CPU workers dispatch eight top-2 expert jobs for four tokens. The first Gloo
 
 The second and third rows are deliberate mutations. Changing both endpoints preserves every wire equality. The expert checker independently reconstructs the expected responses from the routing inputs and the supplied dense response table.
 
-[The runner](../factory/exchange.py) gives each record to [both checkers](../PROJECTS.md#lean-collectives). It compiles six emitted verdicts in separate namespaces, audits their dependencies and runs `leanchecker`. The [joint proof](Exchange.lean) maps the [expert records](../PROJECTS.md#lean-moe-routing) into the collective model. It connects element delivery to inverse permutation and equality with the single-rank weighted sum. Both negative cases use the original routing inputs.
+A second pair of real Gloo runs uses **eight equal responses**. A worker swaps two entries in its inverse permutation. Both runs produce `[-6, 8, 12, 10]` on identical wires. The expert checker rejects the swapped job IDs. The [joint theorem](Exchange.lean) proves that only the inverse changed, that the observed outputs are equal and that the altered IDs do not restore the original order.
+
+[The runner](../factory/exchange.py) submits each of the five records to [both checkers](../PROJECTS.md#lean-collectives). Each project's verifier decodes the input independently and compares its regenerated certificate byte for byte. The runner then compiles the ten emissions in separate namespaces, audits their dependencies and runs `leanchecker`. It records model, wire and proof hashes. For each case Lean equates the [expert records](../PROJECTS.md#lean-moe-routing) projected into the network model with the exact trace checked for delivery. The positive proofs derive inverse coverage, the full list of recovered jobs and equality with the single-rank weighted sum.
 
 This model assumes faithful capture, a trusted response table, consecutive rank IDs and exact integers within the transport range. It does not establish progress or the correctness of the network, floating-point kernels or learned experts.
 

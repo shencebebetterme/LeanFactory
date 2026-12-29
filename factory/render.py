@@ -4,11 +4,11 @@ from __future__ import annotations
 import argparse
 import json
 
-from .projects import HERE
+from .projects import HERE, read_json
 
 
 def render() -> str:
-    report = json.loads((HERE / "evidence/handoff.json").read_text())
+    report = read_json(HERE / "evidence/handoff.json")
     data = dict(rows=[dict(input=r["input"]) for r in report["rows"]],
                 responses=report["experts"]["responses_x32"])
     template = (HERE / "lab/page.html").read_text()

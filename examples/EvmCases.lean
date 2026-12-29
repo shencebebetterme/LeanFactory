@@ -38,7 +38,7 @@ deriving instance ToExpr for Intents.Order
 deriving instance ToExpr for Intents.Transfer
 deriving instance ToExpr for Intents.Attempt
 deriving instance ToExpr for Intents.Event
-deriving instance ToExpr for Intents.Record
+deriving instance ToExpr for Intents.EncodedRecord
 
 namespace EvmCases
 
@@ -52,14 +52,34 @@ elab "walletCase " name:str : term => do
   let x ← IO.ofExcept (Wallet.Wire.parse raw >>= Wallet.Wire.capture)
   return toExpr x
 
+/-- Quote the long return value as a list of consecutive hex slices. Only
+widths come from the ABI layout. Characters come from the parsed RPC response.
+Rejoining must reproduce the original string, including all padding. -/
+private def splitReturn (d : Intents.Record) : Except String (List String) := do
+  let mut remaining := d.response.toList.drop 2
+  let mut pieces := #[]
+  for (bytes, _) in Intents.ABI.responseData (Intents.instructions d.order) do
+    let (part, rest) := remaining.splitAt (2 * bytes)
+    if part.length != 2 * bytes then throw "truncated resolver response"
+    pieces := pieces.push (String.ofList part)
+    remaining := rest
+  unless remaining.isEmpty && "0x" ++ String.join pieces.toList == d.response do
+    throw "resolver response does not round-trip"
+  return pieces.toList
+
 elab "orderCase" : term => do
   let raw ← fixture "order"
   let d ← IO.ofExcept (Intents.Wire.parse raw >>= Intents.Wire.record)
-  return toExpr d
+  let pieces ← IO.ofExcept (splitReturn d)
+  -- Keep the literal characters as small strings to avoid quadratic
+  -- reduction of one 7682-character literal by the kernel.
+  return toExpr ({ d with response := "" }, pieces)
 
 def full : Wallet.Evm.Capture := walletCase "full"
 def short : Wallet.Evm.Capture := walletCase "short"
-def order : Intents.Record := orderCase
+private def parsed : Intents.Record × List String := orderCase
+def responsePieces : List String := parsed.2
+def order : Intents.Record := { parsed.1 with response := "0x" ++ String.join responsePieces }
 def claimed : SettlementLink.Hit :=
   ⟨1, "0xbe4fa9d14f49a0ada769e18d01491b56283b8b65aa89fa1c630bf2544f2979bb"⟩
 
@@ -79,7 +99,7 @@ theorem account : order.order.Valid ∧ run order.order .funded order.events = s
 
 theorem reviewed : order.reviewed = ABI.review (instructions order.order) := by decide +kernel
 
-/-- Request and response bytes are compared with the resolver in CheckEvm. -/
+/-- Discharged for the full request and response in EvmEnvelope. -/
 def wireMatches : Prop :=
   order.request = ABI.request order.order ∧
   order.response = ABI.response (instructions order.order)
@@ -128,12 +148,17 @@ theorem no_short_hit (h : SettlementLink.Hit) : EvmLink.effect short order h = f
   | 1 => exact short_effect
   | n + 2 => rfl
 
-theorem short_rejected : EvmLink.verify short order = none := by
-  cases result : EvmLink.verify short order with
+/-- Keep the case split abstract so kernel reduction does not unfold the encoded order. -/
+private theorem none_of_no_hit {x : Wallet.Evm.Capture} {d : Intents.Record}
+    (no : ∀ h, EvmLink.effect x d h = false) : EvmLink.verify x d = none := by
+  cases result : EvmLink.verify x d with
   | none => rfl
   | some hit =>
     have effect := (EvmLink.checks result).2.2.2
-    rw [no_short_hit] at effect
+    rw [no] at effect
     contradiction
+
+theorem short_rejected : EvmLink.verify short order = none :=
+  none_of_no_hit no_short_hit
 
 end EvmCases

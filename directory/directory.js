@@ -244,6 +244,28 @@ function details(p) {
     run.append(node("p", "also", t("Related proof", "相关证明")));
   }
   addExample(p);
+  const c = p.certificate;
+  const cert = node("section", "cert");
+  const heading = node("p", "also", t("L5 · Verified scope", "L5 · 已验证范围"));
+  const paths = node("div", "inputs");
+  paths.append(link(c.rule + " ↗", c.proofUrl, "rule"));
+  c.inputs.forEach(i => paths.append(link(i.path + " ↗", i.url, "input")));
+  paths.append(link(t("Source check ↗", "来源核对 ↗"),
+    data.base + "/blob/main/evidence/SOURCES.md", "recapture"));
+  const statements = node("pre", "types",
+    c.witness + " : " + c.witnessType + "\n\n" + c.result + " : " + c.resultType +
+    "\n\ndef changed := " + c.fault.edit);
+  statements.hidden = true;
+  statements.id = "claims-" + p.name;
+  const toggle = button(t("Compiled statements", "编译后的命题"), "claim-toggle", () => {
+    statements.hidden = !statements.hidden;
+    toggle.setAttribute("aria-expanded", String(!statements.hidden));
+  });
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", statements.id);
+  cert.append(heading, node("p", "hint", c[lang()]), paths, commandLine(c.commands, 0),
+    node("p", "hint", t("Kernel rejection · ", "内核反例 · ") + c.fault[lang()]), toggle, statements);
+  run.append(cert);
   body.append(meta,run);
   d.append(summary,body);
   return d;
@@ -251,7 +273,8 @@ function details(p) {
 
 const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "");
 function matches(p) {
-  const text = normalize([p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
+  const c = p.certificate;
+  const text = normalize([c.rule,c.en,c.zh,c.fault.en,c.fault.zh,c.result,c.record,c.witness,...c.inputs.map(i=>i.path),p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
     p.counter?.en,p.counter?.zh,p.counter?.example,p.integration?.theorem,p.integration?.proof,
     p.integration?.en,p.integration?.zh,p.integration?.command,p.integration?.counter?.example,p.topic,...data.topics[p.topic]].join("|"));
   return ui.text.trim().split(/\s+/u).every(word => text.includes(normalize(word)));

@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 
-from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock
+from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock, read_json
 
 NAMES = ("lean-collectives", "lean-moe-routing")
 
@@ -43,6 +43,33 @@ def run(folder: Path, args: list[str], expected: int) -> dict:
     return json.loads(proc.stdout)
 
 
+def verified_source(folder: Path, scratch: Path, case: str, model: Path, trace: Path,
+                    verdict: dict, *, transport: bool) -> tuple[str, str]:
+    """Check the exact emission with the project's independent decoder before combining it."""
+    proof = scratch / (case + ("Wire.lean" if transport else "Expert.lean"))
+    if transport:
+        emit = [".lake/build/bin/collectives", "--emit-lean", str(trace)]
+        verify = ["python3", "scripts/verify.py", str(trace), str(proof)]
+        status = int(not verdict["valid"])
+    else:
+        emit = [".lake/build/bin/moe", "--emit-lean", "--ep", str(model), str(trace)]
+        expect = "accept" if verdict["valid"] else "reject"
+        verify = ["python3", "scripts/verify_ep.py", str(model), str(trace), str(proof),
+                  "--expect", expect]
+        status = 0
+    source = subprocess.run(emit, cwd=folder, capture_output=True, check=True).stdout
+    proof.write_bytes(source)
+    checked = run(folder, verify, status)
+    if (checked.get("verified") is not True or
+            (transport and checked != dict(verdict, verified=True)) or
+            (not transport and checked.get("verdict") != expect)):
+        raise Failure(f"verification disagrees with {case}: {checked}")
+    header, body = source.decode("utf8").split("\n", 1)
+    if header != ("import Collectives" if transport else "import Moe"):
+        raise Failure(f"unexpected certificate header: {header}")
+    return f"namespace {case}\n{body}\nend {case}\n", hashlib.sha256(source).hexdigest()
+
+
 def generate(root: Path) -> dict:
     root = root.resolve()
     pins = {p.name: p for p in read_lock()}
@@ -50,30 +77,37 @@ def generate(root: Path) -> dict:
         check_revision(root / name, pins[name])
         command(root / name, "lake", "build")
     comm, moe = (root / name for name in NAMES)
-    path = moe / "examples/ep-transport.json"
-    trace = json.loads(path.read_bytes())
-    router = [".lake/build/bin/moe", "--ep", "examples/ep.json"]
-    wire = [".lake/build/bin/collectives"]
+    samples = moe / "examples"
+    path = samples / "ep-transport.json"
+    trace = read_json(path)
     cases = {}
     with tempfile.TemporaryDirectory() as tmp:
         scratch = Path(tmp)
         certificates = []
-        for case, status in [("observed", 0), ("receiverOnly", 1), ("bothEnds", 0)]:
-            target = path
-            if case != "observed":
-                edited, delta = perturb(trace, consistent=case == "bothEnds")
+        changes = {}
+        for case, wire_status, expert_status in [
+                ("observed", 0, 0), ("receiverOnly", 1, 1), ("bothEnds", 0, 1),
+                ("equalValues", 0, 0), ("swappedIDs", 0, 1)]:
+            model, target = samples / "ep.json", path
+            if case in ("receiverOnly", "bothEnds"):
+                edited, changes[case] = perturb(trace, consistent=case == "bothEnds")
                 target = scratch / (case + ".json")
-                target.write_text(json.dumps(edited))
-            cases[case] = dict(collectives=run(comm, wire + [str(target)], status),
-                               moe=run(moe, router + [str(target)], int(case != "observed")))
-            for folder, cli in [(comm, wire), (moe, router)]:
-                source = command(folder, cli[0], "--emit-lean", *cli[1:], str(target))
-                # Scope each emitter's open directives and options. Nested namespaces
-                # keep its definitions and theorem statements unchanged.
-                header, body = source.split("\n", 1)
-                if header != ("import Collectives" if folder == comm else "import Moe"):
-                    raise Failure(f"unexpected certificate header: {header}")
-                certificates.append(f"namespace {case}\n{body}\nend {case}\n")
+                target.write_bytes(json.dumps(edited, separators=(",", ":")).encode())
+            elif case in ("equalValues", "swappedIDs"):
+                model = samples / ("ep-equal.json" if case == "equalValues" else "ep-equal-bad.json")
+                target = samples / "ep-equal-transport.json"
+            delivery = run(comm, [".lake/build/bin/collectives", str(target)], wire_status)
+            expert = run(moe, [".lake/build/bin/moe", "--ep", str(model), str(target)], expert_status)
+            digests = {}
+            for key, folder, verdict in (("wire", comm, delivery), ("expert", moe, expert)):
+                source, digests[key] = verified_source(folder, scratch, case, model, target, verdict,
+                                                       transport=folder == comm)
+                certificates.append(source)
+            cases[case] = dict(collectives=delivery, moe=expert, proofSHA256=digests,
+                               modelSHA256=hashlib.sha256(model.read_bytes()).hexdigest(),
+                               transportSHA256=hashlib.sha256(target.read_bytes()).hexdigest())
+        if changes["bothEnds"] != changes["receiverOnly"]:
+            raise Failure("changed different response slots")
         (scratch / "ExpertCase.lean").write_text(
             "import Collectives\nimport Moe\n" + "\n".join(certificates))
         log = command(HERE, "./scripts/exchange.sh", str(root), tmp)
@@ -83,8 +117,9 @@ def generate(root: Path) -> dict:
     for name in NAMES:
         check_revision(root / name, pins[name])
     return dict(toolchain=TOOLCHAIN, revisions={n: pins[n].revision for n in NAMES},
-                transportSHA256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                change=delta, cases=cases, audit=dict(modules=2, theorems=int(audit[0][1])))
+                transportSHA256=cases["observed"]["transportSHA256"],
+                change=changes["bothEnds"], cases=cases,
+                audit=dict(modules=2, certificates=len(certificates), theorems=int(audit[0][1])))
 
 
 if __name__ == "__main__":

@@ -33,7 +33,19 @@ class Exchanges(unittest.TestCase):
         cases = report["cases"]
         self.assertEqual(cases["observed"]["moe"]["combined"], [-16, 18, -11, -18])
         self.assertEqual({k: (v["collectives"]["valid"], v["moe"]["valid"]) for k, v in cases.items()},
-                         dict(observed=(True, True), receiverOnly=(False, False), bothEnds=(True, False)))
+                         dict(observed=(True, True), receiverOnly=(False, False), bothEnds=(True, False),
+                              equalValues=(True, True), swappedIDs=(True, False)))
+        self.assertEqual(report["audit"]["certificates"], 2 * len(cases))
+        endpoints = [cases[k] for k in ("observed", "receiverOnly", "bothEnds")]
+        self.assertEqual(len({row["modelSHA256"] for row in endpoints}), 1)
+        self.assertEqual(len({row["transportSHA256"] for row in endpoints}), 3)
+        a, b = cases["equalValues"], cases["swappedIDs"]
+        self.assertEqual(a["transportSHA256"], b["transportSHA256"])
+        self.assertEqual(a["proofSHA256"]["wire"], b["proofSHA256"]["wire"])
+        self.assertNotEqual(a["modelSHA256"], b["modelSHA256"])
+        self.assertNotEqual(a["proofSHA256"]["expert"], b["proofSHA256"]["expert"])
+        self.assertEqual(a["moe"]["combined"], [-6, 8, 12, 10])
+        self.assertEqual(b["moe"]["error"], "inverse")
 
     def test_remined_transaction(self):
         report = json.loads((HERE / "evidence/reorg.json").read_bytes())

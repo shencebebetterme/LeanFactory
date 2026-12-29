@@ -1,6 +1,5 @@
 """Check the published proof, example and reading links against exact local commits."""
 import argparse
-import json
 import os
 from pathlib import Path
 import re
@@ -9,7 +8,8 @@ from urllib.parse import unquote, urlsplit
 from .catalog import cards, chinese_readme
 from .gallery import GQA, HALF, gallery
 from .guide import ENTRIES, INTEGRATIONS
-from .projects import HERE, OWNER, Failure, check_revision, command, read_lock
+from .projects import HERE, OWNER, Failure, check_revision, command, read_lock, read_json
+from .scorecard import validate_sources
 from .tour import proof_line
 
 
@@ -87,7 +87,7 @@ def manual_workflows(folders, yaml_module) -> None:
 def check(root: Path, yaml_module):
     projects = read_lock()
     rows = cards()
-    examples = json.loads((HERE / "evidence/examples.json").read_text())["projects"]
+    examples = read_json(HERE / "evidence/examples.json")["projects"]
     for project, example in zip(projects, examples, strict=True):
         folder = root / project.name
         check_revision(folder, project)
@@ -110,6 +110,7 @@ def check(root: Path, yaml_module):
             raise Failure(f"unexpected license text in {folder}")
         if not os.access(folder / "scripts/check.sh", os.X_OK):
             raise Failure(f"non-executable local suite in {folder}")
+    validate_sources(root)
     check_docs(root, {p.name: p for p in projects})
     if yaml_module:
         manual_workflows([HERE] + [root / p.name for p in projects], yaml_module)

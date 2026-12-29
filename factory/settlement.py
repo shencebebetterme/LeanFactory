@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock
+from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock, read_json
 
 NAMES = ("lean-wallet-calls", "lean-erc7683")
 
@@ -88,7 +88,7 @@ def generate(root: Path) -> dict:
     for name in NAMES:
         check_revision(root / name, pins[name])
         command(root / name, "lake", "build")
-    trace = json.loads((HERE / "examples/delivery-wallet.json").read_text())
+    trace = read_json(HERE / "examples/delivery-wallet.json")
     journal = trace["evidence"]["journal"]
     hashes = {i: row["receipt"]["transactionHash"] for row in journal for i in row["callIndices"]}
     expected = {}
@@ -120,13 +120,13 @@ def generate(root: Path) -> dict:
 
 def observations() -> dict:
     """Check saved results against the click-through examples before publishing."""
-    result = json.loads((HERE / "evidence/settlement.json").read_text())
+    result = read_json(HERE / "evidence/settlement.json")
     pins = {p.name: p.revision for p in read_lock()}
     if (result["revisions"] != {name: pins[name] for name in NAMES} or result["toolchain"] != TOOLCHAIN
             or result["audit"]["modules"] != 1 or result["audit"]["theorems"] <= 0
             or result["rejectedCalldataMutations"] != 132):
         raise Failure("stale settlement evidence")
-    trace = json.loads((HERE / "examples/delivery-wallet.json").read_text())
+    trace = read_json(HERE / "examples/delivery-wallet.json")
     hashes = {i: row["receipt"]["transactionHash"] for row in trace["evidence"]["journal"]
               for i in row["callIndices"]}
     cases = {}

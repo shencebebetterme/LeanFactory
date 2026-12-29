@@ -22,7 +22,7 @@
       "target.blocks": 49152,
       "target.scales": 3072
     },
-    "theorem_declarations": 227
+    "theorem_declarations": 235
   },
   "replayed": [
     "Handoff",
@@ -36,10 +36,10 @@
     "Replay"
   ],
   "revisions": {
-    "lean-dlpack": "bc24607f0ff4c15b8fbbe6db9dc956db68373586",
-    "lean-moe-routing": "9691529fb3138c0881cd81b7399a6e767c94df5f",
-    "lean-mxfp4-convert": "28c0c548601608b700dffde6c69e7c9c037223bf",
-    "lean-quant-audit": "87ad7cc9e0e500799b4b9714ab12a296ae9e048b"
+    "lean-dlpack": "27c4b4b095608813eeaca165b0566a3f207de90a",
+    "lean-moe-routing": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566",
+    "lean-mxfp4-convert": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
+    "lean-quant-audit": "84115752e0b092d2825ec52550498cca8dfedb4e"
   },
   "rows": [
     {

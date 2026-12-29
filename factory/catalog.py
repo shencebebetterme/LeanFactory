@@ -7,9 +7,10 @@ import json
 
 from .gallery import gallery
 from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
-from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock
+from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock, read_json
 from .settlement import observations
 from .recordings import recordings
+from .scorecard import certificates
 from .tour import record
 
 GROUPS = {"new": ("New", "新建"), "extended": ("Extended", "扩展"), "existing": ("Existing", "已有")}
@@ -24,9 +25,10 @@ def chinese_readme(name: str) -> str:
 def cards() -> dict:
     projects = read_lock()
     validate_entries(projects)
+    checked = certificates()
     reports = []
     for filename in ("coverage.json", "examples.json"):
-        report = json.loads((HERE / "evidence" / filename).read_text())
+        report = read_json(HERE / "evidence" / filename)
         if (report["toolchain"] != TOOLCHAIN or report["working_tree"] is not False
                 or report["errors"] != {} or
                 [(r["name"], r["revision"]) for r in report["projects"]] !=
@@ -47,7 +49,8 @@ def cards() -> dict:
                               zhUrl=f"{blob}/{chinese_readme(p.name)}",
                               proofUrl=f"{blob}/{entry.proof}#L{demo['line']}",
                               exampleUrl=f"{blob}/{entry.example}",
-                              modules=audit["modules"], theorems=audit["theorems"])
+                              modules=audit["modules"], theorems=audit["theorems"],
+                              certificate=checked[p.name])
         if p.name in COUNTERS:
             case = COUNTERS[p.name]
             result[p.name]["counter"] = dict(**asdict(case), url=f"{blob}/{case.example}")
@@ -75,6 +78,19 @@ def run_lines(item: dict) -> list[str]:
     return lines
 
 
+def certificate_lines(c: dict) -> list[str]:
+    links = " · ".join(f"[`{i['path']}`]({i['url']})" for i in c["inputs"])
+    more = " · [Source check · 来源核对](evidence/SOURCES.md)"
+    return ["**L5 scope · L5 适用范围**" + more, "", c["en"] + "<br>", c["zh"], "",
+            f"[`{c['rule']}`]({c['proofUrl']}) · {c['theorems']} certificate declarations · 证书定理声明", "",
+            links, "", "```sh", c["commands"], "```", "", "Exit 0 · 退出码 0", "",
+            f"**Kernel control · 内核反例** {c['fault']['en']}<br>{c['fault']['zh']}", "",
+            "<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>", "",
+            "```lean", f"{c['witness']} : {c['witnessType']}", "", f"{c['result']} : {c['resultType']}",
+            "```", "", "The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。", "",
+            "```lean", "def changed := " + c["fault"]["edit"], "```", "", "</details>", ""]
+
+
 def catalog(rows: dict | None = None) -> str:
     rows = rows if rows is not None else cards()
     modules, thms = (sum(r[k] for r in rows.values()) for k in ("modules", "theorems"))
@@ -88,6 +104,12 @@ def catalog(rows: dict | None = None) -> str:
         "`python3 factory.py demo start` from the hub after cloning that route.", "",
         "在对应版本的项目根目录先执行 `lake build`，再运行示例。Lean 文件通过时可以没有输出。"
         "克隆入门路线后，也可在总仓库执行 `python3 factory.py demo start`。", "",
+        "Each **L5** entry identifies one tested path, its assumptions, original files and the theorem used. "
+        "See the [audit](evidence/README.md) for the grading criteria, "
+        "[input substitution tests](evidence/certificates.json) and [live replays](evidence/SOURCES.md).", "",
+        "每个 **L5** 条目限定一条已复验的路径，列出假设、原始文件和所用定理。"
+        "可查[评级依据](evidence/README.md)、[输入替换试验](evidence/certificates.json)和"
+        "[重新采集方法](evidence/SOURCES.md)。", "",
         "Counts cover all audited library modules, including generated and private lemmas. "
         "The hub’s [joint proof](examples/README.md) is separate. "
         "计数含自动生成和私有引理，[联合证明](examples/README.zh-CN.md)单列。声明数量无法衡量标准覆盖率。", ""]
@@ -111,6 +133,7 @@ def catalog(rows: dict | None = None) -> str:
             if extra := item.get("integration"):
                 lines.extend(["**Implementation replay · 实现重放**", "", extra["en"] + "<br>", extra["zh"],
                               "", *run_lines(extra)])
+            lines.extend(certificate_lines(item["certificate"]))
     return "\n".join(lines)
 
 
@@ -133,7 +156,13 @@ def homepage(rows: dict, zh: bool) -> str:
              "[training](examples/training.md), [wallets and orders](examples/settlement.md), "
              "and [expert routing](examples/README.md). Each project opens at the checked commit. "
              "Follow a theorem to its source or choose **Run** for an example, command and expected result.")
-    lines = [BEGIN, "", intro, "", "## 推荐阅读路线" if zh else "## Reading routes", ""]
+    assessment = ("每个项目列出一条通过 [L5 审计](evidence/README.md)的路径。"
+                  "在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，"
+                  "也可[从框架重新采集](evidence/SOURCES.md)。" if zh else
+                  "Each project has one path that passed the [L5 audit](evidence/README.md). "
+                  "The [reference](PROJECTS.md) lists its assumptions, inputs and certificate command. "
+                  "You can also [recapture framework records](evidence/SOURCES.md).")
+    lines = [BEGIN, "", intro, "", assessment, "", "## 推荐阅读路线" if zh else "## Reading routes", ""]
     for key, route in ROUTES.items():
         path = " → ".join(link(n, short=True) for n in route.projects)
         lines.append(f"- **{route.zh if zh else route.en}** · `{key}`<br>{path}")

@@ -1,0 +1,1217 @@
+{
+  "projects": [
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/collectives --emit-lean examples/gloo.json > \"$out\"/Proof.lean &&\npython3 scripts/verify.py examples/gloo.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.verdict",
+        "sha256": "78bd030f06053630168029b619f98c2ace7119fc03ba49f29a3a4b392812ea69",
+        "target": "Replay.capture",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Collectives.lean",
+        "line": 504,
+        "record": "Replay.capture",
+        "result": "Replay.semantics",
+        "resultType": "Collectives.Verified Replay.capture",
+        "rule": "Collectives.accepted_semantics",
+        "witness": "Replay.verdict",
+        "witnessType": "Collectives.accept Replay.capture = true"
+      },
+      "diagnostic": "send/recv count",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "50c132a11b4000ac21346a834091df8dadef394e22dae338496115a073d9f5e7",
+          "alternateSHA256": "0a4d53b8519386dec365a962e0b4239bb34c8574e45d9f675b52ccdd53b9ea7d",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/gloo.json",
+          "sha256": "082c113065e50f0cae754f92cf74ab5dfb156c2da84ce76339b0041f88344d46"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-collectives",
+      "proof": {
+        "bytes": 12882,
+        "leanchecker": true,
+        "sha256": "93dc1aa4cf54791571c047512ccad387fc328c82a669fb07e68df1284b07e88b",
+        "theorems": 4
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "a6560f293dd2f159ce8b1eb6dae21c5432d11f7c",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/parquet-prune --emit-lean examples/mixed-groups.json > \"$out\"/Proof.lean &&\npython3 scripts/verify.py examples/mixed-groups.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "accepted",
+        "sha256": "99f3814c264697f4719438e8092430f2583d85f43d788c439af955c0a6aa1604",
+        "target": "plan",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Parquet.lean",
+        "line": 220,
+        "record": "plan",
+        "result": "rowIds",
+        "resultType": "Parquet.positions query true plan = Parquet.positions query false plan",
+        "rule": "Parquet.accepted_preserves_positions",
+        "witness": "accepted",
+        "witnessType": "plan.all (Parquet.valid query) = true"
+      },
+      "diagnostic": "\"lost\":[[0,1]]",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "a2ecf7bb3f076e8d1a3e07b16688548e07b862793774ccef4e6a8e6e1dac5d52",
+          "alternateSHA256": "e490901dfd70a93c2efb2e5283795b0ec4335e037261fc44410ee349fe19f6a5",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/mixed-groups.json",
+          "sha256": "bcf2fbcecc99a2ef8280fd8dc21454b567a7d9105ba4416629d5c841ccb6ba8d"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-parquet",
+      "proof": {
+        "bytes": 2093,
+        "leanchecker": true,
+        "sha256": "bf90eda95445bf3ee0620f4816cc838aa8fde2c49970988017ceac9bad7494c1",
+        "theorems": 8
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "d7409d3d741213cfa7847e04bffa8d962731dea3",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/reorg --require-recovery --certificate \"$out\"/Proof.lean examples/fork-replay.json &&\npython3 scripts/verify.py --require-recovery examples/fork-replay.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "accepted",
+        "sha256": "1f6c2050430eca87603a798bb54dc0639e0e5cc9a95ff09121a16758193a924e",
+        "target": "events",
+        "theorems": 5
+      },
+      "dependency": {
+        "file": "Reorg/Recovery.lean",
+        "line": 171,
+        "record": "events",
+        "result": "consistent",
+        "resultType": "Reorg.recordingValid chainId blocks events = true \u2227\n  Reorg.Stages blocks events \u2227 Reorg.replay events = Reorg.rebuild blocks",
+        "rule": "Reorg.recovery_sound",
+        "witness": "accepted",
+        "witnessType": "Reorg.checkRecovery chainId blocks events = true"
+      },
+      "diagnostic": "log_mismatch",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "3cbac2d6616d2b85d1d420405942b126f6b68156b0fdab3c73c99b4358448b41",
+          "alternateSHA256": "5a41c35bc98db7d8c328d24c96a8f4b5388ffb268f8377e98aadeb1a1fae50fd",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/fork-replay.json",
+          "sha256": "aeebf108bb097b3f16747d87defd63b5cf0fa55965f4d6047bc5b532afa122ee"
+        }
+      ],
+      "mismatch": "certificate_mismatch",
+      "name": "lean-reorg",
+      "proof": {
+        "bytes": 33026,
+        "leanchecker": true,
+        "sha256": "0127ffba4d218f30815fc92520aec454e0d8ff3065733e150dc5b13a2d27fa74",
+        "theorems": 3
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "2f5661f8282d3b4d9f6d41a8546f05c4d616c14e",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/resume emit-lean examples/optimizer/adam.json > \"$out\"/Proof.lean &&\npython3 -S scripts/verify_optimizer.py examples/optimizer/adam.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ResumeCapture.accepted",
+        "sha256": "a068d1d57aa68a43a00b3ccd758c6240971adb90cc74ae5565eb744be61defd2",
+        "target": "ResumeCapture.record",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Reshard/Optimizer.lean",
+        "line": 265,
+        "record": "ResumeCapture.record",
+        "result": "ResumeCapture.reassembled",
+        "resultType": "\u2200 {C : Type} (a : Reshard.Optimizer.Arithmetic) (g : C \u2192 Reshard.Optimizer.Snapshot \u2192 Reshard.Optimizer.Key \u2192 Nat \u2192 Nat)\n  (x : C),\n  Reshard.Optimizer.lookup\n      (List.map\n        (fun q =>\n          (Reshard.Optimizer.advanceLoaded a g x\n              (Reshard.Optimizer.lookup (List.map Reshard.Optimizer.Loaded.assemble ResumeCapture.record.loaded))\n              q).assemble)\n        ResumeCapture.record.loaded) =\n    Reshard.Optimizer.advance a g x (Reshard.Optimizer.lookup ResumeCapture.record.saved)",
+        "rule": "Reshard.Optimizer.next_sharded",
+        "witness": "ResumeCapture.accepted",
+        "witnessType": "Reshard.Optimizer.check ResumeCapture.record = true"
+      },
+      "diagnostic": "state came from left",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "f8f11c1d9bca03657126493c9df6f48acc9fd95238555bc4319d26ca9a75f219",
+          "alternateSHA256": "2a92c7ddbcbbd73a9b677dcc53f72db724b53fd6fdae7ead35c3c99fe312ff7e",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/optimizer/adam.json",
+          "sha256": "b1af17d6f5905daaa17b7bba7fc14b5737965cb415307b256bec682d50b455fc"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-resharding",
+      "proof": {
+        "bytes": 20307,
+        "leanchecker": true,
+        "sha256": "755003f0d9abc39b0470804d2bf6f24900b083f665b18b303dc76123fafb9bd3",
+        "theorems": 5
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "cae6772deed2d8537b8418984a0937ead5b42931",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/window --emit-lean --measured examples/measured/ddp.json > \"$out\"/Proof.lean &&\npython3 scripts/verify_window.py --measured --certificate \"$out\"/Proof.lean examples/measured/ddp.json",
+      "control": {
+        "leanchecker": true,
+        "refuted": "MeasuredReplay.accepted",
+        "sha256": "ecc46c142c4cbc339fed928b7d2c5e0af1309d27e643a4518e4052627c622642",
+        "target": "MeasuredReplay.probe",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Packing/Measured.lean",
+        "line": 283,
+        "record": "MeasuredReplay.source",
+        "result": "MeasuredReplay.sourceMean",
+        "resultType": "\u2200 {xs : List Int},\n  (xs = MeasuredReplay.probe.single \u2228 \u2203 r, r \u2208 MeasuredReplay.probe.ranks \u2227 xs = r.values) \u2192\n    \u2200 {k : Nat},\n      k < 65 \u2192\n        0 < (Packing.Measured.sourceScores MeasuredReplay.source k).length \u2227\n          (Packing.Measured.sourceScores MeasuredReplay.source k).sum /\n              \u2191(Packing.Measured.sourceScores MeasuredReplay.source k).length =\n            \u2191(Packing.Measured.coordinate xs k)",
+        "rule": "Packing.Measured.source_mean",
+        "witness": "MeasuredReplay.accepted",
+        "witnessType": "Packing.Measured.check MeasuredReplay.source MeasuredReplay.observed MeasuredReplay.probe = true"
+      },
+      "diagnostic": "\"coordinate\":17",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "83310e23f383d910921165e976bfd247b7505e997e6fccc1ce3183c7df77a5b1",
+          "alternateSHA256": "2bea721a96e6ded3d58dadeef6935c84f153707362a28642fbc521df6ad87c0d",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/measured/ddp.json",
+          "sha256": "a0803aaeaa39e6e22faada95346b2e3c6b9f8354f808aeb4b9dd98ee3bdfcccb"
+        }
+      ],
+      "mismatch": "certificate_mismatch",
+      "name": "lean-seq-packing",
+      "proof": {
+        "bytes": 41290,
+        "leanchecker": true,
+        "sha256": "8b3b69d4a0fe51d29de469d793592be06895853235cb008d561478c8e1b373cd",
+        "theorems": 6
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "b954e609f5f86f77d7654e86680ff47a917c7f77",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/verify_accrual.py --write examples/accrual.json examples/accrual.evm.json \"$out\"/Proof.lean &&\npython3 scripts/verify_accrual.py examples/accrual.json examples/accrual.evm.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ConcreteVault.Accrual.recorded",
+        "sha256": "6a76b103289b4d40ad5031ec44128fdadb3b9885010ae73f3aa6f7cd56778f72",
+        "target": "ConcreteVault.Accrual.observedCalls",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Vault/Accrual/Abi.lean",
+        "line": 96,
+        "record": "ConcreteVault.Accrual.observedCalls",
+        "result": "ConcreteVault.Accrual.reconciled",
+        "resultType": "(List.map Vault.Accrual.Abi.receipts ConcreteVault.Accrual.observedCalls).sum =\n  Vault.Accrual.Abi.finalTreasury ConcreteVault.Accrual.observed",
+        "rule": "Vault.Accrual.Abi.treasury_balance",
+        "witness": "ConcreteVault.Accrual.recorded",
+        "witnessType": "Vault.Accrual.Abi.deposit ConcreteVault.Accrual.capital = ConcreteVault.Accrual.deposit \u2227\n  Vault.Accrual.Abi.calls ConcreteVault.Accrual.rates ConcreteVault.Accrual.initial ConcreteVault.Accrual.ticks =\n    ConcreteVault.Accrual.observedCalls"
+      },
+      "diagnostic": "\"mismatch\":3",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "7583cecaf4d0cdfb51d06c0f0f6b42d500a944a48887806c164bd32622ea5cf6",
+          "alternateSHA256": "e473beecc3906c5dd70efecc3aa2d6373b006bb3ccf4ec384834cb7d5cfe3b77",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/accrual.json",
+          "sha256": "47d20c2bee41ebf855d10969ab9c9bc4135721304f9a3b9d200f8c8cf394c935"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "359e1907518600699f8b384c2e7935faa4af8d2bdea7a8bbd69756207893d7b1",
+          "alternateSHA256": "43755d04b48b21a0add158a219d4bc3d4d12da65e8cf0c033219ba07d0a5958e",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/accrual.evm.json",
+          "sha256": "0c37c77456e3670e15186c795592643c2620eb2f397d3d611b58a7a1201ac96e"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-erc-vaults",
+      "proof": {
+        "bytes": 9260,
+        "leanchecker": true,
+        "sha256": "5406272594eeb25393ea60493821e321ffd7fd5375acd59ccefd0ea85e8c226c",
+        "theorems": 9
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "7d6b5fc294c9186021085d73c98309c2faa2b207",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/moe --emit-lean --ep examples/ep.json examples/ep-transport.json > \"$out\"/Proof.lean &&\npython3 scripts/verify_ep.py examples/ep.json examples/ep-transport.json \"$out\"/Proof.lean --expect accept",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Captured.verdict",
+        "sha256": "73f2db51d8f9b05865d30662291a4168181bb96b0bdf527182da17e6fad5e377",
+        "target": "Captured.trace",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Moe/Parallel.lean",
+        "line": 296,
+        "record": "Captured.trace",
+        "result": "Captured.restored",
+        "resultType": "Captured.trace.restored = List.map (Moe.EP.Trace.read Captured.trace.responses) Captured.trace.work",
+        "rule": "Moe.EP.Trace.restored_exact",
+        "witness": "Captured.verdict",
+        "witnessType": "Captured.trace.accept Captured.ranks = true"
+      },
+      "diagnostic": "\"error\":\"inverse\"",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "ccfd7b795bdd56de8e278d2078ec5b4cf2254e29539c08fadcb24242d69c7464",
+          "alternateSHA256": "4acbe24b8bc0720ee754eaa3d3a9c5a513e43d0ef1e771477f99f42d5e0ae559",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/ep.json",
+          "sha256": "f7eb0afa830c3cc8ce4727444e1768957685bfc544ba4e77a8166561f8e27afa"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "2c34706c091e431f08fa201009e6e99d097758d4a7789a68d7b32e6d8db424f5",
+          "alternateSHA256": "7e3716b8f1bbbc5107cb8eb0ddca7c5e0618faa11093f89b0e1c56d66b724c2a",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/ep-transport.json",
+          "sha256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-moe-routing",
+      "proof": {
+        "bytes": 4172,
+        "leanchecker": true,
+        "sha256": "27d6ab7c1e3a1f778a2298dcff83689842a4cfc04e0a20d458f6692518e9cc93",
+        "theorems": 5
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 tools/check_profile.py --emit-lean examples/profile/aligned.json > \"$out\"/Proof.lean &&\npython3 tools/check_profile.py --verify-lean \"$out\"/Proof.lean examples/profile/aligned.json",
+      "control": {
+        "leanchecker": true,
+        "refuted": "checked",
+        "sha256": "589de154da1dcc3fb589cf3dc29df16b181e5961bd4b4a174e157c3d6e0ffb0e",
+        "target": "request",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "StableHLO/Profile.lean",
+        "line": 189,
+        "record": "request",
+        "result": "reads",
+        "resultType": "request.SameReads",
+        "rule": "StableHLO.Profile.Request.same_reads",
+        "witness": "checked",
+        "witnessType": "request.Preserves"
+      },
+      "diagnostic": "export_divisibility",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "9d92540d42876ab0a67c17c2e38d447575f727500413cf5120c2090acc2d0b5b",
+          "alternateSHA256": "82981af682ee81c6e9e88bf1f879de08fd670009203b2d69a1d5d74f9b120d06",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/profile/aligned.json",
+          "sha256": "45e8ee89bc8da55a59fb2902c760794015eb6ade72a4c2de75330a121828b65b"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-stablehlo",
+      "proof": {
+        "bytes": 579,
+        "leanchecker": true,
+        "sha256": "2c2159c1012948c12d1772e2464d837606cf4a70a20eb1999509a156c4302598",
+        "theorems": 6
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "d6d40d8276515fb05a810761f3de6b046d87fe55",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/verify_peft.py --emit-lean examples/conv1d > \"$out\"/Proof.lean &&\npython3 scripts/verify_peft.py --certificate \"$out\"/Proof.lean examples/conv1d",
+      "control": {
+        "leanchecker": true,
+        "refuted": "linked",
+        "sha256": "07f42444b04db00f0c3f98a1fd61141bc7595f287e6acff9ba57d2e0e344db86",
+        "target": "captured",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Lora/Peft.lean",
+        "line": 107,
+        "record": "captured",
+        "result": "capturedMerge",
+        "resultType": "Lora.Peft.Spec record captured",
+        "rule": "Lora.Peft.certified",
+        "witness": "linked",
+        "witnessType": "Lora.Peft.check record captured = true"
+      },
+      "diagnostic": "weight_mismatch",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "4fe79cbd660d4f01da92ed5cf48a98174c3e7218dc4a85e4195340ebfcd5ae53",
+          "alternateSHA256": "f773ca040c9636453b169689c1356cd817e0053d6cd8ba08451867618d9edad0",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/conv1d/input.json",
+          "sha256": "ed028c058de5c7586a3ca8bff97d6f00b8fe46d068768fc93a43f9a08c5cb155"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "f607b6b48ba1934ff545d78a6ed55acdea92f3a61624fb12338142985c68a548",
+          "alternateSHA256": "086997c10e1d7c467fccf5940d08ece3a68c363ceff97f3a6b53c462422d097c",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/conv1d/adapter_config.json",
+          "sha256": "0fed0384b052c2ad98f1d180ece1e09d9eddbafab7d25d5df86f535aa7302abb"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "b2cf74b784b2d8129df1e9cf494f4a34116dfafb36d61d0476088e994ef8db4c",
+          "alternateSHA256": "3131cde6785c2869a6f8cad163cbf82c44a8b11dd22eb194154fc9a54bfb2542",
+          "mutation": "pad header",
+          "originalProofOnAlternate": 1,
+          "path": "examples/conv1d/base.safetensors",
+          "sha256": "b114cd912a7d26ff6a908006f041c3acc6ae8eb91e8832fb92fa200afc864bc8"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "bb55dd94043d9fd7e7f302675b09b0ceebc2a7362e67f6bb3d494424e2c7ce05",
+          "alternateSHA256": "f6e3786821a39b9c46004ef50f9f5b3c34d6448247661f0627bac5cbbaf537d6",
+          "mutation": "pad header",
+          "originalProofOnAlternate": 1,
+          "path": "examples/conv1d/adapter_model.safetensors",
+          "sha256": "8fac9fd4e2ccc5737e6e046f4eb4790fc398f1054fb60a490a25f299d6ef4872"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "e45a70acd51f2c80d7cab3c8d82cc3b127a68bfe9626010657fa513b0c0977b1",
+          "alternateSHA256": "621ebced6163222277c84d7a532651edf3cd098571f5b0aa7c5f080190db72e2",
+          "mutation": "pad header",
+          "originalProofOnAlternate": 1,
+          "path": "examples/conv1d/peft_merged.safetensors",
+          "sha256": "d299ba2f600a8b02b75f5a687bf819c761b6ef122fcb57dd6a5180ece1637dd7"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "4babc99c790ec11ba7bbd725018bed9c73d04a4d63b0e4b72dcbd8ea108a268c",
+          "alternateSHA256": "8bfe319911adb210e37a09ffe1320e68da0ea7f88134cad96c5ec302c0bd0578",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/conv1d/run.json",
+          "sha256": "fa6c49b82cf4b8674c8fd7da3349d10a8bfacc866f981e9eeef2d4a83e0e391c"
+        }
+      ],
+      "mismatch": "certificate_mismatch",
+      "name": "lean-lora",
+      "proof": {
+        "bytes": 6320,
+        "leanchecker": true,
+        "sha256": "937b7dc4290a7fd79f15a59aa3774f76ec0fd1e1bfb441616de6703f52667540",
+        "theorems": 23
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "958f3220d787da78baba040b922064b3d786ccff",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/wallet --evm --certificate \"$out\"/Proof.lean examples/evm/atomic.json &&\npython3 scripts/verify.py examples/evm/atomic.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "accepted",
+        "sha256": "7dc99d544452a601e3d0a7b3b93fa3a9495df2831cd97a3a8ebdfe25e19008ee",
+        "target": "sample",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Wallet/Evidence.lean",
+        "line": 62,
+        "record": "sample",
+        "result": "certified",
+        "resultType": "sample.Evidence \u2227\n  sample.attempted = [0, 1, 2] \u2227\n    sample.committed = [0, 1, 2] \u2227\n      sample.skipped = [] \u2227\n        sample.logOwners = [0, 0, 1, 1] \u2227\n          sample.confirmed = true \u2227\n            sample.trace.transactionByCall =\n              [some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\",\n                some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\",\n                some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\"]",
+        "rule": "Wallet.Evm.Capture.evidence",
+        "witness": "accepted",
+        "witnessType": "sample.valid = true"
+      },
+      "diagnostic": "\"reason\":\"calldata\"",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "225b60a8242d2ca1faa72de717dae5615a52ad05db7fd04166aa64ba8f7d67bf",
+          "alternateSHA256": "a4998254d12df3703fa1a54477fe3d8008b3c834d73faf8d9e83bf322da885e6",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/evm/atomic.json",
+          "sha256": "d7a55ebb5b4cb21e5dfc73a8042e561a696478155ad40582cf2393cb995599d5"
+        }
+      ],
+      "mismatch": "certificate_mismatch",
+      "name": "lean-wallet-calls",
+      "proof": {
+        "bytes": 46429,
+        "leanchecker": true,
+        "sha256": "d10ca66ea86c7521298405e3ddedad3de3728b8c1bba068a9f23fa3f03e0ce4f",
+        "theorems": 13
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/verify_intent.py --write examples/filled.json \"$out\"/Proof.lean &&\npython3 scripts/verify_intent.py examples/filled.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ConcreteIntent.accepted",
+        "sha256": "4f396a2356c414599388acdc54e63d6112b6d7ffca83665b4d3faa16a0f0cc48",
+        "target": "ConcreteIntent.observed",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Intents/Evidence.lean",
+        "line": 34,
+        "record": "ConcreteIntent.observed",
+        "result": "ConcreteIntent.every_prefix",
+        "resultType": "Intents.PrefixAccounting ConcreteIntent.observed.order ConcreteIntent.observed.events",
+        "rule": "Intents.checked_prefixes",
+        "witness": "ConcreteIntent.accepted",
+        "witnessType": "Intents.checkWith Intents.ABI.pack ConcreteIntent.observed = Intents.Verdict.accepted"
+      },
+      "diagnostic": "invalidTransition",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "511df0234b59cae8b3308e9ed3a241aa50b73b23544cf61b49b6eaa5c39383a8",
+          "alternateSHA256": "be8ef9abafadb3b06674b9572e273af6082cf02253900707850d5a683dfc48c3",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/filled.json",
+          "sha256": "27a4ea1057065049c16a36c3bdc16e1513b21ae0471a5b08f20047d62061fe9c"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-erc7683",
+      "proof": {
+        "bytes": 14796,
+        "leanchecker": true,
+        "sha256": "c5b97f8748856d2bae3525c03c7acd4ebcb55f070aae2b9967e4c396169f33e6",
+        "theorems": 12
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/autodiff.py examples/autodiff.json --write \"$out\"/Proof.lean &&\npython3 scripts/autodiff.py examples/autodiff.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Recorded.replay",
+        "sha256": "7223c410888830bca703d3a647fb6fd88b7902f885c0f8187a424f5ee7c05488",
+        "target": "Recorded.c",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "MiniAutodiff/Capture.lean",
+        "line": 100,
+        "record": "Recorded.c",
+        "result": "Recorded.valid",
+        "resultType": "MiniAutodiff.Capture.Accurate Recorded.c",
+        "rule": "MiniAutodiff.Capture.check_iff",
+        "witness": "Recorded.replay",
+        "witnessType": "MiniAutodiff.Capture.check Recorded.c = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "1ab3dbaf726dc55c3412b149aa3481eed19b0d1fcc21c03b3fe950eb0c961ca4",
+          "alternateSHA256": "eb50639df0a897a70ce10463379a83b5bfa62838c18e314f18d1c2410938f26a",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/autodiff.json",
+          "sha256": "0cb16e4c977c91a2686f222622cf893519dc0ee5e37f6b9eb029972c71b77710"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-ai-labs",
+      "proof": {
+        "bytes": 442,
+        "leanchecker": true,
+        "sha256": "f7361a91be65de50cdb6eb983fc196979827a153941d4008d36fe20a02c8162c",
+        "theorems": 3
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "94ba066580e2b68a9a136a02ead0857cf6bfa37e",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/verify_keyed.py --emit examples/keyed-shuffled.json \"$out\"/Proof.lean &&\npython3 scripts/verify_keyed.py examples/keyed-shuffled.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ArrowKeyedCase.checkedTake",
+        "sha256": "8fd4e99d53f4839e8df8ea4e5def80318dfa4e3d2904283aeed09ffd9ccdf3f4",
+        "target": "ArrowKeyedCase.takeIndices",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Arrow/Replay.lean",
+        "line": 186,
+        "record": "ArrowKeyedCase.takeIndices",
+        "result": "ArrowKeyedCase.uniqueTake",
+        "resultType": "\u2200 (other : List Nat),\n  Arrow.Keyed.gather other ArrowKeyedCase.candidate.logical.ids = List.map some ArrowKeyedCase.source.logical.ids \u2194\n    other = ArrowKeyedCase.takeIndices",
+        "rule": "Arrow.Replay.uniqueTake",
+        "witness": "ArrowKeyedCase.checkedTake",
+        "witnessType": "Arrow.Replay.withTake ArrowKeyedCase.source ArrowKeyedCase.candidate =\n  some (ArrowKeyedCase.verdict, ArrowKeyedCase.takeIndices)"
+      },
+      "diagnostic": "row_mismatch",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "64a92669b359445842481fb65452b2639930983ba21d27f7a4716d85482c2046",
+          "alternateSHA256": "ec8895887d0bab1b3f287f82f6fb301b22d7e17a5f17182fb7a3df0e13d9059a",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/keyed-shuffled.json",
+          "sha256": "cd1294a4d33cbcded2c84688d7defebe66692a6b62e15ab1fdb37ed088b0cec1"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-apache-arrow",
+      "proof": {
+        "bytes": 5519,
+        "leanchecker": true,
+        "sha256": "11c27658368affd036f7582f056cb2f4891b6f16e8eca34f08396c2e042ecded",
+        "theorems": 36
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "a375c66c4a07b7a750b2895303c8b7109fb3f52d",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\npython3 -S examples/qwen_int8_excerpt.py --inventory docs/qwen-int8.json --decode docs/qwen-rounding.json --json --output \"$out\"/issued &&\npython3 -S examples/qwen_int8_excerpt.py --inventory docs/qwen-int8.json --decode docs/qwen-rounding.json --json --verify-lean \"$out\"/issued/PublishedINT8.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "PublishedINT8.valid",
+        "sha256": "839f3b027a9fedbe380364cc4cc574ab3deaa85037c66daaf39f777111992ddf",
+        "target": "PublishedINT8.projections",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "SafeTensors/BF16Policies.lean",
+        "line": 158,
+        "record": "PublishedINT8.projections",
+        "result": "PublishedINT8.changes_if_covered",
+        "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    SafeTensors.BF16.Summary.covers s.peak s.scale = true \u2192\n      \u2200 (words : List Nat),\n        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n          (\u2200 (w : Nat), w \u2208 words \u2192 w < 65536 \u2227 SafeTensors.BF16.absolute w \u2264 s.peak) \u2192\n            s.division32.differences s.direct words = s.ideal \u2227\n              s.division32.differences s.wide words = s.division64 \u2227\n                s.division32.differences s.reciprocal32 words = s.reciprocal",
+        "rule": "SafeTensors.BF16.Summary.changes_of_coverage",
+        "witness": "PublishedINT8.valid",
+        "witnessType": "PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true"
+      },
+      "diagnostic": "activation_mismatch (before)",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "eeeebc87ec64ed2f4b05491dfd6dfa53cceb5f226ea4737b486d0e65b37c4795",
+          "alternateSHA256": "5559eb2f4142bd22267fdd66e396462c427a80eeb9c74594c9bc377ec550188d",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "docs/qwen-int8.json",
+          "sha256": "568f561543fc246a4f43940887e7b85dfde6530d8c1eb6dbe37db255cfde1589"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "611dd9b46d5a60f5c61fd9a83b7cbc0b52fec0206d11c4ce4b20bfa60e522e00",
+          "alternateSHA256": "50b051d5213a0713894aca95c208686c58387fd3496019b69189131fdac9fdc8",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "docs/qwen-rounding.json",
+          "sha256": "07103de20d402aa98fcf5a9f68f9e78e9dd5d3a4719e0d3c8b1b80893597b6e4"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-safetensors",
+      "proof": {
+        "bytes": 87307,
+        "leanchecker": true,
+        "sha256": "e431eeefbfd6561c533e3ada03f1a7e2e8f0766c72acf07b064aae79ef805b93",
+        "theorems": 26
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "749fa28245691b193ca7209ebc864e1b99f7648e",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 tools/check_transfer.py --emit-lean examples/numpy/transpose.json > \"$out\"/Proof.lean &&\npython3 tools/check_transfer.py --verify-lean \"$out\"/Proof.lean examples/numpy/transpose.json",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Evidence.decision",
+        "sha256": "7bcc396a99d0d49e9a5fbe248ac86eb914a7d08b8dd63cad412e32142732f194",
+        "target": "Evidence.transfer",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "DLPack/Handoff.lean",
+        "line": 104,
+        "record": "Evidence.transfer",
+        "result": "Evidence.allReads",
+        "resultType": "Evidence.transfer.SameReads",
+        "rule": "DLPack.Handoff.same_reads",
+        "witness": "Evidence.decision",
+        "witnessType": "Evidence.transfer.check = none"
+      },
+      "diagnostic": "address_mismatch",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "3413ecabb1f136e873b855c32ca1b494ecf2ae478b63e733fc87d471e7b15c98",
+          "alternateSHA256": "f30252813cd7a56814d51886cd48bd70485cc83d8f15395df425c9fb5f2104af",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/numpy/transpose.json",
+          "sha256": "7ed374d628a80a060724d1514293ad15272a773ed92fe0330c70dba515328404"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-dlpack",
+      "proof": {
+        "bytes": 920,
+        "leanchecker": true,
+        "sha256": "bced86dad00f566f3f0fae2ea5f3683fd61573d3b6475fb1a9d11570e70745a0",
+        "theorems": 6
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "27c4b4b095608813eeaca165b0566a3f207de90a",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/check_pair.py --emit-lean examples/pair/tiled.json > \"$out\"/Proof.lean &&\npython3 -S scripts/check_pair.py --verify-lean \"$out\"/Proof.lean examples/pair/tiled.json",
+      "control": {
+        "leanchecker": true,
+        "refuted": "CheckedPair.decision",
+        "sha256": "ac5453e4c77aaac8aaf1cce68fbbf936f93947b02595c4209243f709651dd46b",
+        "target": "CheckedPair.dst",
+        "theorems": 5
+      },
+      "dependency": {
+        "file": "ModelConversion/Activation.lean",
+        "line": 49,
+        "record": "CheckedPair.dst",
+        "result": "CheckedPair.outputs",
+        "resultType": "\u2200 (x : ModelConversion.Activation CheckedPair.dims.cols),\n  x.invalid = none \u2192\n    x.Valid \u2227\n      (\u2200 (r : CheckedPair.dims.SrcBias),\n          (CheckedPair.dst.target CheckedPair.dims).affineBF16 (CheckedPair.dims.liveBias r) x =\n            (CheckedPair.src.source CheckedPair.dims).affineBF16 r x) \u2227\n        \u2200 (r : CheckedPair.dims.DstBias),\n          CheckedPair.dims.biasOf r = none \u2192 (CheckedPair.dst.target CheckedPair.dims).affineBF16 r x = 0",
+        "rule": "ModelConversion.accepted_bf16",
+        "witness": "CheckedPair.decision",
+        "witnessType": "ModelConversion.audit (CheckedPair.src.source CheckedPair.dims) (CheckedPair.dst.target CheckedPair.dims) = none"
+      },
+      "diagnostic": "byte_mismatch",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "fbc2a2d1ea59e54149ea383306549f54972b2865c9deb2fab26b9eac31371b5c",
+          "alternateSHA256": "60e76911b0b080340f614299a33e5152cdc0af0d9f23ace91ccac159ed9b2a05",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/pair/tiled.json",
+          "sha256": "1df870669c9b5dd2f36a144975ab72993360dae568fbb0e352d3e537ef96e055"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-mxfp4-convert",
+      "proof": {
+        "bytes": 39966,
+        "leanchecker": true,
+        "sha256": "e8d760b2e1de08d51be2fd7df21a57581a3d57613ccae44de2eed90fe5d9e42f",
+        "theorems": 6
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/ggml_trace.py --emit-lean examples/ggml-cpu.json > \"$out\"/Proof.lean &&\npython3 scripts/ggml_trace.py --verify \"$out\"/Proof.lean examples/ggml-cpu.json",
+      "control": {
+        "leanchecker": true,
+        "refuted": "GGMLReplay.verdict",
+        "sha256": "47c6c220eac6164c8556373d7f129bdd30e74f1ea5b62534c32287bd8136a404",
+        "target": "GGMLReplay.capture",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Microscaling/GGML/Replay.lean",
+        "line": 175,
+        "record": "GGMLReplay.capture",
+        "result": "GGMLReplay.evidence",
+        "resultType": "GGMLReplay.capture.Verified GGMLReplay.report",
+        "rule": "MX.GGML.Capture.accepted",
+        "witness": "GGMLReplay.verdict",
+        "witnessType": "GGMLReplay.capture.replay = MX.GGML.Verdict.accepted GGMLReplay.report"
+      },
+      "diagnostic": "\"index\":1",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "a794db407f1aed63417a92cf5eaba273b39ad0ba9f203fdadaa302cdd1fc02c6",
+          "alternateSHA256": "2a35331d702cd6dfa7d61420ab5dfafdfbed24ef27bd323e9c9a7541dfcb5806",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/ggml-cpu.json",
+          "sha256": "c3d322696b70dcad66d6fc28e178f943c6f748c85efb67693f5e272f88f9f9e6"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-microscaling",
+      "proof": {
+        "bytes": 1895,
+        "leanchecker": true,
+        "sha256": "0200512fb02462ab21b9b5202a096972d6a5d1fa5035403d0d52789ca6f77cf8",
+        "theorems": 4
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "50a073d1b4421382bf1457f2d1a9a3611f726a3b",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/replay_measured.py examples/measured/fit.json --certificate \"$out\"/Proof.lean &&\npython3 scripts/replay_measured.py examples/measured/fit.json --require-certificate \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "MeasuredReplay.checked",
+        "sha256": "47655476f5fa6fa30597f5265550e42195633f20c1fa7d1a7dbd2a8fb0921476",
+        "target": "MeasuredReplay.trace",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Quantization/MeasuredTrace.lean",
+        "line": 101,
+        "record": "MeasuredReplay.trace",
+        "result": "MeasuredReplay.deployment",
+        "resultType": "\u2200 {i : Nat} {x : Int},\n  MeasuredReplay.trace.inputs[i]? = some x \u2192\n    have y :=\n      Quantization.clip (-128) 127\n        ((Quantization.wordScale32 (x - MeasuredReplay.trace.iz) 1696777204 38).toInt + MeasuredReplay.trace.oz);\n    MeasuredReplay.trace.reference[i]? = some y \u2227\n      MeasuredReplay.trace.disabled[i]? = some y \u2227\n        MeasuredReplay.trace.enabled[i]? = some y \u2227 (MeasuredReplay.trace.target.bind fun x => x[i]?) = some y",
+        "rule": "Quantization.Measured.Trace.word_at",
+        "witness": "MeasuredReplay.checked",
+        "witnessType": "MeasuredReplay.trace.accept MeasuredReplay.table 1696777204 38 = true"
+      },
+      "diagnostic": "no_single_rescale",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "e2495d64dcbeeabd0b73ed9dd6fd3025522742407cb89d2e8016b9e300572d58",
+          "alternateSHA256": "d5715c86ad28b5c286a3ab5d1687ec63ade17b0d26e7a59fd16d8e04e36324eb",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/measured/fit.json",
+          "sha256": "3c1d55bc1b9b4543fcfe3ba2cd5cf6be59d433c998e4ac7a665d8ef8b67a9efb"
+        }
+      ],
+      "mismatch": "stored certificate does not match regenerated bytes",
+      "name": "lean-quantization",
+      "proof": {
+        "bytes": 7649,
+        "leanchecker": true,
+        "sha256": "413b8c5565378e42ca3a8002d419b0c7acfd6c80d26dc93fbb1df11b248a71a6",
+        "theorems": 13
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "80a0762caa76248488e14ea2bf269e8315626941",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\n./lean-audit verify examples/fanout.json examples/fanout.repaired.json --rows examples/rows.json --observed examples/cpu.json --certificate \"$out\"/Proof.lean &&\n./lean-audit verify examples/fanout.json examples/fanout.repaired.json --rows examples/rows.json --observed examples/cpu.json --require-certificate \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ProjectionEvidence.sampled",
+        "sha256": "c0558e4a94bd91ddc7e5303f4e6dc5448cd307e12f05401f2fa68b070576c035",
+        "target": "ProjectionEvidence.capture",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "DeploymentAudit/Capture.lean",
+        "line": 58,
+        "record": "ProjectionEvidence.capture",
+        "result": "ProjectionEvidence.observations",
+        "resultType": "ProjectionEvidence.capture.Agrees ProjectionEvidence.original ProjectionEvidence.repaired",
+        "rule": "DeploymentAudit.Capture.agrees",
+        "witness": "ProjectionEvidence.sampled",
+        "witnessType": "ProjectionEvidence.capture.fits ProjectionEvidence.original = true"
+      },
+      "diagnostic": "\"wide\": 64770",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "f036ce8edcb70fe316e83b8984b11ee2a8cb709cf6029ee0687e762446646297",
+          "alternateSHA256": "25d0e33b2534867f8b4ef15fe3a98a35f8b4697adc1cdc22b0f7fe79527f90bc",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/fanout.json",
+          "sha256": "fd27401c22d52a2060acde616605691a3db8ca42f1f7c8eb55f475c543e6407f"
+        },
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "4bd7814696f35826706686a6f66df3aad38ab6b0c8892aff16091576cd252d77",
+          "alternateSHA256": "87ef41f4e2e0acc946baef3d59a9d6ab6a047f3d5aa6f71b9d5e9265dd415089",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/fanout.repaired.json",
+          "sha256": "edea96aa1453e70f0729d53ee81fa3a328bc712859d1d20ca3cd7b8bea3123fd"
+        },
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "cc4cd3533e5dcab486b126ca25145e9e7c89fa6fb8b7c3f485a11d32c8ca2277",
+          "alternateSHA256": "56f7b20688e23f859071518eca2ee2f28852f264db59dcb78b96d97c28e287d8",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/rows.json",
+          "sha256": "a5200c3daf3f6de1cb2c6803bf3459f312d6ad3bac1b4bb14c12d58666f1fab4"
+        },
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "ea34e79b3eb70cabf7591b8f38b5a3c5b346dfdff311b78db21664dad0565ac7",
+          "alternateSHA256": "fd001fa70bd601872eea545f7c206010ae2d93cf2c12b32f957397b0ff0842e8",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/cpu.json",
+          "sha256": "e7199fafad0660dfca5a2ced218ed1b8618ea9431c398cfda8fd2640e1bf7c7f"
+        }
+      ],
+      "mismatch": "stored certificate does not match regenerated bytes",
+      "name": "lean-quant-audit",
+      "proof": {
+        "bytes": 2754,
+        "leanchecker": true,
+        "sha256": "4bc3833e1e0571c4a2860689822fc77d570fd8d5862431218739f9d46a5ba6df",
+        "theorems": 11
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "84115752e0b092d2825ec52550498cca8dfedb4e",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/verify_checkout.py --write examples/checkout.json examples/checkout.sdk.json \"$out\"/Proof.lean &&\npython3 scripts/verify_checkout.py examples/checkout.json examples/checkout.sdk.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ConcreteCheckout.agrees",
+        "sha256": "be20912e6c6ffb1b1f5de1e9a6d27c0795f387798b5ee08536e6681792bb5476",
+        "target": "ConcreteCheckout.observed",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Payments/CheckoutEvidence.lean",
+        "line": 196,
+        "record": "ConcreteCheckout.observed",
+        "result": "ConcreteCheckout.accounted",
+        "resultType": "Payments.Checkout.SafeReport ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions\n  ConcreteCheckout.observed",
+        "rule": "Payments.Checkout.report_safe",
+        "witness": "ConcreteCheckout.agrees",
+        "witnessType": "Payments.Checkout.report ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions =\n  ConcreteCheckout.observed"
+      },
+      "diagnostic": "observation mismatch",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "88d6fb7af62c2b9c1fc71e59effd2a2c3ed90c015b9b27f650dbae2fe86681cd",
+          "alternateSHA256": "d6110e188c5c959eb3269ffc01c2014dff9d7a46ffd8dd99432171e437e77345",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/checkout.json",
+          "sha256": "66460f9e88e93239a6a8e83d17c0d40c067c92a8300e450d7defea3e37f3de71"
+        },
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "59273302a6e062f06caddadfcf76bde54c82b24940d0a7ae63a93f4ccbe349a5",
+          "alternateSHA256": "4417c6a8455527ce34b39313829d766b44e1860378afe214ee6a1c3027c2a1b0",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/checkout.sdk.json",
+          "sha256": "f29148d407ec84d2550a06607b0870a6a8782876125256023379fa1b0aaf385b"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-agent-payments",
+      "proof": {
+        "bytes": 3211,
+        "leanchecker": true,
+        "sha256": "d54945a390e98b19d2a1884d577a2ab376334e24a94c103260ccef77d5c2f04a",
+        "theorems": 6
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "3aa769c524b6d03cdff7f883cd6a3ef109b03c08",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 1,
+      "commands": "out=$(mktemp -d) &&\n.lake/build/bin/requests --certificate \"$out\"/Proof.lean examples/evm-electra.json &&\npython3 scripts/verify.py examples/evm-electra.json \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "accepted",
+        "sha256": "655710b149e3059d3b03f6bf4f4cbb49d8a8b262a7d62fc48759d187f326b01e",
+        "target": "groups",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "Prague/Evidence.lean",
+        "line": 33,
+        "record": "groups",
+        "result": "certified",
+        "resultType": "Prague.Electra.PayloadEvidence groups",
+        "rule": "Prague.Electra.payload_sound",
+        "witness": "accepted",
+        "witnessType": "Prague.Electra.diagnose groups = none"
+      },
+      "diagnostic": "EmptyExecutionRequest",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 1,
+          "alternateProofSHA256": "00c75ee3d0eb791a8a8b2a5e07dab5956ee525c5fe66ffa5cdfb49b626050c69",
+          "alternateSHA256": "7ce48c65d105eb404cb46f7d092e86fde84f1f8530ca8e9014207aa0a75779bb",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 1,
+          "path": "examples/evm-electra.json",
+          "sha256": "b2cd7c08fe908f4635b1c215a1b1e2803554910637e1cc22ddad58f3d45e77af"
+        }
+      ],
+      "mismatch": "certificate_mismatch",
+      "name": "lean-eth-requests",
+      "proof": {
+        "bytes": 3779,
+        "leanchecker": true,
+        "sha256": "40000a036cd09a4b590c98fc41dec897270d7d3bd9dfa84c701d5830441212e7",
+        "theorems": 3
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "58adc0b2277870bee5e35c2eb57645fad6b8a466",
+      "truncated": 1,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/shuffle.py examples/shuffle/halves.ll --write \"$out\"/Proof.lean &&\npython3 scripts/shuffle.py examples/shuffle/halves.ll --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Recorded.verdict",
+        "sha256": "094e91a47bcd4ea1927e241ab06e30e581502de2f09a0ec5fe355bdf9e6c2812",
+        "target": "Recorded.lanes",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "CryptoAutomation/Shuffle.lean",
+        "line": 22,
+        "record": "Recorded.lanes",
+        "result": "Recorded.exchange",
+        "resultType": "\u2200 (\u03b1 : Type) (x : Nat \u2192 \u03b1) (i : Nat),\n  i < 16 \u2192 CryptoAutomation.Shuffle.reads Recorded.lanes x i = some (x (CryptoAutomation.Shuffle.otherHalf i))",
+        "rule": "CryptoAutomation.Shuffle.check_iff",
+        "witness": "Recorded.verdict",
+        "witnessType": "CryptoAutomation.Shuffle.check Recorded.lanes = true"
+      },
+      "diagnostic": "\"first\": 8",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "daa6c0f91690542efa188fd7b1a42b2986c8e4f9b5027d7ff3ae5cab2039a215",
+          "alternateSHA256": "ad445d94e87c590c22f23c89f0e84a9d9583d123f9eaef7ef617e25f0b7267ad",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/shuffle/halves.ll",
+          "sha256": "51e59447f93fdff478aba30065c89811afd92ece1751b8168af791fd42b05c69"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-crypto-tactics",
+      "proof": {
+        "bytes": 477,
+        "leanchecker": true,
+        "sha256": "cd75c3661e23e4dabd936161078e6e2ba906b4fc574bc27fb52f55d3b274455f",
+        "theorems": 3
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "dd063b95d8e9b47a1d501bbdfdd2bffaa7157df4",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/signature.py examples/signature44.txt --write \"$out\"/Proof.lean &&\npython3 scripts/signature.py examples/signature44.txt --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Recorded.verdict",
+        "sha256": "89319d32ba2a6856a0371980b744aa3456060e809239f16fe5f892c74f1315e0",
+        "target": "Recorded.wire",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "MlDsa/Rust.lean",
+        "line": 146,
+        "record": "Recorded.wire",
+        "result": "Recorded.result",
+        "resultType": "\u2203 fields,\n  MlDsa.Rust.decode Recorded.level Recorded.wire = some fields \u2227 MlDsa.Rust.encode Recorded.level fields = Recorded.wire",
+        "rule": "MlDsa.Rust.canonical",
+        "witness": "Recorded.verdict",
+        "witnessType": "(MlDsa.Rust.decode Recorded.level Recorded.wire).isSome = true"
+      },
+      "diagnostic": "\"decoded\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "5aa8178208392dc9f06449a3d9af7216cf88fc1e06e48bfb8ebd070e0819576a",
+          "alternateSHA256": "702778b74ce88c20ae60b453c730f96183ce33ea01b34efbd65bb627b2c50436",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/signature44.txt",
+          "sha256": "8861fdba45a3309c0696c114808ce26bb76f39b2265b7f1e4c5002ba7e9e7d57"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-ml-dsa-codec",
+      "proof": {
+        "bytes": 11655,
+        "leanchecker": true,
+        "sha256": "ea24a8fbb675b0412e83dd944d675ac14e0971ebcef0c3c78aeac89f5a65ce17",
+        "theorems": 3
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "5a496bdff7cf75208bd3d501a5c75f6ae38bf463",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 scripts/encoding.py examples/encoding2.json --write \"$out\"/Proof.lean &&\npython3 scripts/encoding.py examples/encoding2.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Recorded.encoded",
+        "sha256": "ed79986e035418480b01747d4f5276cd182eaf4d2dfac5c06f75674d4bb63b17",
+        "target": "Recorded.wire",
+        "theorems": 3
+      },
+      "dependency": {
+        "file": "MlKem/Object/PackingReplay.lean",
+        "line": 18,
+        "record": "Recorded.wire",
+        "result": "Recorded.result",
+        "resultType": "\u2200 (rest : MlKem.Object.Encoder.Region),\n  MlKem.Object.PackingReplay.observed MlKem.Object.Encoder.serialize Recorded.rows Recorded.rho rest =\n      some Recorded.wire \u2227\n    MlKem.Object.PackingReplay.observed MlKem.Object.SsePack.serialize Recorded.rows Recorded.rho rest =\n      some Recorded.wire",
+        "rule": "MlKem.Object.PackingReplay.both_encoders",
+        "witness": "Recorded.encoded",
+        "witnessType": "MlKem.Object.PackingReplay.expected Recorded.rows Recorded.rho = Recorded.wire"
+      },
+      "diagnostic": "\"first\": 799",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "dd7c887c11ad4575628525947ac1c15aafff47a6f4c12a4ddbe7968f696089e6",
+          "alternateSHA256": "4754f3b8ae36d365744a80861683b0276c9d1be371c2b9f70bbe488a9ab6b1ed",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/encoding2.json",
+          "sha256": "6a82abe54be0ab4ed2909fc01130bc9b503ea7fbe8cd64a60ba91304cdd2339c"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-ml-kem-ntt",
+      "proof": {
+        "bytes": 7478,
+        "leanchecker": true,
+        "sha256": "0dffa9346d5aa9d2ff6c55e05d82bdee7d3d08edc706f430b62eb4ca216b8b39",
+        "theorems": 10
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "c3de70ddcfd96cb2a8e6045a3eaceb2dfe70f225",
+      "truncated": 2,
+      "verified": 0
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

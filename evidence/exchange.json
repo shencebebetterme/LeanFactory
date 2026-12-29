@@ -1,7 +1,8 @@
 {
   "audit": {
+    "certificates": 10,
     "modules": 2,
-    "theorems": 24
+    "theorems": 54
   },
   "cases": {
     "bothEnds": {
@@ -13,10 +14,43 @@
         "rounds": 2,
         "valid": true
       },
+      "modelSHA256": "f7eb0afa830c3cc8ce4727444e1768957685bfc544ba4e77a8166561f8e27afa",
       "moe": {
         "error": "transport",
         "valid": false
-      }
+      },
+      "proofSHA256": {
+        "expert": "b0e03efffcb3c15cf722c1817b6622a41a2376a1ca9c285d1b7c7a800ab9cb05",
+        "wire": "abde303aebdb4dc0268963c7b272ec0a0757e339835c794e48d8ab8ec3a94d23"
+      },
+      "transportSHA256": "da2844ccef6a4bbd1081d108b90025d83ca8fc7b9bc5ac001d8ab6c5684beeb9"
+    },
+    "equalValues": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 2,
+        "valid": true
+      },
+      "modelSHA256": "db5bdc4e237eee6a0d33291e4d19a8e616af5d336afdc76a4b341793054d9c05",
+      "moe": {
+        "combined": [
+          -6,
+          8,
+          12,
+          10
+        ],
+        "jobs": 8,
+        "valid": true,
+        "world": 2
+      },
+      "proofSHA256": {
+        "expert": "9822680a3123c548500347aa9ef0deeb754f712078222060952b7e8d6a0e6459",
+        "wire": "5e371a2bca93be75defe591d5587cba2809f7c296bf12d7b43752e1273d80e2e"
+      },
+      "transportSHA256": "63f2621b4ba8daba73351e0a9e44196f3bb2b8d7928d43ac7d38c3bb993d95f9"
     },
     "observed": {
       "collectives": {
@@ -27,6 +61,7 @@
         "rounds": 2,
         "valid": true
       },
+      "modelSHA256": "f7eb0afa830c3cc8ce4727444e1768957685bfc544ba4e77a8166561f8e27afa",
       "moe": {
         "combined": [
           -16,
@@ -37,7 +72,12 @@
         "jobs": 8,
         "valid": true,
         "world": 2
-      }
+      },
+      "proofSHA256": {
+        "expert": "27d6ab7c1e3a1f778a2298dcff83689842a4cfc04e0a20d458f6692518e9cc93",
+        "wire": "e0524bb94ca7373d4e8ffd25e85708adb7231110aad570411cc5f3082c74f568"
+      },
+      "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4"
     },
     "receiverOnly": {
       "collectives": {
@@ -47,10 +87,36 @@
         "slot": 1,
         "valid": false
       },
+      "modelSHA256": "f7eb0afa830c3cc8ce4727444e1768957685bfc544ba4e77a8166561f8e27afa",
       "moe": {
         "error": "transport",
         "valid": false
-      }
+      },
+      "proofSHA256": {
+        "expert": "04eb509d857b342a9779a1f3f9df2396a5325a9c07a2fdc7048c759490954348",
+        "wire": "88fec04024922ba42a05a562714f6d40a6b1280f6258e0a6b2cff55484e757f4"
+      },
+      "transportSHA256": "59d0b32aa432ac2521a83bee5a40f713f25c77bebdbe906d8d075b42d93a1fb9"
+    },
+    "swappedIDs": {
+      "collectives": {
+        "group": [
+          0,
+          1
+        ],
+        "rounds": 2,
+        "valid": true
+      },
+      "modelSHA256": "e92706654cc6737aa7c9303c5e5a201b231006b41c7b8d5885471bc44df02737",
+      "moe": {
+        "error": "inverse",
+        "valid": false
+      },
+      "proofSHA256": {
+        "expert": "aad9f9fade95c62403e1bfe88811399f31f7e2fe539cfe67d60a9f91b1153874",
+        "wire": "5e371a2bca93be75defe591d5587cba2809f7c296bf12d7b43752e1273d80e2e"
+      },
+      "transportSHA256": "63f2621b4ba8daba73351e0a9e44196f3bb2b8d7928d43ac7d38c3bb993d95f9"
     }
   },
   "change": {
@@ -62,8 +128,8 @@
     "sender": 1
   },
   "revisions": {
-    "lean-collectives": "a8795bda17b7d92183354ff49cd317f109af79d3",
-    "lean-moe-routing": "9691529fb3138c0881cd81b7399a6e767c94df5f"
+    "lean-collectives": "a6560f293dd2f159ce8b1eb6dae21c5432d11f7c",
+    "lean-moe-routing": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566"
   },
   "toolchain": "leanprover/lean4:v4.35.0",
   "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4"

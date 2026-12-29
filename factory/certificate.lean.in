@@ -1,0 +1,42 @@
+/- A named result must refer to a concrete local value, use a closed local
+witness, and apply the stated library theorem. Inspect compiled expressions,
+so printing a name, quoting it in a comment or merely importing it cannot count. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let here := `FactoryReplay
+  let owner := fun n => (env.getModuleIdxFor? n).map fun i =>
+    env.header.moduleNames[i.toNat]!
+  let result := `RESULT_NAME
+  let witness := `WITNESS_NAME
+  let record := `RECORD_NAME
+  let rule := `RULE_NAME
+  for n in [result, witness, record] do
+    unless owner n == some here do throwError "Missing local declaration {n}"
+  let some library := owner rule | throwError "Unknown library theorem {rule}"
+  if library == here then throwError "Local rule {rule}"
+  unless (← getConstInfo rule).isTheorem do throwError "Expected theorem {rule}"
+  let .defnInfo _ ← getConstInfo record | throwError "Expected data definition {record}"
+  let .thmInfo checked ← getConstInfo witness | throwError "Missing witness {witness}"
+  if checked.type.isForall then throwError "Witness {witness} has undischarged parameters"
+  unless checked.type.getUsedConstants.contains record do
+    throwError "Witness {witness} omits its record {record}"
+  let .thmInfo claim ← getConstInfo result | throwError "Expected theorem {result}"
+  unless claim.type.getUsedConstants.contains record do
+    throwError "Claim {result} omits its record {record}"
+  unless claim.value.getUsedConstants.contains witness do
+    throwError "Proof {result} omits its witness {witness}"
+  unless claim.value.getUsedConstants.contains rule do
+    throwError "Proof {result} omits its rule {rule}"
+  -- Compare instantiated binders syntactically. Do not reduce large
+  -- observations, or treat arbitrary logical equivalence as decidable.
+  Lean.Elab.Command.liftTermElabM do
+    Lean.Meta.forallTelescope claim.type fun args conclusion => do
+      for arg in args do
+        if (← Lean.Meta.inferType arg) == conclusion then
+          throwError "Claim {result} assumes its conclusion"
+    let premise ← Lean.Meta.ppExpr checked.type
+    let statement ← Lean.Meta.ppExpr claim.type
+    let types := Json.arr #[toJson premise.pretty, toJson statement.pretty]
+    logInfo m!"LEANFACTORY_TYPES {types.compress}"
+  logInfo m!"LEANFACTORY_DEPENDENCY {library}"

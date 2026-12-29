@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-from .projects import Failure, HERE, check_revision, command, read_lock
+from .projects import Failure, HERE, check_revision, command, read_lock, read_json
 
 PROJECTS = ("lean-mxfp4-convert", "lean-dlpack", "lean-quant-audit", "lean-moe-routing")
 ROW = 3  # Second live up row (interleaved row 3, padded row 65).
@@ -152,13 +152,13 @@ def router(deploy, work):
     run(deploy, "./lean-audit", "repair", source, target)
     proof = run(deploy, "./lean-audit", "verify", source, target, "--certificate", work / "Split.lean")
     require(proof["ok"] and proof["replayed"] and proof["mass"] == 126, "split proof failed")
-    actual = json.loads(target.read_text())
+    actual = read_json(target)
     expected = {"version": 1, "sites": [{"name": "router", "input": "x", "zero": 0,
                 "weights": [[64,64,0],[64,64,0],[0,1,0],[0,0,1]],
                 "gather": [0,1], "residual": [[63,0,0],[63,0,0]]}]}
     require(actual == expected, "split diverges from the one in Bridge.lean")
 
-    rows = json.loads(inputs.read_text())["x"]
+    rows = read_json(inputs)["x"]
     def execute(path, *flags):
         return run(deploy, "./lean-audit", "run", path, inputs, *flags)["outputs"]["router"]
     baseline, narrow, repaired = execute(source, "--wide"), execute(source), execute(target)

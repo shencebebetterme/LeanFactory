@@ -6,7 +6,7 @@ from .projects import HERE, TOOLCHAIN, read_lock
 
 def display(report):
     cpu, evm = report["training"], report["wallet"]
-    expect(report["audit"]["modules"] == 8 and report["audit"]["theorems"] > 0,
+    expect(report["audit"]["modules"] == 9 and report["audit"]["theorems"] > 0,
            "missing joint proof audit")
     same(report["sha256"], digests(TRAIN, WALLET))
     for k, v in movements(WALLET).items():

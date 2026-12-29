@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from .guide import ENTRIES
-from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock
+from .projects import HERE, TOOLCHAIN, Failure, check_revision, command, read_lock, read_json
 from .tour import proof_line
 
 NAMES = ("lean-resharding", "lean-seq-packing", "lean-lora", "lean-wallet-calls", "lean-quantization", "lean-stablehlo")
@@ -23,9 +23,9 @@ def require(ok: bool, reason: str) -> None:
 
 def verify_inputs(root: Path, data: dict) -> None:
     """Bind the Lean instance to the two source fixtures independently of the UI."""
-    peft = json.loads((root / "lean-lora/examples/conv1d/case.json").read_text())
+    peft = read_json(root / "lean-lora/examples/conv1d/case.json")
     require(peft == dict(data["conv1d"], schema="lean-lora/v1"), "PEFT projection differs from the example")
-    batch = json.loads((root / "lean-seq-packing/examples/transformers.json").read_text())
+    batch = read_json(root / "lean-seq-packing/examples/transformers.json")
     trace = data["training"]
     require(batch["samples"] == data["samples"], "Transformers source samples differ")
     observed = batch["batch"]
@@ -35,7 +35,7 @@ def verify_inputs(root: Path, data: dict) -> None:
     require(len(trace) == len(inputs) == len(starts) and
             [e["prefix"] for e in trace] == [inputs[s:i+1] for i, s in enumerate(starts)],
             "wrong visible prefixes")
-    wallet = json.loads((root / "lean-wallet-calls/examples/atomic.json").read_text())
+    wallet = read_json(root / "lean-wallet-calls/examples/atomic.json")
     occurrences = [(i, int(row["transactionIndex"], 16))
                    for row in wallet["evidence"]["journal"] for i in row["callIndices"]]
     require(list(enumerate(data["calls"])) == occurrences, "wallet attribution differs from supplied journal")
@@ -62,7 +62,7 @@ def generate(root: Path) -> dict:
 
 
 def gallery() -> dict:
-    data = json.loads((HERE / "evidence/gallery.json").read_text())
+    data = read_json(HERE / "evidence/gallery.json")
     pins = {p.name: p for p in read_lock()}
     require(data["toolchain"] == TOOLCHAIN and data["revisions"] == {n: pins[n].revision for n in NAMES},
             "stale gallery pins")

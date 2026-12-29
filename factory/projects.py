@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -32,9 +33,27 @@ class Project:
         return f"https://github.com/{OWNER}/{self.name}"
 
 
+def read_json(path: Path):
+    """Reject ambiguous members and non-finite numbers in manifests and saved observations."""
+    def obj(pairs):
+        parsed = dict(pairs)
+        if len(parsed) != len(pairs):
+            raise Failure(f"duplicate member in {path.name}")
+        return parsed
+
+    def finite(value):
+        n = float(value)
+        if not math.isfinite(n):
+            raise Failure(f"non-finite number in {path.name}")
+        return n
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=obj,
+                      parse_float=finite, parse_constant=finite)
+
+
 def read_lock(path: Path = HERE / "projects.json") -> list[Project]:
-    data = json.loads(path.read_text())
-    if data["schema"] != 1 or data["toolchain"] != TOOLCHAIN:
+    data = read_json(path)
+    if type(data["schema"]) is not int or data["schema"] != 1 or data["toolchain"] != TOOLCHAIN:
         raise Failure(f"expected schema 1 with {TOOLCHAIN}")
     result, seen = [], set()
     for row in data["projects"]:

@@ -30,6 +30,11 @@ class Directory(unittest.TestCase):
                 self.assertTrue(row[key].startswith(p.url + "/"))
                 self.assertIn("/" + p.revision, row[key])
             self.assertRegex(row["proofUrl"], r"\.lean#L[1-9]\d*$")
+            cert = row["certificate"]
+            self.assertRegex(cert["proofUrl"], r"\.lean#L[1-9]\d*$")
+            for url in [cert["proofUrl"], *(i["url"] for i in cert["inputs"])]:
+                self.assertTrue(url.startswith(f"{p.url}/blob/{p.revision}/"))
+            self.assertIn(cert["fault"]["edit"], (HERE / "PROJECTS.md").read_text())
             for lang in ("README.md", "README.zh-CN.md"):
                 doc = (HERE / lang).read_text()
                 self.assertEqual(doc.count(f"(PROJECTS.md#{p.name})"), 1)
@@ -87,8 +92,8 @@ class Directory(unittest.TestCase):
         original = Path.read_text
         for field, value in [("line", -2), ("theorem", "absent"), ("revision", "a"*40),
                              ("exit", 255), ("counterexample", {})]:
-            def edited(path):
-                text = original(path)
+            def edited(path, *args, **kwargs):
+                text = original(path, *args, **kwargs)
                 if path.name == "examples.json":
                     doc = json.loads(text)
                     doc["projects"][0][field] = value

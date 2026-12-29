@@ -102,8 +102,17 @@ def wallet(root, tmp, folder):
     order = tool(root / "lean-erc7683", "intents", folder / "order.json")
     expect(order["accepted"] and int(order["paid"]) == actual["paid"]
            and int(order["refunded"]) == actual["refunded"], "invalid order")
+    # Recreate the child certificates against these exact Anvil inputs.
+    # These verifiers compare the source to their own serialization before Lean runs.
+    intent, calls = root / "lean-erc7683", root / "lean-wallet-calls"
+    inputs = (str(folder / "order.json"), str(tmp / "Order.lean"))
+    command(intent, "python3", "scripts/verify_intent.py", "--write", *inputs)
+    command(intent, "python3", "scripts/verify_intent.py", *inputs)
     for name in ("full", "short"):
-        result = tool(root / "lean-wallet-calls", "wallet", "--evm", folder / f"{name}.json")
+        raw, proof = folder / f"{name}.json", tmp / f"{name}.lean"
+        result = tool(calls, "wallet", "--evm", raw)
+        command(calls, ".lake/build/bin/wallet", "--evm", "--certificate", str(proof), str(raw))
+        command(calls, "python3", "scripts/verify.py", str(raw), str(proof))
         expect(result["confirmed"] and result["transactionByCall"] == [actual["transaction"]] * 2,
                "wallet did not confirm both operations")
         same(result["logOwners"], [0, 1, 1])
@@ -116,12 +125,11 @@ def wallet(root, tmp, folder):
 def joint(root, tmp, train, evm, tx, *, envelope=False):
     options = ["--evm-envelope"] if envelope else []
     log = command(HERE, "./scripts/implementation.sh", str(root), str(tmp), str(train), str(evm), *options)
-    counts = re.findall(r"^LEANFACTORY_AUDIT 8 (\d+)$", log, re.M)
+    counts = re.findall(r"^LEANFACTORY_AUDIT 9 (\d+)$", log, re.M)
     expect(len(counts) == 1 and int(counts[0]) > 0, "missing implementation audit")
     if envelope:
-        extra = re.findall(r"^LEANFACTORY_AUDIT 1 (\d+)$", log, re.M)
-        expect(len(extra) == 1 and int(extra[0]) >= 4, "missing EvmEnvelope audit")
-        print(f"Rechecked EvmEnvelope with {extra[0]} theorem declarations.")
+        expect("REJECTED_CHANGED_RESPONSE" in log, "missing resolver response control")
+        print("Rejected a one-byte change in the resolver return.")
     rows = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
     same(len(rows), 12)
     training_cases = dict(zip(("expected", "other", "expectedOnOther", "otherOnExpected", "flipped",
@@ -140,7 +148,7 @@ def joint(root, tmp, train, evm, tx, *, envelope=False):
     for key, row in wallet_cases.items():
         same(row, dict(accepted=key == "full", confirmed=key != "log", call_match=1,
                        effect_match=1 if key == "full" else None, transaction=tx if key == "full" else None))
-    return dict(modules=8, theorems=int(counts[0])), training_cases, wallet_cases
+    return dict(modules=9, theorems=int(counts[0])), training_cases, wallet_cases
 
 
 def digests(train, evm):
@@ -177,7 +185,7 @@ if __name__ == "__main__":
     cli.add_argument("--training", type=Path, default=TRAIN, help="CPU capture directory")
     cli.add_argument("--wallet", type=Path, default=WALLET, help="Anvil capture directory")
     cli.add_argument("--evm-envelope", action="store_true",
-                     help="also kernel-check both complete EVM confirmations and the resolver request")
+                     help="also test that a changed return value fails the kernel proof")
     cli.add_argument("--out", type=Path, required=True, help="fresh report path")
     opts = cli.parse_args()
     if opts.out.exists():

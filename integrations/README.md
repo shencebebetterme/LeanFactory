@@ -15,7 +15,7 @@ python3 -m factory.implementation --root ../work --out ../replayed.json
 cmp evidence/implementation.json ../replayed.json
 ```
 
-The [driver](../scripts/implementation.sh) compiles the joint proofs, generates four Lean modules from the captured data, audits the eight default modules and rechecks them sequentially with `leanchecker`. The [runner](../factory/implementation.py) also invokes the six project CLIs at their pinned commits, checks the expected failures, compares measured arrays and records SHA-256 digests. The replay needs no model downloads, Python ML packages, JavaScript dependencies or blockchain access.
+The [driver](../scripts/implementation.sh) compiles the joint proofs, generates four Lean modules from the captured data, audits the nine default modules and rechecks them sequentially with `leanchecker`. The [runner](../factory/implementation.py) also invokes the six project CLIs at their pinned commits, checks the expected failures, compares measured arrays and records SHA-256 digests. The replay needs no model downloads, Python ML packages, JavaScript dependencies or blockchain access.
 
 ## Which adapter was restored?
 
@@ -45,15 +45,17 @@ The exact result assumes the same deterministic causal encoder and per-event sco
 | [Gateway](wallet/fixtures/full.json) | 1000 | 1000 | 0 | Accept |
 | [ShortGateway](wallet/fixtures/short.json) | 1000 | 999 | 1 | Reject |
 
-Two separate local worlds have different code at the same address. The same signed test transaction has the same hash and different block hashes. Both receipts report success. The prior calldata check matches request 1 in both. [EvmLink](../examples/EvmLink.lean) requires the successful nested `transferFrom` at that exact index and a single matching delivery-token log in the receipt. [EvmCases](../examples/EvmCases.lean) embeds parsed constructor values. The kernel verifies that both wallet transcripts report confirmation, the typed order history closes the escrow and no index rescues the short delivery. Given correct ABI encodings of the resolver request and response, both records match the same call and transaction hash. [CheckEvm](../examples/CheckEvm.lean) evaluates the complete EVM and ABI checks on the saved data. Four additional **synthetic** edits change the nested amount, event amount, event owner or only the tracer log.
+Two separate local worlds have different code at the same address. The same signed test transaction has the same hash and different block hashes. Both receipts report success. The prior calldata check matches request 1 in both. [EvmLink](../examples/EvmLink.lean) requires the successful nested `transferFrom` at that exact index and a single matching delivery-token log in the receipt. [EvmCases](../examples/EvmCases.lean) embeds parsed constructor values. The kernel verifies that both wallet transcripts report confirmation, the typed order history closes the escrow and no index rescues the short delivery. The kernel also checks both ABI encodings. Both records match the same call and transaction hash. [CheckEvm](../examples/CheckEvm.lean) evaluates the complete EVM and ABI checks on the saved data. Four additional **synthetic** edits change the nested amount, event amount, event owner or only the tracer log.
 
 Only the full result is relayed to a separate local origin chain. Its Solidity resolver returns the same 3840 bytes as the independent viem fixture. The [order](wallet/fixtures/order.json) pays 101 and refunds 9 from an escrow of 110. [Origin logs](wallet/fixtures/origin.json) and [destination balances](wallet/fixtures/destination.json) are checked independently. Pairing the short run with the successful order is a negative test. We never settle that run.
 
 The profile assumes an honest recorder, trusted relay, token behavior and finality. Neither [EIP-5792](https://eips.ethereum.org/EIPS/eip-5792) nor ERC-7683 requires this particular gateway or effect policy. The test harness injects runtime code at fixed addresses with `anvil_setCode`. All chains use local IPC, ephemeral accounts, zero fees and synthetic units. No public node, real asset, bridge or external wallet is used.
 
-### Optional proof of both complete confirmations
+### Full confirmations and a one-byte control
 
-[An extra module](../examples/EvmEnvelope.lean) checks the entire confirmation predicate for both executions, including the transaction input, call frames and logs, and verifies the 324-byte resolver request in the kernel. The joint verdict theorem then has one remaining byte comparison as a hypothesis. The replay program checks the raw return value against all 3840 bytes derived from the order. The extra module peaked near 8 GiB here. Allow 10 GiB of free memory. Its audit is separate and the primary report stays identical.
+[EvmEnvelope.delivery](../examples/EvmEnvelope.lean) has no hypotheses. The default replay checks both confirmations, the 324-byte request and the entire 3,840-byte response. The reader slices the observed return value using the ABI field widths, checks that joining the pieces recovers the original string and embeds their literal characters. Lean compares every piece to the expected encoding, then lifts that equality to the joined string. The wallet and order verifiers also regenerate standalone certificates from the three original JSON files. Parsing and RPC capture remain trusted.
+
+Use `--evm-envelope` to change only the final byte in a temporary copy. Parsing must succeed and the kernel proof of the chunks must fail. The full reproduction runs this control. The nine-module report stays identical.
 
 ```sh
 python3 -m factory.implementation --root ../work --evm-envelope --out ../envelope.json

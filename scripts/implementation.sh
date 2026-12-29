@@ -43,26 +43,17 @@ for name in CapturedA CapturedB CapturedBatch CapturedWindow; do
   lean -DwarningAsError=true --root="$scratch" -o "$scratch/$name.olean" "$scratch/$name.lean"
 done
 export LEAN_PORTFOLIO_WALLET="$wallet"
-for name in ResumeCases EvmCases; do
-  LEAN_NUM_THREADS=1 lean -DwarningAsError=true --root=examples -o "$scratch/$name.olean" "examples/$name.lean"
+for name in ResumeCases EvmCases EvmEnvelope; do
+  LEAN_NUM_THREADS=1 lean -s64000 -DwarningAsError=true --root=examples -o "$scratch/$name.olean" "examples/$name.lean"
 done
-sed -e 's/^-- IMPORTS$/import EvmCases\nimport ResumeCases/' \
-    -e 's/-- MODULES/`EvmLink, `ResumeSFT, `CapturedA, `CapturedB, `CapturedBatch, `CapturedWindow, `ResumeCases, `EvmCases/' \
+sed -e 's/^-- IMPORTS$/import EvmEnvelope\nimport ResumeCases/' \
+    -e 's/-- MODULES/`EvmLink, `ResumeSFT, `CapturedA, `CapturedB, `CapturedBatch, `CapturedWindow, `ResumeCases, `EvmCases, `EvmEnvelope/' \
     factory/audit.lean.in > "$scratch/Audit.lean"
 lean -DwarningAsError=true "$scratch/Audit.lean"
 # Replay the larger certificates sequentially to limit memory use.
-for module in ResumeSFT SettlementLink EvmLink CapturedA CapturedB CapturedBatch CapturedWindow ResumeCases EvmCases; do
+for module in ResumeSFT SettlementLink EvmLink CapturedA CapturedB CapturedBatch CapturedWindow ResumeCases EvmCases EvmEnvelope; do
   leanchecker "$module"
 done
-if [[ ${5:-} == --evm-envelope ]]; then
-  # The kernel expands long hex strings. Keep one proof in memory at a time.
-  export LEAN_NUM_THREADS=1
-  lean -DwarningAsError=true --root=examples -o "$scratch/EvmEnvelope.olean" examples/EvmEnvelope.lean
-  sed -e 's/^-- IMPORTS$/import EvmEnvelope/' -e 's/-- MODULES/`EvmEnvelope/' \
-      factory/audit.lean.in > "$scratch/AuditEnvelope.lean"
-  lean -DwarningAsError=true "$scratch/AuditEnvelope.lean"
-  leanchecker EvmEnvelope
-fi
 lean -DwarningAsError=true --run examples/CheckResume.lean "$root/lean-seq-packing/examples/sft/trl.json" \
   "$cases/expected.json" "$train/expected" "$cases/other.json" "$train/other" \
   "$cases/expected.json" "$train/other" "$cases/other.json" "$train/expected" \
@@ -70,3 +61,32 @@ lean -DwarningAsError=true --run examples/CheckResume.lean "$root/lean-seq-packi
 lean -DwarningAsError=true --run examples/CheckEvm.lean "$wallet/order.json" \
   "$wallet/full.json" "$wallet/short.json" "$cases/argument.json" \
   "$cases/amount.json" "$cases/owner.json" "$cases/log.json"
+if [[ ${5:-} == --evm-envelope ]]; then
+  # Regenerate the same constructors from an otherwise unchanged response.
+  # A valid JSON file must still elaborate. The proof of its hex chunks must fail.
+  mkdir "$scratch/changed"
+  cp "$wallet"/{full,short}.json "$scratch/changed/"
+  python3 - "$wallet/order.json" "$scratch/changed/order.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+src, dst = map(Path, sys.argv[1:])
+original = src.read_bytes()
+value = json.loads(original)["response"]["result"].encode()
+if original.count(value) != 1 or len(value) != 7682:
+    raise ValueError("expected one 3840-byte return value")
+dst.write_bytes(original.replace(value, value[:-1] + (b"0" if value[-1:] != b"0" else b"1")))
+PY
+  export LEAN_PORTFOLIO_WALLET="$scratch/changed"
+  export LEAN_NUM_THREADS=1
+  lean -s64000 -DwarningAsError=true --root=examples -o "$scratch/EvmCases.olean" examples/EvmCases.lean
+  if lean -s64000 -DwarningAsError=true --root=examples examples/EvmEnvelope.lean > "$scratch/rejected" 2>&1; then
+    echo "Changed resolver response passed" >&2
+    exit 1
+  fi
+  grep -q 'responsePieces' "$scratch/rejected" && grep -q 'is false' "$scratch/rejected" || {
+    head -c 1600 "$scratch/rejected" >&2
+    exit 1
+  }
+  echo REJECTED_CHANGED_RESPONSE
+fi

@@ -2,12 +2,11 @@
 from __future__ import annotations
 
 from fractions import Fraction
-import json
 from math import exp, fsum, log
 from pathlib import Path
 import struct
 
-from .projects import Failure
+from .projects import Failure, read_json as read
 
 HEAD = "lm_head.weight"
 KINDS = ("expected", "other")
@@ -18,14 +17,6 @@ TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 def expect(condition, message):
     if not condition:
         raise Failure(message)
-
-
-def read(path: Path):
-    def obj(items):
-        expect(len(items) == len(dict(items)), f"duplicate member in {path.name}")
-        return dict(items)
-
-    return json.loads(path.read_bytes(), object_pairs_hook=obj)
 
 
 def matrix(shape, values):

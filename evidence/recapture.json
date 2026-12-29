@@ -1,0 +1,509 @@
+{
+  "projects": [
+    {
+      "compared": {
+        "examples/gloo.json": "082c113065e50f0cae754f92cf74ab5dfb156c2da84ce76339b0041f88344d46",
+        "examples/subgroup.json": "7191def1e96d4af0f8c6c626167e6b69755c762698a03003af02ae6d0c2b485a"
+      },
+      "dependency": {
+        "file": "Collectives.lean",
+        "line": 504,
+        "record": "Replay.capture",
+        "result": "Replay.semantics",
+        "resultType": "Collectives.Verified Replay.capture",
+        "rule": "Collectives.accepted_semantics",
+        "witness": "Replay.verdict",
+        "witnessType": "Collectives.accept Replay.capture = true"
+      },
+      "name": "lean-collectives",
+      "proofSHA256": "93dc1aa4cf54791571c047512ccad387fc328c82a669fb07e68df1284b07e88b",
+      "revision": "a6560f293dd2f159ce8b1eb6dae21c5432d11f7c",
+      "theorems": 4
+    },
+    {
+      "compared": {
+        "examples/optimizer/adam.json": "b1af17d6f5905daaa17b7bba7fc14b5737965cb415307b256bec682d50b455fc",
+        "examples/optimizer/differential.json": "897b77dcd1ba31fc93a273e27a3fae69dab699564cae25630b567fcd99dece4c",
+        "examples/optimizer/positional.json": "bb4cfea5da21a82c2b2143d5ce98ee9d5d72d4b66dce3b94f8c3533ec54a1b24"
+      },
+      "dependency": {
+        "file": "Reshard/Optimizer.lean",
+        "line": 265,
+        "record": "ResumeCapture.record",
+        "result": "ResumeCapture.reassembled",
+        "resultType": "\u2200 {C : Type} (a : Reshard.Optimizer.Arithmetic) (g : C \u2192 Reshard.Optimizer.Snapshot \u2192 Reshard.Optimizer.Key \u2192 Nat \u2192 Nat)\n  (x : C),\n  Reshard.Optimizer.lookup\n      (List.map\n        (fun q =>\n          (Reshard.Optimizer.advanceLoaded a g x\n              (Reshard.Optimizer.lookup (List.map Reshard.Optimizer.Loaded.assemble ResumeCapture.record.loaded))\n              q).assemble)\n        ResumeCapture.record.loaded) =\n    Reshard.Optimizer.advance a g x (Reshard.Optimizer.lookup ResumeCapture.record.saved)",
+        "rule": "Reshard.Optimizer.next_sharded",
+        "witness": "ResumeCapture.accepted",
+        "witnessType": "Reshard.Optimizer.check ResumeCapture.record = true"
+      },
+      "name": "lean-resharding",
+      "proofSHA256": "755003f0d9abc39b0470804d2bf6f24900b083f665b18b303dc76123fafb9bd3",
+      "revision": "cae6772deed2d8537b8418984a0937ead5b42931",
+      "theorems": 5
+    },
+    {
+      "compared": {
+        "examples/measured/bad-backward.json": "22894c4bd301760338e6e3743761c99eb7a83137e692fcaa956b5eb77d1f478a",
+        "examples/measured/ddp.json": "a0803aaeaa39e6e22faada95346b2e3c6b9f8354f808aeb4b9dd98ee3bdfcccb",
+        "examples/measured/empty.json": "7d57a3e9e09f05ba9fde23af9750b37bb1d9bba5bb630b624f9edf1ddbf2b11e",
+        "examples/measured/local-mean.json": "6eb6cc8aa2d640a36b398da5d6a09a55fda4105c579f52f1e886113304070538",
+        "examples/measured/tail.json": "199531fa0c2fcb84b07e528e78fcb9d01e765b8ab4679e348ace3a8966256e17"
+      },
+      "dependency": {
+        "file": "Packing/Measured.lean",
+        "line": 283,
+        "record": "MeasuredReplay.source",
+        "result": "MeasuredReplay.sourceMean",
+        "resultType": "\u2200 {xs : List Int},\n  (xs = MeasuredReplay.probe.single \u2228 \u2203 r, r \u2208 MeasuredReplay.probe.ranks \u2227 xs = r.values) \u2192\n    \u2200 {k : Nat},\n      k < 65 \u2192\n        0 < (Packing.Measured.sourceScores MeasuredReplay.source k).length \u2227\n          (Packing.Measured.sourceScores MeasuredReplay.source k).sum /\n              \u2191(Packing.Measured.sourceScores MeasuredReplay.source k).length =\n            \u2191(Packing.Measured.coordinate xs k)",
+        "rule": "Packing.Measured.source_mean",
+        "witness": "MeasuredReplay.accepted",
+        "witnessType": "Packing.Measured.check MeasuredReplay.source MeasuredReplay.observed MeasuredReplay.probe = true"
+      },
+      "name": "lean-seq-packing",
+      "proofSHA256": "8b3b69d4a0fe51d29de469d793592be06895853235cb008d561478c8e1b373cd",
+      "revision": "b954e609f5f86f77d7654e86680ff47a917c7f77",
+      "theorems": 6
+    },
+    {
+      "compared": {
+        "examples/ep-equal-bad.json": "e92706654cc6737aa7c9303c5e5a201b231006b41c7b8d5885471bc44df02737",
+        "examples/ep-equal-transport.json": "63f2621b4ba8daba73351e0a9e44196f3bb2b8d7928d43ac7d38c3bb993d95f9",
+        "examples/ep-equal.json": "db5bdc4e237eee6a0d33291e4d19a8e616af5d336afdc76a4b341793054d9c05",
+        "examples/ep-transport-bad.json": "f91192f333b025cd795cc41b1bc78d934ef598b98776736641e1e008e446980b",
+        "examples/ep-transport.json": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4",
+        "examples/ep.json": "f7eb0afa830c3cc8ce4727444e1768957685bfc544ba4e77a8166561f8e27afa"
+      },
+      "dependency": {
+        "file": "Moe/Parallel.lean",
+        "line": 296,
+        "record": "Captured.trace",
+        "result": "Captured.restored",
+        "resultType": "Captured.trace.restored = List.map (Moe.EP.Trace.read Captured.trace.responses) Captured.trace.work",
+        "rule": "Moe.EP.Trace.restored_exact",
+        "witness": "Captured.verdict",
+        "witnessType": "Captured.trace.accept Captured.ranks = true"
+      },
+      "name": "lean-moe-routing",
+      "proofSHA256": "27d6ab7c1e3a1f778a2298dcff83689842a4cfc04e0a20d458f6692518e9cc93",
+      "revision": "1b55da7f4bec1f03bb88ac9588cb51d3936a5566",
+      "theorems": 5
+    },
+    {
+      "compared": {
+        "examples/accrual.evm.json": "0c37c77456e3670e15186c795592643c2620eb2f397d3d611b58a7a1201ac96e",
+        "examples/proofs/accrual.lean": "5406272594eeb25393ea60493821e321ffd7fd5375acd59ccefd0ea85e8c226c"
+      },
+      "dependency": {
+        "file": "Vault/Accrual/Abi.lean",
+        "line": 96,
+        "record": "ConcreteVault.Accrual.observedCalls",
+        "result": "ConcreteVault.Accrual.reconciled",
+        "resultType": "(List.map Vault.Accrual.Abi.receipts ConcreteVault.Accrual.observedCalls).sum =\n  Vault.Accrual.Abi.finalTreasury ConcreteVault.Accrual.observed",
+        "rule": "Vault.Accrual.Abi.treasury_balance",
+        "witness": "ConcreteVault.Accrual.recorded",
+        "witnessType": "Vault.Accrual.Abi.deposit ConcreteVault.Accrual.capital = ConcreteVault.Accrual.deposit \u2227\n  Vault.Accrual.Abi.calls ConcreteVault.Accrual.rates ConcreteVault.Accrual.initial ConcreteVault.Accrual.ticks =\n    ConcreteVault.Accrual.observedCalls"
+      },
+      "name": "lean-erc-vaults",
+      "proofSHA256": "5406272594eeb25393ea60493821e321ffd7fd5375acd59ccefd0ea85e8c226c",
+      "revision": "7d6b5fc294c9186021085d73c98309c2faa2b207",
+      "theorems": 9
+    },
+    {
+      "compared": {
+        "examples/before-revert.json": "7d176e6f0e66ca1f79fe0d82ccc4acc99dffd8dc999b4c055a3a292f7e2c355a",
+        "examples/fork-replay.json": "aeebf108bb097b3f16747d87defd63b5cf0fa55965f4d6047bc5b532afa122ee",
+        "examples/missing-backfill.json": "ced2b63a685d1cef2d8ca675be9d280b8d3f786452acf78ab94a779bdb9bb32c"
+      },
+      "dependency": {
+        "file": "Reorg/Recovery.lean",
+        "line": 171,
+        "record": "events",
+        "result": "consistent",
+        "resultType": "Reorg.recordingValid chainId blocks events = true \u2227\n  Reorg.Stages blocks events \u2227 Reorg.replay events = Reorg.rebuild blocks",
+        "rule": "Reorg.recovery_sound",
+        "witness": "accepted",
+        "witnessType": "Reorg.checkRecovery chainId blocks events = true"
+      },
+      "name": "lean-reorg",
+      "proofSHA256": "0127ffba4d218f30815fc92520aec454e0d8ff3065733e150dc5b13a2d27fa74",
+      "revision": "2f5661f8282d3b4d9f6d41a8546f05c4d616c14e",
+      "theorems": 3
+    },
+    {
+      "compared": {
+        "examples/datafusion-safe.json": "ad276040052af9d2b4cc82e4235316b44d6993ae785aa9a88c9fb7d3e564c98b",
+        "examples/datafusion-unsafe.json": "7fd330cbce519ef4b6877bcfb82d1dbc9b9525b1d8f4f83a412f4d4791f049c2"
+      },
+      "dependency": {
+        "file": "Parquet.lean",
+        "line": 220,
+        "record": "plan",
+        "result": "rowIds",
+        "resultType": "Parquet.positions query true plan = Parquet.positions query false plan",
+        "rule": "Parquet.accepted_preserves_positions",
+        "witness": "accepted",
+        "witnessType": "plan.all (Parquet.valid query) = true"
+      },
+      "name": "lean-parquet",
+      "proofSHA256": "027ffa39ee215e3676982096e8eeb486a3012df9f074c8285929d2029ae677c3",
+      "revision": "d7409d3d741213cfa7847e04bffa8d962731dea3",
+      "theorems": 8
+    },
+    {
+      "compared": {
+        "examples/profile/aligned-mlir.lean": "7368a166def7d62e8bf869b83ea03eff5f517d33354c9a460d19119ba498909d",
+        "examples/profile/dense-mlir.lean": "cd959a12039f3bda8d176cc818164cd82d4ad717ba4d7b3cdce38a8ba8485b5c",
+        "examples/profile/export.mlir": "ed1d157dc7e690fe3d6edc1953ed1fbd47d69e0ace0066cdbe1d2e7a6b76d8df"
+      },
+      "dependency": {
+        "file": "StableHLO/Profile.lean",
+        "line": 189,
+        "record": "request",
+        "result": "reads",
+        "resultType": "request.SameReads",
+        "rule": "StableHLO.Profile.Request.same_reads",
+        "witness": "checked",
+        "witnessType": "request.Preserves"
+      },
+      "name": "lean-stablehlo",
+      "proofSHA256": "7368a166def7d62e8bf869b83ea03eff5f517d33354c9a460d19119ba498909d",
+      "revision": "d6d40d8276515fb05a810761f3de6b046d87fe55",
+      "theorems": 6
+    },
+    {
+      "compared": {
+        "examples/wine-writeback.json": "af8a4da2b9c311870eed92073f03c1cf8075dcdfe65c1634c87596fc1c4c4efc"
+      },
+      "dependency": {
+        "file": "Arrow/Replay.lean",
+        "line": 186,
+        "record": "ArrowKeyedCase.takeIndices",
+        "result": "ArrowKeyedCase.uniqueTake",
+        "resultType": "\u2200 (other : List Nat),\n  Arrow.Keyed.gather other ArrowKeyedCase.candidate.logical.ids = List.map some ArrowKeyedCase.source.logical.ids \u2194\n    other = ArrowKeyedCase.takeIndices",
+        "rule": "Arrow.Replay.uniqueTake",
+        "witness": "ArrowKeyedCase.checkedTake",
+        "witnessType": "Arrow.Replay.withTake ArrowKeyedCase.source ArrowKeyedCase.candidate =\n  some (ArrowKeyedCase.verdict, ArrowKeyedCase.takeIndices)"
+      },
+      "name": "lean-apache-arrow",
+      "proofSHA256": "02bbb5eda99969163e3a16957ee5bd6f6fcc43f3d98ccae67a85e284faa2195e",
+      "revision": "a375c66c4a07b7a750b2895303c8b7109fb3f52d",
+      "theorems": 140
+    },
+    {
+      "compared": {
+        "examples/autodiff.json": "0cb16e4c977c91a2686f222622cf893519dc0ee5e37f6b9eb029972c71b77710",
+        "examples/bad-gradient.json": "1c9c0472ad1d153e158abdbc12c2615b6e5a4e43a53deded8ce253df01a88908"
+      },
+      "dependency": {
+        "file": "MiniAutodiff/Capture.lean",
+        "line": 100,
+        "record": "Recorded.c",
+        "result": "Recorded.valid",
+        "resultType": "MiniAutodiff.Capture.Accurate Recorded.c",
+        "rule": "MiniAutodiff.Capture.check_iff",
+        "witness": "Recorded.replay",
+        "witnessType": "MiniAutodiff.Capture.check Recorded.c = true"
+      },
+      "name": "lean-ai-labs",
+      "proofSHA256": "f7361a91be65de50cdb6eb983fc196979827a153941d4008d36fe20a02c8162c",
+      "revision": "94ba066580e2b68a9a136a02ead0857cf6bfa37e",
+      "theorems": 3
+    },
+    {
+      "compared": {
+        "examples/conv1d/adapter_config.json": "0fed0384b052c2ad98f1d180ece1e09d9eddbafab7d25d5df86f535aa7302abb",
+        "examples/conv1d/adapter_model.safetensors": "8fac9fd4e2ccc5737e6e046f4eb4790fc398f1054fb60a490a25f299d6ef4872",
+        "examples/conv1d/base.safetensors": "b114cd912a7d26ff6a908006f041c3acc6ae8eb91e8832fb92fa200afc864bc8",
+        "examples/conv1d/input.json": "ed028c058de5c7586a3ca8bff97d6f00b8fe46d068768fc93a43f9a08c5cb155",
+        "examples/conv1d/peft_merged.safetensors": "d299ba2f600a8b02b75f5a687bf819c761b6ef122fcb57dd6a5180ece1637dd7",
+        "examples/conv1d/run.json": "fa6c49b82cf4b8674c8fd7da3349d10a8bfacc866f981e9eeef2d4a83e0e391c",
+        "examples/half/run.json": "06e5262a68e5e9a7c30dd7c637b657fcc399969a364131808dc95b2896d85888"
+      },
+      "dependency": {
+        "file": "Lora/Peft.lean",
+        "line": 107,
+        "record": "captured",
+        "result": "capturedMerge",
+        "resultType": "Lora.Peft.Spec record captured",
+        "rule": "Lora.Peft.certified",
+        "witness": "linked",
+        "witnessType": "Lora.Peft.check record captured = true"
+      },
+      "name": "lean-lora",
+      "proofSHA256": "937b7dc4290a7fd79f15a59aa3774f76ec0fd1e1bfb441616de6703f52667540",
+      "revision": "958f3220d787da78baba040b922064b3d786ccff",
+      "theorems": 23
+    },
+    {
+      "compared": {
+        "examples/evm/atomic.json": "d7a55ebb5b4cb21e5dfc73a8042e561a696478155ad40582cf2393cb995599d5",
+        "examples/evm/mismatch.json": "d6111524c3bb08e9cc03deb6be71bb68c61720d66215c140a8c48a4ce0978ac8",
+        "examples/evm/partial.json": "fe32805ad04c6a8c99ea80baf2c0e4e8e81e14c3b234aeeb00cec49df38a46c2",
+        "examples/evm/reverted.json": "bf3688e98d64fdb59dbaee86d85e51ddd1b88a472cc7bab7658df5733d4fbefe",
+        "examples/viem/anvil.json": "5045ef0f0b1af4e831317c91576492de80015dd707fd3d1ea62040e2cc695327"
+      },
+      "dependency": {
+        "file": "Wallet/Evidence.lean",
+        "line": 62,
+        "record": "sample",
+        "result": "certified",
+        "resultType": "sample.Evidence \u2227\n  sample.attempted = [0, 1, 2] \u2227\n    sample.committed = [0, 1, 2] \u2227\n      sample.skipped = [] \u2227\n        sample.logOwners = [0, 0, 1, 1] \u2227\n          sample.confirmed = true \u2227\n            sample.trace.transactionByCall =\n              [some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\",\n                some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\",\n                some \"0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521\"]",
+        "rule": "Wallet.Evm.Capture.evidence",
+        "witness": "accepted",
+        "witnessType": "sample.valid = true"
+      },
+      "name": "lean-wallet-calls",
+      "proofSHA256": "d10ca66ea86c7521298405e3ddedad3de3728b8c1bba068a9f23fa3f03e0ce4f",
+      "revision": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c",
+      "theorems": 13
+    },
+    {
+      "compared": {
+        "examples/aborted.json": "c820e0c276620d98a613108a025ffe24b0ba7375f397c3228f33edd9a70dea11",
+        "examples/expired.json": "389e16b2bb4619c2eb1d47812c8fdbab42f99b827fa895501f3173963b55c92e",
+        "examples/filled.json": "27a4ea1057065049c16a36c3bdc16e1513b21ae0471a5b08f20047d62061fe9c"
+      },
+      "dependency": {
+        "file": "Intents/Evidence.lean",
+        "line": 34,
+        "record": "ConcreteIntent.observed",
+        "result": "ConcreteIntent.every_prefix",
+        "resultType": "Intents.PrefixAccounting ConcreteIntent.observed.order ConcreteIntent.observed.events",
+        "rule": "Intents.checked_prefixes",
+        "witness": "ConcreteIntent.accepted",
+        "witnessType": "Intents.checkWith Intents.ABI.pack ConcreteIntent.observed = Intents.Verdict.accepted"
+      },
+      "name": "lean-erc7683",
+      "proofSHA256": "c5b97f8748856d2bae3525c03c7acd4ebcb55f070aae2b9967e4c396169f33e6",
+      "revision": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
+      "theorems": 12
+    },
+    {
+      "compared": {
+        "examples/checkout-review.sdk.json": "5607d8a4fbaee6848decfa4d467eaae437ef8560df2d4f14e934f6497163007f",
+        "examples/checkout.sdk.json": "f29148d407ec84d2550a06607b0870a6a8782876125256023379fa1b0aaf385b"
+      },
+      "dependency": {
+        "file": "Payments/CheckoutEvidence.lean",
+        "line": 196,
+        "record": "ConcreteCheckout.observed",
+        "result": "ConcreteCheckout.accounted",
+        "resultType": "Payments.Checkout.SafeReport ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions\n  ConcreteCheckout.observed",
+        "rule": "Payments.Checkout.report_safe",
+        "witness": "ConcreteCheckout.agrees",
+        "witnessType": "Payments.Checkout.report ConcreteCheckout.limits ConcreteCheckout.prior ConcreteCheckout.submissions =\n  ConcreteCheckout.observed"
+      },
+      "name": "lean-agent-payments",
+      "proofSHA256": "d54945a390e98b19d2a1884d577a2ab376334e24a94c103260ccef77d5c2f04a",
+      "revision": "3aa769c524b6d03cdff7f883cd6a3ef109b03c08",
+      "theorems": 6
+    },
+    {
+      "compared": {
+        "examples/evm-electra.json": "b2cd7c08fe908f4635b1c215a1b1e2803554910637e1cc22ddad58f3d45e77af"
+      },
+      "dependency": {
+        "file": "Prague/Evidence.lean",
+        "line": 33,
+        "record": "groups",
+        "result": "certified",
+        "resultType": "Prague.Electra.PayloadEvidence groups",
+        "rule": "Prague.Electra.payload_sound",
+        "witness": "accepted",
+        "witnessType": "Prague.Electra.diagnose groups = none"
+      },
+      "name": "lean-eth-requests",
+      "proofSHA256": "40000a036cd09a4b590c98fc41dec897270d7d3bd9dfa84c701d5830441212e7",
+      "revision": "58adc0b2277870bee5e35c2eb57645fad6b8a466",
+      "theorems": 3
+    },
+    {
+      "compared": {
+        "examples/numpy/stale.json": "81f350ae5b9eb15b47315414f43217f6797d9579941a5a76bddbae216ad4b728",
+        "examples/numpy/transpose.json": "7ed374d628a80a060724d1514293ad15272a773ed92fe0330c70dba515328404"
+      },
+      "dependency": {
+        "file": "DLPack/Handoff.lean",
+        "line": 104,
+        "record": "Evidence.transfer",
+        "result": "Evidence.allReads",
+        "resultType": "Evidence.transfer.SameReads",
+        "rule": "DLPack.Handoff.same_reads",
+        "witness": "Evidence.decision",
+        "witnessType": "Evidence.transfer.check = none"
+      },
+      "name": "lean-dlpack",
+      "proofSHA256": "bced86dad00f566f3f0fae2ea5f3683fd61573d3b6475fb1a9d11570e70745a0",
+      "revision": "27c4b4b095608813eeaca165b0566a3f207de90a",
+      "theorems": 6
+    },
+    {
+      "compared": {
+        "examples/pair/row-major.json": "aaa2897bea89b63f625cf70d561510ed0f81dd882a7d44f2e7dd2d41122de55d",
+        "examples/pair/tiled.json": "1df870669c9b5dd2f36a144975ab72993360dae568fbb0e352d3e537ef96e055"
+      },
+      "dependency": {
+        "file": "ModelConversion/Activation.lean",
+        "line": 49,
+        "record": "CheckedPair.dst",
+        "result": "CheckedPair.outputs",
+        "resultType": "\u2200 (x : ModelConversion.Activation CheckedPair.dims.cols),\n  x.invalid = none \u2192\n    x.Valid \u2227\n      (\u2200 (r : CheckedPair.dims.SrcBias),\n          (CheckedPair.dst.target CheckedPair.dims).affineBF16 (CheckedPair.dims.liveBias r) x =\n            (CheckedPair.src.source CheckedPair.dims).affineBF16 r x) \u2227\n        \u2200 (r : CheckedPair.dims.DstBias),\n          CheckedPair.dims.biasOf r = none \u2192 (CheckedPair.dst.target CheckedPair.dims).affineBF16 r x = 0",
+        "rule": "ModelConversion.accepted_bf16",
+        "witness": "CheckedPair.decision",
+        "witnessType": "ModelConversion.audit (CheckedPair.src.source CheckedPair.dims) (CheckedPair.dst.target CheckedPair.dims) = none"
+      },
+      "name": "lean-mxfp4-convert",
+      "proofSHA256": "e8d760b2e1de08d51be2fd7df21a57581a3d57613ccae44de2eed90fe5d9e42f",
+      "revision": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
+      "theorems": 6
+    },
+    {
+      "compared": {
+        "examples/ggml-bad-prefix.json": "5c285cf4969a14fe5d7a848ebf4d0fa2f5461d7fe26ad4188441ccc27733c1fe",
+        "examples/ggml-cpu.json": "c3d322696b70dcad66d6fc28e178f943c6f748c85efb67693f5e272f88f9f9e6",
+        "examples/ggml-fma.json": "83adbebb35221fcfdfe124bd7239fc9d2f4669fb19a14dbb273f29913ca05d53"
+      },
+      "dependency": {
+        "file": "Microscaling/GGML/Replay.lean",
+        "line": 175,
+        "record": "GGMLReplay.capture",
+        "result": "GGMLReplay.evidence",
+        "resultType": "GGMLReplay.capture.Verified GGMLReplay.report",
+        "rule": "MX.GGML.Capture.accepted",
+        "witness": "GGMLReplay.verdict",
+        "witnessType": "GGMLReplay.capture.replay = MX.GGML.Verdict.accepted GGMLReplay.report"
+      },
+      "name": "lean-microscaling",
+      "proofSHA256": "0200512fb02462ab21b9b5202a096972d6a5d1fa5035403d0d52789ca6f77cf8",
+      "revision": "50a073d1b4421382bf1457f2d1a9a3611f726a3b",
+      "theorems": 4
+    },
+    {
+      "compared": {
+        "examples/measured/conflict.json": "c09bd10976c1884a02c4bfcf7886b7cd1eb32669bb7a9d0dc6a326852091b286",
+        "examples/measured/conflict.onnx": "679f66c42fbd05e24bacfde61392fadbe41647bace8bf730e2a54be1d963ae4b",
+        "examples/measured/fit.json": "3c1d55bc1b9b4543fcfe3ba2cd5cf6be59d433c998e4ac7a665d8ef8b67a9efb",
+        "examples/measured/fit.onnx": "1a2bc7ca9d96139a3f6388ddecf9abf9133b7c30b05afdf8dfe34ef3caf15f23",
+        "examples/measured/fit.tosa": "7e8f6364dd4500253dc020062718fdd5fe2bfe74cbd74d5087caff094fb120c3"
+      },
+      "dependency": {
+        "file": "Quantization/MeasuredTrace.lean",
+        "line": 101,
+        "record": "MeasuredReplay.trace",
+        "result": "MeasuredReplay.deployment",
+        "resultType": "\u2200 {i : Nat} {x : Int},\n  MeasuredReplay.trace.inputs[i]? = some x \u2192\n    have y :=\n      Quantization.clip (-128) 127\n        ((Quantization.wordScale32 (x - MeasuredReplay.trace.iz) 1696777204 38).toInt + MeasuredReplay.trace.oz);\n    MeasuredReplay.trace.reference[i]? = some y \u2227\n      MeasuredReplay.trace.disabled[i]? = some y \u2227\n        MeasuredReplay.trace.enabled[i]? = some y \u2227 (MeasuredReplay.trace.target.bind fun x => x[i]?) = some y",
+        "rule": "Quantization.Measured.Trace.word_at",
+        "witness": "MeasuredReplay.checked",
+        "witnessType": "MeasuredReplay.trace.accept MeasuredReplay.table 1696777204 38 = true"
+      },
+      "name": "lean-quantization",
+      "proofSHA256": "413b8c5565378e42ca3a8002d419b0c7acfd6c80d26dc93fbb1df11b248a71a6",
+      "revision": "80a0762caa76248488e14ea2bf269e8315626941",
+      "theorems": 13
+    },
+    {
+      "compared": {
+        "examples/cpu.json": "e7199fafad0660dfca5a2ced218ed1b8618ea9431c398cfda8fd2640e1bf7c7f",
+        "examples/fanout.onnx": "8cc00a24ed30eb02e6eddc27730ca2b0051db36d92d49f3e1446554566390d29",
+        "examples/fanout.repaired.onnx": "6d4e9d098c313351a85c4e5eab582acd844c5fd23957b62c4e9d6e7ecc9d891b"
+      },
+      "dependency": {
+        "file": "DeploymentAudit/Capture.lean",
+        "line": 58,
+        "record": "ProjectionEvidence.capture",
+        "result": "ProjectionEvidence.observations",
+        "resultType": "ProjectionEvidence.capture.Agrees ProjectionEvidence.original ProjectionEvidence.repaired",
+        "rule": "DeploymentAudit.Capture.agrees",
+        "witness": "ProjectionEvidence.sampled",
+        "witnessType": "ProjectionEvidence.capture.fits ProjectionEvidence.original = true"
+      },
+      "name": "lean-quant-audit",
+      "proofSHA256": "4bc3833e1e0571c4a2860689822fc77d570fd8d5862431218739f9d46a5ba6df",
+      "revision": "84115752e0b092d2825ec52550498cca8dfedb4e",
+      "theorems": 11
+    },
+    {
+      "compared": {
+        "examples/shuffle/duplicate.ll": "81155ecfe049e2f277632f0867a2738d331e4143e987247ffa35821aa1fc3cb4",
+        "examples/shuffle/halves.ll": "51e59447f93fdff478aba30065c89811afd92ece1751b8168af791fd42b05c69"
+      },
+      "dependency": {
+        "file": "CryptoAutomation/Shuffle.lean",
+        "line": 22,
+        "record": "Recorded.lanes",
+        "result": "Recorded.exchange",
+        "resultType": "\u2200 (\u03b1 : Type) (x : Nat \u2192 \u03b1) (i : Nat),\n  i < 16 \u2192 CryptoAutomation.Shuffle.reads Recorded.lanes x i = some (x (CryptoAutomation.Shuffle.otherHalf i))",
+        "rule": "CryptoAutomation.Shuffle.check_iff",
+        "witness": "Recorded.verdict",
+        "witnessType": "CryptoAutomation.Shuffle.check Recorded.lanes = true"
+      },
+      "name": "lean-crypto-tactics",
+      "proofSHA256": "cd75c3661e23e4dabd936161078e6e2ba906b4fc574bc27fb52f55d3b274455f",
+      "revision": "dd063b95d8e9b47a1d501bbdfdd2bffaa7157df4",
+      "theorems": 3
+    },
+    {
+      "compared": {
+        "examples/signature44.txt": "8861fdba45a3309c0696c114808ce26bb76f39b2265b7f1e4c5002ba7e9e7d57",
+        "examples/signature65.txt": "0783d7eb3793facda99111be8ff7a3ea92b7a1e64ace1a014de3c470683a8c85",
+        "examples/signature87.txt": "ec2cbcfe303f68d158a2e643c9ddfcf7fb86582129ee91c509ece9de1e45f938"
+      },
+      "dependency": {
+        "file": "MlDsa/Rust.lean",
+        "line": 146,
+        "record": "Recorded.wire",
+        "result": "Recorded.result",
+        "resultType": "\u2203 fields,\n  MlDsa.Rust.decode Recorded.level Recorded.wire = some fields \u2227 MlDsa.Rust.encode Recorded.level fields = Recorded.wire",
+        "rule": "MlDsa.Rust.canonical",
+        "witness": "Recorded.verdict",
+        "witnessType": "(MlDsa.Rust.decode Recorded.level Recorded.wire).isSome = true"
+      },
+      "name": "lean-ml-dsa-codec",
+      "proofSHA256": "ea24a8fbb675b0412e83dd944d675ac14e0971ebcef0c3c78aeac89f5a65ce17",
+      "revision": "5a496bdff7cf75208bd3d501a5c75f6ae38bf463",
+      "theorems": 3
+    },
+    {
+      "compared": {
+        "examples/encoding2.json": "6a82abe54be0ab4ed2909fc01130bc9b503ea7fbe8cd64a60ba91304cdd2339c",
+        "examples/encoding3.json": "370bbbe158588176858ec45c94f5e20acd21d315e60997ef880ee1af0adaaadd",
+        "examples/encoding4.json": "f86c85fe28f2217c4556550917e3e71a9938dd3dff19a6e3c01ccb09501536d2"
+      },
+      "dependency": {
+        "file": "MlKem/Object/PackingReplay.lean",
+        "line": 18,
+        "record": "Recorded.wire",
+        "result": "Recorded.result",
+        "resultType": "\u2200 (rest : MlKem.Object.Encoder.Region),\n  MlKem.Object.PackingReplay.observed MlKem.Object.Encoder.serialize Recorded.rows Recorded.rho rest =\n      some Recorded.wire \u2227\n    MlKem.Object.PackingReplay.observed MlKem.Object.SsePack.serialize Recorded.rows Recorded.rho rest =\n      some Recorded.wire",
+        "rule": "MlKem.Object.PackingReplay.both_encoders",
+        "witness": "Recorded.encoded",
+        "witnessType": "MlKem.Object.PackingReplay.expected Recorded.rows Recorded.rho = Recorded.wire"
+      },
+      "name": "lean-ml-kem-ntt",
+      "proofSHA256": "0dffa9346d5aa9d2ff6c55e05d82bdee7d3d08edc706f430b62eb4ca216b8b39",
+      "revision": "c3de70ddcfd96cb2a8e6045a3eaceb2dfe70f225",
+      "theorems": 10
+    },
+    {
+      "compared": {
+        "docs/qwen-int8.json": "568f561543fc246a4f43940887e7b85dfde6530d8c1eb6dbe37db255cfde1589",
+        "docs/qwen-rounding.json": "07103de20d402aa98fcf5a9f68f9e78e9dd5d3a4719e0d3c8b1b80893597b6e4"
+      },
+      "dependency": {
+        "file": "SafeTensors/BF16Policies.lean",
+        "line": 158,
+        "record": "PublishedINT8.projections",
+        "result": "PublishedINT8.changes_if_covered",
+        "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    SafeTensors.BF16.Summary.covers s.peak s.scale = true \u2192\n      \u2200 (words : List Nat),\n        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n          (\u2200 (w : Nat), w \u2208 words \u2192 w < 65536 \u2227 SafeTensors.BF16.absolute w \u2264 s.peak) \u2192\n            s.division32.differences s.direct words = s.ideal \u2227\n              s.division32.differences s.wide words = s.division64 \u2227\n                s.division32.differences s.reciprocal32 words = s.reciprocal",
+        "rule": "SafeTensors.BF16.Summary.changes_of_coverage",
+        "witness": "PublishedINT8.valid",
+        "witnessType": "PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true"
+      },
+      "name": "lean-safetensors",
+      "proofSHA256": "e431eeefbfd6561c533e3ada03f1a7e2e8f0766c72acf07b064aae79ef805b93",
+      "revision": "749fa28245691b193ca7209ebc864e1b99f7648e",
+      "theorems": 26
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

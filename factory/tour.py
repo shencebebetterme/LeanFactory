@@ -38,6 +38,8 @@ def example_record(entry: Entry, line: int | None, case: Counterexample | None) 
     if case:
         result["counterexample"] = dict(exit=case.status, signal=case.signal, command=case.command,
                                         example=case.example)
+        if case.stderr:
+            result["counterexample"]["stream"] = "stderr"
     return result
 
 
@@ -56,11 +58,13 @@ def run_example(folder: Path, entry: Entry | Counterexample) -> str:
     result = subprocess.run(shlex.split(entry.command), cwd=folder, env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True, errors="replace")
-    if result.returncode != entry.status or entry.signal not in result.stdout:
-        raise Failure(f"{entry.command}: expected exit {entry.status} and stdout containing "
+    diagnostic = isinstance(entry, Counterexample) and entry.stderr
+    stream = result.stderr if diagnostic else result.stdout
+    if result.returncode != entry.status or entry.signal not in stream:
+        raise Failure(f"{entry.command}: expected exit {entry.status} and {'stderr' if diagnostic else 'stdout'} containing "
                       f"{entry.signal!r}, saw exit {result.returncode}\n"
                       f"{result.stdout[-800:]}\n{result.stderr[-800:]}")
-    return result.stdout.strip()
+    return stream.strip()
 
 
 def demo(folder: Path, project: Project) -> tuple[dict, list[str]]:
