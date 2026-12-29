@@ -1,6 +1,6 @@
 # What did a refusal actually disprove?
 
-[中文](VARIANTS.zh-CN.md) · [Proof results](variants.json) · [Measurements](measurements.json) · [Source recordings](COMPARISONS.md)
+[中文](VARIANTS.zh-CN.md) · [Proof results](variants.json) · [Measurements](measurements.json) · [Compiled inputs](READBACK.md) · [Source recordings](COMPARISONS.md)
 
 Consider a resumed training run. Change the last learning rate on **both** branches so that they agree with each other but miss a scheduled decay. Can one still prove that the saved checkpoint resumes correctly?
 

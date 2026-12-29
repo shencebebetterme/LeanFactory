@@ -1,0 +1,49 @@
+namespace SettlementReadback
+open Lean Payments Payments.Settlement
+
+-- The policy, payments and SQL readings use the Lean field names verbatim.
+deriving instance ToJson for AP2.Merchant, AP2.Policy, AP2.Payment, AP2.Usage,
+  Bill, Charge, Snapshot, Frame
+
+private def order (o : Payments.Order) : Json :=
+  let t := o.terms
+  let terms := Json.mkObj [
+    ("scheme", .str t.scheme), ("network", .str t.network), ("asset", .str t.asset),
+    ("payTo", .str t.payTo), ("amount", .str (toString t.amount)),
+    ("maxTimeoutSeconds", toJson t.maxTimeoutSeconds)]
+  Json.mkObj [("requestId", .str o.requestId), ("resource", .str o.resource), ("terms", terms)]
+
+private def quote (q : Checkout.Quote) : Json :=
+  let m := q.mandate
+  let mandate := Json.mkObj [
+    ("requestId", .str m.requestId), ("resource", .str m.resource), ("network", .str m.network),
+    ("asset", .str m.asset), ("payTo", .str m.payTo), ("cap", .str (toString m.cap))]
+  Json.mkObj [
+    ("mandate", mandate), ("merchantId", .str q.merchantId), ("instrument", .str q.instrument),
+    ("checkoutHash", .str q.checkoutHash), ("cents", toJson q.cents), ("atomic", .str (toString q.atomic)),
+    ("method", .str q.method), ("operationRef", .str q.operationRef)]
+
+private def verification : X402.Verification → Json
+  | .valid => .str "valid"
+  | .denied => .str "denied"
+  | .httpError => .str "httpError"
+  | .timeout => .str "timeout"
+  | .malformed => .str "malformed"
+
+private def request (r : Checkout.Submission) : Json :=
+  match r.echo, r.script.first, r.script.second with
+  | .info required (some key), .timeout, .timeout =>
+    let info := Json.mkObj [("required", .bool required), ("id", .str key)]
+    let p := r.purchase
+    Json.mkObj [("extension", Json.mkObj [("info", info)]), ("quote", quote p.quote),
+      ("payment", toJson p.payment), ("order", order p.order), ("accepted", order p.accepted),
+      ("method", .str p.method), ("operationRef", .str p.operationRef),
+      ("verify", verification r.script.verify)]
+  | _, _, _ => .null  -- Outside this profile. No request object can match.
+
+end SettlementReadback
+
+def exportRecord (s : List Payments.Settlement.Frame) (limits : Payments.AP2.Policy)
+    (prior : Payments.AP2.Usage) (requests : List Payments.Checkout.Submission) : Lean.Json :=
+  Lean.Json.mkObj [("frames", Lean.toJson s), ("policy", Lean.toJson limits),
+    ("usage", Lean.toJson prior), ("requests", Lean.toJson (requests.map SettlementReadback.request))]

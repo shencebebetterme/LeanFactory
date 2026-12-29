@@ -1,0 +1,22 @@
+open Lean
+
+deriving instance Lean.ToJson for ModelConversion.Shape, ModelConversion.Deploy.Probes
+
+-- Show leading zero bytes at the physical width, and never truncate excess bits.
+private def littleEndian (value size : Nat) : Json :=
+  let n := max size (value.log2 / 8 + 1)
+  toJson ((List.range n).map fun i => (value >>> (8 * i)) % 256)
+
+def exportRecord (s : ModelConversion.Deploy.Trace) : Json :=
+  let rows := s.shape.experts * (2 * s.shape.width)
+  let groups := rows * s.shape.groups
+  let source := Json.mkObj [
+    ("blocks", littleEndian s.source.blocks (16 * groups)),
+    ("scales", littleEndian s.source.scales groups),
+    ("bias", littleEndian s.source.bias (2 * rows))]
+  let shards := s.shards.map fun p => Json.mkObj [
+    ("width", toJson p.width),
+    ("weights", littleEndian p.weights (2 * rows * p.width)),
+    ("bias", littleEndian p.bias (2 * rows))]
+  Json.mkObj [("shape", toJson s.shape), ("source", source), ("shards", toJson shards),
+    ("lane", toJson s.lane), ("probes", toJson s.probes)]

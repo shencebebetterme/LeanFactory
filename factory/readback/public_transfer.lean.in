@@ -1,0 +1,14 @@
+open Lean in
+def exportRecord (s : MlDsa.Transfer.Batch) : Lean.Json :=
+  Json.mkObj [("source", toJson (s.source.map rowJson)),
+              ("stream", toJson (s.stream.map (·.map partJson)))]
+where
+  labelJson (l : MlDsa.Transfer.Label) : Json :=
+    Json.mkObj [("level", toJson l.level), ("testId", toJson l.testId)]
+  blobJson (b : MlDsa.Transfer.Blob) : Json :=
+    let bytes := (List.range b.width).map fun i => (b.word >>> (8 * i)) % 256
+    Json.mkObj [("width", toJson b.width), ("bytes", toJson bytes)]
+  rowJson (r : MlDsa.Transfer.Row) : Json :=
+    Json.mkObj [("label", labelJson r.label), ("data", blobJson r.data)]
+  partJson (p : MlDsa.Transfer.Part) : Json :=
+    Json.mkObj [("label", labelJson p.label), ("offset", toJson p.offset), ("data", blobJson p.data)]

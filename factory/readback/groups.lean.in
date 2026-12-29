@@ -1,0 +1,20 @@
+open Lean in
+def exportRecord (s : Parquet.Multi.Trace) : Lean.Json :=
+  let guardName := match s.query.guard with
+    | .raw => "raw"
+    | .time => "time"
+  let query := Json.mkObj [
+    ("beforeUs", toJson s.query.beforeUs), ("atUs", toJson s.query.atUs),
+    ("guard", toJson guardName)]
+  let groups := s.groups.map fun g => Json.mkObj [
+    ("index", toJson g.index), ("offset", toJson g.offset), ("rows", toJson g.rows),
+    ("bounds", toJson (g.bounds.map fun b => [b.lo, b.hi])), ("nullCount", toJson g.nullCount)]
+  -- Each execution has its own counters, even when the totals agree.
+  let run (c : Parquet.Multi.Counters) (key : String) (values : Json) := Json.mkObj [
+    ("metric", toJson s!"{c.total} total → {c.matched} matched"),
+    ("outputRows", toJson c.outputRows), (key, values)]
+  Json.mkObj [
+    ("query", query), ("groups", toJson groups), ("kept", toJson s.kept),
+    ("leaf", run s.leaf "rows" (toJson s.scan)),
+    ("filtered", run s.filtered "ids" (toJson s.hits)),
+    ("unpruned", run s.unpruned "ids" (toJson s.baseline)), ("duck", toJson s.duck)]

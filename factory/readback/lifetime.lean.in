@@ -1,0 +1,20 @@
+open Lean in
+def exportRecord (s : List DLPack.Lifetime.Trace) : Lean.Json :=
+  Json.mkObj [("sessions", toJson (s.map session))]
+where
+  handle (h : DLPack.Lifetime.Handle) := toJson [h.id, h.storage]
+  event : DLPack.Lifetime.Event → Json
+    | .adopt same => toJson [toJson "adopt", toJson same]
+    | .refused => toJson ["refused"]
+    | .alias a b => toJson [toJson "alias", handle a, handle b]
+    | .copy a b => toJson [toJson "copy", handle a, handle b]
+    | .read h ws => toJson [toJson "read", handle h, toJson ws]
+    | .drop h => toJson [toJson "drop", handle h]
+    | .destroy used => toJson ["destroy", if used then "used_dltensor_versioned" else "dltensor_versioned"]
+    | .release => toJson ["release"]
+  session (t : DLPack.Lifetime.Trace) : Json :=
+    let dtype := match t.dtype with
+      | .uint16 => "uint16"
+      | .bfloat16 => "bfloat16"
+    Json.mkObj [("dtype", toJson dtype), ("words", toJson t.words),
+                ("events", toJson (t.events.map event))]

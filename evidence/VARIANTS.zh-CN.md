@@ -1,6 +1,6 @@
 # 一份拒绝证书究竟推翻了什么
 
-[English](VARIANTS.md) · [证明记录](variants.json) · [框架对照](measurements.json) · [原始案例](COMPARISONS.md)
+[English](VARIANTS.md) · [证明记录](variants.json) · [框架对照](measurements.json) · [独立读回](READBACK.zh-CN.md) · [原始案例](COMPARISONS.md)
 
 假定训练中断前后保存的状态完全一致，两支记录也逐项相同。现在把两支记录最后一次学习率衰减同时删掉。恢复训练的等价定理还成立吗？
 

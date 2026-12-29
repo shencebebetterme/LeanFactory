@@ -1,0 +1,11 @@
+open Lean CryptoAutomation.Pixels in
+def exportRecord (s : CryptoAutomation.Pixels.Trace) : Lean.Json :=
+  let instr (i : Instr) := Json.mkObj [
+    ("left", toJson i.left), ("right", toJson i.right), ("mask", toJson i.mask)]
+  let program (p : Program) := Json.mkObj [
+    ("code", toJson (p.code.map instr)), ("outputs", toJson p.outputs)]
+  Json.mkObj [
+    ("bottom_up", toJson s.bottomUp),
+    ("llvm", Json.mkObj [("pack", program s.pack), ("unpack", program s.unpack)]),
+    ("input", toJson s.input), ("packed", toJson s.packed),
+    ("decoded", toJson s.decoded), ("restored", toJson s.restored)]

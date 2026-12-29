@@ -1,0 +1,7 @@
+-- Keep raw bytes and F32 words, including signed zeros.
+local instance : Lean.ToJson UInt8 where toJson b := Lean.toJson b.toNat
+
+deriving instance Lean.ToJson for SafeTensors.Ties.Binding, SafeTensors.Ties.Probe,
+  SafeTensors.Ties.Run, SafeTensors.Ties.Record
+
+def exportRecord (s : SafeTensors.Ties.Record) : Lean.Json := Lean.toJson s

@@ -1,0 +1,11 @@
+import Samples
+
+/- Equality uses only the fields independently decoded from the JSON input.
+   Every separation uses one explicit observable of the two compiled records. -/
+set_option maxRecDepth 65536
+set_option maxHeartbeats 20000000
+set_option exponentiation.threshold 65536
+
+private theorem distinguish {α β : Type} (x y : α) (f : α → β)
+    (h : f x ≠ f y) : x ≠ y :=
+  fun same => h (congrArg f same)

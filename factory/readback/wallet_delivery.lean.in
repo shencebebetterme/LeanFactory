@@ -1,0 +1,44 @@
+-- Preserve each independently observed position, including the SDK lookups.
+open Lean in
+def exportRecord (s : Wallet.Delivery.Trace) : Lean.Json :=
+  let call := fun (c : Wallet.Delivery.Call) => Json.mkObj [
+    ("item", toJson c.item), ("units", toJson c.units)]
+  let state := fun (p : Wallet.Delivery.State) => Json.mkObj [
+    ("nonce", toJson p.nonce), ("total", toJson p.total), ("credits", toJson (p.credits.map call))]
+  let point := fun (p : Wallet.Delivery.Point) => Json.mkObj [
+    ("number", toJson p.height), ("hash", toJson p.hash), ("state", state p.state)]
+  let fields := fun (p : Wallet.Delivery.Position) (key : String) => [
+    ("blockNumber", toJson p.height), ("blockHash", toJson p.blockHash),
+    ("transactionIndex", toJson p.index), (key, toJson p.txHash)]
+  let position := fun p => Json.mkObj (fields p "transactionHash")
+  let event := fun (e : Wallet.Delivery.Event) => Json.mkObj (fields e.location "transactionHash" ++ [
+    ("logIndex", toJson e.index), ("removed", toJson e.removed), ("address", toJson e.address),
+    ("topics", toJson e.topics), ("data", toJson e.data)])
+  let receipt := fun (r : Wallet.Delivery.Receipt) => Json.mkObj (fields r.location "transactionHash" ++ [
+    ("from", toJson r.sender), ("to", toJson r.target), ("status", toJson (if r.success then 1 else 0)),
+    ("logs", toJson (r.logs.map event))])
+  let row := fun (r : Wallet.Delivery.Row) =>
+    let tx := Json.mkObj (fields r.location "hash" ++ [
+      ("chainId", toJson r.chain), ("from", toJson r.sender), ("to", toJson r.target),
+      ("nonce", toJson r.nonce), ("gas", toJson r.gas), ("gasPrice", toJson r.gasPrice),
+      ("value", toJson r.value), ("input", toJson r.input)])
+    Json.mkObj [("transaction", tx), ("receipt", receipt r.receipt)]
+  let block := fun (b : Wallet.Delivery.Block) => Json.mkObj [
+    ("number", toJson b.height), ("hash", toJson b.hash), ("parentHash", toJson b.parent),
+    ("transactions", toJson b.hashes), ("rows", toJson (b.rows.map row)), ("state", state b.state)]
+  let probe := fun (p : Nat × Option Wallet.Delivery.Position) => Json.mkObj [
+    ("hash", toJson p.1), ("result", toJson (p.2.map position))]
+  let reason : Wallet.Delivery.Replacement → String
+    | .repriced => "repriced"
+    | .replaced => "replaced"
+  let wait := fun (w : Wallet.Delivery.Wait) => Json.mkObj [
+    ("requested", toJson w.requested), ("oldDepth", toJson w.oldDepth), ("cachedDepth", toJson w.cachedDepth),
+    ("lookup", toJson (w.lookup.map position)), ("reason", toJson (w.reason.map reason)),
+    ("resolved", position w.resolved), ("status", toJson (if w.success then "success" else "reverted")),
+    ("depth", toJson w.depth)]
+  Json.mkObj [
+    ("chainId", toJson s.chain), ("from", toJson s.sender), ("to", toJson s.target),
+    ("minimum", toJson s.minimum), ("requests", toJson (s.requests.map call)),
+    ("anchor", point s.anchor), ("removed", toJson (s.removed.map block)), ("rollback", point s.rollback),
+    ("probes", toJson (s.probes.map probe)), ("adopted", toJson (s.adopted.map block)),
+    ("waits", toJson (s.waits.map wait))]

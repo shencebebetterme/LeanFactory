@@ -1,0 +1,20 @@
+open Lean Arrow.Nested in
+def exportRecord (s : Arrow.Nested.Trace) (parquetSHA256 : String) : Lean.Json :=
+  let bytes (b : ByteArray) := b.data.toList.map UInt8.toNat
+  let view (w : Arrow.Window) (present : Arrow.Bitmap) := [
+    ("offset", toJson w.offset), ("length", toJson w.length), ("valid", toJson (present.map bytes))]
+  let structs (v : Structs) := Json.mkObj (view v.window v.present ++ [
+    ("fieldOffset", toJson v.fieldOffset), ("fieldValid", toJson (v.fieldPresent.map bytes)),
+    ("data", toJson (bytes v.data))])
+  let chunk (v : Chunk) := Json.mkObj (view v.window v.present ++ [
+    ("offsets", toJson (bytes v.offsets)), ("child", structs v.child)])
+  let mask (v : Mask) := Json.mkObj (view v.window v.present ++ [("bits", toJson (bytes v.bits))])
+  let origin (o : Origin) := [o.file, o.group, o.row]
+  Json.mkObj [
+    ("source", Json.mkObj [("sha256", toJson parquetSHA256)]),
+    ("groups", toJson s.groups),
+    ("query", Json.mkObj [("beforeUs", toJson s.query.beforeUs), ("atUs", toJson s.query.atUs)]),
+    ("lists", toJson (s.source.map chunk)), ("mask", toJson (s.masks.map mask)),
+    ("filtered", toJson (s.filtered.map chunk)), ("selected", toJson (s.selected.map origin)),
+    ("flat", toJson (s.flat.map structs)),
+    ("owners", toJson (s.owners.map fun o => origin o.1 ++ [o.2]))]

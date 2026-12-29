@@ -1,0 +1,43 @@
+/- Names are Unicode scalar lists. A generator is the complete ordered list
+   of 64-byte words, including its first block and any shared tail. -/
+open Lean in
+def exportRecord (s : Reshard.Continuation.Record) : Lean.Json :=
+  Json.mkObj [
+    ("optimizer", Json.mkObj [
+      ("world", toJson s.optimizer.world),
+      ("saved", toJson (s.optimizer.saved.map parameter)),
+      ("loaded", toJson (s.optimizer.loaded.map loaded))]),
+    ("saved", checkpoint s.saved), ("restored", checkpoint s.restored),
+    ("reference", toJson (s.reference.map frame)), ("resumed", toJson (s.resumed.map frame))]
+where
+  metadata (m : Reshard.Optimizer.Metadata) : Json := Json.mkObj [
+    ("name", toJson m.name), ("shape", toJson m.shape),
+    ("group", toJson m.group), ("step", toJson m.step),
+    ("options", Json.mkObj [
+      ("lr", toJson m.options.lr), ("beta1", toJson m.options.beta1),
+      ("beta2", toJson m.options.beta2), ("eps", toJson m.options.eps),
+      ("decay", toJson m.options.decay)])]
+  cells (xs : List Reshard.Optimizer.Cell) : Json :=
+    toJson (xs.map fun c => [c.weight, c.first, c.second])
+  parameter (p : Reshard.Optimizer.Parameter) : Json := Json.mkObj [
+    ("info", metadata p.info), ("cells", cells p.cells),
+    ("target", toJson (p.target.map fun t => Json.mkObj [
+      ("rank", toJson t.rank), ("offset", toJson t.offset), ("count", toJson t.count)]))]
+  loaded (p : Reshard.Optimizer.Loaded) : Json := Json.mkObj [
+    ("info", metadata p.info), ("origin", toJson p.origin),
+    ("shards", toJson (p.shards.map fun t => Json.mkObj [
+      ("rank", toJson t.rank), ("offset", toJson t.offset), ("cells", cells t.cells)]))]
+  generator (g : Reshard.Continuation.Generator) : Json := toJson (g.first :: g.tail)
+  checkpoint (a : Reshard.Continuation.State) : Json := Json.mkObj [
+    ("order", toJson a.order), ("cursor", toJson a.cursor), ("batch", toJson a.batch),
+    ("rng", generator a.rng),
+    ("schedule", Json.mkObj [
+      ("period", toJson a.schedule.period), ("gamma", toJson a.schedule.gamma),
+      ("epoch", toJson a.schedule.epoch), ("calls", toJson a.schedule.calls),
+      ("initial", toJson a.schedule.initial), ("rates", toJson a.schedule.rates)])]
+  frame (f : Reshard.Continuation.Observation) : Json := Json.mkObj [
+    ("ids", toJson f.ids), ("mask", toJson f.mask), ("loss", toJson f.loss),
+    ("gradients", toJson f.gradients), ("cells", cells f.cells), ("steps", toJson f.steps),
+    ("rates", toJson f.rates), ("next_rates", toJson f.nextRates),
+    ("epoch", toJson f.epoch), ("calls", toJson f.calls), ("cursor", toJson f.cursor),
+    ("rng_in", generator f.rngIn), ("rng", generator f.rng)]

@@ -1,0 +1,29 @@
+open Lean in
+def exportRecord {n m o i : Nat} (s : Lora.Mixed.Record n m o i) : Lean.Json :=
+  Json.mkObj [
+    ("shape", toJson [n, m, o, i]),
+    ("base", mat s.base), ("bias", vec s.bias),
+    ("adapters", toJson ((List.ofFn s.bank).map entry)), ("inputs", mat s.inputs),
+    ("requested", toJson (List.ofFn s.requestNames)),
+    ("dispatched", toJson (List.ofFn s.dispatchNames)),
+    ("requested_ids", route s.requested), ("dispatched_ids", route s.dispatched),
+    ("mixed", mat s.mixed), ("isolated", mat s.isolated), ("disabled", mat s.disabled),
+    ("active", toJson s.activeNames), ("active_ids", toJson (s.active.map Fin.val)),
+    ("stacked", mat s.stacked),
+    ("merge_order", toJson s.mergeNames), ("merge_order_ids", toJson (s.mergeOrder.map Fin.val)),
+    ("merged_weight", mat s.mergedWeight), ("merged_bias", vec s.mergedBias), ("merged", mat s.merged)]
+where
+  rat (x : Rat) := toJson [toJson x.num, toJson x.den]
+  vec {k : Nat} (v : Lora.Vec k) := toJson ((List.ofFn v).map rat)
+  mat {r c : Nat} (w : Lora.Mat r c) := toJson ((List.ofFn w).map vec)
+  rows (xs : List (List Rat)) := toJson (xs.map (fun row => row.map rat))
+  route (f : Fin m → Option (Fin n)) := toJson ((List.ofFn f).map (fun k => k.map Fin.val))
+  entry (e : Lora.Mixed.Entry o i) : Json :=
+    let rule := match e.factors.rule with
+      | .standard _ => toJson "standard"
+      | .stabilized root _ _ => Json.mkObj [("stabilized", toJson root)]
+    Json.mkObj [
+      ("name", toJson e.name), ("rank", toJson e.rank), ("alpha", rat e.factors.alpha),
+      ("rule", rule), ("a", mat e.factors.a), ("b", mat e.factors.b),
+      ("scale", rat e.multiplier), ("delta", mat e.delta),
+      ("gather", rows e.gather), ("hidden", rows e.hidden), ("response", rows e.response)]

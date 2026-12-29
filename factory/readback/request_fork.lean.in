@@ -1,0 +1,19 @@
+-- Preserve the raw sent words before any conversion to event byte order.
+open Lean Prague.Electra.Fork in
+def exportRecord (s : Prague.Electra.Fork.Trace) : Lean.Json :=
+  let kind := match s.kind with
+    | .withdrawal => "withdrawal"
+    | .consolidation => "consolidation"
+  let source := fun (r : Row) => [r.request.block, r.request.ordinal, r.slot]
+  let live := fun (r : Row) => Json.mkObj [
+    ("entry", toJson r.request.body), ("source", toJson (source r))]
+  let snapshot := fun (p : Snapshot) => Json.mkObj [
+    ("tip", toJson p.tip), ("head", toJson p.head), ("tail", toJson p.tail),
+    ("live", toJson (p.live.map live))]
+  let frame := fun (f : Frame) => Json.mkObj [
+    ("parent", toJson f.parent), ("events", toJson f.events),
+    ("returns", toJson (f.sent.map (·.request.body))), ("sources", toJson (f.sent.map source)),
+    ("after", snapshot f.after)]
+  Json.mkObj [("kind", toJson kind), ("common", toJson (s.common.map frame)),
+    ("abandoned", toJson (s.abandoned.map frame)), ("restored", snapshot s.restored),
+    ("replacement", toJson (s.replacement.map frame))]

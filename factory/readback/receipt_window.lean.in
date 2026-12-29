@@ -1,0 +1,21 @@
+-- Read the witness data directly, preserving the order of every list.
+open Lean in
+def exportRecord (s : Reorg.Receipts.Window) : Lean.Json :=
+  let entry := fun (e : Reorg.Entry) => Json.mkObj [
+    ("blockNumber", toJson e.height), ("blockHash", toJson e.blockHash),
+    ("transactionHash", toJson e.txHash), ("transactionIndex", toJson e.txIndex),
+    ("logIndex", toJson e.index), ("address", toJson e.address),
+    ("topics", toJson e.topics), ("data", toJson e.data)]
+  let receipt := fun (r : Reorg.Receipts.Receipt) => Json.mkObj [
+    ("blockNumber", toJson r.height), ("blockHash", toJson r.blockHash),
+    ("transactionHash", toJson r.txHash), ("transactionIndex", toJson r.txIndex),
+    ("status", toJson r.success), ("logs", toJson (r.logs.map entry))]
+  let block := fun (b : Reorg.Receipts.Frame) => Json.mkObj [
+    ("number", toJson b.height), ("hash", toJson b.hash), ("parentHash", toJson b.parent),
+    ("transactions", toJson b.transactions), ("receipts", toJson (b.receipts.map receipt))]
+  let q := s.query
+  let query := Json.mkObj [
+    ("fromBlock", toJson q.first), ("toBlock", toJson q.last),
+    ("address", toJson q.addresses), ("topics", toJson q.topics)]
+  Json.mkObj [("chainId", toJson s.chainId), ("query", query),
+    ("blocks", toJson (s.blocks.map block)), ("observed", toJson (s.observed.map entry))]

@@ -1,0 +1,6 @@
+-- Every structure field has its wire name. Derive recursively so a new field
+-- cannot silently disappear from the readback. A missing parent is JSON null.
+deriving instance Lean.ToJson for Packing.KV.Projection, Packing.KV.Step, Packing.KV.Source,
+  Packing.KV.Query, Packing.KV.Row, Packing.KV.Gather, Packing.KV.Frame, Packing.KV.Trace
+
+def exportRecord (s : Packing.KV.Trace) : Lean.Json := Lean.toJson s

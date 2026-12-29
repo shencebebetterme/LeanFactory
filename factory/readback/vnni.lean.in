@@ -1,0 +1,10 @@
+-- Each snapshot lists the even bank before the odd bank, in lane order.
+local instance : Lean.ToJson (DeploymentAudit.VNNI.Quad Int) where
+  toJson q := Lean.toJson [q.a, q.b, q.c, q.d]
+
+local instance : Lean.ToJson (DeploymentAudit.VNNI.Banks Int) where
+  toJson b := Lean.toJson [b.even, b.odd]
+
+deriving instance Lean.ToJson for DeploymentAudit.VNNI.Observation, DeploymentAudit.VNNI.Trace
+
+def exportRecord (s : DeploymentAudit.VNNI.Trace) : Lean.Json := Lean.toJson s

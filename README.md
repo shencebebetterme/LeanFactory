@@ -113,6 +113,8 @@ Two further [counterexamples](evidence/CONTROL_CASES.md) change what a single ob
 
 [Change a recording and check the original theorem](evidence/VARIANTS.md). Among 32 verified refusals on derived inputs, nine leave the original conclusion true. The guide shows how to reproduce them and compare the results with local framework runs.
 
+[Read back the compiled records](evidence/READBACK.md). Independently reconstruct 160 inputs across 24 projects. Lean checks the recorded values and proves that each pair of inputs within a command differs in at least one observable.
+
 ## Reproduce the portfolio
 
 ```sh

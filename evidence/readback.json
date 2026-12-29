@@ -1,0 +1,2252 @@
+{
+  "batchnorm": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "4a934d1e5e72086d72c6e8c588af2f1df6bb47baaf79f240b01e39c836e4a9f0",
+        "path": "examples/batchnorm/direct.json",
+        "projectionSHA256": "753319c6b91ac3138e966119f72b663d4dcf33e37ae13c6a3666c28722e7e805",
+        "proofSHA256": "c3e2b401fd6745a37a62642c894042bb13b85ddf1fc9712e7a95fcdf0b72a588",
+        "scalars": 55,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "932fbca4d2846c785862cc5481ecdbc13573262d82191e9f72a5204204c3bfcf",
+        "path": "examples/batchnorm/cumulative.json",
+        "projectionSHA256": "a1762de3d59658e24586825b4db5dcfd211f618a6b42473742b1f7a88bf3b34f",
+        "proofSHA256": "c0c48caaea4e6db1558e3f07da0bdf80c17d310df6eadaa4f2881aeda15a6d74",
+        "scalars": 44,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "c0b347fbb0369b19a118611e276a4d6f839fd9e641cd46d2dfecb9840b04565f",
+        "path": "examples/batchnorm/checkpoint.json",
+        "projectionSHA256": "49385f32a0def042079c4f9dc754fd0ecf0fbc6ea9dfd3185f34d2155a24a58d",
+        "proofSHA256": "746061448e1866b4e614b4c8bfddaf61977afdddfdb0e0a33b3ea1cfb4ec688a",
+        "scalars": 55,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "d5b1d2c52366857d293c3cebe380d279e512bb5aaa4ce9aeca6e1e9cda99765b",
+      "Inspect": "7db1e193070a2a275dfbc76945f7490a899d2e971d12154f24a1a51ecb7ed1a5",
+      "Readback": "951a4f7090ec877352cdd1cdad8f47f8e9b2a3abdcb4145f13c1cabefde36375",
+      "Samples": "ba923b2a91c4057d797a27906f4322292bc3c9a7a151e36084bb8790f37692c3"
+    },
+    "project": "lean-ai-labs",
+    "projectionsSHA256": "a48aff0c1243118a1bd88e2439ebc702f9f25b0d5f3eed6791f25866dc5cfafb",
+    "record": "BatchReplay.sample",
+    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "separations": 3
+  },
+  "continuation": {
+    "context": [],
+    "equalities": 14,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned12": [],
+      "aligned13": [],
+      "aligned14": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+        "path": "examples/continuation/replay.json",
+        "projectionSHA256": "ae47a56dc91fa315c94d1621b16ecea0e58b0ede6e49c0d714ef185c7fd71fcb",
+        "proofSHA256": "b3063f3f9e8ca1518abdf024c66f0bb9c3fe8e0b6dde7c77fbd520af21f65007",
+        "scalars": 1982,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "1db1a2201602fa7fda69c2fbd77523b00515939519e53dd63b87c1cd828b5f2c",
+        "path": "examples/continuation/reseeded.json",
+        "projectionSHA256": "cec3a736d0fca1d672f9dbdc49893fd28bdc32cfdba0933540ef3afc78b524e3",
+        "proofSHA256": "6bfd051c28e33b8739c2272827c581b251c68e1054cfcf337dd26681754fd204",
+        "scalars": 1508,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081",
+        "path": "examples/continuation/rng-drift.json",
+        "projectionSHA256": "439826ce4236088f5224478f3dffed564d3e5fc742d36805f9d2eed20ffc0716",
+        "proofSHA256": "dec890082550d5f66397471c00812c5f860f310b2b4485fc937ec6996b2c447d",
+        "scalars": 1982,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "d00cebb4082119e96ed376a910e00b92774c80c5fe683650e2032004765f0b38",
+        "path": "examples/continuation/cursor.json",
+        "projectionSHA256": "69f1a32e01f30e93c1de2bf02a7055230bf5b5e11e76c7b1081a60da35ca6be5",
+        "proofSHA256": "6f8fe4ff85ae1051331207f7b611677ea3543628677c92850e288eb5d7114518",
+        "scalars": 2238,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "0c685c2116c2b40760ceae1671a1b2e593706530429f7a82d87fcd6a4b8767eb",
+        "path": "examples/continuation/order.json",
+        "projectionSHA256": "56f9d83cc8e524fe2b53fbde3e5ff0c21b9d40a499284ad224d4a18088db91b9",
+        "proofSHA256": "20c6f1437beb70d42a35acf2a130e4bb04119e118913d0b80970aed403b412dd",
+        "scalars": 1982,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "eba83d914060d78bec18e59bd3c8a37f1ebba03d99c6b70a2899fd12ed9f4a53",
+        "path": "examples/continuation/scheduler.json",
+        "projectionSHA256": "95dd68fda5970718e9d2dc35053dc3f339df11ed512c9f770dd5e2e248040be2",
+        "proofSHA256": "ff6d41ef2c41c08d624e68ab2cf79d0a4043fea9e5b4f02574049e384358cd56",
+        "scalars": 1982,
+        "tag": "Related3",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "cdce9496ba68e6004333286d449d6a28f6f86ed3d4f38628c8924a7b0bef682a",
+        "path": null,
+        "projectionSHA256": "840e062019b12382dc0c152d09e744325a5a2780a2604ccce1945ba2f398eafb",
+        "proofSHA256": "e691b7632b99732b8543239764ab227c63c24dfd6a81ab43ea5b9189150507b6",
+        "scalars": 1470,
+        "tag": "after-decay",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "1ced54204bb59614bec3fde490e91a243867acff7a8a014b213753a87b25e40d",
+        "path": null,
+        "projectionSHA256": "cac14d0c6790c5c6b870e737b2d28e4dc3eaff59f8d5a08b7f7f79a355b93a36",
+        "proofSHA256": "58b105bf38ac5b637e60c7e7948dd9eb033935ce8ca90131f710d8a3d70cde2a",
+        "scalars": 1470,
+        "tag": "missed-final-decay",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "523e2bc5ab08c9b1db406bfbd474d4e59b7eaa2aeaa96481705dd60b6be40845",
+        "path": null,
+        "projectionSHA256": "9d3144d8ac23fb1feeec15923b29204e7f5bad045fdfcfc31263ae0324ce921c",
+        "proofSHA256": "eb8b1d6475f2cd5e02b1033ff85d3ace58e259df5ee598e691f3a6324e797dd2",
+        "scalars": 958,
+        "tag": "short-suffix",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "2c2d1008d1f4627066b63da54426b11495a17dd148126df05ed8dae842aa8168",
+        "path": null,
+        "projectionSHA256": "d79934ed907d40d0eab759c02564f3c58ce05f1e644cf09e7311534d67fd5748",
+        "proofSHA256": "a6b821a445709ea88c7ac7254ad0a7c13578b5b7c8cfa040eee22850a5221ea0",
+        "scalars": 958,
+        "tag": "rounded-cursor",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "f936763202c2c308e30bf215789d5bd652c95bba4c216ed32a99effb73c65e07",
+        "path": null,
+        "projectionSHA256": "c21f640be642cc1704cd42075d86b591225abf7a5a6024bed9297f340e221741",
+        "proofSHA256": "6a9245b091384dd3319e899d12aaa82070b07c26d097a2f80524065609368fdb",
+        "scalars": 1508,
+        "tag": "renumber-groups",
+        "theorem": "aligned11"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "568e8603750f7e35dfbdeabed989990ff11a67246b0024ff95f9012680750f4b",
+        "path": null,
+        "projectionSHA256": "8d7cf3cb67a4d33784be365c2146b5e5c28216292d1f602b4bdf370580b91b74",
+        "proofSHA256": "a87e0461b9a04a99ae0877025aa95c70e3d011122bb0b14e676b4e6dd1e37fda",
+        "scalars": 1508,
+        "tag": "split-second-moment",
+        "theorem": "aligned12"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "3f95e1562f17959ef7d22e9ba54b6d179d813c650bc92704057b32ac54e451ec",
+        "path": null,
+        "projectionSHA256": "fa3e76c62947e42e6cd456d07c970f06018d4677e91bd88cdafba561ba947b55",
+        "proofSHA256": "a2761916bad6f8ee165f31197327d4943ef49d8bc05d37573b11cfd18352125f",
+        "scalars": 1523,
+        "tag": "wider-world",
+        "theorem": "aligned13"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "ac5027b35f421aedba6c7c152afa66f80851566feaac3eebc9cbcc97fe6c72ff",
+        "path": null,
+        "projectionSHA256": "86ba9bba6b7007bfe3316a5c6ba97d29d6f3c7ce4eca10deab8c97711833c05a",
+        "proofSHA256": "0dbf849d1351f4ddc1f54ed319c8f9dadaa8c49fe54b51b3a2436ebd4376cef2",
+        "scalars": 1523,
+        "tag": "reused-generator",
+        "theorem": "aligned14"
+      }
+    ],
+    "modules": {
+      "Alignment": "84038b0363e50e0434b2c87a0f3c5fbbc9dc528568575cfda75763368ff467d7",
+      "Inspect": "d552586e51fad60a4645e8c668f8188b133b501830b277a0030dfb15dda6d332",
+      "Readback": "d27b06add14873b47f94edd4ebc87cba825fb5d2561435713b3293f07ee2b1e3",
+      "Samples": "fa87b5fc8d5f56fe8ec74192a33febe5c7704583ff6d9e98f8e10a8561aaecdc"
+    },
+    "project": "lean-resharding",
+    "projectionsSHA256": "8a17f983d1f6f8c42a61aaefa217f1e43becb6b710bc7183d9647f415d364acc",
+    "record": "ContinuationReplay.sample",
+    "revision": "705b9e705c77e1ab2a4bec54c759c01d04e62090",
+    "separations": 91
+  },
+  "custody": {
+    "context": [],
+    "equalities": 11,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+        "path": "examples/custody.evm.json",
+        "projectionSHA256": "0635f06c0cf41e4d69ddf8cd5aef0138686cc8a7c3ad6156a3f6d4e7e53f6556",
+        "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913",
+        "scalars": 556,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "2cdd216860a8bd8468d3ebbea6225711494c7ac103b17d7835eab5ee78f2a539",
+        "path": "examples/custody-late-fill.evm.json",
+        "projectionSHA256": "40abe94a0f19dee2f739dda6b38349902675f61271c6701649e6a425626f0f96",
+        "proofSHA256": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4",
+        "scalars": 556,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2",
+        "path": "examples/custody-double-refund.evm.json",
+        "projectionSHA256": "e9149db213751c14d620e673684dd671a783e50758368d469d132da71d3cd0ae",
+        "proofSHA256": "2605b251641e02228c3ae5a02284e1d972338af435c9893d7b9b75b66f8e36b3",
+        "scalars": 561,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "4b275b6582ec733571d0652602100a2cb3f322b6e9cc387a887054546cf2e204",
+        "path": null,
+        "projectionSHA256": "15d1a1394ac3ac7d2e437c344889a2923e26c19ed5d7998a29cf14578e414124",
+        "proofSHA256": "cbb24f9ee911cc0850bbfb107e73a388b4c20b3942b50997a6ff184ec7ab1b86",
+        "scalars": 1100,
+        "tag": "normal-twice",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "f919e5d68b349a6853ccb3e6ff2019a13c5f0913bf8525caba43eebb0bccf747",
+        "path": null,
+        "projectionSHA256": "8b11b5721ab83fbfc438c1e395153a6c718a69277810863230eece77feb15a45",
+        "proofSHA256": "2f614d6a12fa2d52a6a31f0491cb3c27bd07c250b3ae96ae0f5153a2d3cb3aa7",
+        "scalars": 1100,
+        "tag": "normal-twice-advanced",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "3409e567e969eac71949af60fa30b82bdf58b1a76fc04f017934836b708f5e23",
+        "path": null,
+        "projectionSHA256": "31a18b31b3fe5e922ab5067909c63ba24578acb3c953841b3dc038c651888d73",
+        "proofSHA256": "4685463f6c7475e8739e95eea0b0b786283c676c6d9d54dbeb82c285ba17cfb8",
+        "scalars": 1100,
+        "tag": "late-twice",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "3f4ca502d6043cfd13d79346a82feb8c85f32401c073fac95e99da5becb9939a",
+        "path": null,
+        "projectionSHA256": "d95810dc226405f59d85915c129eb8b29a04f147e1494f35e3a3544f6efe45a1",
+        "proofSHA256": "216142ea0edee431144bed18afa79f82cc51e6827a33cafccc77fd9905ad0f50",
+        "scalars": 1100,
+        "tag": "late-twice-advanced",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "e38dfc98e4d76573ca4b3f9c402d1e33e9280d5894023adf74a89dc64ad382da",
+        "path": null,
+        "projectionSHA256": "b47454c0dcf99ef94fa7b1bdf011975629b15b88854d0155ed1a6b67664972cd",
+        "proofSHA256": "faf5ac7bc797a1ff420022a0c5449b6d943a00d6f3cfd7825826b5942acb6c26",
+        "scalars": 1100,
+        "tag": "normal-then-late",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "01786c5ea7c91bf5cbf48e6eecb8cdada46099492723246b4abfb82b647cae86",
+        "path": null,
+        "projectionSHA256": "d3dfe4b0a449a3584c064e616689b7051d115b4b71e30d4dbd7e70730d558d6a",
+        "proofSHA256": "27b05e6b2afcd4e7ed54aef87c6b87b078919981691435706a335c1cb64d1d48",
+        "scalars": 1100,
+        "tag": "normal-then-late-advanced",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "d42335c0735f8ac438733dd82d38e9031576fdafc171c3e19273b7c3abe3141a",
+        "path": null,
+        "projectionSHA256": "79dda8516b44241dc0dd4953af70e7ff75536d22f2073792ac537f43360ea011",
+        "proofSHA256": "599928abfcc2c993a7f0400de8c7fcd51b50ae17977fc096f2c115976bd63587",
+        "scalars": 1100,
+        "tag": "late-then-normal",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "d652f809dc998c130292de7967c5d38ec5be9586391151aa9668be3717b69e35",
+        "path": null,
+        "projectionSHA256": "b7cf3579aa098e21b56297120617867c73b25d04d12c0ab592c5546714d721d1",
+        "proofSHA256": "26b021eed84c88a306fed37fa9c32c36e65faa663115b6ac7d01c21e7ddc5803",
+        "scalars": 1100,
+        "tag": "late-then-normal-advanced",
+        "theorem": "aligned11"
+      }
+    ],
+    "modules": {
+      "Alignment": "c85b8f20d54c4fb8f6398a084b488511d8cdf2682bd7e15ccd5dee6775feadcb",
+      "Inspect": "cf98204258b1edce3597e858a42f9963b84f95106a64835bbfc18c2c446ea80c",
+      "Readback": "5321575e34e709a8bcb1c02d646fdfa6fa1fc76e5e2b4a1daa145f1bc95bba02",
+      "Samples": "75366dc872da5cbb5d56695625865ca6484df611748f88071ccbdf9247d03075"
+    },
+    "project": "lean-erc-vaults",
+    "projectionsSHA256": "43638449417a6aa94f890a98a2b887d3d01e5814e0fb6dad7773359dae41a92f",
+    "record": "ConcreteVault.Custody.sample",
+    "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
+    "separations": 55
+  },
+  "groups": {
+    "context": [],
+    "equalities": 11,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+        "path": "examples/groups-safe.json",
+        "projectionSHA256": "5b7651a8e94fa2469f01a72d2c0884c6c832459712acca9b32fbbfa60564973a",
+        "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
+        "scalars": 122,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
+        "path": "examples/groups-alt.json",
+        "projectionSHA256": "06ec2e98f55ab3d836a130fdaf7783240349aacbd4bb747f4fc5fa5fb527e84e",
+        "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064",
+        "scalars": 123,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e",
+        "path": "examples/groups-unsafe.json",
+        "projectionSHA256": "4260a362c4d826e0c62b34cdee25fe12f88bddde50fb093118e7bcd6f775d01f",
+        "proofSHA256": "76bf7ab9f350bd5bd4a685bba97ed08a95aa66a40ae9cf15750c84fe3263ed98",
+        "scalars": 121,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "884d09cd03bfc4e479aba0e0ff7fe05b7ddc92054e7a49cc2b943b6dfb97e750",
+        "path": null,
+        "projectionSHA256": "3fdfb0f6cfaead2ab40dad85a4ea92afbbff609c3849498b26f287e906959854",
+        "proofSHA256": "3dbbb40f3666c330f400c985eac0decd29f1a7db30f3cd0e5dfad3fa94d59b24",
+        "scalars": 131,
+        "tag": "keep-twins",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "cb345741a7ba3d389bba6ff2903091fe2246dee8046a3e1d4183f8bfcfc0e191",
+        "path": null,
+        "projectionSHA256": "3251c62ab2d7e5cd15ba89aaedf28b30025868e6cec923e674ee36490f4f4557",
+        "proofSHA256": "e70adf7e30953900ebb3f728831d3b5b6878674cce1c3cfe989b625aa6942a6d",
+        "scalars": 129,
+        "tag": "drop-twins",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "1bd3315773dc622cd753bccd790eb0846a0fa9672ee37c2cf7aad3477f1b7293",
+        "path": null,
+        "projectionSHA256": "10ee599cc16cacd0d000712cafdf8a28f28303a00d888fb4e1af9932b6bf543e",
+        "proofSHA256": "f565e2a7a1cf227a562e032a915360fbbf9f97f5694aad362a0a25402e3021c8",
+        "scalars": 119,
+        "tag": "keep-overnight",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "795cf8e2e420e7c5025b37c121168122a2f1a052e88191ecab278980ac7efe7b",
+        "path": null,
+        "projectionSHA256": "819aae520ab5ceaa69fdfe591ec0101ae1c8d165e048c59014c17258c23b0dfd",
+        "proofSHA256": "078599959c350512c5e99bca6d0f9ff2a32d89aa1efe56d9def464e9cdfb933a",
+        "scalars": 119,
+        "tag": "drop-overnight",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "55d8d2540c34ab7fcbaf01b42867ea04f17be6f7af18812329c4ec8eba255489",
+        "path": null,
+        "projectionSHA256": "5015f4fca0c83d240fb6daa5efd99e4a50e33dfc4d2073ec3e7d85b0e00b0751",
+        "proofSHA256": "868ae51509a5c7e8ac10b9ebe4af017b6bd0cb64cd46a9b1079438444e8a1775",
+        "scalars": 128,
+        "tag": "keep-unknown",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "71b536210dabf6c710f1b1909c072ea63bfc5387ec064d5fbf4c2f00d9150bf4",
+        "path": null,
+        "projectionSHA256": "e0ba587a451f0f4424e74429144d176244b7ef01ed3672e5a80bb991fa211c25",
+        "proofSHA256": "1cfc5ee584ce5a5bb58f40eb64fd51eead409cde088f192e09aa05a6e260249e",
+        "scalars": 128,
+        "tag": "drop-unknown",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "29e74fe56d37c8aa3781479334957c124c8d556edd718b260801d79cbd55ac68",
+        "path": null,
+        "projectionSHA256": "6f6b0626654fa838c75708912d75e0d6e0dc12363602b9ec1d55c79cd7b7fcfd",
+        "proofSHA256": "e76f9ee61c75a26898fc0f3e74049e8c005540315fc255710bd053ba61a9846c",
+        "scalars": 113,
+        "tag": "at-cutoff",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "d66968914521a5a17da76e89ee284da817e311b5f2684d1762064f8258881970",
+        "path": null,
+        "projectionSHA256": "56f354f125c84bed106da38f8c268417bc684bf89f3aecbfae3d7414449ca683",
+        "proofSHA256": "b0d2e07a866f0a4dabff0a91444a4b9fa9d6e40e2151083c0eaaa64b870b6728",
+        "scalars": 115,
+        "tag": "past-cutoff",
+        "theorem": "aligned11"
+      }
+    ],
+    "modules": {
+      "Alignment": "e5b847bc82926ca2da0452aaea1b46112b27b811b63fa642e1723fe573fc95f1",
+      "Inspect": "42f02df9f5124cafec046a22f284d44e9847a99acc075da78fd8a78a140b1685",
+      "Readback": "cb6c8a545ca997acb5a3e1faa31b466351040e2febc3356bd1606f2565e2f19e",
+      "Samples": "0f91b3495f228bd74710bf5e5c0018a78ab85246fee14d93ea64bee3f8cc74d4"
+    },
+    "project": "lean-parquet",
+    "projectionsSHA256": "a5e783c07f5e128e6ec56436debcaf4e2f258854d4b0a75564acb4845243cf23",
+    "record": "GroupReplay.sample",
+    "revision": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933",
+    "separations": 55
+  },
+  "intent-batch": {
+    "context": [],
+    "equalities": 10,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+        "path": "examples/batch/interleaved.json",
+        "projectionSHA256": "0fcefcd3e09ddeb8392ad10b2bb5380d827318964ebdc1defd3953585addc593",
+        "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114",
+        "scalars": 190,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "cefc48d6697c4158bff2b1ee0e1ae15c6382c54d2f7b6047228f8379b4b77dfd",
+        "path": "examples/batch/alternate.json",
+        "projectionSHA256": "cc85067624ca46cdd5879051b6d31681af73600d453f6545f935f02a694f5cdc",
+        "proofSHA256": "5dd8dbf828796a984d14b8487e319260bf89f0a57f4d2c63f438bf868560d634",
+        "scalars": 258,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef",
+        "path": "examples/batch/reused.json",
+        "projectionSHA256": "5ecc3f92b2e253d3430567affccacd570efbed0d21a762b29c37d92ca0319705",
+        "proofSHA256": "6c6c03422618afebdfe9f6637b7c94363a25e353ee891607d2bd401bfa80e875",
+        "scalars": 190,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "785dc8194dc17a74cbc4d4302f40011d0258b556adbb464fabc8f3dd9063955b",
+        "path": "examples/batch/swapped.json",
+        "projectionSHA256": "28dd7498b6456967f168989c356793ad1fb19c1c5bac6787e923bb287a8d03a3",
+        "proofSHA256": "061c3efb4e7bea1f040ac94e3fd918c520cd88b376ccb0dc08f51dfb3608a20d",
+        "scalars": 190,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "25eb2e075878f8495158e09c23ffbd99df6fd2d8a0a4ca610256de34f1081468",
+        "path": "examples/batch/stale.json",
+        "projectionSHA256": "a2e6283434994af35ac46f2ba82272270ec3ecdfcf8fdeb11b2b0ce6a911fa13",
+        "proofSHA256": "849638f74292df7fac15f16c01862639401b912b519f7f61e140434eebf2a32b",
+        "scalars": 190,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "2f11c602d9e095171f45cb2662a63f5f3e87aaa50913fae5a9b6f7deff4cbe82",
+        "path": "examples/pools/stale-credit.json",
+        "projectionSHA256": "f6ae5cbfa7ffc0987ec6374472bcee4e51347f8e94650e1dd40307d80e3196e6",
+        "proofSHA256": "33cf305909dba08c72cd4b3385c6cac8e6bf9ffe87f50424e77c92fc57d3b8ae",
+        "scalars": 108,
+        "tag": "Related3",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "0deb9f21b7e69ab9bf928883c4d7ed54e2a1c5da581833705492c54ace965d11",
+        "path": "examples/pools/actual-credit.json",
+        "projectionSHA256": "9988021a2f119d2485cf4a6acb355d868287fa5ea664d25b8b1e83b2b32fc7dc",
+        "proofSHA256": "328a39cb3441e09a4da7706dfde7c82ce89ad68587cebd6a375ea853d74e8676",
+        "scalars": 108,
+        "tag": "Related4",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "424380647ea929aa21687f71ccea9720e584c08927a48d9c2023ec3c6fc301fd",
+        "path": "examples/pools/late-credit.json",
+        "projectionSHA256": "bb6f96257ba4ecbe62543e1fdec314024b56cd1a9f16e7f4d6d91215a59fbfee",
+        "proofSHA256": "d0d9a1460d6b7b479912b7f494286a58ced2c9d6a2511d4e9375cd1c83b18b99",
+        "scalars": 108,
+        "tag": "Related5",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "575af0e9c83ce935f512da64f119312d7b75fd7ebecc8b0afb1d0957a04c0239",
+        "path": "examples/pools/refund-credit.json",
+        "projectionSHA256": "a05fd06ff8471338263caa4d04cf07176aef05da27a9152eff240981e089326f",
+        "proofSHA256": "94efa035afaf175948c5bff3aea5830a4c06fa30da3fc6adfd840de1953e4f13",
+        "scalars": 122,
+        "tag": "Related6",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "cb0176a2a2c8c5d5b7430a8be2e152b9bb2440035596316af1a6237936bc29ee",
+        "path": "examples/pools/other-chain.json",
+        "projectionSHA256": "37e0bb90aad55b7c21dd6faa3d46cb8d896783363c6672aaca0dffc3c1233db9",
+        "proofSHA256": "3bfb4f2ba80ddd69170991d8685cc78b0a309b0e3da1bbb31ffa39c4a8eabeb4",
+        "scalars": 108,
+        "tag": "Related7",
+        "theorem": "aligned10"
+      }
+    ],
+    "modules": {
+      "Alignment": "ca0c8678c576eb2e4c6c160e30fe95fb46f35f59be504a671101e0109ee29b63",
+      "Inspect": "a51434b147b1c3a42c57c537909d0bbf4e36de1fdf81e9db23b56ee773d7ce11",
+      "Readback": "21a7f925204515eee1b7cdfbccd5e7b189898f006609fe3b9545f2c003303248",
+      "Samples": "b98ef8305438210fb8d86653a3f8def22565040dc6842aab85d3ebd224727a8b"
+    },
+    "project": "lean-erc7683",
+    "projectionsSHA256": "8428cfbc599c0b2827d36ed00168f68818a418258178223196c65cd0a1194ed1",
+    "record": "BatchReplay.sample",
+    "revision": "2fe855f7a0be688d6b1fe1e773023d80fd967053",
+    "separations": 45
+  },
+  "kv-decode": {
+    "context": [],
+    "equalities": 16,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned12": [],
+      "aligned13": [],
+      "aligned14": [],
+      "aligned15": [],
+      "aligned16": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "8b32c594171c5c235320b67fcad9868dcdb8c5d9cd8953deec58fbf4c5ffcb4f",
+        "path": "examples/kv/swap.json",
+        "projectionSHA256": "030de090c7ecc24c370e62c845df5b5dca90240ec44dd882f0e6d446481e3c6d",
+        "proofSHA256": "fde4cfa9b924eb4ae735dcb019851b3188dffd159554cc0a9a62058fad5aa99c",
+        "scalars": 804,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "0921c2ab202db15daa151d1a531956ea01dca79c231914bcbb5edb0d74f65b7d",
+        "path": "examples/kv/compact.json",
+        "projectionSHA256": "072923c2e5440f7fc4553a3c5d39af4c5eaa1e3794711a97d17fe15a6bb2a54e",
+        "proofSHA256": "5b02c92ff8728c9b3bace62b7d7e225397ea3dd6c346a68c4344731e414f2690",
+        "scalars": 766,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "af1d2436d5415cafe554a9e71b13079e127bde8f9722d34470d54a747a95a8ee",
+        "path": "examples/kv/stale.json",
+        "projectionSHA256": "6073edb1d4e2673015038e69d68ea251e2270e180ce1cceffea8a2e9c6807daf",
+        "proofSHA256": "0844f88d066b851635c3a993c9fc0728e2c0414fede0884b0e092153e9c0d551",
+        "scalars": 800,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "0328f6abdd00ca549369a754910609d28af8f55ffea96c140781ee0af1b0ea8a",
+        "path": "examples/kv/hole.json",
+        "projectionSHA256": "84a8b7502f3d50fe8d35d83d7b8e963e08da7c0b56ea509d14be6b548b2b3718",
+        "proofSHA256": "32871118c94109cdf576037d17bdc6d063bcaa423f85f158d45a3e0d927fe34e",
+        "scalars": 800,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "1fc01b524ff306a9d4a079150fdc2e8c3545984ad5878c91fbe5c5b8a1329342",
+        "path": "examples/kv/positions.json",
+        "projectionSHA256": "5085e812b5726ab4cd3e6ee3b85c85b3409745bdf8d999eddb68c3b8da3cc59d",
+        "proofSHA256": "0cc3532400a23cc44079098bce71537eea86dc0c101025f59881732c05b783a3",
+        "scalars": 804,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "36fcaa6f666d8546904496eba691917edec85aa1865080b49ea786f122217cbb",
+        "path": "examples/kv/equal.json",
+        "projectionSHA256": "35ddddf4a3d701c6257e061bcd76e22b72d548581e8fce1806ae58ecd7d08346",
+        "proofSHA256": "15a977869ce9a927f2918eea639b37175a8701320cf6a9a03c8844c39786c176",
+        "scalars": 275,
+        "tag": "Related3",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "5ce5416ccab00ff98866ec26f36767074b56b2830060a84ddf25281273d1a9b3",
+        "path": "examples/kv/skipped.json",
+        "projectionSHA256": "9f4c6b3bbb08b80ff860aba8f516ad90a33e365e04970fb109d387c24d317b2e",
+        "proofSHA256": "894492000d750b05089424da7ec7bc942498be45894c2c2c0306b891ba1a0ae0",
+        "scalars": 271,
+        "tag": "Related4",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "ea88e90e43910dc028703db7a7a488473957d834fd5130d57c79885fd18f7331",
+        "path": "examples/kv/wrong.json",
+        "projectionSHA256": "ab51b857e9203376cb28c461273cecd4da2f150123bc01326c9516b7c2573610",
+        "proofSHA256": "5750ad8c9f723864db67166f5c9e50b8a1e498cfa636dfb27ff2c6b4aa7dbd4e",
+        "scalars": 275,
+        "tag": "Related5",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "881a4eb77ac35985f250d5fe310033f1e1e18599b406bba9470ee4cf4616687c",
+        "path": null,
+        "projectionSHA256": "9d8e83ecfd504b371de29480a349b1984facf919e3e020b860e5dc8a26c2ad9d",
+        "proofSHA256": "e2400bc46df632572535551fe82824da7770fb55913ec5fcf7fcb2c522fc690f",
+        "scalars": 410,
+        "tag": "three-way-cycle",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "71d7e8fadd614271fe807844b4e8cca56babdae1aa747a6927bf5493bddcc9e8",
+        "path": null,
+        "projectionSHA256": "783794d87f6740ecb4f704054abc8caeccfa5d66ab6cfb9525d5026fde61d9ba",
+        "proofSHA256": "8c96bccb2312c9d5015bb70e335c05c8f90ecd5361e1b267289876110b7d556a",
+        "scalars": 410,
+        "tag": "inverse-value-cycle",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "2ad270bac8f128614cfda75ee91948c9efd0d4374b9c6c5bd2a2c35e4da1a953",
+        "path": null,
+        "projectionSHA256": "210c5314a10bb36283c1ad5233db5910fa89ce065f9bb458b40b4e9a200b292e",
+        "proofSHA256": "f3377e87176f3f9febaa74eb5560c0c77b8aab4a7946bc1d474079915fb78545",
+        "scalars": 945,
+        "tag": "split-append",
+        "theorem": "aligned11"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "928bf3ad2f16b34ca5a5d1b47f399216bd2333952b89aaca89774a0c813f225f",
+        "path": null,
+        "projectionSHA256": "cd9d21d3e7c10dd6a1f5a7f27b6067554ba0ce2c5dd0c1e018e423385e6f3869",
+        "proofSHA256": "d8802f92befcf8b1efb1bad14f3338c95b54296dd1dbfb93bcb17e3af32869cc",
+        "scalars": 947,
+        "tag": "double-identity",
+        "theorem": "aligned12"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "cb15b18baf91ecadf6d658989484462fa1aa9d2515bf89a0e52bd05e7fef8deb",
+        "path": null,
+        "projectionSHA256": "7c72315a8df24afd343d669e04a10f5371be19808bfd8b3d0d8819c177dc7d2e",
+        "proofSHA256": "62b64edb2d35bb0eda63b84576dc6fd6c26927376c2284dbb62e32f119d0b688",
+        "scalars": 804,
+        "tag": "reverse-layers",
+        "theorem": "aligned13"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "e633590ba0a629d8bac5612cac01306f563d0772a6502cc2bc5c285029704097",
+        "path": null,
+        "projectionSHA256": "7e020c3544d558f0a63b0b5266c455fe8a30e0ed8f9052d74c6e19350bc5f942",
+        "proofSHA256": "121a2ffe4129515325b248af32a7581094f305fee4c445dcbaadd5e568f282e8",
+        "scalars": 804,
+        "tag": "stale-layer-order",
+        "theorem": "aligned14"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "207c9f256ddfbd658399f66e4b94a384db478b77d81241aad2e405ebec4e220f",
+        "path": null,
+        "projectionSHA256": "5f908880f1d139b02eec3b347ee336151d756337f0ef6beea8ed11b547da0fd8",
+        "proofSHA256": "257c222fc8672be93ec2fa0f7b8b16fcd44abb452797532f8b8f2eb5587baaf1",
+        "scalars": 766,
+        "tag": "masked-twin",
+        "theorem": "aligned15"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "e9b5a6fa6f12d1c36e57deb82228353cc63994eaf059b3fb74bd97b38d4f926e",
+        "path": null,
+        "projectionSHA256": "51b92ecfd6f4644700f2ffa120b16d5a4ea06d87e0abac06483b2082dfb77bf9",
+        "proofSHA256": "ff71c7b3e5459051e80ccb9c7cf5c752f8ead5be787f4f6b3707d7e405974985",
+        "scalars": 766,
+        "tag": "masked-twin-read",
+        "theorem": "aligned16"
+      }
+    ],
+    "modules": {
+      "Alignment": "fc40165a2413b4b9fef10b09c3ea024ef4022406f771c9d54ad1673e41960c7c",
+      "Inspect": "8c7bea9dd7516bdbec2631fba33d1096fe7287096f74831a4354433b00d2a89c",
+      "Readback": "7b4b0e2645d3e4e17f43ea5b804f27edcc7a44afbf378eb9d347cf441668382c",
+      "Samples": "b783912c009df6ebeb0f7601698582dea15da06e6a0d9b9b5d551007578a2e81"
+    },
+    "project": "lean-seq-packing",
+    "projectionsSHA256": "e4a5ff215ed7f4c78f1e52021a8a8b3abe69ea3166acdcd07c5c2456790a77b2",
+    "record": "KVReplay.sample",
+    "revision": "43787e1061bbd5e403dba92a493916d485957b08",
+    "separations": 120
+  },
+  "lifetime": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+        "path": "examples/lifetime/numpy.json",
+        "projectionSHA256": "9462e8ef6d84645f804570739d344b29a073a1a352d377d62a6aa77a0b6f1ce3",
+        "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5",
+        "scalars": 82,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "0abea62078a8d52260cace2c6f6d4a34cb24ba35d155a1cab57c77a77e27009a",
+        "path": "examples/lifetime/numpy-alt.json",
+        "projectionSHA256": "1230fbec3e141c89729bb6783c11465b576a5b76e766a32f331ebdaa0dcff2eb",
+        "proofSHA256": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea",
+        "scalars": 82,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0",
+        "path": "examples/lifetime/numpy-bad.json",
+        "projectionSHA256": "e583587926a82f238f63391ab458495d621afe4b9058330d57c7fc7bdf6b77e1",
+        "proofSHA256": "3b378b4934cbcb0d7541131496846ab650407275529f04ff8e250b7b52c7bd5c",
+        "scalars": 82,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "3fa3b2cd51c664905e643f5f1b7ab3225cf0d5a5bb6a59478e5132f2592b816a",
+      "Inspect": "7fdac70398f9f382dc2759748d7360687c40af14bb90f9858121218195fdfc7e",
+      "Readback": "ac3263373683f7ba7dc792bd0fba78791897ae2d45b9bdc6fbb6f314e594ee46",
+      "Samples": "81f46432c8bfec30783b34c803246afa10917819dd20f0e5291521d58f2d23c8"
+    },
+    "project": "lean-dlpack",
+    "projectionsSHA256": "a9a5931898d75a39079ee34446ecace2755d4e50c1940a7cbb613b9d67aa12fa",
+    "record": "Observed.sample",
+    "revision": "13d95d8a18028781b9e7291b6d66ef00668d4726",
+    "separations": 3
+  },
+  "mixed": {
+    "context": [],
+    "equalities": 4,
+    "equalityAxioms": {
+      "aligned1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "aligned2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "aligned3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "aligned4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+        "path": "examples/mixed.json",
+        "projectionSHA256": "cbd54940e3efbdd134917d96e843738b4f95ba14cca9e4e12c4c7ddb354e75a5",
+        "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade",
+        "scalars": 344,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "8b213593f1aea5c13b1d13ee2ed1f0589f097b470e11bc89267763e7f28beb6b",
+        "path": "examples/mixed-reversed.json",
+        "projectionSHA256": "5cabf98599b32622f5594981371ecf21da6dbaefbd5852a0293792d10b5036a0",
+        "proofSHA256": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472",
+        "scalars": 344,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9",
+        "path": "examples/mixed-bad.json",
+        "projectionSHA256": "354a2a41ca6298ad111776328024514347f787edb73d380a70f2c1b09c61b65f",
+        "proofSHA256": "26ae3aa1cfa1492a64f716a818a1d63c816ea53d5e6c3e01b7e6c2f9e130f707",
+        "scalars": 344,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "26d13aeb93e8e08980d145b12b7bf1ad9f485ad63da0918037996eff9ba5c739",
+        "path": "examples/mixed-partial.json",
+        "projectionSHA256": "836c927f1192c6986acc53c380bee48aeb344c4735b157c518b98e2209d3c5ec",
+        "proofSHA256": "b2a4edd6238d1684715acf3fa942cd65ff982f6c162209023e0e802fcf277be5",
+        "scalars": 342,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      }
+    ],
+    "modules": {
+      "Alignment": "bd69d8a62254eb28dd80e9a22077da097e75a9e9f2f3643fc640d0f27d2122ab",
+      "Inspect": "793302f41caf705d441ffd64365a83e6e9e168d030bc87d27d1407051bd83044",
+      "Readback": "c614fc04f7432d22dc7b10970cc1e29be2fbe7ff86218d2c0df4fb60d479d062",
+      "Samples": "243a5a44339dae5583756b7c21d0862738b6193437cf14a8a6c59c0183888a41"
+    },
+    "project": "lean-lora",
+    "projectionsSHA256": "0211291e1b1cc6081655182f8a33dbd8ea787330a6b0d2040b063870d95507a6",
+    "record": "Observed.sample",
+    "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
+    "separations": 6
+  },
+  "mxfp4-shards": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "cda080a54abf23f800b484d2ad70dc3b1e0bd6f6f69af6650c162df288b743f1",
+        "path": "examples/shards/split.json",
+        "projectionSHA256": "0e0ca3fb4dedcce757166b2027b46a33395b59daffc0fc58f8332e2c807252d5",
+        "proofSHA256": "b4eafd0a102238f8a4a6341582df699cb3aadfb12a18379cf8d7668cf3cba870",
+        "scalars": 529,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "aae78b7f5ccdde4353f6ac0beca1ed7036212202a34112e9cc2a438a0e9700db",
+        "path": "examples/shards/alternate.json",
+        "projectionSHA256": "e62454a3c666950576190613a21338d729323eab8d7ce157f91f9688c10b32d6",
+        "proofSHA256": "efd15521d1e9be9715fdfdb23a8b17e41248ed3d5938bd65999b52ac98f5b486",
+        "scalars": 727,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "67dc0ca213353f9a584376231f25ea396dd3c7f199e53cffea969f197e819916",
+        "path": "examples/shards/misaligned.json",
+        "projectionSHA256": "e09fd1f4cee279ad6c5dfc5ea337ac7e238b48293a6ca09367a943768c9248d7",
+        "proofSHA256": "1b1993158408069c7d81567acb15bc0c1df91430287cfdb315c26dc13912eedb",
+        "scalars": 529,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "6b40598f8382a4e859b401546ccf243e5d88ff81efa9b23ef56f293b01cad9ac",
+      "Inspect": "272e8a984b2b59d4f2f29bb91e78f3644ada72d2aef9bb82e44fa0930a8c04ce",
+      "Readback": "0cf57b12a4096da382db5108a1f6e5ca9bd656a34e2954c746a127066d3b5039",
+      "Samples": "15e0a948281c46f7f774cbb8ffb080b5cd52d3c70b611cf174f12a8db8e56783"
+    },
+    "project": "lean-mxfp4-convert",
+    "projectionsSHA256": "02e3018a3217d18d7212b94db481171f62f5b34f341dd33edda5ac513b776bf0",
+    "record": "ShardReplay.sample",
+    "revision": "f7667eeb825d85002c7d1c088d88a1f775fbdfed",
+    "separations": 3
+  },
+  "narrow": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "f4f7a99338241ed3254751f211e309de527d70e77573085efe5c8cb9ad2aa862",
+        "path": "examples/narrow-above.json",
+        "projectionSHA256": "75e05150889995626ce7a2f7c42b653714c0a1231c11af72a950dadf1398c3da",
+        "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50",
+        "scalars": 204,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "9f66a3fd796779b34070f8813c73de77d26d764619069672023c600f1eac4efa",
+        "path": "examples/narrow-tie.json",
+        "projectionSHA256": "e728742d1386e50e02d1e66ccd850a8b8dd7b4cc7e6d7031c241ec7421640653",
+        "proofSHA256": "4915c7b726d30685b94d732fb075caee3242c70097e00f9cb8539051d601d919",
+        "scalars": 137,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "d899fa070c12486599fa7be178dff594535d1faac5d1eced750156899dae6fc1",
+        "path": "examples/narrow-below.json",
+        "projectionSHA256": "1b74744b933c226e9c33904a3bc555b21c57d9c337008d9cd338b5d1c22ab279",
+        "proofSHA256": "d10989ee2aab298a97dc29f88aa61b3dbc863855139caca7e33beb4d3a92477d",
+        "scalars": 204,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "30d20b53e9c5022f0025c9f1f2a1a3da2abad16961fc7c973e83c2a86bd7f54c",
+      "Inspect": "f4b1365b4e1d52c87f5b87bc5999f9b29e6a5c5d8be3fbfee3d4322b8d26ddc3",
+      "Readback": "b8e1d896ac62101f84557337fa0c21049bd781257c9f66619244323152eccd69",
+      "Samples": "ca6b2b40ad9b9e2c0006aebe8a833fa11894b23e34e5830f256785f7e6b56840"
+    },
+    "project": "lean-microscaling",
+    "projectionsSHA256": "d6d720674df458d5b77bcbd041efb9be80508b62b0b698d17ff56feb6ff6ffdd",
+    "record": "NarrowReplay.sample",
+    "revision": "0a7dc3a62431ae6478bac3302c139977cb63ec73",
+    "separations": 3
+  },
+  "nested": {
+    "context": [
+      "NestedReplay.parquetSHA256"
+    ],
+    "equalities": 6,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned1_1": [],
+      "aligned2": [],
+      "aligned2_1": [],
+      "aligned3": [],
+      "aligned3_1": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+        "path": "examples/nested-safe.json",
+        "projectionSHA256": "b82663fc1d8afe5907ae2535190e1e8622cfb570b6396deba458d50b7fdc5234",
+        "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
+        "scalars": 858,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "65ba98d30ea575d65b9451b3a49ceaf6db41f491003915eb221cd2817c74a9af",
+        "path": "examples/nested-alt.json",
+        "projectionSHA256": "0a69df2118b33b80a85fdeb8d21d40c755a26618115743897494fb74ae9ecc10",
+        "proofSHA256": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c",
+        "scalars": 790,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707",
+        "path": "examples/nested-local.json",
+        "projectionSHA256": "2572a8bbec7c90e52a6fd66ba357b48fa8c62d383455918899461b245ab767f9",
+        "proofSHA256": "6d9653ed8e90163682774f8267195d9c1df5d0afdabc65f39b2a0534aad215e2",
+        "scalars": 858,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "cf2db20be4fe157e6a9bdefd592b7819c2d96c346de6a605eb44d9be5421ad8f",
+      "Inspect": "1b696daba1d9f38b2037968f912dbcb4d94f4fa9b6b0f2a0bd12bed2c7f11c80",
+      "Readback": "d55a388e71e8414d4414e342ec64b63572f3cd94dafaeec35dc625372c2e27c0",
+      "Samples": "9cd3bbfd4d2ea7e17e8d07294217db9171e159e5302d83ff4ea9bcae28edb8c8"
+    },
+    "project": "lean-apache-arrow",
+    "projectionsSHA256": "f701427a05e7a381d60a079d13c2efb48d081aac665a7d25a10daea22bec4960",
+    "record": "NestedReplay.sample",
+    "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
+    "separations": 3
+  },
+  "overlap": {
+    "context": [],
+    "equalities": 11,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+        "path": "examples/overlap.json",
+        "projectionSHA256": "a4e2f3ebc58894769a79a51fb618ed028645536d8b7f4b0fc4557518b163c23f",
+        "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3",
+        "scalars": 132,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "9ecbbb2a0c68ef35f6d6e063ae4df351c6183d8bcae95b918217a2957ca76ce5",
+        "path": "examples/overlap-alt.json",
+        "projectionSHA256": "309886c6cdcbc80cb5e8fa702628c8c77d73c5aba65096f3b8bcde9c6dde5502",
+        "proofSHA256": "b75b4939b2115c2af347ca4bf361b69269456585139e7d8e3b43c618da2e57cf",
+        "scalars": 162,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e",
+        "path": "examples/overlap-cycle.json",
+        "projectionSHA256": "6a60500bb5240f0569db36daabe3b778deb782f83a146bbbc2d5e56e18ddd19b",
+        "proofSHA256": "9d37d01c955d17bf0b17a17550608e2893c4d8dce737cffbb89554b9a8f4634b",
+        "scalars": 136,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "ece2f7885807ed16307442e01b9bd204cc95237800e4920a5366aebceaba250b",
+        "path": null,
+        "projectionSHA256": "10477c5574c667176f04a094e083cdf78fbcf7db9c63fc61d253616ad5c8ebad",
+        "proofSHA256": "225abdeace51588d7a65ea4d4ed165c60773a29a27fc4c519d7268a151af20e6",
+        "scalars": 135,
+        "tag": "deferred-gather",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "3419c51423b350c83c823f76ce3329a12e5231cec69aec63d1b7c5d75a2f10cd",
+        "path": null,
+        "projectionSHA256": "03c5d2bbb2d76e0231d0890d6e2b8bc6acef04a688b0d7675ee34b795e0a2753",
+        "proofSHA256": "e2ba75853e9ccb817a6ef2f6f13f37bccfa5c0ca4944c00e69e12e01875ca918",
+        "scalars": 180,
+        "tag": "same-members",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "9ca22f0a497603f9c703c5ccea4d07d82f0ef0f07e19dcd3090c33fac83af391",
+        "path": null,
+        "projectionSHA256": "4354b870c5399d8af4dcb015cdb325cc4b6cec42c827ce9dee05aee59d80b5cd",
+        "proofSHA256": "0c4fe91cbd5eddeb3e85e425eccb8cc90c405ffda003410774b2de82a145ed0d",
+        "scalars": 180,
+        "tag": "reverse-waits",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "f13f69cbbaffc04f39a6561ebd9f1ba67aa10380642524f55fd99d84c0798d7b",
+        "path": null,
+        "projectionSHA256": "ae2efc9f1dfb3b492c11a2e125ff895eab19366791891dcf172aa371b4ed8379",
+        "proofSHA256": "76ab50f6749ffdafdf4a46602d077d0942af567d7cf43aa8a9a8ca6b8a7d5c1a",
+        "scalars": 136,
+        "tag": "early-relay",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "f16b12bf13e96252c9b9a26de8095d61977f688e56204ff0f77f7f05dbfa0fba",
+        "path": null,
+        "projectionSHA256": "b2fba9fa44956f89ef0e420dc008d5d7a5307a234fe49058833e9c8db6f380b4",
+        "proofSHA256": "6ab475b870d88972892e622d9c22e38f93c7d61514aeb20ddbae613e87282536",
+        "scalars": 132,
+        "tag": "gather-ring",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "46632f57d8c660eadd104a2a18580997e0c7ee71872a0022d680c5c7ae60051d",
+        "path": null,
+        "projectionSHA256": "c0a6d4407166897708ab4ec2d5780761e5d93f83901f410b7a4ccbb096e34a4b",
+        "proofSHA256": "ccd767528c4ebaa0994c94b0438c3a4112f9af010eb620355639bafbbff32354",
+        "scalars": 180,
+        "tag": "crossed-groups",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "fb850cdb8dbce09a3cbd458ec0e0c3dc96cecc80a5f9720424b4ce51a7cde575",
+        "path": null,
+        "projectionSHA256": "202c36d68145edd62f381378734363282d3512e975d01aa1d0f260629db1cc58",
+        "proofSHA256": "cded34bab6f22295903105479930892c033e042b5d12c6dd4fb6ea28dd6c2c69",
+        "scalars": 180,
+        "tag": "duplicate-wait",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "7b6585d41326300c336d79bda8d2955841a19dbeb7b29f05e8c2e63e36966982",
+        "path": null,
+        "projectionSHA256": "e6822fe3905a2ce7ef270fa598d05451e61af25b208c72d72329faed686170f4",
+        "proofSHA256": "6abf10b710da4516f8fcdb44adf0df66ad70d3299d8db36778e4f1301618244d",
+        "scalars": 180,
+        "tag": "inverted-posts",
+        "theorem": "aligned11"
+      }
+    ],
+    "modules": {
+      "Alignment": "f29f4fd949a49c8cd725dcb04769d73d50fac8b028a63d2eb417b8c6a6785c13",
+      "Inspect": "d90550706fd55c02b9811d761bb02a420b4261e1b5b99770fcb30464c6a1c31e",
+      "Readback": "7935e7ac7585feaa6ce8b72e2fff08ff5bc8d5e35228376a01214fe76175e8ba",
+      "Samples": "174ea3e0a6a48af04cad8d0babdd62a3a3ef28ff5deb88b05d9c67d3c40350f4"
+    },
+    "project": "lean-collectives",
+    "projectionsSHA256": "25f75fe0987028319b7457bb7f0e3b25230f309a95b9a9112bbd40cbb09ffe1f",
+    "record": "OverlapReplay.sample",
+    "revision": "274a5507deeb18819d586604eb2525e31e7fe98b",
+    "separations": 55
+  },
+  "pixels": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "14c88ee6e783cfc08af5da223580862d328d18c41a115cca4354e4d0809ad1c6",
+        "path": "examples/pixels/top.json",
+        "projectionSHA256": "8a5352e622779bada2820a75d7487004e3f474dc7d5f266b945c93d9c3dce651",
+        "proofSHA256": "be5855c71c30e5f6c529541756c4989f5af199c4e24e7f17770de2977230400b",
+        "scalars": 553,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "a1009568582f3c675bb9bf0f51c6d28c6a2d7f124549c31d4be349ef0dae61d4",
+        "path": "examples/pixels/bottom.json",
+        "projectionSHA256": "0f5eb7f08b5b4369b619bbf74f8e6c3072594a11549be26673bd6acb75998536",
+        "proofSHA256": "2ff9cd854705368c7b034be068b1bdec01e76fe8a82c9b9bbd8c5166d05a3ac5",
+        "scalars": 553,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "19dfe60ee98e642bd3dfa318f23763c1c654fe9e1ec7f03857549610a7def7cd",
+        "path": "examples/pixels/swapped.json",
+        "projectionSHA256": "59a1e755eece4d46da1eb9f14cf90f34e83e4d744537d34d7f763ff34deb537c",
+        "proofSHA256": "c52de616b83d0d1fb9e18eda3c070aa5e685a657a51eb539702358c83d0a63c1",
+        "scalars": 553,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "45ab82798b951dad2d00a0f12940d077d57c2c903927477786ef88ac0c56967c",
+      "Inspect": "62067f13c3536f4a4f86bc0276c025db9ef7fb97623714610f3f265965aa95d5",
+      "Readback": "b624b7b33a67aa1f3217a98c23b061d16afefb9e8e66ec1cf708f9ef3d0793d5",
+      "Samples": "f88a4e0c4082e80de988d8d6c2513bee8aac8bccd7702b2f5ca75edbeced007b"
+    },
+    "project": "lean-crypto-tactics",
+    "projectionsSHA256": "3f95317be6e62a90b2eed7dbdcc2ab81ade577265130d8f712cf3e05f396def6",
+    "record": "PixelReplay.sample",
+    "revision": "38957eefe59be5b0e0ed4fb556c1083f89e8c02c",
+    "separations": 3
+  },
+  "public-transfer": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "6fca75e4f563ab05782fd8b43167af2580798403696c56cce0434823d523d522",
+        "path": "examples/transfer/ordered.json",
+        "projectionSHA256": "7ad58dec523bfe2341713c6ae9ad98f2b1b6c1242f98ee4ab6e0cfc262b3b1d6",
+        "proofSHA256": "dbad538f5ce4b97897e6b2b786b2aea8deb13f9c3135b7b28bcc991b16c03bf9",
+        "scalars": 20809,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "0e1ec37c20f1113d7ae32fac7980a256718d2b6f736621e4e0bd463c500eb8e8",
+        "path": "examples/transfer/alternate.json",
+        "projectionSHA256": "159c472692c62d9b3bbc683dcedf8b823b49a50f649c57375bac3d9cef066599",
+        "proofSHA256": "fce70929052fee0c7786dc8b544acda155b0e936aa231135846b9b1b0aa4c9cf",
+        "scalars": 20769,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "2a2a7dbe7ee94c898da16d7d4c764159c0801afb12773621b8be535d72f0e447",
+        "path": "examples/transfer/lexical.json",
+        "projectionSHA256": "3f259ea0b8e483038503ca18c4e67f81c97eb95ce56cfce5c75fe7d6331908af",
+        "proofSHA256": "6fdd3845689912fbe7d8307d4b365619c3416423bfbb1dda87c9070efa6de220",
+        "scalars": 20809,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "14a5889329173b8c0387ab06fc20fd85a7b894c50791910d8213ba82ab938da4",
+      "Inspect": "2b754a2ab3d38a22938b9606e1d282bac043bf49bea3dc03c651499b9c77a4dc",
+      "Readback": "b24cdee4feabd8314beb13eaa15e3463fc3f18e40e263c3e78f3995f12651fb1",
+      "Samples": "c6343b8369b90ac37e12bb68c7da0996602b9e08702623835d2b0780b8a38215"
+    },
+    "project": "lean-ml-dsa-codec",
+    "projectionsSHA256": "f892c8e4d4f198b3abac6e2dea690851aebed751ff198497ad33bc06b5f99d61",
+    "record": "TransferReplay.sample",
+    "revision": "794176efe658ba8029e5b9b73d5452746ef5510b",
+    "separations": 3
+  },
+  "qdq-axis": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "52b8c9320d634c489a0dbce9dbee373490d1985f44f63fc40aec5d9aee4b2e17",
+        "path": "examples/axis/nchw.json",
+        "projectionSHA256": "f86850fb899594388d2a5e172da20e0cd45687f8653f03c069c7772b041440fc",
+        "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710",
+        "scalars": 490,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "c0b709a392eec38bfe1b689860d8de503fb93ba2b654e3da5a48affd295a5c7d",
+        "path": "examples/axis/nhwc.json",
+        "projectionSHA256": "39ee7c1cf0820c4ce6711a9b26f30cdf9866ebe6b08459f836de8312223c46c0",
+        "proofSHA256": "37ffe1a07c8543841ff2059012b4b335f5bdf4e20607205cbe152708b6b8bdb8",
+        "scalars": 646,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "37a19dcdfdb17c63bff71b2eb3cd69ef543c275be820cff3bb8ccdee3de4a4bb",
+        "path": "examples/axis/omitted.json",
+        "projectionSHA256": "7be8bec319310ce87a892dde2617256cfa52e08f21e1cc542d7f968061653d9e",
+        "proofSHA256": "3622710e9886abc8a649562b0cf90fae4b62d5628ad37237b6faa4f755f0a334",
+        "scalars": 490,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "baea9dc5a97decc95843ec6eaae770bf5f35f3b6a2104757eb11721960ab0a01",
+      "Inspect": "3db31b1ed014b4e5eab2b4eef1c300e996b6445e66399550bdbbbd315275a43e",
+      "Readback": "bf9d7897a8477d84c4a0dd7246a6f2c7c2923e7fbeb4c0bbc645756ce0df830e",
+      "Samples": "45ea3b754cde5e5fa11255b2814705fed9d19b54b7970cd23b76b66c7d96bf10"
+    },
+    "project": "lean-quantization",
+    "projectionsSHA256": "5fffa3bef771f57350832b9d15f306d9f4ca2c98f94f1978305291339b06b2eb",
+    "record": "AxisReplay.sample",
+    "revision": "81f72ef5b8204e0163001e0e85f522978d071080",
+    "separations": 3
+  },
+  "receipt-window": {
+    "context": [],
+    "equalities": 13,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned12": [],
+      "aligned13": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+        "path": "examples/receipt-window.json",
+        "projectionSHA256": "7e0d6d7688ea691ff4f6f73fe9d58175392fcea9eb85ebae31a5121f2402ea35",
+        "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc",
+        "scalars": 174,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "f1711352f29f7c8ccbad6156b9dad224b1200884ebd593e3cf3816a2979227ac",
+        "path": "examples/receipt-narrow.json",
+        "projectionSHA256": "e7f26285701d7a2286964c49137b466ded0f2cf46298948cc9b5611cd3c63fec",
+        "proofSHA256": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7",
+        "scalars": 95,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b",
+        "path": "examples/receipt-collision.json",
+        "projectionSHA256": "c66938035c9870c675742c74a8078009b2b17909128ff168df794ce8b5540e72",
+        "proofSHA256": "f4ef47ad65c2a33c4d72edabcc0318c3676808658021df051192d5221e9b22ce",
+        "scalars": 139,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "1a4d19ad62d8b6cf109dc0c188b73efc049932228699485fe14a679ba1bb061b",
+        "path": "examples/receipt-stale.json",
+        "projectionSHA256": "62b55b23c24d87d4ae6e6e27fb285e6fed9b6732315cf5cacb3f6a9492e991b3",
+        "proofSHA256": "1cf283d37a348a7b4b1f707db6b27b824d95a2435f3543b22463d9a09cbc41a4",
+        "scalars": 174,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "b7025f75cc5f7590cda98cb658f0ccaec9bf84d95028a046851446c74841d592",
+        "path": "examples/receipt-omission.json",
+        "projectionSHA256": "54a0031af5274a55120d13e98f64cbbdb6273b680aa0ae05d7d49006b1e7b82f",
+        "proofSHA256": "734a9bbeaa07f84c9dbc2b6ab901ea008c65a08ee05dcb78a8ee5bb9be2ae13e",
+        "scalars": 154,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "bf32260e149754d3e20c320a7083993c6526abae50f68fc7db959b43633be982",
+        "path": null,
+        "projectionSHA256": "d249e019d6809df9c8e02f13937e6615a43228092cebac1280a8851049329ee2",
+        "proofSHA256": "434b5433158dcff97215285817720fd27cf7df02e7e99b65a7ec33224abb510a",
+        "scalars": 174,
+        "tag": "topic-choice",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "4bd6bfd8dfaf37cf17b8e815ef31fa48555a256bac0653d0d6b52155dd59489d",
+        "path": null,
+        "projectionSHA256": "792068656a7f896385df82733ae6f2543acb8c8afa3bc7f398daec8be07e738e",
+        "proofSHA256": "95234a99cdfa0cdcd2434c94d24cf2830a059e54b0886edee557fe34657dd409",
+        "scalars": 174,
+        "tag": "stale-filter",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "a2ce4ebcee543c77a13ef4ad87755007867c2a9aef2243e9c68656ef72b4d28c",
+        "path": null,
+        "projectionSHA256": "16ec612fbaff194967b32817bbb2edab287ac98a7e32a0060d35ddce41285980",
+        "proofSHA256": "104c182f108dbe926a42e0dc8a8a379a9c10b04ba95cb61d0900109d802a6d97",
+        "scalars": 126,
+        "tag": "two-emitters",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "8290f538b9715274ab440e229dca36c2bc461f1d618a68fbf0874532eafc32e5",
+        "path": null,
+        "projectionSHA256": "da0bc903926b23274d19a706ea98d6702c28fa369c21754464737c2268a49ace",
+        "proofSHA256": "8d2c33ebf93175324e5c26b3d78d11504635b117c896044ac3900992bb2051e6",
+        "scalars": 126,
+        "tag": "duplicate-slot",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "c440a1caf3e7f6ec27b5b4b5b3e761025810a7ede3da4651a1a5a0df7304f929",
+        "path": null,
+        "projectionSHA256": "eaf44ca5ee81683acaab52720b19fb3b2ce6bcdb2ea09c48f55a48e11ffb59a5",
+        "proofSHA256": "d9c152201c69e6634eec2a4bc4d88dec9408832b5c5715649684b395fdc343d8",
+        "scalars": 133,
+        "tag": "disjoint-topics",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "7adf836b10116cf556728151efeb6d8724bdd33a6ac50db3547de5e18e65a0d5",
+        "path": null,
+        "projectionSHA256": "b1bdf4f15014622d68e84fa753553ab0d7276023212c5f10be938a118ccedf88",
+        "proofSHA256": "d0393f5c7da7bec5b83ea331ded6459307d9eb69d3d83ae76a57e5d2f9ccae2a",
+        "scalars": 174,
+        "tag": "other-branch",
+        "theorem": "aligned11"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "ad00a202747d7df73c19590f063896d3b932e450cc4d0f9de675bdfe84ab3144",
+        "path": null,
+        "projectionSHA256": "0d40a0d698dc3037538ef1797fe2bfeae6c2665851bb7f0f951db98de800834c",
+        "proofSHA256": "bcc005887d66b316639c20ac4b87e2ffee9cfa081b9ce17845f8fe8d8a025551",
+        "scalars": 109,
+        "tag": "global-offset",
+        "theorem": "aligned12"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "b8312a15cf353fd4797139f4a7f473d4aa5120b85fe89d555c1e99f158a38f73",
+        "path": null,
+        "projectionSHA256": "2ff2e90823d82edeea040840e400a269b6daee86e3ea736d30f6ed30e561b95e",
+        "proofSHA256": "4706bbcd22f75d879c894ee97a5471e7ec52db7bb17b89013189e51668c7f7c4",
+        "scalars": 109,
+        "tag": "hidden-collision",
+        "theorem": "aligned13"
+      }
+    ],
+    "modules": {
+      "Alignment": "3df55303ed30dd8cdaef117f0d24b54cc98e9aaa6bf64e56292d26f13a78401d",
+      "Inspect": "b98c73a0b9ab5193e37894bc6b7f216a86f314be52e792fd49a6e14609a71ddc",
+      "Readback": "2f5155ee51c12fe1161bab88a92b7ce0760acba5e1c4040b103a85e02f1407d0",
+      "Samples": "fb268e699a51c48d35c3f504510b7907e875032f434ef8220c00c20160edd7ce"
+    },
+    "project": "lean-reorg",
+    "projectionsSHA256": "bc6d3a38be12897d26af63fa1c81d289cad4cd953a512325472783828320e892",
+    "record": "ReceiptReplay.sample",
+    "revision": "8e439b482414fc2dee23c989840d7202feb8c998",
+    "separations": 78
+  },
+  "request-fork": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+        "path": "examples/fork.json",
+        "projectionSHA256": "59da73b4400e4e7c4f926e386d3e5e5df9d9554fd6fef0140ae032b6c4a2553c",
+        "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40",
+        "scalars": 134,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "5c487936f1fbc039a93ed7cfc008af30df7d25ba83e272683948fb5ee13b9778",
+        "path": "examples/fork-withdrawal.json",
+        "projectionSHA256": "a7a8934775e99add129b0e60eb38bc93761df3b83c291fc3c591e6e1bd3b5e39",
+        "proofSHA256": "4017de4f8ea9378dd8b22e542dc0a764ef0947c4bd9c63d6cee439758b688495",
+        "scalars": 136,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4",
+        "path": "examples/fork-stale.json",
+        "projectionSHA256": "729b8405161ee0ac7e8d8211b7441d8cd17cc16b949de6a8048d73f7d992ef33",
+        "proofSHA256": "8c5e46ccfb585912a8ed30ac8c82060e157a4a32c100a5d264658cdfbd6e5e29",
+        "scalars": 134,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "cdf44409f674e338be6515a35174c0ade7d40a9a68dfdd89131045074daadf88",
+      "Inspect": "ecb0a2a9635aa3b08b63cbba2fb907ddd376e2c56ec599a202d3123e75e303d7",
+      "Readback": "8809ff3a2b921765059bb48c640113d5dee594ba8d274db9a6fc098703746312",
+      "Samples": "c6f47c262f79794da68c6c4f5b94868a9ffaeb05b86913091282a6e0cf27cdaf"
+    },
+    "project": "lean-eth-requests",
+    "projectionsSHA256": "b1cffdc1877d1711f188912a9d0c8786f3e9c90b8bc2250bff82bd1e1dff00c9",
+    "record": "ForkReplay.sample",
+    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "separations": 3
+  },
+  "settlement-retry": {
+    "context": [
+      "SettlementReplay.limits",
+      "SettlementReplay.prior",
+      "SettlementReplay.requests"
+    ],
+    "equalities": 12,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned1_1": [],
+      "aligned1_2": [],
+      "aligned1_3": [],
+      "aligned2": [],
+      "aligned2_1": [],
+      "aligned2_2": [],
+      "aligned2_3": [],
+      "aligned3": [],
+      "aligned3_1": [],
+      "aligned3_2": [],
+      "aligned3_3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+        "path": "examples/settlement-retry.json",
+        "projectionSHA256": "061c93e017fa46526bbf789a98b349ba64e93c65d85dae7b9fa7a11831bd3579",
+        "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2",
+        "scalars": 435,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "8fe58da9e849829eb26c771726dd3661ebcda147c6ee23704250bd73e94a19c9",
+        "path": "examples/settlement-pending.json",
+        "projectionSHA256": "1a80cf49ba4f66cc498ea376a5782db37879b715749168ff35f4ddde59076d58",
+        "proofSHA256": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b",
+        "scalars": 252,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173",
+        "path": "examples/settlement-duplicate.json",
+        "projectionSHA256": "7d4839a044518f9f3ac80abd6c4da06a3821896e9f4e941bac0d3ea864db0738",
+        "proofSHA256": "06281e85e8c918dc0fce96f3338d6139a56633f9c534d67ae24fc69d4853b6a1",
+        "scalars": 462,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "8193947c868a593ad3c9ed57384b0947801fc14d7ff233f1bab75699def2e3f5",
+      "Inspect": "30fbb96db54c06d0643a020808d62ede9343625c92bd6bd986234fe89ca2ec82",
+      "Readback": "95566cf953468cd8b069edabdad87bcdfb72cfd9de6e027ea3c89c121cb917b9",
+      "Samples": "6399086a15d537dd8e4755c88e773b1ed62d59ba739f495c9f8a342169c92e17"
+    },
+    "project": "lean-agent-payments",
+    "projectionsSHA256": "f5ac71ae557303450c18938c6636e1e52ab17ec203d548b8d8e93df44754f3e5",
+    "record": "SettlementReplay.sample",
+    "revision": "b2500a1cb320f191173dca551a3c958f5b65c515",
+    "separations": 3
+  },
+  "ties": {
+    "context": [],
+    "equalities": 5,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+        "path": "examples/ties/tied.json",
+        "projectionSHA256": "b460feab4ea5c73c7f48557f86cda81d895bf4d3c86fbd22c18c56cf9cbfa08c",
+        "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4",
+        "scalars": 322,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "52f20f25dc077e1e7740bb4ed64cc552aed481fa823c6a1dd126906763429452",
+        "path": "examples/ties/view.json",
+        "projectionSHA256": "19008adf3c33dcd181a243ca9dad57916285ec2d4584b21ccdab21f812807a6a",
+        "proofSHA256": "233c40309b84aca6f204d1e74c8797671396de761b38f5dc3bb4d9b4a065f188",
+        "scalars": 296,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75",
+        "path": "examples/ties/split.json",
+        "projectionSHA256": "a6e9a96076059cd6596948fc3c2dde5f00c85e46d4eab376f442726464ecaf13",
+        "proofSHA256": "27f6e35db77dea6369ab2d95b9907cbf6d18cbcef9a0b97e17a5395648d68da7",
+        "scalars": 322,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "9638bff1ac8cf7db3f953c5580609da71fe4e3adbcc150dd50cb6fe133171f90",
+        "path": "examples/ties/shifted.json",
+        "projectionSHA256": "382070c30ae5ed644acef5e26c381c8508587233ed23b6f852002d4a916ecc72",
+        "proofSHA256": "44ae3b0263f1a6334ef553c7c28221acba957d190ba633228fcabdd092754dc4",
+        "scalars": 296,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "b3f889119714b36d2eccc5f3f3368089b464a8ce9b9cf6532349b354e756ed4c",
+        "path": "examples/ties/silent.json",
+        "projectionSHA256": "51073e1ac3ab7d47402ff556a459018c63299ed209c134e7566912cc3da8682e",
+        "proofSHA256": "44d1208fdaf8be2ac6f0aafd1e6d7a4286f22d573ff211f80618b797b58b910e",
+        "scalars": 296,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      }
+    ],
+    "modules": {
+      "Alignment": "3bd58dd3c7d9c54ab2a304e923a56ee5dd5630914582b23f7b79a8dc4d6efe42",
+      "Inspect": "92b919f27026f34b22983d75736046bde9566956f9ba308a33022f401e45e182",
+      "Readback": "83484e99ece083a45b3a49d6f77675fd887586ff2ffea4c698839530059ec94f",
+      "Samples": "8d456e3ca5a437d70b99960533ac862469f7e13cb2782a8ce950f16982e77778"
+    },
+    "project": "lean-safetensors",
+    "projectionsSHA256": "16990d1b7c944e5b346bccbdb6dc183d6a043b71ec157e2b80f24d4a095bcfe8",
+    "record": "TiedReplay.sample",
+    "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+    "separations": 10
+  },
+  "vectored": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "1ec5d6ad44d6d3a8fa0c3f200a265c257a97f0c9af1eca9b3238c904b16a0bba",
+        "path": "examples/vectored/body.json",
+        "projectionSHA256": "5ffebd812c68dd9e6865f6a20b480165dd4ba5274e0ab4badad752f4ae7b2d54",
+        "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8",
+        "scalars": 3301,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "8e17f5cc038d9ee7fcea00a4a0c8964fb2b6634a2f5419aa35ae183a8c1dbed6",
+        "path": "examples/vectored/header.json",
+        "projectionSHA256": "81e56be99ac475ab69a1fe6e74f167a7d2ea8cfeda9f256f6c0dbd21b75d1f2b",
+        "proofSHA256": "6c750dc95432e44285b27940f40841d60eea3a1036505a7062dcf0dd1a26643a",
+        "scalars": 5991,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "48d7d98516acbbff4a4c8d7ba97cf5fbe469a27d0446a3b503baa3b84572e097",
+        "path": "examples/vectored/retry.json",
+        "projectionSHA256": "fe76f6b75183ab255e7f88a7610ecfff5e18d34a79129b7157d812d122774985",
+        "proofSHA256": "c926808b87288698f7d4308661d6b87ca2cbd1686ccb281adea540c5b3fcc25e",
+        "scalars": 3301,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "a24925e1b939fce6a203914796e69693d88505de362da78399696e12c960c119",
+      "Inspect": "23d48b32ae37d554150b051b2052f5a92028e6d7259bee675f3829f5e7778371",
+      "Readback": "4c4f81f4bf03f7480506c0a94e814bd1fee74ed5113b32f082efe6c59a547c77",
+      "Samples": "fb72e7202f53d8f5c28ef15a01544965248aca3d2949272e0ac7446388fbfece"
+    },
+    "project": "lean-ml-kem-ntt",
+    "projectionsSHA256": "27aec7e0ce88946c33469aab98b4f7432cc520b36c0766f98393017cc4b4cb58",
+    "record": "VectoredReplay.sample",
+    "revision": "8dde030cb4d9db1569b5f7932327c7255c6b7f60",
+    "separations": 3
+  },
+  "vnni": {
+    "context": [],
+    "equalities": 5,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "69fb7cec8ff89f595d386005ff695eff56e49994d1df9939afa0305eeef3596f",
+        "path": "examples/vnni.json",
+        "projectionSHA256": "514145e46e064db19d796ba01ea8ea0d3f72eb6e23fd02b0dfded4fb5d6c238a",
+        "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8",
+        "scalars": 243,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "67b61c324af7e7f97bf22cefe2b517c46b83a565ad0c08aaaedf48d46de78f4b",
+        "path": "examples/vnni-alt.json",
+        "projectionSHA256": "82a1ef342ae0d9e7eced5ad1d977bedaedf65b8518036414ff63581ba6b5fe42",
+        "proofSHA256": "937d5715bd6b2393f1e9043f89515cc973f6d050aeb46955784f95da4c20aa69",
+        "scalars": 364,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "2be4f9d99c7a20af5af49a6b1b63332ca357284e63528d3508575e5f4c816eac",
+        "path": "examples/vnni-bad-count.json",
+        "projectionSHA256": "20ed12ce0caacd9301d681b639f8a09d050e26afe66392120285dce5ff14241c",
+        "proofSHA256": "2d52e1e8b256d2933973e4cd524fbfcd572e6a79c270c5e09df299ba226c7c24",
+        "scalars": 243,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "6afe0bda1f977be9ee78e0730da8071d8650cd37d36de9d7eb8e353f19f5ef80",
+        "path": "examples/vnni-swap.json",
+        "projectionSHA256": "45fa2a991cd4d4c6d661df88d912a2118826cab07da0603835d0ae7edfd3a636",
+        "proofSHA256": "f8d6cde4697b40fc85f1aee9a624b1cb1684e0dda28a5db02a03865f9e07aefe",
+        "scalars": 243,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "2e17d85e330d69c09ab8bed3f29c17fcb44b87241ace5866b9674dc445873e6d",
+        "path": "examples/vnni-probe.json",
+        "projectionSHA256": "49e20c2f5099805a305d703cf3bcc912f85cc7880825a1f69105a6193b04d00f",
+        "proofSHA256": "7a85636586c80d25f53d5c6b34498e99b004dde0e400a91e0a3d125b9b70f73b",
+        "scalars": 243,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      }
+    ],
+    "modules": {
+      "Alignment": "50c6a0cba63cf52ee2afaea7b77bc505c7b815a277ac8621867888bda47ce7a4",
+      "Inspect": "f1573edc8be6b17860bd7f456b8ca2792daf52bbb994aa9a85de2d6226c24fa4",
+      "Readback": "e4053aa0b6a833c1006d187288ac777d4b6848bc989f4568f186c21650eb2df6",
+      "Samples": "e70f7f0e9d8d6cad526259639d6c030b7f1693df804e5dfbe997f903bc1e8573"
+    },
+    "project": "lean-quant-audit",
+    "projectionsSHA256": "ffda15c0d5db9a63329199f0f9ec933fcaaac7a0d30c3bb4a70111f74b3b22ff",
+    "record": "VNNIReplay.sample",
+    "revision": "44112a064c00a51d32451e6b24b7ec5b048396e6",
+    "separations": 10
+  },
+  "wallet-delivery": {
+    "context": [],
+    "equalities": 3,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned2": [],
+      "aligned3": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+        "path": "examples/delivery/reincluded.json",
+        "projectionSHA256": "ec6713b399bbc1fa0a5d141496c0395e83d4a05631e2a788a630234744da868a",
+        "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706",
+        "scalars": 363,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "a740b8b2074606050c0ae7ab90eae298cf56676b17def2a7092ff1a4451491fd",
+        "path": "examples/delivery/repriced.json",
+        "projectionSHA256": "be26814a5927bdc4bbc0313ef7f8b2ceae5476060db58bbf61a890f88b47541d",
+        "proofSHA256": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913",
+        "scalars": 382,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005",
+        "path": "examples/delivery/redirected.json",
+        "projectionSHA256": "cb31bdbe19c30a58a67243140f481f5ba29b823cadc62f4cd01072ed8987ce93",
+        "proofSHA256": "6db41a3a7a6597bef8fd74633c6443606f1c6ffa22f203002938e9c24d6747a1",
+        "scalars": 382,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      }
+    ],
+    "modules": {
+      "Alignment": "4fb6ec567989285f8f9faa500d102162223d82a4dd9f794a93099177dbdfe4ca",
+      "Inspect": "e5fd7fbdc72b6d819faa3c3fc0323fd81c27e2274ecebb72bbff131804fe6246",
+      "Readback": "16a839e7a7f28eb4b039ed8f7bac24011ac3249057d27b0af802cfb57046fea3",
+      "Samples": "e2705693f6967a8b0bb097246debeb22f53b142109d97635bc33e3e6fe968218"
+    },
+    "project": "lean-wallet-calls",
+    "projectionsSHA256": "0746c70edbdde22eb786a85708d20c6ab015e466db6612546b59ca7b89b2c5f9",
+    "record": "DeliveryReplay.sample",
+    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "separations": 3
+  },
+  "window": {
+    "context": [],
+    "equalities": 11,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+        "path": "examples/window/wrapped.json",
+        "projectionSHA256": "f2e9cd69648ab511d1d39d2aa19f4a6821ce381e37bf0eae6ce8ba6a7c1a5ff1",
+        "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6",
+        "scalars": 155,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea",
+        "path": "examples/window/saturated.json",
+        "projectionSHA256": "61a49954e3a21c473b171dc76df43fb1634452c9ba7a48a96c49e60f381fdbff",
+        "proofSHA256": "c034c55cb608eb4444266706d2d928f03614d28a2a3713f7c4f3eadaf2400ebb",
+        "scalars": 115,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
+        "path": "examples/window/omitted.json",
+        "projectionSHA256": "6c6b2e73d4faf40be75cd60481fabd29fc9f5c54167abd86a3d1bcc29096e22a",
+        "proofSHA256": "2d1e3628907efb6588df4ea1560a9e538c63425b11c3e77ec0b059fe626ce493",
+        "scalars": 155,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "062921ae1ffd9ac136a9211e7b6cbb60b72b3542cfd447cc6296c8bac5c86f7c",
+        "path": null,
+        "projectionSHA256": "42eca65cd4120a5cb07697d429e390b57d3507fcc5ca65d35ca4fbd9becabee4",
+        "proofSHA256": "dc9239f3ecb4c82a946170825d076be47268836a24c353d086bd85befbcd2809",
+        "scalars": 155,
+        "tag": "write-row-floor",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "35e87d4e3a26f0b08c826b892b21826aff41fc8b879d7898353ac09b8e0e266a",
+        "path": null,
+        "projectionSHA256": "aa64e422ad7cfeedd97871dba0c9ef4e1d1cf7bad3924a658d30a65989d23d69",
+        "proofSHA256": "d42347ce02687d794b0f0a6c22786989bb6e0204d9875595c958e34eb7bd22bc",
+        "scalars": 155,
+        "tag": "write-row-interior",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "fa94eee04988e7a56847df98ea0a7ebe4504fe3f4325d77a30eb316f6dfbcf86",
+        "path": null,
+        "projectionSHA256": "173b4cc69fdaa7d32a2da968a6dfc8e45172ba08a0586d584ee3f084674ab618",
+        "proofSHA256": "1ea55982cd6e665af259ffd022f1a5a25000fe606f5d4d6f579a4558859debfa",
+        "scalars": 115,
+        "tag": "write-column-zero",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "9964c7bfcdb5571fd082431b31b99b55c1e6e85f06960733475ce2d648f02c9c",
+        "path": null,
+        "projectionSHA256": "d427d47b976eb4d6cc7d1ff6a9164fe7031d99557ca4138058abca06178876a6",
+        "proofSHA256": "9c2ede319878dc3680d1da04ef8aa8930fd333136cd9806b4b6df49484ae7e7f",
+        "scalars": 115,
+        "tag": "write-column-negative",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "15a1cfb7f9c1a68284b6ab162a7aeeb2c3bba7fa49a27ace12333b3418e9f358",
+        "path": null,
+        "projectionSHA256": "c59ca738baad7b5ad52b5fd6f2c983d87446ac638edf817182463a5a20d08770",
+        "proofSHA256": "b36f8ef1a8a0098d2d5ce8e4c8672329e2c1e7b350ca99435fa95bcb9187da6a",
+        "scalars": 115,
+        "tag": "read-row-floor",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "cf978e637239a5145a4dee17562ccf8ca8c509d9be23d653a36d5ea04d1725dd",
+        "path": null,
+        "projectionSHA256": "c9425bf9fd6c47f261ef97a0fc993e3a7de6eb50cc84d3a7c43d5e1677a88543",
+        "proofSHA256": "9c655879aee42ba6101cdec99ee90929bc417030e0b222dd13dc56c97a6b540f",
+        "scalars": 115,
+        "tag": "read-row-successor",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "532b098db80c3b0f946d3173c90a2b1f56bfa7db07fe5064333d843f92cbe4e2",
+        "path": null,
+        "projectionSHA256": "385aa2afa92793685643303944d0ccc72ae75231f9a22f1aead3d634a2ab7a5a",
+        "proofSHA256": "b9ce2bca0d0ecae31b1e68c4b47c572755ef3ceff13c83977b009abd05092eed",
+        "scalars": 115,
+        "tag": "read-column-uniform",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "11c4c02d799f99a210a45bc6a9bd2cbf3995eb3e0e04b5279a0c55f3c5a04672",
+        "path": null,
+        "projectionSHA256": "da13a172e64b7c9ef45096fa99a13895d4ca7162fc711ff182867dff78360fbc",
+        "proofSHA256": "32bee5793603829a758cfed88aed24c58255e85921a1e7015494db77232e7b36",
+        "scalars": 115,
+        "tag": "read-column-masked",
+        "theorem": "aligned11"
+      }
+    ],
+    "modules": {
+      "Alignment": "94a40cfcc059e66bd7c680368c356eb7c05350d03a2feec687fe77331bc56008",
+      "Inspect": "156ed7c0500d2a34d34fba5db06bebedd98bfbce7f850906f422a3487ac2192d",
+      "Readback": "c14e55514a2cca4d8e7f3646c29bd6d558fe28c915a34b8a619d5de6a34e64e7",
+      "Samples": "ee0fd8c53e4eae3e34333134d5af423f41173dc82c10fd2b1257a538b58a87d2"
+    },
+    "project": "lean-stablehlo",
+    "projectionsSHA256": "8b8d02e9deba88ffe45759f057db278a2de7cbd4d9540353b1d8377c16de53af",
+    "record": "WindowReplay.sample",
+    "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+    "separations": 55
+  },
+  "workers": {
+    "context": [],
+    "equalities": 13,
+    "equalityAxioms": {
+      "aligned1": [],
+      "aligned10": [],
+      "aligned11": [],
+      "aligned12": [],
+      "aligned13": [],
+      "aligned2": [],
+      "aligned3": [],
+      "aligned4": [],
+      "aligned5": [],
+      "aligned6": [],
+      "aligned7": [],
+      "aligned8": [],
+      "aligned9": []
+    },
+    "inputs": [
+      {
+        "exit": 0,
+        "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+        "path": "examples/workers.json",
+        "projectionSHA256": "95b650014f1b5d3d91aa9714f3ad244f7db53357aad2c058b1489b12f4591770",
+        "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
+        "scalars": 389,
+        "tag": "FactoryReplay",
+        "theorem": "aligned1"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",
+        "path": "examples/workers-alt.json",
+        "projectionSHA256": "ab15596cc7919693968f09706189970be2bedcccc3cc282cb264654834572f97",
+        "proofSHA256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca",
+        "scalars": 259,
+        "tag": "Peer",
+        "theorem": "aligned2"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003",
+        "path": "examples/workers-bad.json",
+        "projectionSHA256": "7bafbc97f0f154e830521ff913ef1dae587df8a6d8de04a08fcf3de92d9a60b4",
+        "proofSHA256": "d5be94b0ad2dcd7feeccacb1c872c05a2cc207b6ba202432d5d1274a10b97ee6",
+        "scalars": 389,
+        "tag": "Refused",
+        "theorem": "aligned3"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "11f37743fc362c7e5cc7906359f9b0b9a235c360acccae3fb1daddfc0cec6ae1",
+        "path": "examples/workers-output-bad.json",
+        "projectionSHA256": "a0a17f170454e821daddc0162507e67553893ecef9eb6a3e6e111f51aff9413d",
+        "proofSHA256": "46939a448f5eed4f3f9962cd3d6912ffe5fb4e611b5585f94c808776c7e0357f",
+        "scalars": 389,
+        "tag": "Related1",
+        "theorem": "aligned4"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "39fb69184968b46d9cb749f6d46cb22f965201fe518d641c41cdb9a6389c66d6",
+        "path": "examples/extended/redistributed.json",
+        "projectionSHA256": "a4665ad2b5d3dbbb8354a8125c26063f54c742bbf638fb7d8910e21ad734a841",
+        "proofSHA256": "e3beb9479f2b9fe3b4db32c65c003cc247f90f5e81e6fdffb02581dbadbaf857",
+        "scalars": 491,
+        "tag": "Related2",
+        "theorem": "aligned5"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "c4bc9f03d7ea867fdaf052e6fc9b1d53ab3e73902ad71f62ad37561461a5d653",
+        "path": null,
+        "projectionSHA256": "cdfb03de03d207bdf259849b83da3d647a0dc3e1147673b980be6547214c6351",
+        "proofSHA256": "6b98e93c75a7ae23b15c572278f843c5ecc4886e6837130f2d1d04cdb7bf4733",
+        "scalars": 381,
+        "tag": "compact-slots",
+        "theorem": "aligned6"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "f0cc2470c03b097da1c2db6d43e9c05b8c534e5d0f729344be6f04f04d3b93bd",
+        "path": null,
+        "projectionSHA256": "bf0378f90a5b3c25e4dd19a52ad066eddc0e2282d5551f5986de6b9ff83eda1a",
+        "proofSHA256": "c730633fb692fe7d70949759d15d5915ef4d1b43d2c70206914c62756b3a7fdd",
+        "scalars": 381,
+        "tag": "cross-offsets",
+        "theorem": "aligned7"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "d8ac07228b3b4cf707fcf57703073f5079ab2cd0388a9bb061f9009ffa2ba69c",
+        "path": null,
+        "projectionSHA256": "a1d7c0d8040b92a2c4f95b6073f11b5fab87107e24f35ba3cd75e474416e53e5",
+        "proofSHA256": "69e7b007878811cf4ef65d8233ec2482e1b72c9fe15ce92d3f93383024c33321",
+        "scalars": 259,
+        "tag": "reverse-hidden",
+        "theorem": "aligned8"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "30ad56bc592c1c4eb1d4dbef28c52fcaa4b9e42ee9f1590a86314c6feb734cab",
+        "path": null,
+        "projectionSHA256": "00ee68befd0ba951f8916cd42b706759e75216260d6d526b811e3dc08c33e9bc",
+        "proofSHA256": "a5454948573b6c674649759f2862bfbba595b0e5d917e80a0e2b982cd960fcd5",
+        "scalars": 259,
+        "tag": "erase-hidden",
+        "theorem": "aligned9"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "56e87d0554148642252fed378b0cb9f8e1dfa53bb4820592e3f63656550d7706",
+        "path": null,
+        "projectionSHA256": "a4d67788428311191cdfd9a6beccf2c9c30d4c784e06ce36154f99ca52f23329",
+        "proofSHA256": "35cf08626d16a74d11a7392b1c1e03cb0670884251dc0e15a81c8706dbb434f6",
+        "scalars": 389,
+        "tag": "reverse-features",
+        "theorem": "aligned10"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "a57bc8b51144203bd0c4454bcf63811b62dc3c8d8fcb0f31778cb97f8fd447df",
+        "path": null,
+        "projectionSHA256": "9c84cb9763bc394ab3bc3a6e1b7d46ce584a4aa9c06e9b4c8126f70d553c7fcd",
+        "proofSHA256": "09d248028d03930380d18d9ad80e4639dc8bdf93f152d37e07879ccb29aa0c1d",
+        "scalars": 389,
+        "tag": "shift-packet",
+        "theorem": "aligned11"
+      },
+      {
+        "exit": 0,
+        "inputSHA256": "bb924e7a25ddd75784767f5ce9cf86156d89d4e54dbd3ecd546aac1c48079663",
+        "path": null,
+        "projectionSHA256": "a967e69318a4aff686e1c95dfa5e166e505782e0e3ec33f4e90950aa96f9eebb",
+        "proofSHA256": "b92c570429ab45d4a424cb6b0b8647d1d96a128605228f69ae6531dea94affd6",
+        "scalars": 389,
+        "tag": "balance-gates",
+        "theorem": "aligned12"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "1a8343fb1b2ca51125faea8873403d3b5d508f1f1dd266c6c31a6eba4e5667a6",
+        "path": null,
+        "projectionSHA256": "a2a14ee12025f98e026bc2c40336b8da6351829f32cce19f1d661484d85d1d38",
+        "proofSHA256": "ea947e65982e9689a1fea5fbd262e67e4b9fc1c949019563e6c2566925180c6b",
+        "scalars": 389,
+        "tag": "stale-gates",
+        "theorem": "aligned13"
+      }
+    ],
+    "modules": {
+      "Alignment": "35252bd82cd8cccd56f4df4b7b7cea72d90edb54844cf390b938b938b95b7ca8",
+      "Inspect": "8f96015f9e9cf982ee22b86faf462b0285bd7b4902b38f62bdafe2142ee7247f",
+      "Readback": "7f31dfcb246b569954bd0309815b41266c4f100cc7fa18647222babef50d4fc5",
+      "Samples": "722cfdc7efa41d9efd1ed8b02e366c7fac4db0bd3c4396a25a19ea6f4c7e2b42"
+    },
+    "project": "lean-moe-routing",
+    "projectionsSHA256": "9dc44299179f0804024d9c432bda037c50f6896315dcdc65dafcdf3fed72d7e9",
+    "record": "WorkerReplay.sample",
+    "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
+    "separations": 78
+  }
+}

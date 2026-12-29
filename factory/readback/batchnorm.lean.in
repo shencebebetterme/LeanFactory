@@ -1,0 +1,10 @@
+-- Keep the PyTorch buffer names and exact Q16 integers at every snapshot.
+local instance : Lean.ToJson MiniAutodiff.BatchNorm.State where
+  toJson s := Lean.Json.mkObj [
+    ("num_batches_tracked", Lean.toJson s.batches),
+    ("running_mean", Lean.toJson s.mean),
+    ("running_var", Lean.toJson s.variance)]
+
+deriving instance Lean.ToJson for MiniAutodiff.BatchNorm.Frame, MiniAutodiff.BatchNorm.Record
+
+def exportRecord (s : MiniAutodiff.BatchNorm.Record) : Lean.Json := Lean.toJson s

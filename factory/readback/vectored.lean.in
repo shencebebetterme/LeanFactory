@@ -1,0 +1,9 @@
+open Lean in
+def exportRecord (s : MlKem.Vectored.Trace) : Lean.Json :=
+  Json.mkObj [("payload", toJson s.payload), ("file", toJson s.file),
+              ("writes", toJson (s.writes.map callJson)),
+              ("reads", toJson (s.reads.map callJson))]
+where
+  callJson (c : MlKem.Vectored.Call) : Json :=
+    Json.mkObj [("offset", toJson c.offset), ("count", toJson c.count),
+                ("buffers", toJson c.buffers)]

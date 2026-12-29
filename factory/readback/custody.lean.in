@@ -1,0 +1,52 @@
+namespace CustodyReadback
+open Lean Vault.Custody Vault.Accrual.Abi
+
+-- Keep the original byte widths. An oversized value must never alias a valid field.
+private def digits (width n : Nat) : String :=
+  let ds := Nat.toDigits 16 n
+  if ds.length > width then s!"!{n}!"
+  else (String.ofList (List.replicate (width - ds.length) '0' ++ ds)).toLower
+
+private def hex (width n : Nat) : String := "0x" ++ digits width n
+private def words (xs : List Nat) : String := String.join (xs.map (digits 64))
+
+private def entry (l : Vault.Accrual.Abi.Log) : Json := Json.mkObj [
+  ("address", .str (hex 40 l.emitter)), ("topics", toJson (l.topics.map (hex 64))),
+  ("data", .str ("0x" ++ words l.words))]
+
+private def call (c : Call) : Json :=
+  let result := match c.output with
+    | .empty => "0x"
+    | .revert selector => hex 8 selector
+    | .word amount => hex 64 amount
+  Json.mkObj [
+    ("from", .str (hex 40 c.sender)), ("to", .str (hex 40 c.recipient)),
+    ("data", .str (hex 8 c.selector ++ words c.args)), ("returnData", .str result),
+    ("logs", toJson (c.logs.map entry))]
+
+private def amount (n : Nat) : Json := .str (toString n)
+
+private def action : Action → Json
+  | .request n => Json.mkObj [("op", .str "request"), ("amount", amount n)]
+  | .claim n => Json.mkObj [("op", .str "claim"), ("amount", amount n)]
+  | .cancel => Json.mkObj [("op", .str "cancel")]
+  | .refund => Json.mkObj [("op", .str "refund")]
+  | .settle f c => Json.mkObj [("op", .str "settle"), ("filled", amount f), ("cancelled", amount c)]
+
+private def reading (b : Reading) : Json := Json.mkObj [
+  ("pending", amount b.row.pending), ("ready", amount b.row.ready),
+  ("refund", amount b.row.refund), ("locked", .bool b.row.locked),
+  ("maxMint", amount b.maxMint), ("ownerAssets", amount b.ownerAssets),
+  ("escrowAssets", amount b.escrowAssets), ("receiverAssets", amount b.receiverAssets),
+  ("escrowShares", amount b.escrowShares), ("receiverShares", amount b.receiverShares),
+  ("assetSupply", amount b.assetSupply), ("shareSupply", amount b.shareSupply)]
+
+private def frame (f : Frame) : Json := Json.mkObj [
+  ("action", action f.action), ("success", .bool f.success),
+  ("call", call f.call), ("after", reading f.after)]
+
+end CustodyReadback
+
+def exportRecord (s : Vault.Custody.Record) : Lean.Json := Lean.Json.mkObj [
+  ("initial", CustodyReadback.reading s.initial),
+  ("steps", Lean.toJson (s.steps.map CustodyReadback.frame))]

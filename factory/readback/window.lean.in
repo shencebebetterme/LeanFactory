@@ -1,0 +1,20 @@
+open Lean (Json toJson)
+open StableHLO.Window
+
+def exportRecord (s : StableHLO.Window.Record) : Lean.Json :=
+  let extent := fun p : Point => [p.row, p.col]
+  let ports := fun out : Outputs Matrix =>
+    Json.mkObj [("cache", toJson out.cache), ("view", toJson out.view)]
+  let side := fun o : Observation =>
+    Json.mkObj [("words", ports o.words), ("probe", ports o.probe)]
+  let p := s.plan
+  let axes := [p.writeRow, p.writeCol, p.readRow, p.readCol]
+  let i := s.starts
+  Json.mkObj [
+    ("shapes", Json.mkObj [("original", toJson (extent p.size)), ("patch", toJson (extent p.patch)),
+                           ("view", toJson (extent p.view))]),
+    ("intervals", toJson (axes.map fun a => [a.lo, a.hi])),
+    ("wrap", toJson (axes.map fun a => a.wrap)),
+    ("starts", toJson [i.writeRow, i.writeCol, i.readRow, i.readCol]),
+    ("original", toJson s.original), ("patch", toJson s.patch),
+    ("source", side s.source), ("target", side s.target)]

@@ -1,0 +1,34 @@
+/- Inspect declaration types after compilation. Neither the names of these
+   theorems nor any tactic comes from a supplied report or certificate. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let owner := fun n => (env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!
+  let records : Array Name := #[RECORD_NAMES]
+  let equations : Array (Name × Name) := #[EQUATIONS]
+  for (n, record) in equations do
+    unless owner record == some `Samples do throwError "wrong module for {record}"
+    let .defnInfo _ ← getConstInfo record | throwError "missing {record}"
+    let .thmInfo th ← getConstInfo n | throwError "missing {n}"
+    let some (_, lhs, rhs) := th.type.eq? | throwError "not an equality at {n}"
+    unless owner n == some `Alignment && lhs.isConstOf record &&
+        !rhs.getUsedConstants.any (fun c => owner c == some `Samples || owner c == some `Alignment) do
+      throwError "wrong input or dependent reconstruction at {n}"
+    let original ← collectAxioms record
+    let used ← collectAxioms n
+    for dep in used do
+      unless original.contains dep && [``propext, ``Classical.choice, ``Quot.sound].contains dep do
+        throwError "extra axiom {dep} in {n}"
+    let summary := toJson (n.toString, original.map toString, used.map toString)
+    logInfo m!"LEANFACTORY_INPUT {summary.compress}"
+  let mut apart : Nat := 0
+  for h : i in [:records.size] do
+    let record := records[i]
+    for hj : j in [i+1:records.size] do
+      let m := Name.mkSimple s!"apart{i+1}_{j+1}"
+      let .thmInfo claim ← getConstInfo m | throwError "missing {m}"
+      unless owner m == some `Alignment && claim.type.isAppOfArity ``Ne 3 &&
+          claim.type.appFn!.appArg!.isConstOf record && claim.type.appArg!.isConstOf records[j] do
+        throwError "wrong separation at {m}"
+      apart := apart + 1
+  logInfo m!"LEANFACTORY_READBACK {equations.size} {apart}"

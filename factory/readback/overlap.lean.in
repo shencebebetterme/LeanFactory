@@ -1,0 +1,32 @@
+open Lean in
+def exportRecord (s : Collectives.Overlap.Recording) : Lean.Json :=
+  Json.mkObj [("groups", toJson (s.groups.map groupJson)),
+              ("streams", toJson (s.streams.map (·.map stepJson)))]
+where
+  eventJson (e : Collectives.Event) : Json :=
+    let op := match e.op with
+      | .allReduce => "all_reduce"
+      | .allGather => "all_gather"
+      | .reduceScatter => "reduce_scatter"
+      | .allToAll => "all_to_all"
+      | .broadcast => "broadcast"
+      | .sendRecv => "send_recv"
+    let dtype := match e.dtype with
+      | .int32 => "int32"
+      | .int64 => "int64"
+    Json.mkObj [("op", .str op), ("dtype", .str dtype),
+                ("input", toJson e.input), ("output", toJson e.output),
+                ("send", toJson e.send), ("recv", toJson e.recv), ("root", toJson e.root)]
+  rankJson (r : Collectives.Rank) : Json :=
+    Json.mkObj [("rank", toJson r.rank), ("events", toJson (r.events.map eventJson))]
+  groupJson (t : Collectives.Trace) : Json :=
+    Json.mkObj [("group", toJson t.group), ("ranks", toJson (t.ranks.map rankJson))]
+  stepJson (step : Collectives.Overlap.Step) : Json :=
+    let (kind, group, round) := step
+    let (tag, extra) : String × List Nat := match kind with
+      | .sync => ("sync", [])
+      | .submit => ("submit", [])
+      | .wait => ("wait", [])
+      | .timeout ms => ("timeout", [ms])
+      | .retry => ("retry", [])
+    toJson (Json.str tag :: (group :: round :: extra).map toJson)

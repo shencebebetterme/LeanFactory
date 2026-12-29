@@ -1,0 +1,19 @@
+open Lean (Json toJson)
+open Quantization.QAxis
+
+def exportRecord (s : Quantization.QAxis.Trace) : Lean.Json :=
+  let quantizer := fun q : Quantizer => Json.mkObj [
+    ("axis", toJson q.axis), ("steps", toJson q.steps), ("zeros", toJson q.zeros)]
+  let frame := fun f : Frame => Json.mkObj [
+    ("q", toJson (f.map Prod.fst)), ("dq", toJson (f.map Prod.snd))]
+  let readings := fun r : Readings => Json.mkObj [
+    ("reference", frame r.reference), ("ORT_DISABLE_ALL", frame r.disabled),
+    ("ORT_ENABLE_ALL", frame r.enabled)]
+  let run := fun r : Run => Json.mkObj [
+    ("input", toJson r.input), ("source", readings r.source), ("target", readings r.target)]
+  let p := s.plan
+  Json.mkObj [
+    ("plan", Json.mkObj [
+      ("shape", toJson p.layout.shape), ("perm", toJson p.layout.perm),
+      ("source", quantizer p.source), ("target", quantizer p.target)]),
+    ("calibration", run s.calibration), ("probe", run s.probe)]

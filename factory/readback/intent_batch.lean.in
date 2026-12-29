@@ -1,0 +1,46 @@
+namespace BatchReadback
+open Lean Intents Intents.Batch
+
+private def decimal (n : Nat) : Json := .str (toString n)
+
+private def address (n : Nat) : Json :=
+  let ds := Nat.toDigits 16 n
+  .str ("0x" ++ (String.ofList (List.replicate (40 - ds.length) '0' ++ ds)).toLower)
+
+private def domain (d : Domain) : Json := Json.mkObj [
+  ("chainId", decimal d.chain), ("escrow", address d.pool)]
+
+private def site (s : Site) : Json := Json.mkObj [
+  ("chainId", decimal s.chain), ("call", decimal s.call), ("logIndex", decimal s.logIndex)]
+
+private def entry (e : Entry) : Json :=
+  let o := e.order
+  let order := Json.mkObj [
+    ("id", decimal o.id), ("maker", address o.maker), ("beneficiary", address o.beneficiary),
+    ("units", decimal o.units), ("minimum", decimal o.minimum), ("cap", decimal o.cap),
+    ("fromTime", decimal o.fromTime), ("untilTime", decimal o.untilTime)]
+  Json.mkObj [("source", domain e.source), ("order", order),
+    ("recipient", address e.recipient), ("opening", decimal e.opening)]
+
+private def delivery (d : Domain) (a : Attempt) : Json := Json.mkObj [
+  ("chainId", decimal a.chain), ("to", address a.target), ("from", address a.caller),
+  ("arguments", toJson ((d.chain :: d.pool :: a.arguments).map decimal)),
+  ("timestamp", decimal a.timestamp), ("balance", decimal a.balance),
+  ("allowance", decimal a.allowance)]
+
+private def row (r : Row) : Json :=
+  let t := r.transfer
+  let move := Json.mkObj [("chainId", decimal t.chain), ("token", address t.token),
+    ("from", address t.sender), ("to", address t.recipient), ("amount", decimal t.amount)]
+  let event : List (String × Json) := match r.action with
+    | .fill d a => [("event", .str "fill"), ("call", delivery d a)]
+    | .pay c n => [("event", .str "pay"), ("claim", site c), ("remaining", decimal n)]
+    | .refund n => [("event", .str "refund"), ("remaining", decimal n)]
+  Json.mkObj ([("source", domain r.key.source), ("orderId", decimal r.key.id),
+    ("site", site r.site), ("emitter", address r.emitter), ("transfer", move)] ++ event)
+
+end BatchReadback
+
+def exportRecord (s : Intents.Batch.Trace) : Lean.Json := Lean.Json.mkObj [
+  ("orders", Lean.toJson (s.orders.map BatchReadback.entry)),
+  ("rows", Lean.toJson (s.rows.map BatchReadback.row))]

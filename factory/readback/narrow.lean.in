@@ -1,0 +1,13 @@
+open Lean (Json toJson)
+open MX.Narrow
+
+def exportRecord (s : MX.Narrow.Record) : Lean.Json :=
+  let operand := fun x : Operand => Json.mkObj [
+    ("scale", toJson x.scale), ("codes", toJson x.codes)]
+  let block := fun b : MX.Narrow.Term => Json.mkObj [
+    ("left", operand b.left), ("right", operand b.right), ("word", toJson b.word)]
+  Json.mkObj [
+    ("blocks", toJson (s.blocks.map block)),
+    ("accumulator", toJson s.accumulator),
+    ("output", toJson s.output),
+    ("comparison", toJson s.comparison)]

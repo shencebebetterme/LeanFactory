@@ -113,6 +113,8 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 [改变输入后，原定理还成立吗？](evidence/VARIANTS.zh-CN.md) 32 份派生的拒绝样本中，有 9 份仍满足原结论。可逐一重签、做内核复验，并与本地框架实测对照。
 
+[从编译后的 Lean 记录读回字段](evidence/READBACK.zh-CN.md)。独立重建 24 个项目的 160 份输入，核对证书实际使用的值，逐对证明同一命令下的不同输入至少有一处可观测的差异。
+
 ## 复现全部项目
 
 ```sh

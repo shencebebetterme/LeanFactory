@@ -1,0 +1,6 @@
+-- Structural export keeps packet boundaries, local row order and null slots.
+deriving instance Lean.ToJson for Moe.Workers.Expert, Moe.Workers.Packet,
+  Moe.Workers.Exchange, Moe.Workers.Cell, Moe.Workers.Row, Moe.Workers.Worker,
+  Moe.Workers.Trace
+
+def exportRecord (s : Moe.Workers.Trace) : Lean.Json := Lean.toJson s
