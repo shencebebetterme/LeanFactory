@@ -8,7 +8,7 @@ import re
 from tempfile import TemporaryDirectory
 
 from .anchors import Anchor
-from .certificates import audit_source, dependency_check, invoke, sha
+from .certificates import audit_source, dependency_check, derivation, invoke, sha
 from .projects import Failure, equal_json, parse_json
 
 
@@ -78,6 +78,7 @@ def audit_one(folder: Path, work: Path, source: bytes, module: str,
             raise Failure(f"{module} incomplete standalone theorem audit: {log[-500:]}")
         if dependency is not None:
             _check_dependency(module, log, dependency)
+            derivation(log)
         invoke(folder, env + ["leanchecker", module])
         if proof.is_symlink() or not proof.is_file() or proof.read_bytes() != source:
             raise Failure(f"{module} changed during standalone replay")

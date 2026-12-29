@@ -222,9 +222,11 @@ PAIR_LIMITS = {
         "finalized histories, exact transfers, balances and receipt pairing. No signature or reorg proof.",
         "本地策略禁止向同链任何登记池付款或退款，异链同地址可用。信任完整且已终局的历史、足额转账、余额和收据配对。未覆盖签名和链重组。"),
     "ties": Scope(
-        "Trust the recorded object and storage identities and optimizer enumeration. This two-parameter "
-        "model uses exact arithmetic and excludes general autograd, rounding and concurrent writes.",
-        "信任实测对象身份、存储身份与优化器枚举。双参数模型采用精确算术，不覆盖一般自动微分、舍入或并发写入。"),
+        "Trust the recorded object and storage identities and optimizer enumeration. The model uses two "
+        "views of shared storage, one or two parameter objects and exact arithmetic. It excludes general "
+        "autograd, rounding and concurrent writes.",
+        "信任实测对象身份、存储身份与优化器枚举。两个视图共用存储，对应一个或两个参数对象。"
+        "模型采用精确算术，不覆盖一般自动微分、舍入或并发写入。"),
     "qdq-axis": Scope(
         "Static ranks 2–6, at most 64 elements and the specified power-of-two scales. Trust graph "
         "parsing and capture. Other rounding and deployment environments remain external.",

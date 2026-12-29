@@ -33,6 +33,8 @@ python3 -m factory.certificates --root "$root" --jobs "$jobs" --artifacts "$out/
 cmp evidence/certificates.json "$out/certificates.json"
 python3 -m factory.profiles --root "$root" --jobs "$jobs" --artifacts "$out/profiles" --out "$out/profiles.json"
 cmp evidence/profiles.json "$out/profiles.json"
+python3 -m factory.derivations --root "$root" --jobs "$jobs" --check | cmp evidence/derivations.json -
+echo "Rechecked 123 compiled proof routes."
 python3 -m factory.handoff --root "$root" --out "$out/case" > "$out/handoff.json"
 cmp evidence/handoff.json "$out/case/report.json"
 cmp "$out/handoff.json" "$out/case/report.json"

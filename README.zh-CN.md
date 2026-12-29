@@ -115,6 +115,10 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 [从编译后的 Lean 记录读回字段](evidence/READBACK.zh-CN.md)。独立重建 24 个项目的 160 份输入，核对证书实际使用的值，逐对证明同一命令下的不同输入至少有一处可观测的差异。
 
+[逐项审阅 64 条路径的前提](evidence/PREMISES.zh-CN.md)。每项分别列出对输入直接检查的事实、由此推出的结论和仍需信任的条件。
+
+[追踪定理实际使用的证据](evidence/DERIVATIONS.zh-CN.md)。重新签发 123 份证书，从编译后的证明项核对见证和库定理的使用位置。七个小例子展示了为什么一个正确的证明也可能提及两者却没有用到它们。
+
 用 Git 和 Python [独立复算关键数值](evidence/RECOMPUTE.zh-CN.md)。以下两份缓存记录的 logits 完全相同，只有一次读取位置不同。
 
 ```sh

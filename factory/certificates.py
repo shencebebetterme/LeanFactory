@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from . import peft
 from .anchors import ANCHORS, Anchor
 from .controls import CONTROLS, RESULT_PROOFS, Control, control_source, intervention_check
-from .projects import AUDIT, HERE, TOOLCHAIN, Failure, Project, check_revision, command, modules, read_lock
+from .projects import AUDIT, HERE, TOOLCHAIN, Failure, Project, check_revision, command, modules, parse_json, read_lock
 
 
 @dataclass(frozen=True)
@@ -236,7 +236,10 @@ def dependency_check(anchor: Anchor) -> str:
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]*", name):
             raise Failure(f"bad Lean name {name}")
         template = template.replace(field.upper() + "_NAME", name)
-    return clean_terms() + template
+    parts = ("conjunction", "transport", "route", "inspect")
+    checks = "\n".join((HERE / f"factory/derivations/{name}.lean.in").read_text() for name in parts)
+    return (clean_terms() + "\nnamespace FactoryProofUse\nopen Lean\n" + checks +
+            "\nend FactoryProofUse\n" + template)
 
 
 def declaration(folder: Path, module: str, anchor: Anchor) -> dict:
@@ -257,7 +260,34 @@ def audit_source(module: str, check: str) -> str:
     return audit + "\n" + check
 
 
+ROUTES = frozenset({"application", "conjunct", "equivalence", "projection",
+                    "membership", "existential", "decomposition", "rewrite"})
+
+
+def derivation(log: bytes) -> dict:
+    """Require the extra pass on the compiled proof, including for a standalone peer."""
+    rows = re.findall(rb"^LEANFACTORY_DERIVATION (.*)$", log, re.M)
+    if len(rows) != 1:
+        raise Failure("missing or ambiguous compiled proof route")
+    try:
+        route = parse_json(rows[0], "compiled proof route")
+    except ValueError as exc:
+        raise Failure("malformed compiled proof route") from exc
+    if (not isinstance(route, list) or len(route) != 3 or type(route[0]) is not str
+            or route[0] not in ROUTES or type(route[1]) is not str
+            or not re.fullmatch(r"(?:/[^/\n]+)*/@[1-9][0-9]*", route[1])
+            or not isinstance(route[2], list) or not route[2]
+            or not all(type(s) is str and re.fullmatch(r"(?:/[^/\n]+)+", s) for s in route[2])):
+        raise Failure("invalid compiled proof route")
+    return dict(form=route[0], rulePath=route[1], witnessPaths=route[2])
+
+
 def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | None = None) -> tuple[int, dict]:
+    count, proof, _ = compiled_audit(folder, scratch, source, anchor or ANCHORS[folder.name])
+    return count, proof
+
+
+def compiled_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor) -> tuple[int, dict, dict]:
     """Recompile the freshly issued original, check its theorem dependencies, replay its olean."""
     module = "FactoryReplay"
     verified = scratch / (module + ".lean")
@@ -268,15 +298,16 @@ def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | No
     invoke(folder, ["lake", "env", "lean", "--trust=0", "-s64000", "-DwarningAsError=true",
                     f"--root={scratch}", "-o", str(olean), str(verified)])
     probe = scratch / "Audit.lean"
-    anchor = anchor or ANCHORS[folder.name]
     probe.write_text(audit_source(module, dependency_check(anchor)))
     paths = command(folder, "lake", "env", "printenv", "LEAN_PATH").strip()
     env = ["lake", "env", "env", "LEAN_PATH=" + str(scratch) + os.pathsep + paths]
-    log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(probe)])
+    log = invoke(folder, env + ["lean", "--trust=0", "-DwarningAsError=true", str(probe)])
     matches = re.findall(rb"^LEANFACTORY_AUDIT 1 ([0-9]+)$", log, re.M)
     if len(matches) != 1 or not int(matches[0]):
         raise Failure(f"{folder.name} incomplete certificate audit: {log[-500:]}")
     invoke(folder, env + ["leanchecker", module])
+    if verified.is_symlink() or verified.read_bytes() != source:
+        raise Failure(f"{folder.name} certificate changed during replay")
     found = re.findall(rb"^LEANFACTORY_DEPENDENCY ([A-Za-z0-9_.]+)$", log, re.M)
     if len(found) != 1:
         raise Failure(f"{folder.name} missing library dependency")
@@ -284,8 +315,9 @@ def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | No
     if len(types) != 1:
         raise Failure(f"{folder.name} missing compiled statements")
     premise, claim, rule = json.loads(types[0])
-    return int(matches[0]), dict(**declaration(folder, found[0].decode(), anchor),
-                                 witnessType=premise, resultType=claim, ruleType=rule)
+    entry = dict(**declaration(folder, found[0].decode(), anchor),
+                 witnessType=premise, resultType=claim, ruleType=rule)
+    return int(matches[0]), entry, derivation(log)
 
 
 def control_audit(folder: Path, scratch: Path, step: Control, anchor: Anchor, source: str) -> dict:

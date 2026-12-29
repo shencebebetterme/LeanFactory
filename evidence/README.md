@@ -10,6 +10,10 @@ The [paired comparisons](COMPARISONS.md) cover 24 commands with two successful r
 
 [Independent calculations](RECOMPUTE.md) replay selected numerical and ordering checks without launching a child verifier. [独立复算](RECOMPUTE.zh-CN.md)覆盖 24 条命令，在输入与投影同步改变时核对 48 个错误注入用例。完整复现脚本会额外比对[这份报告](recompute.json)，它与下方十二份归档报告分别保存。
 
+[Review the premises](PREMISES.md) of all 64 paths with links to the inputs, supporting definitions and library theorems. [逐项审阅前提](PREMISES.zh-CN.md)说明证书直接核对什么、能再推出什么，列出各项保留的信任假设。
+
+[Follow a compiled proof](DERIVATIONS.md) from the recorded input to the application of a library theorem. [证明路径](DERIVATIONS.zh-CN.md)逐项核对 123 次重新签发的结果，其中一份记录了钱包的策略拒绝。完整复现脚本会额外比对[逐项记录](derivations.json)。
+
 [Controlled changes](VARIANTS.md) separate the CLI decision, the named premise and the result on 64 derived inputs. [变体实验](VARIANTS.zh-CN.md)对八条命令补做 64 组受控变化，分别核对命令结果、原前提和原结论。两份补充报告单独复现。
 
 ## Reproduce from public sources
@@ -87,6 +91,10 @@ The [joint training case](../examples/ResumeCases.lean) uses its own smaller one
 The unit of assessment is a **specific command and theorem at a pinned commit**. All 24 projects have L4 evidence. The audit covers 64 L5 paths, including 40 supplementary runs in 24 projects. L1 requires a formal model and proofs. L2 adds an executable check and counterexamples. L3 binds the model to a real framework or a standard format. L4 adds a differential, observed failure or historical replay. L5 adds a documented CLI, predictable exit codes, input binding and a concrete certificate that the Lean kernel can replay. Related commands can have different levels.
 
 每个评级限定在**锁定提交中的指定命令与定理**。下表 24 项都具备 L4 的实测证据，共有 64 条通过 L5 审计的路径，含 24 个项目的 40 组补充复验。L1 要求定义和证明，L2 增加可执行检查及反例，L3 对接真实框架或标准格式，L4 要求差分测试、实际故障或历史案例。在此基础上，L5 还要求稳定命令行、可检查的退出码、输入绑定以及 Lean 内核能重验的具体证书。评级只覆盖列出的能力。
+
+The [proof checks](../factory/derivations/route.lean.in) recognize eight forms. The published [regression tests](../tests/test_derivations.py) include a theorem with a correct proof and an observed value that appears only in a dead branch of its declared proposition.
+
+[证明检查](../factory/derivations/route.lean.in)识别八种已核对的形式。[回归测试](../tests/test_derivations.py)包括一个证明正确、公开命题却只在未选分支引用观测值的例子。
 
 ### Single-project replay · 单项复验
 
@@ -271,6 +279,10 @@ python3 -m factory.branch --root ../work --artifacts ../next-records/branch --ou
 python3 -m factory.implementation --root ../work --evm-envelope --out ../next-records/implementation.json
 python3 ../work/lean-reorg/scripts/bridge.py | python3 -m json.tool > ../next-records/reorg.json
 ```
+
+After refreshing the [readback](READBACK.md) and [controlled inputs](VARIANTS.md), rerun `python3 -m factory.derivations --root ../work --out ../next-records/derivations.json`. Review the resulting changes before replacing [the proof path report](derivations.json). Check the corresponding source, premises and limitations before updating the [bilingual notes](../factory/derivations/reviews.json). The directory generator checks the revision and certificate digest on every entry.
+
+更新[读回实验](READBACK.zh-CN.md)与[派生输入](VARIANTS.zh-CN.md)后，运行 `python3 -m factory.derivations --root ../work --out ../next-records/derivations.json`。审核差异后再替换[证明路径记录](derivations.json)。修改[双语审阅说明](../factory/derivations/reviews.json)之前，逐项核对源码、前提和适用范围。目录生成器会核对每项的版本与证书摘要。
 
 Also regenerate the [optional producer report](SOURCES.md) when changing any of its pins. After installing the reviewed JSON files in `evidence/`, run the following from the hub. The two Node checks use `playwright-core` and a local Chromium executable specified by `CHROMIUM`. Pass `--previews` to the directory check to refresh the illustrated README headers. The PyYAML check inspects all 15 workflow files across the 25 repositories locally. Only manual dispatch is enabled.
 

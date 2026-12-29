@@ -107,6 +107,8 @@ run_cmd do
             compare n #[target.appArg!] target.appFn!.appArg!
     let used := replayUses env rule witness body
     unless used.linked do throwError "Claim {result} does not connect {witness} to {rule}"
+    let derivation ← FactoryProofUse.inspect rule witness record result claim.value
+    logInfo m!"LEANFACTORY_DERIVATION {derivation.compress}"
     let premise ← Lean.Meta.ppExpr checked.type
     let statement ← Lean.Meta.ppExpr claim.type
     let libraryType ← Lean.Meta.ppExpr general.type

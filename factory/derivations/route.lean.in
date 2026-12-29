@@ -1,0 +1,149 @@
+/- An additional, intentionally narrow check for the actual forms of the
+   compiled results. The general dependency and premise audits run first.
+   A new application form requires review even when Lean accepts the proof. -/
+
+private def consumes (env : Environment) (rule : Name) (i : Nat) : Bool :=
+  match replayParamBody? env (mkConst rule) i with
+  | none => false
+  | some body => body.hasLooseBVar 0 && replayFlows env body 0 10
+
+private def takesWitness (env : Environment) (body : Expr) (rule witness record : Name) : Bool := Id.run do
+  unless body.isAppOf rule do return false
+  let args := body.getAppArgs
+  -- The converter projects a literal or table image at the given dimensions.
+  unless args.any (·.consumeMData.isConstOf record) do
+    unless rule == `ModelConversion.accepted_bf16 && args.size == 6 &&
+        [`ModelConversion.Literal.target, `ModelConversion.Image.target].any (fun f =>
+          args[2]! == mkApp2 (mkConst f) (mkConst record) args[0]!) do
+      return false
+  for h : i in [:args.size] do
+    if args[i].consumeMData.isConstOf witness && consumes env rule i then return true
+  return false
+
+private def usesIff (e : Expr) (rule witness record : Name) : Bool :=
+  e.isAppOfArity ``Iff.mp 4 && e.appArg!.isConstOf witness &&
+  e.appFn!.appArg!.isAppOfArity rule 1 && e.appFn!.appArg!.appArg!.isConstOf record
+
+/- List.all_eq_true is instantiated on the recorded list and applied to
+   the bound item and its membership proof. -/
+private def usesMember (env : Environment) (e : Expr) (rule witness record : Name) : Bool := Id.run do
+  unless e.isAppOfArity rule 6 && consumes env rule 1 do return false
+  let args := e.getAppArgs
+  let item := args[1]!
+  unless item.isAppOfArity ``Iff.mp 6 do return false
+  let parts := item.getAppArgs
+  return parts[2]!.isAppOfArity ``List.all_eq_true 3 && parts[2]!.appArg!.isConstOf record &&
+         parts[3]!.isConstOf witness && parts[4]! == args[0]! && parts[4]! == mkBVar 4 &&
+         parts[5]! == mkBVar 3
+
+/- The decoder witness yields a value and an equation. Return exactly
+   that pair and use both binders as the last two arguments of the rule. -/
+private def usesDecoded (env : Environment) (e : Expr) (rule witness record : Name) : Bool := Id.run do
+  unless e.isAppOfArity ``Exists.casesOn 5 do return false
+  let evidence := e.appFn!.appArg!
+  unless evidence.isAppOfArity ``Iff.mp 4 && evidence.appArg!.isConstOf witness &&
+         evidence.appFn!.appArg!.isAppOfArity ``Option.isSome_iff_exists 2 do return false
+  let .lam _ _ next _ := e.appArg!.consumeMData | return false
+  let .lam _ _ branch _ := next.consumeMData | return false
+  let returned := branch.consumeMData
+  unless returned.isAppOfArity ``Exists.intro 4 && returned.appFn!.appArg! == mkBVar 1 do return false
+  let pair := returned.appArg!.consumeMData
+  unless pair.isAppOfArity ``And.intro 4 && pair.appFn!.appArg! == mkBVar 0 do return false
+  let call := pair.appArg!.consumeMData
+  unless call.isAppOfArity rule 4 do return false
+  let args := call.getAppArgs
+  return args[1]!.isConstOf record && args[2]! == mkBVar 1 && args[3]! == mkBVar 0 &&
+         consumes env rule 2 && consumes env rule 3
+
+/- An explicit witness can also be unpacked and its first component
+   supplied to the rule, e.g. in the small standalone regression. -/
+private def usesProjected (env : Environment) (e : Expr) (rule witness record : Name) : Bool := Id.run do
+  unless e.isAppOfArity ``Exists.casesOn 5 && e.appFn!.appArg!.isConstOf witness do return false
+  let .lam _ _ next _ := e.appArg!.consumeMData | return false
+  let .lam _ _ branch _ := next.consumeMData | return false
+  let call := branch.consumeMData
+  unless call.isAppOfArity rule 2 && call.appFn!.appArg!.isConstOf record do return false
+  let premise := call.appArg!.consumeMData
+  return premise.isAppOfArity ``And.left 3 && premise.appArg! == mkBVar 0 && consumes env rule 1
+
+/- Reduce a literal pair elimination or an exact identity helper. This
+   handles transparent and theorem wrappers without unfolding the rule,
+   the witness or a potentially large input. No arbitrary helper calls. -/
+private def identityBody (e : Expr) : Bool :=
+  e.isLambda && e.bindingBody!.consumeMData == mkBVar 0
+
+private def peel (env : Environment) (rule : Name) (expr : Expr) : Expr := Id.run do
+  let e := expr.consumeMData
+  if e.isAppOfArity ``And.casesOn 5 then
+    let pair := e.appFn!.appArg!.consumeMData
+    if pair.isAppOfArity ``And.intro 4 then
+      return (mkApp2 e.appArg! pair.appFn!.appArg! pair.appArg!).headBeta.consumeMData
+  let .const f _ := e.getAppFn | return e
+  if f == rule then return e
+  let some decl := env.find? f | return e
+  let some body := decl.value? true | return e
+  if e.getAppNumArgs == 1 && identityBody body.consumeMData then return e.appArg!.consumeMData
+  -- (fun α f x => f x) α (fun x => x) proof
+  if e.getAppNumArgs == 3 && identityBody e.appFn!.appArg!.consumeMData then
+    let .lam _ _ x _ := body.consumeMData | return e
+    let .lam _ _ y _ := x.consumeMData | return e
+    let .lam _ _ z _ := y.consumeMData | return e
+    if z.consumeMData == mkApp (mkBVar 1) (mkBVar 0) then return e.appArg!.consumeMData
+  return e
+
+-- Compare instantiated binder types literally. A definitionally equal alias
+-- may mention the record only in a branch which is never evaluated.
+private def instantiated? (env : Environment) (e : Expr) (witness : Name) : Option Expr := do
+  let .const f us := e.getAppFn | none
+  let some d := env.find? f | none
+  let some (.thmInfo h) := env.find? witness | none
+  let mut ty := d.type.instantiateLevelParams d.levelParams us
+  for arg in e.getAppArgs do
+    let .forallE _ dom rest _ := ty.consumeMData | none
+    if arg.consumeMData.isConstOf witness then guard (dom == h.type)
+    ty := rest.instantiate1 arg
+  return ty.consumeMData
+
+private def route? (env : Environment) (rule witness record : Name)
+    (term statement : Expr) : Option String := Id.run do
+  let mut b := term.consumeMData
+  let mut goal := statement.consumeMData
+  let mut n := 0
+  for _ in [:6] do
+    let .lam _ dom rest info := b | break
+    let .forallE _ ty body bi := goal | return none
+    if dom != ty || info != bi then return none
+    b := rest.consumeMData
+    goal := body.consumeMData
+    n := n + 1
+  if b.isLambda then return none
+  let matchesGoal := fun v => instantiated? env v witness == some goal
+  let direct := fun v => takesWitness env v rule witness record
+  let equiv := fun (v : Expr) =>
+    usesIff v rule witness record &&
+      instantiated? env v.appFn!.appArg! witness ==
+        some (mkApp2 (mkConst ``Iff) v.getAppArgs[0]! v.getAppArgs[1]!)
+  if direct b && matchesGoal b then return some "application"
+  if n == 0 && b.isAppOfArity ``And.intro 4 && matchesGoal b then
+    let args := b.getAppArgs
+    if direct args[2]! && instantiated? env args[2]! witness == some args[0]! then
+      return some "conjunct"
+  if n == 0 && equiv b && matchesGoal b then return some "equivalence"
+  if n == 4 && b.isAppOfArity ``And.right 7 && matchesGoal b then
+    let args := b.getAppArgs
+    if equiv args[2]! && args.extract 3 7 == #[mkBVar 3, mkBVar 2, mkBVar 1, mkBVar 0] &&
+        instantiated? env args[2]! witness == some (mkApp2 (mkConst ``And) args[0]! args[1]!) then
+      return some "projection"
+  if n == 5 && usesMember env b rule witness record && matchesGoal b then return some "membership"
+  if n == 0 && b.getAppNumArgs == 5 then
+    let args := b.getAppArgs
+    let motive := args[2]!.consumeMData
+    if motive.isLambda && motive.bindingBody!.consumeMData == goal then
+      if usesDecoded env b rule witness record || usesProjected env b rule witness record then
+        return some "existential"
+      if b.isAppOf ``And.casesOn && direct args[3]! && checkedConjunction b rule witness &&
+          instantiated? env args[3]! witness == some (mkApp2 (mkConst ``And) args[0]! args[1]!) then
+        return some "decomposition"
+  if checkedTransport env b rule witness record n && b.getAppArgs[0]! == goal then
+    return some "rewrite"
+  return none

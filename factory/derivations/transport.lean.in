@@ -1,0 +1,162 @@
+/- The kernel already checked the declarations. Here we recognize how the
+   equality is used, without unfolding the pinned library's named functions. -/
+private structure TransportStep where
+  goal : Expr
+  source : Expr
+  domain : Expr
+  observed : Expr
+  computed : Expr
+  body : Expr
+  equality : Expr
+  proof : Expr
+
+private def transportEq (ty a b : Expr) : Expr :=
+  mkApp3 (mkConst ``Eq [.one]) ty a b
+
+private def transportArgs (e : Expr) (n : Name) (ls : List Level := []) : Option (Array Expr) := do
+  guard (e.getAppFn == mkConst n ls)
+  return e.getAppArgs
+
+-- Substitute the rule's arguments into its declared type. Definitional
+-- equality would also accept a fresh predicate that ignores its argument.
+private def transportFact? (env : Environment) (e : Expr) : Option Expr := do
+  let .const n [] := e.getAppFn | none
+  let some (.thmInfo decl) := env.find? n | none
+  guard decl.levelParams.isEmpty
+  let mut t := decl.type
+  for a in e.getAppArgs do
+    let .forallE _ _ body _ := t.consumeMData | none
+    t := body.instantiate1 a
+  return t.consumeMData
+
+private def transportStep? (env : Environment) (e : Expr) : Option TransportStep := do
+  let #[p, q, eq, proof] ← transportArgs e ``Eq.mpr [.zero] | none
+  let #[ty, congr] ← transportArgs eq ``id [.zero] | none
+  let prop := mkSort .zero
+  guard (p != q && ty == transportEq prop p q)
+  let #[α, β, x, y, motive, rev] ← transportArgs congr ``congrArg [.one, .one] | none
+  guard (β == prop && x.isConst && y.isApp)
+  let .lam _ domain body .default := motive | none
+  guard (domain == α && body.hasLooseBVar 0)
+  -- Instantiation also lowers the indices of any stripped outer binders.
+  guard (body.instantiate1 x == p && body.instantiate1 y == q)
+  let #[γ, a, b, equality] ← transportArgs rev ``Eq.symm [.one] | none
+  guard (γ == α && a == y && b == x)
+  let fact := transportEq α y x
+  if equality.isConst then
+    guard (transportFact? env equality == some fact)
+  else
+    let #[left, right, pair] ← transportArgs equality ``And.right | none
+    guard (pair.isConst && right == fact &&
+      transportFact? env pair == some (mkApp2 (mkConst ``And) left right))
+  return ⟨p, q, α, x, y, body, equality, proof⟩
+
+private def transportSymbol (e : Expr) (ns : Name) : Bool :=
+  match e with
+  | .const n [] => n.getPrefix == ns
+  | _ => false
+
+-- A second reference in a type, proof argument or unused conjunct is not a second rewrite.
+private def transportUses (n : Name) : Expr → Nat
+  | .const k _ => if k == n then 1 else 0
+  | .app f a => transportUses n f + transportUses n a
+  | .lam _ t b _ => transportUses n t + transportUses n b
+  | .sort _ | .lit _ | .bvar _ => 0
+  | _ => 2
+
+-- One rule applies to a report computed with the same three inputs as its predicate.
+private def transportPredicate (s : TransportStep) (rule : Name) : Bool := Id.run do
+  let #[a, b, c, h] := s.proof.getAppArgs | return false
+  let #[premise, closed] := h.getAppArgs | return false
+  return s.domain.isConst && #[a, b, c, closed].all Expr.isConst &&
+    transportSymbol s.computed.getAppFn rule.getPrefix && s.computed.getAppArgs == #[a, b, c] &&
+    transportSymbol s.body.getAppFn rule.getPrefix && s.body.getAppArgs == #[a, b, c, mkBVar 0] &&
+    h.getAppFn == mkConst ``id [.zero] && premise.getAppFn.isConst && premise.getAppArgs == #[a, b]
+
+private def transportNat (e : Expr) : Bool :=
+  match e.getAppArgs with
+  | #[_, .lit (.natVal n), _] => e == mkNatLit n
+  | _ => false
+
+-- Check the closed side conditions without trusting arbitrary proof wrappers.
+private def transportBound (h n : Expr) (lower : Bool) : Bool := Id.run do
+  let #[p, inst, proof] := h.getAppArgs | return false
+  let #[a, b] := inst.getAppArgs | return false
+  let test := mkApp2 (mkConst ``Decidable.decide) p inst
+  let ty := transportEq (mkConst ``Bool) test (mkConst ``Bool.true)
+  let refl := mkApp2 (mkConst ``Eq.refl [.one]) (mkConst ``Bool) (mkConst ``Bool.true)
+  return h.getAppFn == mkConst ``of_decide_eq_true && inst.getAppFn == mkConst ``Nat.decLe &&
+    transportNat a && transportNat b && (if lower then b == n else a == n) &&
+    p == mkApp4 (mkConst ``LE.le [.zero]) (mkConst ``Nat) (mkConst ``instLENat) a b &&
+    proof == mkApp2 (mkConst ``id [.zero]) ty refl
+
+-- Each side compares a different operation with the same observed output.
+private def transportPair (s : TransportStep) (rule : Name) : Bool := Id.run do
+  let #[n, rows, aux, rest, h₁, h₂] := s.proof.getAppArgs | return false
+  let #[l, r] := s.body.getAppArgs | return false
+  let #[_, lhs, _] := l.getAppArgs | return false
+  let #[_, rhs, _] := r.getAppArgs | return false
+  let #[_, op₁, _, _, _] := lhs.getAppArgs | return false
+  let #[_, op₂, _, _, _] := rhs.getAppArgs | return false
+  let ty := mkApp (mkConst ``Option [.zero]) s.domain
+  let someX := mkApp2 (mkConst ``Option.some [.zero]) s.domain (mkBVar 0)
+  return s.domain == mkApp (mkConst ``List [.zero]) (mkConst ``Nat) &&
+    transportNat n && #[rows, aux, op₁, op₂].all Expr.isConst && op₁ != op₂ && rest == mkBVar 0 &&
+    transportBound h₁ n true && transportBound h₂ n false &&
+    transportSymbol s.computed.getAppFn rule.getPrefix && s.computed.getAppArgs == #[n, rows, aux] &&
+    s.body.getAppFn == mkConst ``And && l == transportEq ty lhs someX && r == transportEq ty rhs someX &&
+    transportSymbol lhs.getAppFn rule.getPrefix && lhs.getAppFn == rhs.getAppFn &&
+    lhs.getAppArgs == #[n, op₁, rows, aux, mkBVar 1] && rhs.getAppArgs == #[n, op₂, rows, aux, mkBVar 1]
+
+-- Two rewrites. The right projection supplies the list under sum/map. A
+-- separate equality replaces the argument on the other side of the equation.
+private def transportBoth (env : Environment) (s t : TransportStep) (rule witness : Name) : Bool := Id.run do
+  let #[a, b, c, d] := t.proof.getAppArgs | return false
+  let #[_, initial, _] := s.computed.getAppArgs | return false
+  let #[elem] := t.domain.getAppArgs | return false
+  -- Only the supplied initial state is abbreviated in this rule instance.
+  let .const key [] := initial | return false
+  let some (.defnInfo state) := env.find? key | return false
+  unless state.levelParams.isEmpty && state.value.getAppFn.isConst &&
+      state.value.getAppArgs == #[b, c] do return false
+  let #[fst, snd, w] := s.equality.getAppArgs | return false
+  let #[call, deposit, first] := fst.getAppArgs | return false
+  let #[_, sum, value] := s.body.getAppArgs | return false
+  let #[_, _, _, mapped] := sum.getAppArgs | return false
+  let #[_, _, f, _] := mapped.getAppArgs | return false
+  let nat := mkConst ``Nat
+  let ns := rule.getPrefix
+  let zero := mkApp2 (mkConst ``Zero.ofOfNat0 [.zero]) nat
+    (mkApp (mkConst ``instOfNatNat) (mkRawNatLit 0))
+  let expanded := mkApp3 s.computed.getAppFn a state.value d
+  let target := transportEq nat (sum.instantiate1 expanded) (mkApp value.getAppFn t.computed)
+  return s.source == t.goal && t.proof.getAppFn == mkConst rule &&
+    transportFact? env t.proof == some target &&
+    #[a, b, c, d, initial, call, first].all Expr.isConst &&
+    s.equality.getAppFn == mkConst ``And.right && w == mkConst witness &&
+    fst == transportEq call deposit first && snd == transportEq s.domain s.computed s.observed &&
+    transportSymbol deposit.getAppFn ns && deposit.getAppArgs == #[c] &&
+    transportSymbol t.equality witness.getPrefix && t.equality != w &&
+    transportSymbol s.computed.getAppFn ns && s.computed.getAppArgs == #[a, initial, d] &&
+    transportSymbol t.computed.getAppFn ns.getPrefix && t.computed.getAppArgs == #[a, b, c, d] &&
+    s.domain == mkApp (mkConst ``List [.zero]) call &&
+    t.domain == mkApp (mkConst ``List [.zero]) elem && transportSymbol elem ns.getPrefix &&
+    transportSymbol t.observed witness.getPrefix &&
+    s.body == transportEq nat sum value &&
+    sum == mkApp4 (mkConst ``List.sum [.zero]) nat (mkConst ``instAddNat) zero mapped &&
+    transportSymbol f ns && mapped == mkApp4 (mkConst ``List.map [.zero, .zero]) call nat f (mkBVar 0) &&
+    transportSymbol value.getAppFn ns && value == mkApp value.getAppFn t.observed &&
+    t.body == transportEq nat (sum.instantiate1 s.computed) (mkApp value.getAppFn (mkBVar 0))
+
+private def checkedTransport (env : Environment) (proof : Expr) (rule witness record : Name)
+    (arity : Nat) : Bool := Id.run do
+  let some s := transportStep? env proof | return false
+  unless s.observed == mkConst record && rule != witness && record != witness && record != rule do
+    return false
+  unless transportUses rule proof == 1 && transportUses witness proof == 1 do return false
+  if s.proof.getAppFn == mkConst rule then
+    unless s.equality == mkConst witness && transportFact? env s.proof == some s.source do
+      return false
+    return (arity == 0 && transportPredicate s rule) || (arity == 1 && transportPair s rule)
+  let some t := transportStep? env s.proof | return false
+  return arity == 0 && transportBoth env s t rule witness

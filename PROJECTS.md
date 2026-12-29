@@ -1344,8 +1344,8 @@ TiedReplay.result : TiedReplay.sample.Preserved
 
 **Assumptions and limits · 前提与边界**
 
-Trust the recorded object and storage identities and optimizer enumeration. This two-parameter model uses exact arithmetic and excludes general autograd, rounding and concurrent writes.<br>
-信任实测对象身份、存储身份与优化器枚举。双参数模型采用精确算术，不覆盖一般自动微分、舍入或并发写入。
+Trust the recorded object and storage identities and optimizer enumeration. The model uses two views of shared storage, one or two parameter objects and exact arithmetic. It excludes general autograd, rounding and concurrent writes.<br>
+信任实测对象身份、存储身份与优化器枚举。两个视图共用存储，对应一个或两个参数对象。模型采用精确算术，不覆盖一般自动微分、舍入或并发写入。
 
 **Second observation · 第二份独立记录**
 

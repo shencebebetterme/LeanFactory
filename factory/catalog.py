@@ -7,6 +7,7 @@ import json
 
 from .gallery import gallery
 from .contrasts import contrasts
+from .derivations.review import pages as premise_pages
 from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
 from .joint_views import joint_views
 from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock, read_json
@@ -250,6 +251,7 @@ def outputs() -> dict[str, str]:
     rows = cards()
     result = {"PROJECTS.md": catalog(rows), "directory.html": directory(rows),
               "evidence/COMPARISONS.md": contrasts(rows)}
+    result.update(premise_pages(rows))
     for zh, target in ((False, "README.md"), (True, "README.zh-CN.md")):
         original = (HERE / target).read_text()
         if original.count(BEGIN) != 1 or original.count(END) != 1 or original.index(BEGIN) > original.index(END):

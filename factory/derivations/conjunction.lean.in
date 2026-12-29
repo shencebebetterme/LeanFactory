@@ -1,0 +1,63 @@
+private def countParts (goal : Expr) : Option (Array Expr) := do
+  let_expr And first tail := goal | failure
+  let_expr And middle last := tail | failure
+  return #[first, middle, last]
+
+-- The equality must rewrite the left side of its own goal. Reconstructing
+-- the lambda rules out a constant motive that merely mentions the proof.
+private def countStep (term goal fact row : Expr) (slot index : Nat) : Option (Expr × Expr) := do
+  let parts ← countParts goal
+  let (nat, lhs, rhs) ← fact.eq?
+  let (ty, current, number) ← parts[slot]?.bind Expr.eq?
+  let .app (.app (.const f []) r) policy := lhs | failure
+  let .app (.app (.const g []) s) other := rhs | failure
+  let .app (.const _ []) (.app (.const _ []) p) := policy | failure
+  let_expr OfNat.ofNat _ value _ := number | failure
+  let n ← value.rawNatLit?
+  guard (nat == mkConst ``Nat && ty == nat && current == lhs && number == mkNatLit n)
+  guard (r == row && s == row && p == row && f != g && policy == other)
+  let context := fun z =>
+    let xs := parts.set! slot (mkApp3 (mkConst ``Eq [.one]) nat z number)
+    mkApp2 (mkConst ``And) xs[0]! (mkApp2 (mkConst ``And) xs[1]! xs[2]!)
+  let_expr Eq.mpr before after cast next := term | failure
+  let pred := mkLambda .anonymous .default nat (context (mkBVar 0))
+  let action := mkApp6 (mkConst ``congrArg [.one, .one]) nat (mkSort .zero) lhs rhs pred (mkBVar index)
+  let equality := mkApp3 (mkConst ``Eq [.one]) (mkSort .zero) goal after
+  guard (before == goal && after == context rhs && cast == mkApp2 (mkConst ``id [.zero]) equality action)
+  return (next, after)
+
+private def checkedConjunction (proof : Expr) (rule witness : Name) : Bool := Id.run do
+  let_expr And.casesOn a bc motive major branch := proof | return false
+  let .app (.app (.const fn []) row) (.const h []) := major | return false
+  unless fn == rule && h == witness && row.isConst do return false
+  let .lam _ domain goal _ := motive | return false
+  let .lam _ t (.lam _ u inner _) _ := branch | return false
+  let_expr And.casesOn b c motive' pair branch' := inner | return false
+  let .lam _ domain' goal' _ := motive' | return false
+  let .lam _ v (.lam _ w body _) _ := branch' | return false
+  let both := mkApp2 (mkConst ``And)
+  unless domain == both a bc && t == a && u == bc && bc == both b c && domain' == bc &&
+      goal == goal' && pair == mkBVar 0 && v == b && w == c do return false
+  for e in [row, motive, branch] do
+    if e.hasLooseBVars || (e.find? fun x => x.isProj || x.isConstOf rule || x.isConstOf witness).isSome then
+      return false
+  -- From index zero the binders are third, second, tail pair and first.
+  let some (step, g) := countStep body goal a row 0 3 | return false
+  let some (step, g) := countStep step g b row 1 1 | return false
+  let some (step, g) := countStep step g c row 2 0 | return false
+  -- The remaining simplification and decision must be closed. All three
+  -- predictions expand to conditionals with their original target counts.
+  let_expr Eq.mpr before after cast done := step | return false
+  let_expr id ty action := cast | return false
+  let_expr congr _ _ l r x y h₁ h₂ := action | return false
+  unless !step.hasLooseBVars && done.isConst && before == g && before == mkApp l x && after == mkApp r y &&
+      ty == mkApp3 (mkConst ``Eq [.one]) (mkSort .zero) before after &&
+      h₁.isAppOfArity ``congrArg 6 && h₂.isAppOfArity ``congr 8 do return false
+  let some fromParts := countParts before | return false
+  let some toParts := countParts after | return false
+  for src in fromParts, dst in toParts do
+    let_expr Eq α _ n := src | return false
+    let_expr Eq β cond m := dst | return false
+    let_expr ite γ _ _ zero _ := cond | return false
+    unless α == β && β == γ && n == m && zero == mkNatLit 0 do return false
+  return true

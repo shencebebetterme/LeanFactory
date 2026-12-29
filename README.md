@@ -115,6 +115,10 @@ Two further [counterexamples](evidence/CONTROL_CASES.md) change what a single ob
 
 [Read back the compiled records](evidence/READBACK.md). Independently reconstruct 160 inputs across 24 projects. Lean checks the recorded values and proves that each pair of inputs within a command differs in at least one observable.
 
+[Read the assumptions behind all 64 paths](evidence/PREMISES.md). Each entry identifies the facts checked on the input, what follows from them and what still requires trust.
+
+[Trace a theorem to its inputs](evidence/DERIVATIONS.md). Reissue 123 certificates and inspect how the compiled proofs use a closed witness and a library rule. Seven small examples show how a correct proof can mention both and still ignore them.
+
 [Recompute selected facts independently](evidence/RECOMPUTE.md) with Git and Python. The two cache records below have identical logits and differ at one read position.
 
 ```sh

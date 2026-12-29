@@ -1,0 +1,30 @@
+/- Paths record each argument position, including implicit arguments.
+   Ignore annotations on lambda binders. -/
+private partial def occurrencePaths (needle : Name) (e : Expr) (path : String := "") : List String := Id.run do
+  if !e.getUsedConstants.contains needle then return []
+  let t := e.consumeMData
+  match t with
+  | .const name _ => return if name == needle then [path] else []
+  | .proj n i v => return occurrencePaths needle v (path ++ s!"/{n}.{i}")
+  | .lam _ _ b _ => return occurrencePaths needle b (path ++ "/λ")
+  | .app .. =>
+    let fn := t.getAppFn
+    let args := t.getAppArgs
+    let f := fn.constName?.getD `unknown
+    let mut found := occurrencePaths needle fn (path ++ s!"/@{args.size}")
+    for h : i in [:args.size] do
+      found := found ++ occurrencePaths needle args[i] (path ++ s!"/{f}[{i+1}:{args.size}]")
+    return found
+  | _ => return []
+
+private def inspect (rule witness record result : Name) (proof : Expr) : MetaM Json := do
+  let env ← getEnv
+  let expr := peel env rule (← Core.betaReduce (← Meta.zetaReduce proof))
+  let rules := occurrencePaths rule expr
+  let witnesses := occurrencePaths witness expr
+  let some (.thmInfo decl) := env.find? result | throwError "Missing theorem {result}"
+  let some kind := route? env rule witness record expr decl.type
+    | throwError "Unreviewed proof form for {result}"
+  unless rules.length == 1 && !witnesses.isEmpty && expr.getUsedConstants.contains record do
+    throwError "Unexpected rule, witness or record occurrence in {result}"
+  return Json.arr #[toJson kind, toJson rules.head!, toJson witnesses]
