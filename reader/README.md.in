@@ -4,7 +4,7 @@
 
 - 24 个仓库使用 [projects.json](projects.json) 的提交，总仓版本为 [HUBREV](https://github.com/shencebebetterme/LeanFactory/tree/HUBREV)。
 - `proofs/` 下的目录以仓库名或补充路径名命名。每组包括原证书、反证和两份审计模块。七个 CPU 故障另含 `Rejected.lean`。
-- `inputs/` 保留仓库相对路径。全部 NPATH 条路径共含 NDATA 份输入文件，包括故障记录。每份文件都与锁定的 Git 对象逐字节比对。
+- `inputs/` 保留仓库相对路径。全部 NPATH 条路径共含 NDATA 份输入文件，包括故障记录。除下面两份派生样例外，每份文件都与锁定的 Git 对象逐字节比对。
 - [主路径](evidence/certificates.json)、[补充路径](evidence/profiles.json)和[来源核对](evidence/recapture.json)列出每份证明的摘要、错配测试与实测证据。两条 MXFP4 复验使用相同的输入文件。
 - 在解压目录执行 `sha256sum -c SHA256SUMS` 可检查文件完整性。校验清单本身不能证明来源。要独立验证，请在信任的总仓检出中按下列方式从头生成证书，避免直接执行外来证明文件。
 
@@ -17,6 +17,10 @@
 在九宫格中选择一次复验，可查看实际输入和证书的摘要，点击其文件名可读取原件。0 表示通过，1 表示正确拒绝，2 表示证书错配。选 `groups` 或 `nested` 可阅读 [Parquet 与 Arrow 的联合证明](proofs/scan/Scan.lean)、[六份记录](proofs/scan/ScanCases.lean)以及[原文件](inputs/lean-parquet/examples/groups.parquet)。
 
 Select any of the nine checks to see the exact input and proof hashes, then open the corresponding files. Exit 0 means success, 1 a verified refusal and 2 a mismatch. The `groups` and `nested` entries share a [joint theorem](proofs/scan/Scan.lean), [six generated records](proofs/scan/ScanCases.lean) and [the original Parquet file](inputs/lean-parquet/examples/groups.parquet).
+
+选 `wallet-delivery` 或 `receipt-window` 可看 [Anvil 联合定理](proofs/branch/Branch.lean)与[十一次证书核验](proofs/branch/BranchCases.lean)。[旧响应](inputs/derived/stale.json)仅将新分支的区间返回值换成旧分支的日志。[短载荷](inputs/derived/short.json)同时修改一条收据日志与对应的区间响应，保留数值 4，去掉前导零。打包时从锁定文件重建两份反例并核对[摘要](evidence/branch.json)。
+
+The `wallet-delivery` and `receipt-window` entries share an [Anvil proof](proofs/branch/Branch.lean) and [eleven certificate checks](proofs/branch/BranchCases.lean). The packager derives one [stale response](inputs/derived/stale.json) from two pinned captures by replacing only the observed logs. It also strips leading zeroes from both the first receipt log and the matching result in the [short payload case](inputs/derived/short.json). It checks both records against the [recorded digests](evidence/branch.json).
 
 ## Reissue from the pinned checkouts · 从锁定版本重新签发
 
@@ -36,18 +40,23 @@ python3 factory.py --root ../all-checkouts clone --https
 python3 factory.py --root ../all-checkouts certify --artifacts ../all-proofs --report ../all.json
 ```
 
-To rebuild the reader from a full run in the same clean hub checkout, use the two commands below. Leave both output paths unused. The bundle verifies files without compiling supplied Lean text.
+To rebuild the reader from a full run in the same clean hub checkout, use the commands below. Leave both output paths unused. The bundle verifies files without compiling supplied Lean text.
 
-在干净的总仓检出里使用两个新目录，即可全量复验并重新生成阅读页。打包时核对十一份报告、锁定输入、证书与审计源码，不执行所给目录中的 Lean 代码。来源核对记录随包附上，重新采集需要另装依赖。
+在干净的总仓检出里使用两个新目录，即可全量复验并重新生成阅读页。打包时核对十二份报告、锁定输入、证书与审计源码，不执行所给目录中的 Lean 代码。来源核对记录随包附上，重新采集需要另装依赖。
 
 ```sh
 ./scripts/reproduce.sh ../proof-run --https
 python3 -m factory.bundle --run ../proof-run --out ../verified
+python3 -m factory.bundle --run ../proof-run --verify ../verified/lean-proofs.zip
 ```
 
-Open [index.html](index.html) offline and choose English. The reader embeds all NLEAN Lean sources and NDATA distinct input files. The default case shows a faulty four-rank Gloo trace with unchanged final sums. Open the general rule, the witness and the result to inspect their assumptions. Each control refutes the witness and the result at the same edited value. For NPAIR paths the reader compares two successes and a real recorded failure. The table marks fields missing from the displayed metrics with a dash. Every input came from the pinned Git commit and matched the checked working copy. The committed [source notes](https://github.com/shencebebetterme/LeanFactory/blob/HUBREV/evidence/SOURCES.md) explain optional upstream runs.
+Check a received ZIP by supplying its path to `--verify` in a trusted checkout of the same revision. A match returns 0, different archive bytes return 1, and a usage or replay error returns 2. No submitted zip entry is opened. Python or zlib differences can change compression.
 
-The archive includes public samples, proofs, the eleven matched reports and a separate record of optional source checks. Packaging rechecks those eleven reports, Git inputs and the proof files. It does not establish which commands were run or repeat the optional source checks. Checking them requires the pinned libraries and Lean toolchain. It excludes model weights, build caches and external dependencies. Run `sha256sum -c SHA256SUMS` inside the extracted folder for an integrity check. For independent verification, regenerate the files from trusted checkouts using the commands above. The checksum list does not establish provenance.
+在同版本的可信检出中，给 `--verify` 传入收到的 ZIP。完全一致返回 0，字节不同返回 1，参数或复验环境错误返回 2。核验不打开包内条目。Python 或 zlib 版本不同也可能改变压缩结果。
+
+Open [index.html](index.html) offline and choose English. The reader embeds all NLEAN Lean sources and NDATA input paths. The default case shows a faulty four-rank Gloo trace with unchanged final sums. Open the general rule, the witness and the result to inspect their assumptions. Each control refutes the witness and the result at the same edited value. For NPAIR paths the reader compares two successes and a real recorded failure. The table marks fields missing from the displayed metrics with a dash. Every input except the two derived cases matched a pinned Git object and its working file. The committed [source notes](https://github.com/shencebebetterme/LeanFactory/blob/HUBREV/evidence/SOURCES.md) explain optional upstream runs.
+
+The archive includes public samples, proofs, the twelve matched reports and a separate record of optional source checks. Packaging rechecks those twelve reports, Git inputs and the proof files. It does not establish which commands were run or repeat the optional source checks. Checking them requires the pinned libraries and Lean toolchain. It excludes model weights, build caches and external dependencies. Run `sha256sum -c SHA256SUMS` inside the extracted folder for an integrity check. For independent verification, regenerate the files from trusted checkouts using the commands above. The checksum list does not establish provenance.
 
 The L5 assessment applies to each listed command and result. The kernel checks parsed values. Capture, parsing, file matching, external implementations and unmodeled environments retain the assumptions shown for each case. The exit statuses for issuing and verifying a refusal can differ.
 

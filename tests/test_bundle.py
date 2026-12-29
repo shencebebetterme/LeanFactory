@@ -1,13 +1,15 @@
 """An offline reader packages checked bytes without trusting commands in a run."""
 import base64
-from io import BytesIO
+from contextlib import redirect_stderr, redirect_stdout
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
-from factory.bundle import RECORDS, archive, checked, collect, modules, render, sha, write
+from factory.bundle import RECORDS, archive, checked, collect, main, modules, render, sha, verify_zip, write
 from factory.projects import HERE, Failure
 from factory.pair_cases import PAIRS
 from factory.scorecard import additional, reports
@@ -56,7 +58,7 @@ class Bundle(unittest.TestCase):
     def test_changed_report_cannot_supply_instructions(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.assertEqual(len(RECORDS), 11)
+            self.assertEqual(len(RECORDS), 12)
             for record in RECORDS:
                 name = record + ".json"
                 raw = (HERE / "evidence" / name).read_bytes()
@@ -74,6 +76,45 @@ class Bundle(unittest.TestCase):
         data = json.loads(html.split('id="data">')[1].split("</script>")[0])
         self.assertEqual(data["entries"][0]["zh"], term)
         self.assertEqual(base64.b64decode(data["files"][key]["data"]), raw)
+
+    def test_compare_received_archive(self):
+        files = {"proofs/Note.lean": b"example : True := trivial\n", "index.html": b"original"}
+        authentic = archive(files)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "received.zip"
+            path.write_bytes(authentic)
+            self.assertTrue(verify_zip(path, files))
+            link = root / "link"
+            link.symlink_to(path)
+            for invalid in (root, link, root / "missing"):
+                with self.subTest(path=invalid), self.assertRaisesRegex(Failure, "regular archive"):
+                    verify_zip(invalid, files)
+            for bad in (authentic[:-1], authentic + b"\x00", b"X" + authentic[1:],
+                        archive({**files, "index.html": b"modified"}), b""):
+                path.write_bytes(bad)
+                # Even a consistent sidecar from the sender is irrelevant.
+                (root / "received.zip.sha256").write_text(f"{sha(bad)}  received.zip\n")
+                self.assertFalse(verify_zip(path, files))
+                self.assertEqual(path.read_bytes(), bad)
+
+    def test_zip_statuses(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stderr(StringIO()), redirect_stdout(StringIO()):
+            root = Path(tmp)
+            (root / ".git").mkdir()
+            candidate = root / "reader.zip"
+            args = ["--run", tmp, "--verify", str(candidate)]
+            payload = {"index.html": b"local"}
+            with patch("factory.bundle.HERE", root), patch("factory.bundle.collect", return_value=payload), \
+                    patch("factory.bundle.command", side_effect=["", "a" * 40] * 3):
+                self.assertEqual(main(args), 2)
+                candidate.write_bytes(archive(payload))
+                self.assertEqual(main(args), 0)
+                candidate.write_bytes(archive({"index.html": b"other"}))
+                self.assertEqual(main(args), 1)
+                with self.assertRaises(SystemExit) as result:
+                    main(args + ["--out", str(root / "unused")])
+                self.assertEqual(result.exception.code, 2)
 
     def test_reproducible_archive_and_fresh_output(self):
         payload = {"inputs/example.json": b"{}\n", "index.html": b"html"}

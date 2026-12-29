@@ -7,7 +7,8 @@ const project = name => projects.find(p => p.name === name);
 const params = new URLSearchParams(location.search);
 const ui = {
   en: params.get("lang") === "en",
-  topic: "all", route: "", text: "", active: params.get("case") === "anvil" ? 6 : 5,
+  topic: "all", route: "", text: "",
+  active: new Map([["anvil",6],["scan",7],["branch",8]]).get(params.get("case")) ?? 5,
   selected: new Set()
 };
 const t = (en, zh) => ui.en ? en : zh;
@@ -46,6 +47,13 @@ const orderLabels = {
 };
 const {tokens, losses, worlds, units} = data.recordings;
 const scale = Math.max(...tokens.flatMap(point => [point.expected,point.other]));
+const forkLabels = {
+  reincluded:["Re-included", "重新入块"], repriced:["Higher gas limit", "提高 gas 上限"],
+  redirected:["Redirected", "改写请求"], stale:["Stale response", "合成旧响应"],
+  short:["Short payload", "合成短载荷"]
+};
+const verdict = pass => pass ? "✓" : "×";
+const joined = d => d.logs.valid && d.wallet.valid && d.widths.every(n => n === 32);
 const cases = [
   {
     name: ["Copy", "复制"], title: ["A copied column passes the first test", "复制错了一列，首个输入却通过了测试"],
@@ -123,6 +131,40 @@ const cases = [
     description: d => t("Block ", "区块 ") + d.block.slice(0,10) + "…  ·  " +
       t("Allowance left ", "剩余额度 ") + d.remaining,
     proof: data.base + "/blob/main/examples/EvmLink.lean"
+  },
+  {
+    name: ["Arrow", "Arrow"],
+    title: ["Which children went to the wrong row?", "哪些子项写到了错误的行？"],
+    min: 0, initial: 4, label: ["Child", "子项"], domain: data.joins.children,
+    legend: ["Parquet source rows · Yellow marks a changed parent after IPC",
+             "数字为 Parquet 源行号　·　黄色表示 IPC 写回时父行改变"],
+    key: d => d.parent === d.written ? "group" : "diff",
+    mark: d => d.parent,
+    format: (d,i) => t("Child " + i + " · Row " + d.parent + " → " + d.written,
+                      "子项 " + i + " · 源行 " + d.parent + " → 写入行 " + d.written),
+    description: d => d.parent === d.written ?
+      t("Parent and payload both agree", "父行和载荷都正确") :
+      t("Same payload, wrong parent", "载荷相同，父行错误"),
+    proof: data.base + "/blob/main/examples/Scan.lean"
+  },
+  {
+    name: ["Fork", "分叉"],
+    title: ["Did a successful transaction fulfill the request?", "交易成功后，钱包请求兑现了吗？"],
+    min: 1, initial: 3, label: ["Run", "记录"], domain: data.joins.runs,
+    legend: ["Logs / Wallet / Joint proof · Last two cases are derived",
+             "区间查询 / 钱包确认 / 联合证明　·　末两项为合成反例"],
+    key: d => joined(d) ? "group" : "diff",
+    mark: d => [d.logs.valid, d.wallet.valid, joined(d)].map(verdict).join(""),
+    format: d => pick(forkLabels[d.name]) + t(" · Total ", " · 总数 ") +
+      d.wallet.before + " → " + d.wallet.rollback + " → " + d.wallet.after,
+    description: ({wallet:w, logs:l, widths}) => widths.some(n => n !== 32) ?
+      t("Same integer, different ABI width ", "整数相同，ABI 宽度不同 ") + widths.find(n => n !== 32) + " B ≠ 32 B" :
+      !l.valid ?
+      t("Old block hash at log ", "旧区块哈希出现在日志 ") + l.firstDifference :
+      (!w.valid ? t("Item ", "条目 ") + w.expected.item + " → " + w.actual.item +
+        t(" · Units ", " · 数量 ") + w.actual.units :
+        t("Original transactions found ", "找回原交易 ") + w.originalsFound + " / " + w.slots),
+    proof: data.base + "/blob/main/examples/Branch.lean"
   }
 ];
 const inputs = cases.map(c => c.initial);
@@ -228,7 +270,9 @@ function additionalProfile(entry) {
   const explanation = node("p", "hint", entry[lang()]);
   const types = node("pre", "types", statementsFor(entry));
   const codes = t("Issue ", "发证 ") + entry.issued + t(" · Verify ", " · 核验 ") + entry.verified;
-  info.append(explanation, nav, commandLine(entry.commands, 0, codes));
+  info.append(explanation);
+  if (entry.pair) info.append(node("p", "hint limits", entry.pair.limits[lang()]));
+  info.append(nav, commandLine(entry.commands, 0, codes));
   if (entry.pair) {
     info.append(node("p", "hint", t(
       "The recorded fault refutes both acceptance and the original result. All six swapped proofs exit 2.",
@@ -317,7 +361,7 @@ const normalize = s => s.toLowerCase().normalize("NFKC").replace(/[\s._-]+/gu, "
 function matches(p) {
   const c = p.certificate;
   const extra = c.profiles.flatMap(row => [row.label, row.en, row.zh, row.rule, row.result, row.fault.en, row.fault.zh, row.pair?.diagnostic || "",
-    ...row.inputs.map(i => i.path)]);
+    row.pair?.limits.en, row.pair?.limits.zh, ...row.inputs.map(i => i.path)]);
   const text = normalize([...extra,c.rule,c.en,c.zh,c.fault.en,c.fault.zh,c.result,c.record,c.witness,...c.inputs.map(i=>i.path),p.name,p.en,p.zh,p.theorem,p.revision,p.proof,p.example,p.command,
     p.counter?.en,p.counter?.zh,p.counter?.example,p.integration?.theorem,p.integration?.proof,
     p.integration?.en,p.integration?.zh,p.integration?.command,p.integration?.counter?.example,p.topic,...data.topics[p.topic]].join("|"));

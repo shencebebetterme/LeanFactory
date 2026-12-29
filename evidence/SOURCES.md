@@ -14,9 +14,9 @@ For the [paired paths](COMPARISONS.md) the driver also runs the capture commands
 
 ## One project · 只跑一个项目
 
-For the four-rank example in the [audit](README.md), run the following from the hub. The last command compares 16 files against both the pinned Git blobs and the working files, then checks the regenerated primary certificate. Run [the targeted certificate audit](README.md) to inspect the separate ring proof and its counterexample. The target and output paths below may be changed.
+For the four-rank example in the [audit](README.md), run the following from the hub. The last command compares 19 files against both the pinned Git blobs and the working files, then checks the regenerated primary certificate. Run [the targeted certificate audit](README.md) to inspect the separate ring proof and its counterexample. The target and output paths below may be changed.
 
-以下命令从总仓库开始，只下载一个项目及其 CPU 依赖。可复用[单项复验](README.md)里的同一份干净检出。重采四进程 Gloo 等八项实验，将 16 份文件逐一与锁定提交和实际工作文件比较，重新验证主证书。用单项复验命令可另取环形通信的证书、故障记录和反证。
+以下命令从总仓库开始，只下载一个项目及其 CPU 依赖。可复用[单项复验](README.md)里的同一份干净检出。重采四进程 Gloo、BatchNorm 等 CPU 实验，将 19 份文件逐一与锁定提交和实际工作文件比较，重新验证主证书。用单项复验命令可另取环形通信的证书、故障记录和反证。
 
 ```sh
 python3 factory.py --root ../one-checkout clone lean-ai-labs --https
@@ -47,7 +47,7 @@ for item in collectives:gloo moe-routing:torch resharding:torch stablehlo:mlir a
   env="$envs/$project/.venv"
   python3.13 -m venv "$env"
   if [ "$project" = lean-seq-packing ]; then
-    "$env/bin/python" -m pip install numpy==2.6.0 transformers==4.57.3 tokenizers==0.22.2
+    "$env/bin/python" -m pip install numpy==2.6.0 transformers==4.57.3 tokenizers==0.22.2 safetensors==0.8.0
     "$env/bin/python" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
   else
     "$env/bin/python" -m pip install -r "$root/$project/requirements${suffix:+-$suffix}.txt"
@@ -67,26 +67,30 @@ The labs use a separate environment, a host C linker and the Clang bundled with 
 
 | Producer · 来源 | Checked against the saved observations · 实测对照 |
 |---|---|
-| [Gloo](../PROJECTS.md#lean-collectives) | Whole group and noncontiguous subgroup. 完整进程组和非连续子组。 |
-| [AdamW](../PROJECTS.md#lean-resharding) | The exporter checks the DCP and positional histories including five divergent updates. 导出器在内存里比对，保留五次后续更新分歧。 |
-| [DDP](../PROJECTS.md#lean-seq-packing) | Five backward traces including a hook fault, empty and short windows. 包括只改反向梯度的故障、空窗口和尾窗口。 |
-| [Experts](../PROJECTS.md#lean-moe-routing) | Six paired dispatch and transport files from two workers. 两进程调度和传输记录，包括等值错配。 |
-| [Vault](../PROJECTS.md#lean-erc-vaults) | The EVM runner checks the observed call log and proof against the repository. 本地合约重放，核对调用记录和生成的证明。 |
+| [Gloo](../PROJECTS.md#lean-collectives) | Whole group, noncontiguous subgroup and overlapping groups. 核对完整组、非连续子组和三个重叠子组的调用顺序。 |
+| [AdamW](../PROJECTS.md#lean-resharding) | The exporter checks the DCP and positional histories including five divergent updates. Also compare six CPU continuations. 检查后续更新分歧，另重放六份采样、随机数和调度状态。 |
+| [DDP](../PROJECTS.md#lean-seq-packing) | Five DDP backward traces plus eight Llama cache runs. With identical prompts the observed indices reveal a missing or incorrect gather despite equal logits. 覆盖空窗口、尾窗口和反向钩子错误，另用等值历史实测各层 K/V 取行。 |
+| [Experts](../PROJECTS.md#lean-moe-routing) | Six dispatch and transport files from two workers, plus five worker and redistribution records. 两进程调度与传输、四进程重分配和等值错配。 |
+| [Vault](../PROJECTS.md#lean-erc-vaults) | Compare call logs and the proof, then three custody runs. 本地 EVM 重验调用记录、生成的证明、延迟认领和重复退款。 |
 | [Reorg](../PROJECTS.md#lean-reorg) | Ganache history before and after a fork plus incomplete backfill. 在 Ganache 上重新生成分叉前后记录和漏扫样例。 |
 | [Eight labs](../PROJECTS.md#lean-ai-labs) | Compare 338 PyTorch backward passes, both FX runs and 14 newly captured observations from seven more experiments. 重采 CPU 布局、张量、E2M1、分块注意力、Clang、四进程 Gloo 与缓存写入正反例。 |
 | [Parquet](../PROJECTS.md#lean-parquet) | Reopen the actual file, run DataFusion with pruning off and on and check the row position lost at midnight. 直接核对同次执行的跳组计数和漏行位置。 |
 | [StableHLO](../PROJECTS.md#lean-stablehlo) | Export JAX MLIR again, compare the graph, verify accepting and rejecting profiles. 重新导出 MLIR 并核对图、通过和拒绝两项部署配置。 |
 | [Arrow](../PROJECTS.md#lean-apache-arrow) | Train and run the Wine example, check IPC indices and ordered Parquet partitions. 重放 Wine 推理，核对分区顺序和 IPC 索引，故障路径有 90 个错位。 |
 
-This first group accounts for 80 files and 189 declarations in the ten primary certificates. The first seven checks regenerate exactly the [offline certificate](certificates.json) for their project. The last three replay a different, file-backed example using the same library rule. The input list records fixture comparisons, including comparisons performed inside the pinned producer. A matching file establishes reproducibility under the named setup. The kernel checks the extracted values. Collection, parsing and runtime behavior remain external.
+This first group accounts for 86 files and 189 declarations in the ten primary certificates. The first seven checks regenerate exactly the [offline certificate](certificates.json) for their project. The last three replay a different, file-backed example using the same library rule. The input list records fixture comparisons, including comparisons performed inside the pinned producer. A matching file establishes reproducibility under the named setup. The kernel checks the extracted values. Collection, parsing and runtime behavior remain external.
 
-首组核对 80 份文件，审计十份主证书中的 189 条声明。表中前七项生成的证书与对应[离线证书](certificates.json)逐字节一致。后三项使用同一库定理，另验带文件来源的样例。文件列表包含采集程序内部完成的比对。这些记录说明在指定环境下可以复现。内核验证提取后的值，采集、解析与运行时实现仍在证明之外。
+首组核对 86 份文件，审计十份主证书中的 189 条声明。表中前七项生成的证书与对应[离线证书](certificates.json)逐字节一致。后三项使用同一库定理，另验带文件来源的样例。文件列表包含采集程序内部完成的比对。这些记录说明在指定环境下可以复现。内核验证提取后的值，采集、解析与运行时实现仍在证明之外。
 
 ## Additional source checks · 其余十四项
 
-The full comparison adds seven Python environments, Rust 1.94.0 via rustup, a C compiler, standard Linux build tools and four more npm installs. The local Anvil runner uses the npm binary. On Linux x86-64 with glibc older than 2.35, run `python3 integration/evm/prepare-libc.py` in the wallet clone **after** its npm install. It prepares a private loader for this test. The AP2 runner fetches its pinned SDK, the GGML test downloads three hash-checked upstream files and Cargo may fetch locked crates. Set `GGML_SOURCE` to an absolute local checkout to reuse the same sources.
+The full comparison adds eight Python environments, Rust 1.94.0 via rustup, a C compiler, standard Linux build tools and four more npm installs. The local Anvil runner uses the npm binary. On Linux x86-64 with glibc older than 2.35, run `python3 integration/evm/prepare-libc.py` in the wallet clone **after** its npm install. It prepares a private loader for this test. The AP2 runner fetches its pinned SDK, the GGML test downloads three hash-checked upstream files and Cargo may fetch locked crates. Set `GGML_SOURCE` to an absolute local checkout to reuse the same sources.
 
-完整对照另需七套 Python 环境、由 rustup 管理的 Rust 1.94.0、C 编译器、常用 Linux 构建工具和四套 npm 依赖。若 Linux x86-64 主机的 glibc 低于 2.35，在钱包项目安装 npm 依赖后执行 `python3 integration/evm/prepare-libc.py`，仅为测试准备私有加载器。AP2 使用固定提交的 SDK，GGML 下载三份校验摘要的上游文件，也可通过 `GGML_SOURCE` 指向本地源码的绝对路径。Cargo 可能下载锁定的依赖。
+完整对照另需八套 Python 环境、由 rustup 管理的 Rust 1.94.0、C 编译器、常用 Linux 构建工具和四套 npm 依赖。若 Linux x86-64 主机的 glibc 低于 2.35，在钱包项目安装 npm 依赖后执行 `python3 integration/evm/prepare-libc.py`，仅为测试准备私有加载器。AP2 使用固定提交的 SDK，GGML 下载三份校验摘要的上游文件，也可通过 `GGML_SOURCE` 指向本地源码的绝对路径。Cargo 可能下载锁定的依赖。
+
+The new VNNI sweep runs GCC 11.5.0 and ONNX Runtime on an x86-64 host with AVX-512F, VL and VNNI. The shard capture reuses the sequence packing environment for PyTorch 2.8, Transformers and Safetensors. The pixel comparison runs the Lean toolchain's Clang. The public record checks use Python's SQLite module and Linux `preadv` and `pwritev`. The short write is induced by lowering and restoring the capture process's soft file-size limit. These live requirements do not apply to the offline audit.
+
+新增 VNNI 对照使用 GCC 11.5.0 与 ONNX Runtime，主机需支持 AVX-512F、VL 和 VNNI。分片采集复用序列打包环境的 PyTorch 2.8、Transformers 与 Safetensors。像素重排使用 Lean 工具链的 Clang。公开记录的传输核对使用 Python SQLite 模块及 Linux 的 `preadv`、`pwritev`。采集进程暂时降低自身的文件大小软限制，触发短写后恢复限制。离线审计不依赖这些实采条件。
 
 The full MXFP4 run downloads about 17.7 MB of pinned ranges for one GPT-OSS 20B expert projection. It temporarily generates two Lean certificates of about 36 MB each. Replaying original inputs offline is possible after saving the projection and proofs. From the pinned MXFP4 checkout, the commands below require `lake build` and an unused output directory.
 
@@ -109,7 +113,7 @@ Qwen 步骤读取约 1.5 GB 的公开模型文件并重建重排后的 ONNX 图�
 ```sh
 # Continue with the same root and envs variables. 沿用上方的两个路径变量。
 for item in lora:requirements-peft dlpack:requirements-numpy mxfp4-convert:requirements-sdk \
-  quantization:requirements-backends quant-audit:requirements-onnx \
+  quantization:requirements-backends quant-audit:requirements-onnx microscaling:requirements-interop \
   agent-payments:requirements-ap2 safetensors:tests/requirements; do
   project=lean-${item%:*}
   env="$envs/$project/.venv"
@@ -134,20 +138,20 @@ cmp evidence/recapture.json ../all-sources.json
 | Project · 项目 | Procedure · 核对方式 |
 |---|---|
 | [PEFT](../PROJECTS.md#lean-lora) | Regenerate a complete six-file Conv1D bundle and the half-precision run. 逐字节对照完整投影和半精度反例。 |
-| [Wallet](../PROJECTS.md#lean-wallet-calls) | Run 37 native batches and 28 viem fallback batches on local Anvil. 对照四份 EVM 记录、普通 SDK 批次与两种 RPC 错误下的重试。 |
-| [Resolver](../PROJECTS.md#lean-erc7683) | Run seven histories on two local EVMs and check the three recorded outcomes. 对照履约、中止和过期。 |
+| [Wallet](../PROJECTS.md#lean-wallet-calls) | Run 37 native batches and 28 Viem fallback batches on local Anvil. Recreate [three wallet traces and six receipt windows](../examples/branch.md). 重放两种 RPC 错误下的重试，并逐区块核对[新旧分支](../examples/branch.zh-CN.md)的收据和日志。 |
+| [Resolver](../PROJECTS.md#lean-erc7683) | Run seven histories on two local EVMs and compare three outcomes. Also recapture five interleavings and five pool cases, including a cross-chain address match. 对照履约、中止、过期、收据复用、同链池隔离和异链同地址。 |
 | [Checkout](../PROJECTS.md#lean-agent-payments) | Replay 68 AP2 and x402 SDK traces and two observed reports. SDK 与本地模拟网络，无真实资金。 |
 | [Execution requests](../PROJECTS.md#lean-eth-requests) | Regenerate Electra bytes, encoding, production and fee queue history from EVM logs, storage and system calls. 重采主数组与另外三组输入及独立输出。 |
-| [DLPack](../PROJECTS.md#lean-dlpack) | Capture NumPy views with and without the requested transpose. 分别实测正确视图和漏转置。 |
+| [DLPack](../PROJECTS.md#lean-dlpack) | Capture NumPy views with and without transpose and three lifetime traces. 分别实测正确视图和漏转置，另记录回调、复制和别名释放。 |
 | [MXFP4](../PROJECTS.md#lean-mxfp4-convert) | Decode the small pairs with the Rust SDK. Download pinned ranges, check two complete expert certificates, the full pair report and independent SDK results. 逐一核对完整投影的 16,588,800 个权重。 |
 | [GGML](../PROJECTS.md#lean-microscaling) | Compile the upstream C function and FMA variant, then regenerate three prefix traces. 逐字比对三个前缀记录。 |
 | [INT8](../PROJECTS.md#lean-quantization) | Regenerate two ONNX graphs, their CPU traces and one fitted TOSA artifact. 复采可行解与冲突证据。 |
-| [Repair](../PROJECTS.md#lean-quant-audit) | Recheck both ONNX files and run the repaired graph with the CPU provider. 将新测输出直接与 CPU 文件比对。 |
+| [Repair](../PROJECTS.md#lean-quant-audit) | Run the repaired ONNX graph on CPU and compare five VNNI histories with a 2,048-run sweep. 除图输出外，还逐项核对尾块和寄存器读数。 |
 | [Shuffle](../PROJECTS.md#lean-crypto-tactics) | Recompile both Clang IR examples and execute 256 input batches. 重编译并执行正常与故障两个版本。 |
 | [ML-DSA](../PROJECTS.md#lean-ml-dsa-codec) | Compare RustCrypto with the public 60-record ACVP preview, then bind three signature files to it. 用本地公开样例核对三种签名字节格式。 |
 | [ML-KEM](../PROJECTS.md#lean-ml-kem-ntt) | Reconstruct three public serialization records and compare 3,552 bytes to the saved ACVP preview. 用已保存的公开向量核对三个字节序列。 |
 | [Qwen](../PROJECTS.md#lean-safetensors) | Run both graph layouts and interventions. Re-extract two complete BF16 rows and the corresponding ONNX I8 columns. 从原模型重新生成两份报告和两行记录并逐字节核对。 |
 
-Across both groups, [the report](recapture.json) records 161 files and 328 declarations in the primary certificates. In 21 cases the producer comparison is followed by an identical offline proof. Three file-backed cases have different proof bytes. Some inputs are specified by the test itself, such as a query, policy, requested operation, or public standard vector. Independent decoding or re-execution tests the relationship between those inputs and the observed result. It does not establish the authenticity of third-party files. Counts for this optional report overlap with the [offline run](certificates.json).
+Across both groups, [the report](recapture.json) records 201 files and 328 declarations in the primary certificates. In 21 cases the producer comparison is followed by an identical offline proof. Three file-backed cases have different proof bytes. Some inputs are specified by the test itself, such as a query, policy, requested operation, or public standard vector. Independent decoding or re-execution tests the relationship between those inputs and the observed result. It does not establish the authenticity of third-party files. Counts for this optional report overlap with the [offline run](certificates.json).
 
-两组共记录 161 份文件和 328 条主证书声明。21 项在来源对照后生成的证明与离线版完全相同，另有三项带文件的证明不同。查询、策略、请求操作或公开标准向量等可由测试直接给定。独立解码或重新执行检验这些输入与实测结果的关系，不能认证第三方文件的来源。可选对照与离线证书计数有重叠，不能相加。
+两组共记录 201 份文件和 328 条主证书声明。21 项在来源对照后生成的证明与离线版完全相同，另有三项带文件的证明不同。查询、策略、请求操作或公开标准向量等可由测试直接给定。独立解码或重新执行检验这些输入与实测结果的关系，不能认证第三方文件的来源。可选对照与离线证书计数有重叠，不能相加。

@@ -22,9 +22,9 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     const paired=manifest.entries.filter(e=>e.pair);
     const report=JSON.parse(fs.readFileSync(join(home,"evidence/profiles.json"))).profiles;
     assert.equal(paired.length,report.filter(r=>r.pair).length);
-    assert.ok(paired.length>=8);
+    assert.equal(paired.length,24);
     assert.equal(manifest.entries.length,40+paired.length);
-    assert.equal(Object.keys(manifest.files).length,231+12*paired.length);
+    assert.equal(Object.keys(manifest.files).length,241+12*paired.length);
     assert.equal(await page.locator("#list button").count(),manifest.entries.length);
     for(const e of paired){
       const r=report.find(row=>row.label===e.label),p=r.pair;
@@ -42,6 +42,17 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     for(const [k,h] of [["file","parquetSHA256"],["proof","proofSourceSHA256"],["cases","moduleSHA256"]]){
       assert.equal(manifest.files[scans[0].scan[k]].sha,scanReport[h]);
     }
+    const forks=manifest.entries.filter(r=>r.branch);
+    assert.deepEqual(forks.map(r=>r.key).sort(),["receipt-window","wallet-delivery"]);
+    const branch=forks[0].branch;
+    assert.deepEqual(branch,forks[1].branch);
+    const branchReport=JSON.parse(fs.readFileSync(join(home,"evidence/branch.json")));
+    assert.equal(manifest.files[branch.cases].sha,branchReport.moduleSHA256);
+    assert.equal(manifest.files[branch.proof].sha,branchReport.proofSourceSHA256);
+    assert.equal(Object.keys(branch.files).length,8);
+    for(const [tag,path] of Object.entries(branch.files)){
+      assert.equal(manifest.files[path].sha,branchReport.inputs[tag].inputSHA256);
+    }
     assert.ok((await page.locator("#title").textContent()).includes("MiniCollectives"));
     for(const [path,file] of Object.entries(manifest.files)){
       assert.equal(sha(Buffer.from(file.data,"base64")),file.sha);
@@ -55,7 +66,10 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
           const check=[];
           for(const item of document.querySelectorAll("#list button")){
             item.click();
+            const scope=document.getElementById("scope");
+            if(scope.hidden===!!active.pair)throw new Error("incorrect scope visibility "+active.key);
             if(active.pair){
+              if(scope.textContent!==active.pair.limits[en?"en":"zh"])throw new Error(active.key);
               const observed=document.getElementById("observed");
               if(observed.hidden)throw new Error(active.key);
               observed.open=true;
@@ -76,7 +90,7 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
                 }
               });
               const labels=[...document.querySelectorAll("#tabs button")].map(b=>b.textContent);
-              if(labels.length!==(active.scan?11:9)||new Set(labels).size!==labels.length)throw new Error(active.key);
+              if(labels.length!==(active.scan||active.branch?11:9)||new Set(labels).size!==labels.length)throw new Error(active.key);
               document.getElementById("all").click();
             }
             for(const b of document.querySelectorAll(".bar button")){
@@ -95,6 +109,14 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
         await page.click("#toggle");
       }
     }
+    await page.fill("#q","reincluded-adopted.json");
+    assert.equal(await page.locator("#list button").count(),2);
+    await page.click("#inputs [data-file='inputs/derived/stale.json']");
+    assert.equal(await page.locator("#file").textContent(),"stale.json");
+    await page.click("#inputs [data-file='inputs/derived/short.json']");
+    assert.equal(await page.locator("#file").textContent(),"short.json");
+    assert.ok((await page.locator("#source").textContent()).includes('"0x04"'));
+    assert.ok((await page.locator("#cli").textContent()).includes("factory.branch"));
     await page.fill("#q","duplicate_charge");
     assert.equal(await page.locator("#list button").count(),1);
     assert.ok((await page.locator("#measurements").textContent()).includes("103"));

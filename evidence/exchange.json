@@ -128,7 +128,7 @@
     "sender": 1
   },
   "revisions": {
-    "lean-collectives": "56d640719b9dc8c62e500e89206d88844a090715",
+    "lean-collectives": "274a5507deeb18819d586604eb2525e31e7fe98b",
     "lean-moe-routing": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8"
   },
   "toolchain": "leanprover/lean4:v4.35.0",

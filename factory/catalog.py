@@ -8,6 +8,7 @@ import json
 from .gallery import gallery
 from .contrasts import contrasts
 from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
+from .joint_views import joint_views
 from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock, read_json
 from .settlement import observations
 from .recordings import recordings
@@ -106,6 +107,7 @@ def certificate_lines(c: dict) -> list[str]:
         ])
         if pair := entry.get("pair"):
             lines.extend([
+                "**Assumptions and limits · 前提与边界**", "", pair["limits"]["en"] + "<br>", pair["limits"]["zh"], "",
                 "**Second observation · 第二份独立记录**", "", "```sh", pair["peer"], "```", "",
                 f"**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `{pair['diagnostic']}`", "",
                 "```sh", pair["fault"], "```", "",
@@ -181,7 +183,7 @@ def homepage(rows: dict, zh: bool) -> str:
             f"LeanFactory 汇集了 **{count} 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。",
             "",
             f"本仓库锁定各库的版本，提供统一命令，支持在本地[复验 {paths} 组证明](evidence/README.md)。"
-            "你可以追溯每条结论的输入和假设，重跑反例，检查输入改变后结论是否仍然成立。",
+            "每个项目都有两份通过记录和一份失败记录可供对照。打开对应定理，检查输入改变后结论是否仍然成立。",
             "",
             "[运行手册](PROJECTS.md) · [正反例对照](evidence/COMPARISONS.md) · [从框架重新采集](evidence/SOURCES.md) · "
             f"[下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
@@ -192,7 +194,7 @@ def homepage(rows: dict, zh: bool) -> str:
             "data systems, Ethereum and cryptographic implementations.",
             "",
             f"This repository pins each library version and provides a single CLI to [replay {paths} proofs locally](evidence/README.md). "
-            "Trace a result to its inputs and assumptions, then run a counterexample to see which change breaks the claim.",
+            "Each project includes two successful runs and one recorded failure. Inspect their inputs and assumptions to see which change breaks the claim.",
             "",
             "[Run guide](PROJECTS.md) · [Compare recordings](evidence/COMPARISONS.md) · [Recapture framework data](evidence/SOURCES.md) · "
             f"[Download the offline guide]({archive}) and open [directory.html](directory.html)",
@@ -224,7 +226,7 @@ def directory(rows: dict) -> str:
     """A self-contained reader view. Only explicit links navigate away from the file."""
     template = (HERE / "directory/page.html").read_text()
     data = dict(projects=list(rows.values()), topics=TOPICS, groups=GROUPS, tables=gallery(),
-                settlement=observations(), recordings=recordings(),
+                settlement=observations(), recordings=recordings(), joins=joint_views(),
                 version=TOOLCHAIN.split(":v")[-1],
                 routes={k: asdict(v) for k, v in ROUTES.items()},
                 base=f"https://github.com/{OWNER}/LeanFactory")

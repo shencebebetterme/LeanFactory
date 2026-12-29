@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 
+from factory.tour import suite
 from factory.projects import (Failure, HERE, Project, TOOLCHAIN, audit, checkout, command,
                               modules, read_lock)
 
@@ -59,6 +60,22 @@ class Workspace(unittest.TestCase):
         self.write("Tiny/Inner.lean", "axiom bad : True\ntheorem good : True := trivial\n")
         with self.assertRaisesRegex(Failure, "axiom declaration"):
             audit(self.repo, self.commit())
+
+    def test_suite_keeps_both_commands_and_stops_on_failure(self):
+        for name in ("check", "check_optimizer"):
+            self.write("scripts/" + name + ".sh", "#!/bin/sh\necho ok\n")
+            (self.repo / "scripts" / (name + ".sh")).chmod(0o755)
+        def pin():
+            return Project("lean-resharding", self.commit().revision, "extended")
+        expected = ["./scripts/check.sh", "./scripts/check_optimizer.sh"]
+        record = self.root / "lean-resharding.log"
+        self.assertTrue(suite(self.repo, pin(), self.root).startswith(" && ".join(expected)))
+        self.assertEqual(record.read_text().splitlines(), ["$ " + expected[0], "ok", "$ " + expected[1], "ok"])
+        record.unlink()
+        self.write("scripts/check.sh", "#!/bin/sh\nexit 8\n")
+        with self.assertRaisesRegex(Failure, "check.sh exited 8"):
+            suite(self.repo, pin(), self.root)
+        self.assertEqual(record.read_text().splitlines(), ["$ " + expected[0]])
 
     def test_never_overwrite_a_checkout(self):
         self.assertEqual(checkout(self.root, self.pinned), "present")

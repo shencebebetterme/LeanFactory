@@ -23,7 +23,8 @@ async function layouts(page) {
     for (const lang of ["zh-Hans", "en"]) {
       assert.equal(await page.locator("html").getAttribute("lang"),lang);
       assert.equal(await page.locator(".project[open]").count(),1);
-      for (let tab=0;tab<7;tab++) {
+      assert.equal(await page.locator("#steps button").count(),9);
+      for (let tab=0;tab<9;tab++) {
         await page.locator("#steps button").nth(tab).click();
         const overflow = await page.evaluate(() =>
           [...document.querySelectorAll("html, .top, .hero, .bar, .search, .topics, .project, summary, .body, .snippet, .explore, #plot, .panelbottom")]
@@ -117,6 +118,8 @@ async function browse(page) {
     const section = detail.locator("[data-profile=" + entry.label + "]");
     await section.locator("button.claim-toggle").click();
     assert.equal(await section.locator(".profile-info").isVisible(),true);
+    assert.equal(await section.locator(".limits").count(),entry.pair?1:0);
+    if(entry.pair)assert.match(await section.locator(".limits").textContent(),/。$/u);
     const reason = await section.locator(".refutation").textContent();
     assert.match(reason, /^同时推翻验收条件和结论 · .+。$/u);
     if (entry.label==="MiniCollectives") assert.ok(reason.includes("保持最终和不变"));
@@ -236,7 +239,7 @@ async function implementations(page) {
         assert.ok((await page.innerText("#explain")).includes(training.checkpoints[key].loss.toFixed(3)));
       }
     }
-    await page.locator("#steps button").last().click();
+    await page.locator("#steps button").nth(6).click();
     assert.ok((await page.getAttribute("#case-link","href")).endsWith("examples/EvmLink.lean"));
     await page.locator("#value").press("Home");
     for (const key of ["full","short"]) {
@@ -249,6 +252,48 @@ async function implementations(page) {
     }
     await page.goto(url+"?lang="+lang+"&case=anvil");
     assert.equal(await page.locator("#steps button[aria-pressed=true]").textContent(),"Anvil");
+  }
+}
+
+async function handoffs(page) {
+  const load = name => JSON.parse(readFileSync(join(root,"evidence",name+".json"))).inputs;
+  const scans=load("scan"), forks=load("branch");
+  const source=scans.ArrowGood.observation.parents, written=scans.ArrowFault.observation.parents;
+  for (const lang of ["zh","en"]) {
+    await page.goto(url+"?lang="+lang+"&case=scan");
+    assert.ok((await page.getAttribute("#case-link","href")).endsWith("examples/Scan.lean"));
+    assert.equal(await page.inputValue("#value"),"4");
+    const cells=page.locator("#plot span");
+    assert.equal(await cells.count(),source.length);
+    for (let index=0;index<source.length;index++) {
+      const cell=cells.nth(index);
+      await cell.click();
+      assert.equal(await page.inputValue("#value"),String(index));
+      assert.equal(await cell.innerText(),String(source[index]));
+      assert.equal(await cell.evaluate(n=>n.classList.contains("diff")),source[index]!==written[index]);
+      const text=await page.innerText("#result");
+      assert.ok(text.includes(" "+source[index]+" →")&&text.endsWith(" "+written[index]));
+    }
+    await page.goto(url+"?lang="+lang+"&case=branch");
+    assert.ok((await page.getAttribute("#case-link","href")).endsWith("examples/Branch.lean"));
+    assert.equal(await page.inputValue("#value"),"3");
+    assert.equal(await cells.count(),5);
+    await page.locator("#value").press("Home");
+    const rows=[["Same","SameAfter"],["Price","PriceAfter"],["Wrong","WrongAfter"],["Same","Stale"],["Same","Short"]];
+    for (const [i,[head,range]] of rows.entries()) {
+      const w=forks[head+"Wallet"].observation,r=forks[range].observation;
+      if(i) await page.locator("#value").press("ArrowRight");
+      assert.equal(await page.inputValue("#value"),String(i+1));
+      const joined=["SameAfter","PriceAfter"].includes(range);
+      assert.equal(await page.locator("#plot .cursor").innerText(),[r.valid,w.valid,joined].map(x=>x?"✓":"×").join(""));
+      assert.equal(await page.locator("#plot .cursor.group").count(),Number(joined));
+      assert.ok((await page.innerText("#result")).endsWith([w.before,w.rollback,w.after].join(" → ")));
+      const msg=await page.innerText("#explain");
+      if(range==="Short")assert.ok(msg.endsWith(forks.Short.dataBytes[0]+" B ≠ 32 B"));
+      else if (!r.valid)assert.ok(msg.endsWith(" "+r.firstDifference));
+      else if (!w.valid)assert.ok(msg.includes(w.expected.item+" → "+w.actual.item)&&msg.endsWith(" "+w.actual.units));
+      else assert.ok(msg.endsWith(w.originalsFound+" / "+w.slots));
+    }
   }
 }
 
@@ -266,6 +311,7 @@ async function main() {
     await browse(page);
     await experiments(page);
     await implementations(page);
+    await handoffs(page);
     if (process.argv.includes("--previews")) {
       await page.setViewportSize({width:1180,height:900});
       for (const lang of ["zh","en"]) {
@@ -275,7 +321,7 @@ async function main() {
       }
     }
     assert.deepEqual(issues,[]);
-    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 305 observations offline.");
+    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 318 observations offline.");
   } finally {await b.close();}
 }
 main().catch(error=>{console.error(error); process.exitCode=1;});

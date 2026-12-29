@@ -35,6 +35,7 @@ main{padding:clamp(14px,2.3vw,32px);overflow-wrap:anywhere}
 #title{font-size:clamp(19px,2.2vw,27px);line-height:1.35;letter-spacing:-.02em;font-weight:650}
 #lead{margin-bottom:12px}.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:14px var(--mono);margin:7px 0 14px}
 .pill{font:13px system-ui,sans-serif;color:var(--teal);background:#e8f7ef;padding:4px 9px;border-radius:6px}
+#scope{border-left:3px solid var(--teal);background:#eaf6f0;padding:10px 14px;color:#194a40;border-radius:0 6px 6px 0;font-size:15px;margin:15px 0}
 #fault{border-left:3px solid #bf6a25;background:#ffF6e9;padding:10px 14px;color:#68350d;border-radius:0 6px 6px 0;font-size:15px;margin:15px 0}
 summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:15px;padding:8px 0}
 details{padding:2px;border-block:1px solid var(--line);margin:14px 0}

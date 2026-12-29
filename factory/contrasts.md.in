@@ -16,8 +16,8 @@ Change the repository and profile to reproduce another row. See [the commands](.
 
 换用表中的仓库和路径名，可复验其他案例。参见[逐项命令](../PROJECTS.md)和[采集环境](SOURCES.md)。所有结果都符合预期时，总仓命令返回 0。子项目对正例 A、B 返回 0，对带正确证书的失败记录返回 1，对六种错配都返回 2。
 
-| Project · Profile | Observations · 记录 | Evidence and scope · 证据与范围 |
-|---|---|---|
+| Project · Profile | Observations · 记录 | Result · 结果 | Assumptions and limits · 前提与边界 |
+|---|---|---|---|
 @@TABLE@@
 
 ## What Lean checks
@@ -43,3 +43,23 @@ The driver runs all nine input and proof combinations under identical filenames.
 Inspect `FactoryContrast.lean` and `ContrastAudit.lean` in the artifact directory. The [auditor](../factory/contrast.lean.in) checks names, dependencies and the exact comparison operands in the compiled module. The [refusal audit](../factory/refusal_check.lean.in) checks the negated proposition independently. The [live replay](recapture.json) compares fresh files with their Git objects and reissues all three proofs. The pinned exporter, decoding and completeness of observations remain trusted. Regenerate sources in a trusted checkout before compiling them.
 
 产物目录中的 `FactoryContrast.lean` 和 `ContrastAudit.lean` 可用于查看联合证明和审计。审计检查编译后的实际比较对象、定理依赖及被否定的命题。真实复采将新文件和 Git 对象逐一比较，重新签发三份证书。采集完整性、解码和锁定版本的导出器仍需信任。请先从可信版本重新生成源码，再编译。
+
+## Regression tests · 复审用例
+
+Open a profile name for its test and the adjacent link for the proof or companion check. The [fork proof](../examples/branch.md) also includes a one-byte log and a stale range response. These test the joint conclusion separately from the two local verdicts.
+
+点击路径名可查看回归测试，旁边链接指向证明或配套检查。[分叉证明](../examples/branch.zh-CN.md)另用短载荷和旧响应区分局部核验与联合结论。
+
+| Test · 测试 | Boundary checked · 检查范围 |
+|---|---|
+@@BOUNDARIES@@
+
+## Additional inputs · 配套输入
+
+The [capture driver](SOURCES.md) compares @@COUNT@@ more files for these profiles. Each comparison checks bytes against the pinned working files and Git objects. These files do not add separate L5 paths.
+
+[复采程序](SOURCES.md)还将下列 @@COUNT@@ 份配套输入与锁定版本的工作文件、Git 对象逐字节比较。它们不单独计入 L5 路径数。
+
+| Profile · 路径 | Pinned inputs · 对应版本的文件 |
+|---|---|
+@@EXTRA@@

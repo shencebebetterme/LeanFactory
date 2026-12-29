@@ -11,7 +11,7 @@ from .pair_cases import PAIRS
 from .recapture import FILES, NAMES
 from .profile_controls import control as profile_change, include_observation
 from .profiles import LABS, PROFILES
-from .scopes import EXTRA_SCOPES, SCOPES
+from .scopes import EXTRA_SCOPES, PAIR_LIMITS, SCOPES
 
 # The recaptures below exercise a file-backed variant of the offline example.
 OTHER_INPUTS = {"lean-apache-arrow", "lean-stablehlo", "lean-parquet"}
@@ -227,7 +227,7 @@ def pair_card(label, row):
     if label not in PAIRS:
         return {}
     spec, pair = PAIRS[label], row["pair"]
-    return dict(pair=dict(peer=pair["commands"], fault=spec.negative.commands(),
+    return dict(pair=dict(peer=pair["commands"], fault=spec.negative.commands(), limits=asdict(PAIR_LIMITS[label]),
                           diagnostic=spec.diagnostic, observations=[
                               row["observation"], pair["observation"], pair["fault"]["observation"]]))
 
@@ -236,6 +236,7 @@ def evaluate_profiles(report, captures):
     """Bind every additional profile to the pinned source comparison and expected policy."""
     pins = {p.name: p for p in read_lock()}
     require(EXTRA_SCOPES.keys() == PROFILES.keys(), "profile captions")
+    require(PAIR_LIMITS.keys() == PAIRS.keys(), "paired proof boundaries")
     entries = report["profiles"]
     require(report["toolchain"] == TOOLCHAIN and [r["label"] for r in entries] == list(PROFILES),
             "additional profiles")

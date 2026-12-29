@@ -225,13 +225,17 @@ def issue(folder: Path, case: Case, files: list[Path], scratch: Path) -> Path:
     return proof
 
 
+def clean_terms() -> str:
+    return (HERE / "factory/clean.lean.in").read_text() + "\n"
+
+
 def dependency_check(anchor: Anchor) -> str:
     template = (HERE / "factory/certificate.lean.in").read_text()
     for field, name in asdict(anchor).items():
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]*", name):
             raise Failure(f"bad Lean name {name}")
         template = template.replace(field.upper() + "_NAME", name)
-    return template
+    return clean_terms() + template
 
 
 def declaration(folder: Path, module: str, anchor: Anchor) -> dict:

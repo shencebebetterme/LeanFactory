@@ -1,0 +1,88 @@
+/- Normalize obvious unused arguments, local proofs and projections on
+   explicit constructors. The input is a compiled expression. -/
+open Lean in
+private def cleanReplayTerm (e : Expr) : Lean.Meta.MetaM Expr := do
+  let env ← getEnv
+  let t ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce e)
+  Lean.Meta.transform t (post := fun a => do
+    if a.isProj then return .done (← Lean.Meta.whnfR a)
+    let .const f _ := a.getAppFn | return .done a
+    let some proj := env.getProjectionFnInfo? f | return .done a
+    let args := a.getAppArgs
+    let some base := args[proj.numParams]? | return .done a
+    let data := base.consumeMData
+    if !data.isAppOf proj.ctorName then return .done a
+    let some field := data.getAppArgs[proj.numParams + proj.i]? | return .done a
+    return .done (mkAppN field (args.extract (proj.numParams + 1) args.size)).headBeta)
+
+/- Two names in unrelated conjuncts do not demonstrate that a checked
+   fact supports an application of a rule. Inspect the value arguments.
+   Binder annotations alone cannot supply evidence. -/
+open Lean in
+private def replayArgUsed (env : Environment) (fn : Expr) (i : Nat) : Bool := Id.run do
+  let .const n _ := fn | return true
+  let some decl := env.find? n | return true
+  let some value := decl.value? true | return true
+  let mut t := value
+  for _ in [:i] do
+    let .lam _ _ b _ := t.consumeMData | return true
+    t := b
+  let .lam _ _ b _ := t.consumeMData | return true
+  return b.hasLooseBVar 0
+
+/- In an existential elimination the argument to the rule is a bound
+    proof. Mark that binder in the closed expression, so an unrelated
+    application in the same branch cannot supply the link. -/
+open Lean in
+private def usesCaseProof (env : Environment) (rule : Name) (k : Expr) : Bool := Id.run do
+  let .lam _ _ rest _ := k.consumeMData | return false
+  let .lam _ _ body _ := rest.consumeMData | return false
+  let proof : FVarId := ⟨`replayCaseProof⟩
+  let marked := body.instantiate1 (mkFVar proof)
+  return (marked.find? fun e =>
+    e.isApp && e.isAppOf rule && e.appArg!.containsFVar proof &&
+      replayArgUsed env e.getAppFn (e.getAppNumArgs - 1)).isSome
+
+private structure ReplayUse where
+  rule : Bool := false
+  witness : Bool := false
+  linked : Bool := false
+  deriving Inhabited
+
+open Lean in
+private partial def replayUses (env : Environment) (rule witness : Name) (e : Expr)
+    (statement : Bool := false) : ReplayUse :=
+  match e with
+  | .const n _ => { rule := n == rule, witness := n == witness }
+  | .mdata _ v | .proj _ _ v | .lam _ _ v _ => replayUses env rule witness v statement
+  | .forallE _ d b _ =>
+    -- A record can restrict the range of a universal result, e.g. ∀ s ∈ rows.
+    -- A type annotation in a proof term cannot by itself consume its witness.
+    { witness := statement && ((replayUses env rule witness d true).witness ||
+      (replayUses env rule witness b true).witness) }
+  | .app .. => Id.run do
+    let used := e.getUsedConstants
+    unless used.contains rule || used.contains witness do return {}
+    let fn := e.getAppFn
+    let head := replayUses env rule witness fn statement
+    let args := e.getAppArgs
+    let mut parts : Array ReplayUse := #[]
+    for h : i in [:args.size] do
+      if replayArgUsed env fn i then
+        parts := parts.push (replayUses env rule witness args[i] statement)
+      else
+        parts := parts.push {}
+    let hasWitness := parts.any (·.witness)
+    -- Direct application, application of a proved equivalence,
+    -- transport along an observed equality, or existential elimination.
+    let connected :=
+      (head.rule && hasWitness) ||
+      ((fn.isConstOf ``Iff.mp || fn.isConstOf ``Iff.mpr) &&
+         parts[2]?.any (·.rule) && parts[3]?.any (·.witness)) ||
+      ((fn.isConstOf ``Eq.mp || fn.isConstOf ``Eq.mpr) &&
+         parts[2]?.any (·.witness) && parts[3]?.any (·.rule)) ||
+      (fn.isConstOf ``Exists.casesOn && parts[3]?.any (·.witness) && parts[4]?.any (·.rule) &&
+        args[4]?.any (usesCaseProof env rule))
+    return { rule := head.rule || parts.any (·.rule), witness := head.witness || hasWitness,
+             linked := connected || head.linked || parts.any (·.linked) }
+  | _ => {}

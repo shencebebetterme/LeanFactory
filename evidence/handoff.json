@@ -36,10 +36,10 @@
     "Replay"
   ],
   "revisions": {
-    "lean-dlpack": "a99baaabe0e45a766a0a267c6b5a302c10f1f343",
+    "lean-dlpack": "13d95d8a18028781b9e7291b6d66ef00668d4726",
     "lean-moe-routing": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
-    "lean-mxfp4-convert": "b7f123321d0c1b7d7f24e9b47a570b13b7034541",
-    "lean-quant-audit": "fbb700c82e8a545f4a450b870c781e44f241e4f4"
+    "lean-mxfp4-convert": "f7667eeb825d85002c7d1c088d88a1f775fbdfed",
+    "lean-quant-audit": "44112a064c00a51d32451e6b24b7ec5b048396e6"
   },
   "rows": [
     {

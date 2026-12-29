@@ -143,6 +143,11 @@ class Scorecard(unittest.TestCase):
             def probe(accepted=": Nat.succ sample = 8 := rfl", claim=": 7 = sample := sound sample accepted"):
                 lean("FactoryReplay", "import Rule\ndef sample : Nat := 7\n"
                      "abbrev Alias (n : Nat) := 7 = n\n"
+                     "def Mask (n : Nat) : Prop := 7 = n\n"
+                     "def Fixed (_ : Nat) : Nat := 7\n"
+                     "def ignoreFact (_ : Nat.succ sample = 8) : Nat.succ sample = 8 := rfl\n"
+                     "theorem ignoreBoth (_ : 7 = sample) : 7 = sample := rfl\n"
+                     "def HiddenFalse (n : Nat) : Prop := False ∧ n = n\n"
                      f"theorem accepted {accepted}\n"
                      f"theorem claim {claim}\n-- sound sample accepted\n")
                 return lean("Audit", check)
@@ -172,6 +177,44 @@ class Scorecard(unittest.TestCase):
                 probe(claim="(_h : sample = 7) : 7 = sample := sound sample accepted")
             with self.assertRaisesRegex(Failure, "discards data|omits its record"):
                 probe(claim=": 7 = (fun _ : Nat => 7) sample := sound sample accepted")
+
+            # A defined proposition can hide an identity or an impossible antecedent.
+            for name, claim, reason in [
+                ("alias", "(_h : Mask sample) : 7 = sample := sound sample accepted", "assumes its conclusion"),
+                ("permuted", "(_h : True ∧ Mask sample) : 7 = sample ∧ True := "
+                 "⟨sound sample accepted, trivial⟩", "assumes its conclusion"),
+                ("repack", "(_h : Mask sample) (_j : 8 = 8) : 8 = 8 ∧ 7 = sample := "
+                 "⟨rfl, sound sample accepted⟩", "assumes its conclusion"),
+                ("impossible", "(_h : HiddenFalse sample) : 7 = sample := sound sample accepted", "impossible premise"),
+                ("opposites", "(_h : sample = 4) (_k : 4 ≠ sample) : 7 = sample := sound sample accepted",
+                 "contradictory premises"),
+                ("hidden witness", "(_h : Nat) : Nat.succ sample = 8 := "
+                 "congrArg Nat.succ (sound sample accepted).symm", "assumes its conclusion"),
+                ("projected", ": 7 = sample := (And.intro (show 7 = sample from rfl) "
+                 "(sound sample accepted)).left", "discards|omits"),
+            ]:
+                with self.subTest(name=name), self.assertRaisesRegex(Failure, reason):
+                    probe(claim=claim)
+
+            # A proof can mention both dependencies without applying the rule to that witness.
+            for term in [
+                ": 7 = sample ∧ Nat.succ sample = 8 := ⟨sound sample rfl, accepted⟩",
+                ": 7 = sample := ignoreBoth (sound sample accepted)",
+                ": 7 = sample := sound sample (ignoreFact accepted)",
+                ": (accepted = accepted) → 7 = sample := fun _ => sound sample rfl",
+            ]:
+                with self.subTest(term=term), self.assertRaisesRegex(Failure, "does not connect"):
+                    probe(claim=term)
+            with self.assertRaisesRegex(Failure, "discards data"):
+                probe(claim=": 7 = Fixed sample := sound sample accepted")
+            self.assertIn("LEANFACTORY_DEPENDENCY Rule",
+                          probe(claim=": 7 = sample ∧ Nat.succ sample = 8 := ⟨sound sample accepted, accepted⟩"))
+
+            exists = ": ∃ k, Nat.succ sample = 8 ∧ k = sample := ⟨sample, rfl, rfl⟩"
+            eliminate = ": 7 = sample := by\n  obtain ⟨_, hx⟩ := accepted\n  exact sound sample "
+            self.assertIn("LEANFACTORY_DEPENDENCY Rule", probe(exists, eliminate + "hx.1"))
+            with self.assertRaisesRegex(Failure, "does not connect|omits"):
+                probe(exists, eliminate + "rfl")
 
             # Closed proofs can instantiate misleading general library rules.
             for ty, body in [

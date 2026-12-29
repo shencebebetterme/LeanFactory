@@ -236,7 +236,7 @@
   "proofSourceSHA256": "bd06a4d2880d686256de1cd7577b9fc4067e2d3d4ba57cd93647f57b37495b6f",
   "revisions": {
     "lean-apache-arrow": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
-    "lean-parquet": "2b3fa2b1b1b7aa7bf13d5c0ae3c460df36bb519c"
+    "lean-parquet": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933"
   },
   "toolchain": "leanprover/lean4:v4.35.0"
 }

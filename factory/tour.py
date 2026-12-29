@@ -115,17 +115,20 @@ def suite(folder: Path, project: Project, logs: Path) -> str:
     args = ["./scripts/check.sh"]
     if project.name in ("lean-ml-dsa-codec", "lean-ml-kem-ntt"):
         args.append("--lean")
+    steps = [args]
+    if project.name == "lean-resharding":
+        steps.append(["./scripts/check_optimizer.sh"])
     log = logs / (project.name + ".log")
     env = dict(os.environ, PYTHONOPTIMIZE="0")
     env.setdefault("LEAN_NUM_THREADS", "4")
     env.setdefault("OPENBLAS_NUM_THREADS", "1")
     with log.open("x") as handle:
-        proc = subprocess.run(args, cwd=folder, env=env, stdout=handle, stderr=subprocess.STDOUT)
-        if not proc.returncode and project.name == "lean-resharding":
-            args = ["./scripts/check_optimizer.sh"]
-            proc = subprocess.run(args, cwd=folder, env=env, stdout=handle, stderr=subprocess.STDOUT)
-    if proc.returncode:
-        raise Failure(f"{shlex.join(args)} exited {proc.returncode}, see {log}\n"
-                      f"{log.read_text(errors='replace')[-1400:]}")
+        for step in steps:
+            print("$ " + shlex.join(step), file=handle, flush=True)
+            proc = subprocess.run(step, cwd=folder, env=env, stdout=handle, stderr=subprocess.STDOUT)
+            if proc.returncode:
+                raise Failure(f"{shlex.join(step)} exited {proc.returncode}, see {log}\n"
+                              f"{log.read_text(errors='replace')[-1400:]}")
     check_revision(folder, project)
-    return f"{shlex.join(args)}   {project.revision[:9]}"
+    commands = " && ".join(shlex.join(step) for step in steps)
+    return f"{commands}   {project.revision[:9]}"

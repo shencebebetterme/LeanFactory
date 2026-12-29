@@ -1,4 +1,4 @@
-"""Package a complete local replay. Read only named evidence and never execute supplied proofs."""
+"""Package a complete local replay or compare its ZIP without executing submitted proofs."""
 import argparse
 import base64
 import io
@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from . import branch
 from .anchors import ANCHORS
 from .certificates import audit_source, dependency_check, invoke, sha
 from .controls import CONTROLS, intervention_check
@@ -21,7 +22,7 @@ from .scorecard import additional, certificates, reports
 
 READER = HERE / "reader"
 RECORDS = ("coverage", "examples", "certificates", "profiles", "handoff", "gallery",
-           "settlement", "exchange", "scan", "reorg", "implementation")
+           "settlement", "exchange", "scan", "branch", "reorg", "implementation")
 
 
 def relative(path: str):
@@ -96,6 +97,57 @@ def scan_assets(root, payload, entries):
     for item in entries:
         if item["key"] in SOURCES:
             item["scan"] = dict(cases=source, proof=proof, file=file)
+
+
+def branch_assets(run, root, payload, entries):
+    """Combine the packaged wallet proofs with the eight freshly checked range proofs."""
+    record = json.loads(payload["evidence/branch.json"])
+    pins = {p.name: p.revision for p in read_lock()}
+    wallet, indexer = branch.WALLET.project, branch.RANGE.project
+    if {k: pins[k] for k in (wallet, indexer)} != record["revisions"]:
+        raise Failure("branch revisions differ from the project lock")
+    folder = root / wallet
+    proofs, files = {}, {}
+    for (tag, _), name in zip(branch.FORKS, branch.WALLET_PROOFS, strict=True):
+        label = tag + "Wallet"
+        meta = record["inputs"][label]
+        proof = payload[f"proofs/wallet-delivery/{name}.lean"]
+        raw = payload[f"inputs/{wallet}/{meta['source']}"]
+        if meta["issuer"] != wallet or sha(proof) != meta["proofSHA256"] or sha(raw) != meta["inputSHA256"]:
+            raise Failure(f"branch wallet inputs or certificates differ for {label}")
+        proofs[label] = proof
+    for label in branch.LABELS:
+        if label in proofs:
+            continue
+        meta = record["inputs"][label]
+        if meta["issuer"] != indexer:
+            raise Failure(f"unexpected issuer of {label}")
+        proofs[label] = checked(run, f"branch/{label}.lean", meta["proofSHA256"])
+        path = meta["source"]
+        if label in ("Stale", "Short"):
+            target = f"inputs/derived/{label.lower()}.json"
+            raw = branch.derived(label, payload[files["SameBefore"]], payload[files["SameAfter"]])
+            if "inputs/" + path != target or sha(raw) != meta["inputSHA256"]:
+                raise Failure(f"derived {label} observation differs from its recorded input")
+        else:
+            target = f"inputs/{wallet}/{path}"
+            raw = checked(folder, path, meta["inputSHA256"])
+            if raw != invoke(folder, ["git", "show", pins[wallet] + ":" + path]):
+                raise Failure("branch window differs from its pinned Git object")
+        widths = [len(bytes.fromhex(e["data"][2:])) for e in json.loads(raw)["observed"]]
+        if widths != meta["dataBytes"]:
+            raise Failure(f"logged byte widths differ for {label}")
+        files[label] = target
+        payload[target] = raw
+    cases = branch.assemble(proofs)
+    if sha(cases) != record["moduleSHA256"]:
+        raise Failure("branch module differs from its recorded proof")
+    source, proof = "proofs/branch/BranchCases.lean", "proofs/branch/Branch.lean"
+    payload[source] = cases
+    payload[proof] = checked(HERE, "examples/Branch.lean", record["proofSourceSHA256"])
+    for item in entries:
+        if item["key"] in ("wallet-delivery", "receipt-window"):
+            item["branch"] = dict(cases=source, proof=proof, files=files)
 
 
 def render(revision, entries, payload):
@@ -173,9 +225,10 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
     if counts != (paths, files, samples) or len({r["key"] for r in entries}) != paths:
         raise Failure(f"inconsistent archive contents: {counts}")
     scan_assets(root, payload, entries)
+    branch_assets(run, root, payload, entries)
     readme = (READER / "README.md.in").read_text()
-    for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files + 2,
-                       "NPAIR": len(PAIRS), "NDATA": samples + 1}.items():
+    for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files + 4,
+                       "NPAIR": len(PAIRS), "NDATA": samples + 9}.items():
         readme = readme.replace(key, str(value))
     payload["README.md"] = readme.encode()
     payload["index.html"] = render(revision, entries, payload)
@@ -209,24 +262,43 @@ def write(out: Path, payload: dict[str, bytes]):
         file.write(f"{sha(data)}  lean-proofs.zip\n")
 
 
-def main():
+def verify_zip(candidate: Path, payload: dict[str, bytes]) -> bool:
+    """Compare with the local build without parsing the candidate or its checksum file."""
+    if candidate.is_symlink() or not candidate.is_file():
+        raise Failure(f"expected a regular archive at {candidate}")
+    expected = archive(payload)
+    with candidate.open("rb") as handle:
+        return handle.read(len(expected) + 1) == expected
+
+
+def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--run", type=Path, required=True, help="complete output of scripts/reproduce.sh")
     cli.add_argument("--root", type=Path, help="parent of the 24 pinned checkouts, default RUN/work")
-    cli.add_argument("--out", type=Path, required=True, help="fresh directory for the reader and ZIP")
-    args = cli.parse_args()
-    if args.out.exists() or args.out.is_symlink():
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, help="fresh directory for the reader and ZIP")
+    mode.add_argument("--verify", type=Path, metavar="ZIP", help="compare exact bytes with a trusted replay")
+    args = cli.parse_args(argv)
+    if args.out and (args.out.exists() or args.out.is_symlink()):
         cli.error("choose a fresh output directory")
-    if not (HERE / ".git").exists() or command(HERE, "git", "status", "--porcelain"):
-        raise Failure("use a clean LeanFactory checkout to pin the reader's source links")
-    revision = command(HERE, "git", "rev-parse", "--verify", "HEAD").strip()
-    payload = collect(args.run.resolve(), (args.root or args.run / "work").resolve(), revision)
-    write(args.out, payload)
-    print(f"Open {args.out}/lean-proofs/index.html or share {args.out}/lean-proofs.zip")
+    try:
+        if not (HERE / ".git").exists() or command(HERE, "git", "status", "--porcelain"):
+            raise Failure("use a clean LeanFactory checkout to pin the reader's source links")
+        revision = command(HERE, "git", "rev-parse", "--verify", "HEAD").strip()
+        payload = collect(args.run.resolve(), (args.root or args.run / "work").resolve(), revision)
+        if args.verify:
+            if not verify_zip(args.verify, payload):
+                print(f"ZIP differs from the local replay at {revision}", file=sys.stderr)
+                return 1
+            print(f"ZIP matches {len(payload)} files rebuilt at {revision}")
+        else:
+            write(args.out, payload)
+            print(f"Open {args.out}/lean-proofs/index.html or share {args.out}/lean-proofs.zip")
+        return 0
+    except (Failure, OSError, KeyError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2 if args.verify else 1
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (Failure, OSError, KeyError, ValueError) as exc:
-        sys.exit(f"error: {exc}")
+    sys.exit(main())

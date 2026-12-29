@@ -20,7 +20,7 @@ function setAddress(){
 function directory(scroll){
  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
  shown=data.entries.filter(e=>{
-   const text=[e.name,e.label,e.zh,e.en,e.dep.rule,e.dep.result,e.dep.witness,e.change.zh,e.change.en,e.pair?.diagnostic,...e.inputs].join(" ").toLowerCase();
+   const text=[e.name,e.label,e.zh,e.en,e.dep.rule,e.dep.result,e.dep.witness,e.change.zh,e.change.en,e.pair?.diagnostic,e.pair?.limits.en,e.pair?.limits.zh,...e.inputs,...Object.values(e.branch?.files||{}),e.scan?.file].join(" ").toLowerCase();
    return words.every(w=>text.includes(w));
  });
  $("count").textContent=tr("显示 "+shown.length+" / "+total+" 条路径","Showing "+shown.length+" of "+total+" paths");
@@ -145,6 +145,8 @@ function show(){
  link("lib",tr("库定理","Library theorem")+" ↗",r.url);
  $("codes").textContent=tr("发证 ","Issue ")+r.issue+tr("  ·  核验 ","  ·  Verify ")+r.verify;
  $("lead").textContent=r[en?"en":"zh"];
+ $("scope").hidden=!r.pair;
+ $("scope").textContent=r.pair?r.pair.limits[en?"en":"zh"]:"";
  $("fault").textContent=r.change[en?"en":"zh"]+tr("这一改动使已验事实和结论同时失效。"," This edit refutes both the witness and the result.");
  $("statements").replaceChildren();
  for(const [name,key] of [[tr("库定理及前提","Library rule and hypotheses"),"rule"],[tr("已验事实","Checked witness"),"witness"],[tr("具体结论","Concrete result"),"result"]]){
@@ -176,6 +178,17 @@ function show(){
    const other=r.key==="groups"?"lean-apache-arrow":"lean-parquet";
    $("cli").textContent+="\n\n# "+tr("两仓联合复验","Replay both projects")+"\npython3 factory.py --root ../work clone "+other+" --https\npython3 -m factory.scan --root ../work --out ../scan.json";
  }
+ if(r.branch){
+   add("tabs",r.branch.proof,tr("Anvil 分支定理","Anvil branch proof"));
+   add("tabs",r.branch.cases,tr("十一份证书","Eleven certificates"));
+   for(const [label,path] of Object.entries(r.branch.files)){
+     const kind=label==="Short"?tr("合成短载荷","Derived short data"):
+       label==="Stale"?tr("合成旧响应","Derived stale response"):tr("Anvil 区间","Anvil range");
+     add("inputs",path,kind+" · "+path.split("/").at(-1),path.startsWith("inputs/derived/"));
+   }
+   const other=r.key==="wallet-delivery"?"lean-reorg":"lean-wallet-calls";
+   $("cli").textContent+="\n\n# "+tr("两仓联合复验","Replay both projects")+"\npython3 factory.py --root ../work clone "+other+" --https\npython3 -m factory.branch --root ../work --out ../branch.json";
+ }
  $("child").textContent="lake build\n"+r.commands+(r.pair?"\n\n# "+tags[1]+"\n"+r.pair.peer+"\n\n# "+tags[2]+" · exit 1\n"+r.pair.fault:"");
  $("shell").textContent=r.pair?tr("在锁定版本的子仓库中复验 A、B 和反例。反例最后一条命令返回 1。",
    "Replay A, B and the fault at the pinned child revision. The final check exits 1 for the fault."):
@@ -199,7 +212,7 @@ function draw(){
  $("q").setAttribute("aria-label",$("q").placeholder);
  $("th").textContent=tr("查看编译后的三个命题","Inspect the three compiled statements");
  $("certs").textContent=tr("Lean 源码","Lean sources");
- $("in").textContent=tr("锁定版本中的输入文件","Inputs at the pinned commit");
+ $("in").textContent=tr("复验输入","Replay inputs");
  $("run").textContent=tr("重新生成证书","Regenerate the certificate");
  $("wdir").textContent=tr("在上方链接的总仓版本中运行，使用新的输出路径。","Run in the linked portfolio revision with fresh output paths.");
  $("limit").textContent=tr("L5 限于列出的命令和结论。Lean 内核核验解析后的值。数据来源、采集和解析仍依赖外部实现。页面离线运行，标有 ↗ 的链接在 GitHub 打开。","L5 applies to the listed commands and statements. Lean checks parsed values. Provenance, collection and decoding depend on external implementations. The reader works offline. Links marked ↗ open GitHub.");

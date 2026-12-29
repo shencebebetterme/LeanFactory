@@ -30,13 +30,15 @@ run_cmd do
     let .thmInfo conclusion ← getConstInfo result | throwError "missing result {result}"
     Lean.Elab.Command.liftTermElabM do
       for (actual, base) in [(witness.type, first.type), (conclusion.type, claim.type)] do
-        let t ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce actual)
-        unless t.getUsedConstants.contains record do throwError "discarded {record}"
+        let t ← cleanReplayTerm actual
+        unless (replayUses env `RULE_NAME record t true).witness do throwError "discarded {record}"
         let expected := copyFrom ns base
         unless ← Lean.Meta.withReducible (Lean.Meta.isDefEq expected actual) do
           throwError "changed statement at {record}"
-      let body ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce conclusion.value)
+      let body ← cleanReplayTerm conclusion.value
       for dep in [`RULE_NAME, checked] do
         unless body.getUsedConstants.contains dep do throwError "discarded {dep}"
+      unless (replayUses env `RULE_NAME checked body).linked do
+        throwError "Claim {result} does not connect {checked} to the library rule"
   -- CHECK_REFUSAL
   logInfo "LEANFACTORY_CONTRAST 2"

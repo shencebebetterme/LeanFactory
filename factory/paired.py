@@ -8,7 +8,7 @@ import re
 import shlex
 
 from .anchors import Anchor
-from .certificates import Case, audit_source, file_checks, invoke, issue, kernel_audit, sha
+from .certificates import Case, audit_source, clean_terms, file_checks, invoke, issue, kernel_audit, sha
 from .controls import Control
 from .projects import HERE, Failure, command, equal_json, parse_json
 
@@ -190,7 +190,7 @@ def contrast_audit(spec: Pair) -> str:
     checks = (HERE / "factory/contrast.lean.in").read_text().replace("  -- CHECK_REFUSAL", refusal)
     for field in ("record", "witness", "result", "rule"):
         checks = checks.replace(field.upper() + "_NAME", getattr(anchor, field))
-    return audit_source("FactoryContrast", checks)
+    return audit_source("FactoryContrast", clean_terms() + checks)
 
 
 def verify_contrast(folder, scratch, spec, other: bytes, formatted: bytes, fault: bytes | None):

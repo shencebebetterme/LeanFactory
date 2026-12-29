@@ -1,0 +1,351 @@
+{
+  "audit": {
+    "certificates": 11,
+    "modules": 2,
+    "theorems": 81
+  },
+  "inputs": {
+    "PriceAfter": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "848940c0649e50bcc220adfc699e7cb9e567429ab2627ecebafe3aedf389e98c",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 6,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 8,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "699b59fc3409d3dfe9b59ee4aa840a338eb6eb6b28686f69c5b01511961b373b",
+      "source": "examples/windows/repriced-adopted.json"
+    },
+    "PriceBefore": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "6703281ff3be4e3f4a13b9112bf6b1f91c267a1a89accce2aa66e32484a333ea",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 5,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 7,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "98e84632df6ce24833d0be831c9e3662c8422bc675ec745ee82266ecae7a72fe",
+      "source": "examples/windows/repriced-removed.json"
+    },
+    "PriceWallet": {
+      "exit": 0,
+      "inputSHA256": "a740b8b2074606050c0ae7ab90eae298cf56676b17def2a7092ff1a4451491fd",
+      "issuer": "lean-wallet-calls",
+      "observation": {
+        "after": "13",
+        "before": "13",
+        "cachedDepths": [
+          6,
+          5,
+          4
+        ],
+        "depths": [
+          5,
+          4,
+          3
+        ],
+        "minimum": 3,
+        "mismatch": null,
+        "newHead": 8,
+        "oldDepths": [
+          5,
+          4,
+          3
+        ],
+        "oldHead": 7,
+        "originalsFound": 2,
+        "reason": null,
+        "rollback": "2",
+        "sdkReasons": [
+          null,
+          "repriced",
+          null
+        ],
+        "slots": 3,
+        "successful": 3,
+        "valid": true
+      },
+      "proofSHA256": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913",
+      "source": "examples/delivery/repriced.json"
+    },
+    "SameAfter": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "75f965fdb1a73848d5313e8feb77f8c44f252fb7bc98b6ca0891be4b948381d0",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 5,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 7,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "b040715acf83872cdeb3d5f010cf7400b74eb60dfb670c600bb23fd75acfc8e9",
+      "source": "examples/windows/reincluded-adopted.json"
+    },
+    "SameBefore": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "73fd7e296511720d0d151eec72ea1a904ff1aa1081449b985c660d7352c074f1",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 4,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 6,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "aa81a83a5aa8b5783f4a744f2531f6f0c4bb7f194987dcf45d32e62f0b4b72ca",
+      "source": "examples/windows/reincluded-removed.json"
+    },
+    "SameWallet": {
+      "exit": 0,
+      "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+      "issuer": "lean-wallet-calls",
+      "observation": {
+        "after": "13",
+        "before": "13",
+        "cachedDepths": [
+          5,
+          4,
+          3
+        ],
+        "depths": [
+          4,
+          3,
+          2
+        ],
+        "minimum": 2,
+        "mismatch": null,
+        "newHead": 7,
+        "oldDepths": [
+          4,
+          3,
+          2
+        ],
+        "oldHead": 6,
+        "originalsFound": 3,
+        "reason": null,
+        "rollback": "2",
+        "sdkReasons": [
+          null,
+          null,
+          null
+        ],
+        "slots": 3,
+        "successful": 3,
+        "valid": true
+      },
+      "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706",
+      "source": "examples/delivery/reincluded.json"
+    },
+    "Short": {
+      "dataBytes": [
+        1,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "8bfe5077403daaeb61ba5e487d5463d2cb03a750ece73f73d59115573ce4bc02",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 5,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 7,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "2dea2dfacb83a9f12a69b25ecea8b69724fbd5fff9e5a3b02362bbe3246b7531",
+      "source": "derived/short.json"
+    },
+    "Stale": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 1,
+      "inputSHA256": "407910bca8abba33b538ddef1ed7e06046e1734520dfc88fd44375072c2340b1",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 5,
+        "chainId": 31337,
+        "firstDifference": 0,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "foreign_log",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 7,
+        "transactions": 3,
+        "valid": false
+      },
+      "proofSHA256": "d707a02b5f66437c8556500cb18bf3e142acc09e8c2dc36241ca959e43914583",
+      "source": "derived/stale.json"
+    },
+    "WrongAfter": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "e8b78833091f460cd9cf75eb7c89167df2ea3b4e23027d8593f68bed22abc6d2",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 6,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 8,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "9afd553584c03725965ef0b4b85590029a2bbe975e51154ad1c31955e55491d1",
+      "source": "examples/windows/redirected-adopted.json"
+    },
+    "WrongBefore": {
+      "dataBytes": [
+        32,
+        32,
+        32
+      ],
+      "exit": 0,
+      "inputSHA256": "6703281ff3be4e3f4a13b9112bf6b1f91c267a1a89accce2aa66e32484a333ea",
+      "issuer": "lean-reorg",
+      "observation": {
+        "blocks": 5,
+        "chainId": 31337,
+        "fromBlock": 3,
+        "matched": 3,
+        "observed": 3,
+        "reason": "ok",
+        "receiptLogs": 3,
+        "receipts": 3,
+        "reverted": 0,
+        "toBlock": 7,
+        "transactions": 3,
+        "valid": true
+      },
+      "proofSHA256": "98e84632df6ce24833d0be831c9e3662c8422bc675ec745ee82266ecae7a72fe",
+      "source": "examples/windows/redirected-removed.json"
+    },
+    "WrongWallet": {
+      "exit": 1,
+      "inputSHA256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005",
+      "issuer": "lean-wallet-calls",
+      "observation": {
+        "actual": {
+          "item": "8",
+          "units": "3"
+        },
+        "after": "13",
+        "before": "13",
+        "cachedDepths": [
+          6,
+          5,
+          4
+        ],
+        "depths": [
+          5,
+          4,
+          3
+        ],
+        "expected": {
+          "item": "9",
+          "units": "3"
+        },
+        "minimum": 3,
+        "mismatch": 1,
+        "newHead": 8,
+        "oldHead": 7,
+        "originalsFound": 2,
+        "reason": "replacement_input",
+        "rollback": "2",
+        "sdkReasons": [
+          null,
+          "replaced",
+          null
+        ],
+        "slots": 3,
+        "successful": 3,
+        "valid": false
+      },
+      "proofSHA256": "6db41a3a7a6597bef8fd74633c6443606f1c6ffa22f203002938e9c24d6747a1",
+      "source": "examples/delivery/redirected.json"
+    }
+  },
+  "moduleSHA256": "34fd8a8753cee52e3f1f0b89aa0e6c51b67bcefda4cfc6ad173067747d39dec5",
+  "proofSourceSHA256": "470fac1ca5fdad45b01b6ea572585fa3b832aae22aa09e667972e3d47e8c6771",
+  "revisions": {
+    "lean-reorg": "8e439b482414fc2dee23c989840d7202feb8c998",
+    "lean-wallet-calls": "f4432be2d42185402ee39009ddb79bc01717686d"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

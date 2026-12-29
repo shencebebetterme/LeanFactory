@@ -157,3 +157,104 @@ EXTRA_SCOPES = {
 }
 
 EXTRA_SCOPES.update({label: Scope(spec.en, spec.zh) for label, spec in PAIRS.items()})
+
+# Per-command assumptions travel with the comparison, including the offline ZIP.
+PAIR_LIMITS = {
+    "groups": Scope(
+        "One partition, 2–32 groups, at most 256 rows and timezone-free microseconds. Trust file decoding, "
+        "row IDs and the mapping from the measured plan to the SQL predicate.",
+        "限单分区、2–32 个行组、最多 256 行、无时区微秒时间戳。信任文件解码、行号以及实测计划与 SQL 谓词的对应。"),
+    "continuation": Scope(
+        "One frozen permutation and up to eight steps per branch. Assume the same data, model and dense "
+        "gradient function. The CPU generator and floating-point kernels remain external.",
+        "限固定的一次排列，每个分支最多八步。假定数据、模型和稠密梯度函数相同。未证明 CPU 随机数生成器和浮点内核。"),
+    "mixed": Scope(
+        "One evaluation-mode projection on an exact grid. Trust the intended routes and the hooks. "
+        "Dropout, adapter bias and general F32 rounding are outside the model.",
+        "限评估模式下的单层投影和精确网格。信任预期路由与采集钩子。未覆盖 dropout、适配器偏置和一般 F32 舍入。"),
+    "receipt-window": Scope(
+        "Trust the chosen suffix, complete block bodies and RPC receipts. No consensus, inclusion or "
+        "finality guarantee follows from agreement with a range query.",
+        "信任选定分支、完整区块内容和 RPC 收据。与区间查询一致不能证明共识、链上包含性或最终性。"),
+    "lifetime": Scope(
+        "Assume a complete serial history, accurate identities, full aliases or copies and no writes. "
+        "Actual deallocation, partial overlap and concurrent callbacks are outside the proof.",
+        "假定串行历史完整、身份准确、整块别名或复制且无写入。未证明实际内存释放、部分重叠或并发回调。"),
+    "workers": Scope(
+        "Trust the source features, scores, gates and global model. Integer arithmetic assumes representable "
+        "machine results. Floating-point kernels and router training are outside the claim.",
+        "信任源特征、评分、门控与全局模型。机器整数须能表示运算结果。未覆盖浮点内核或路由器训练。"),
+    "settlement-retry": Scope(
+        "One principal and policy. Trust the complete serial record, process exit labels, quotes and "
+        "external payment decision. Hidden writes and real settlement are outside the proof.",
+        "限单主体和单策略。信任完整串行记录、退出标签、报价和外部付款判定。未覆盖不可见写入和真实结算。"),
+    "custody": Scope(
+        "Assume authenticated callbacks for one depositor, request ID zero and two shares per asset. "
+        "These are local policies. Contract bytecode and variable rates are outside the proof.",
+        "假定回调已授权，限单存入者、请求号零和每资产两份额。这些是本地策略。未证明合约字节码或浮动费率。"),
+    "overlap": Scope(
+        "Assume complete per-rank streams, independent buffers, nonblocking posts and accurate timeout "
+        "reports. The blocking model gives no wall-clock progress or scheduler fairness guarantee.",
+        "假定逐进程序列完整、缓冲区独立、提交非阻塞、超时记录准确。阻塞模型不保证实际耗时内的推进或调度公平性。"),
+    "kv-decode": Scope(
+        "Trust request IDs, references and capture of per-layer K/V gathers. One KV head, a common output "
+        "grid and one index_select per tensor per frame after prefill. No attention, paging or beam proof.",
+        "信任请求身份、参考结果和各层 K/V 下标的实采。限单 KV 头和统一输出网格，预填充后每帧每张量一次 "
+        "index_select。未证明注意力算术、分页或束搜索分叉。"),
+    "window": Scope(
+        "One rank-two write/read pair with fixed extents. Trust the graph-template mapping and profile "
+        "enforcement. Machine code and aliasing are outside the claim.",
+        "限固定大小的二维矩阵及一对写入和读取。信任图与模板的对应和部署约束的执行。未覆盖机器码或存储别名。"),
+    "nested": Scope(
+        "Up to 64 parents and 256 visible children per stream. Trust buffer extraction, tags and timestamp "
+        "alignment. The IPC implementation remains external.",
+        "每个流最多 64 个父行、256 个可见子项。信任缓冲区提取、标签和时间戳对齐。未验证 IPC 实现。"),
+    "wallet-delivery": Scope(
+        "Trust both suffixes from one node and the intended calls. The dedicated contract emits one log "
+        "per successful call. No finality or general Viem guarantee follows.",
+        "信任同一节点的两个分支与预期调用。专用合约每次成功调用发出一条日志。未证明最终性或 Viem 的一般行为。"),
+    "request-fork": Scope(
+        "Assume authentic branch IDs, complete ordered admissions and one final system call per block. "
+        "The injected cache fault concerns the test indexer. Fork choice and gas are external.",
+        "假定分支身份可信、入队记录完整有序、每块末尾一次系统调用。缓存故障由测试索引器注入。未证明分叉选择或 gas。"),
+    "intent-batch": Scope(
+        "This policy bars payments and refunds to any registered pool on the same chain. Trust complete "
+        "finalized histories, exact transfers, balances and receipt pairing. No signature or reorg proof.",
+        "本地策略禁止向同链任何登记池付款或退款，异链同地址可用。信任完整且已终局的历史、足额转账、余额和收据配对。未覆盖签名和链重组。"),
+    "ties": Scope(
+        "Trust the recorded object and storage identities and optimizer enumeration. This two-parameter "
+        "model uses exact arithmetic and excludes general autograd, rounding and concurrent writes.",
+        "信任实测对象身份、存储身份与优化器枚举。双参数模型采用精确算术，不覆盖一般自动微分、舍入或并发写入。"),
+    "qdq-axis": Scope(
+        "Static ranks 2–6, at most 64 elements and the specified power-of-two scales. Trust graph "
+        "parsing and capture. Other rounding and deployment environments remain external.",
+        "限静态秩 2–6、最多 64 个元素和指定的二次幂尺度。信任图解析与采集。未覆盖其他舍入或部署环境。"),
+    "vnni": Scope(
+        "One row and column, K from 1 to 128 in the CLI. The C harness injects the tail error. Trust "
+        "register capture and decoding. CPU implementation correctness remains external.",
+        "命令限一行一列，K 为 1–128。尾块错误由 C 测试程序注入。信任寄存器读数和解码。未证明处理器实现。"),
+    "batchnorm": Scope(
+        "A single CPU channel without affine parameters. Assume integer inputs, exact Q16 buffers and "
+        "trusted logical batch boundaries. Gradients and general floating-point behavior are external.",
+        "限单个 CPU 通道，无仿射参数。假定整数输入、精确 Q16 缓冲区和可信的逻辑批次边界。未证明梯度与一般浮点行为。"),
+    "pixels": Scope(
+        "Up to 16 shuffles per function in a restricted LLVM subset. Assume valid, aligned and disjoint "
+        "output buffers. Compiler and machine code correctness are external.",
+        "限指定的 LLVM 子集，每个函数最多 16 条重排。假定输出缓冲区有效、对齐且互不重叠。未证明编译器和机器码。"),
+    "narrow": Scope(
+        "The CLI accepts 1–16 blocks and finite words. Assume exact block dots and the specified rounding "
+        "order. Reassociation and general floating-point precision are outside the claim.",
+        "接口接受 1–16 个块和有限浮点字。假定精确块点积和指定舍入顺序。未覆盖运算重排与一般浮点精度。"),
+    "public-transfer": Scope(
+        "Opaque public bytes. Trust the source rows, CSV extraction and text export. The proof covers "
+        "assembly and offsets, leaving data authenticity and SQLite internals outside.",
+        "仅处理公开字节。信任源记录、CSV 提取和文本导出。证明覆盖拼接和偏移，不认证数据或 SQLite 实现。"),
+    "mxfp4-shards": Scope(
+        "Assume trusted source selection, rank order and activation slices. The projection result uses "
+        "exact integer arithmetic. Arbitrary floating-point reductions and Gloo internals are external.",
+        "假定来源选择、进程顺序和激活切片可信。投影采用精确整数算术。未证明任意浮点归约或 Gloo 内部实现。"),
+    "vectored": Scope(
+        "Assume complete sequential file operations on the supplied public bytes. The proof checks "
+        "positions and payload transport. It excludes OS internals and payload meaning.",
+        "假定公开字节的顺序文件操作记录完整。证明核对位置与内容传输，不覆盖操作系统实现或载荷含义。"),
+}

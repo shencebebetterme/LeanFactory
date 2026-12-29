@@ -9,6 +9,7 @@ from factory.anchors import link
 from factory.pair_cases import PAIRS
 from factory.paired import contrast_audit, contrast_source, expect_values
 from factory.projects import HERE, Failure, command, read_json
+from factory.scopes import PAIR_LIMITS
 from factory.scorecard import additional, evaluate_profiles, reports, validate_pair
 
 
@@ -17,6 +18,11 @@ class Paired(unittest.TestCase):
         _, live = reports()
         more = additional(live)
         self.assertTrue(PAIRS)
+        self.assertEqual(set(PAIR_LIMITS), set(PAIRS))
+        for language in ("en", "zh"):
+            limits = {getattr(item, language) for item in PAIR_LIMITS.values()}
+            self.assertEqual(len(limits), len(PAIRS))
+            self.assertTrue(all(len(s) > 24 for s in limits))
         origins = set()
         for label, spec in PAIRS.items():
             self.assertTrue(spec.refusal)
@@ -31,6 +37,7 @@ class Paired(unittest.TestCase):
             self.assertEqual(more[label]["pair"]["fault"]["exit"], 1)
             self.assertEqual(set(spec.files) - live[spec.project]["compared"].keys(), set())
         self.assertEqual(len(origins), len(PAIRS))
+        self.assertEqual(origins, set(live))
 
     def test_exact_fields(self):
         for x, y in [([True], [1]), ({"a": False}, {"a": 0}), (None, False),
@@ -93,6 +100,7 @@ class Paired(unittest.TestCase):
         def good(n):
             return (f"import Rule\ndef sample : Nat := {n}\n"
                     "theorem checked : sample < 2 := by decide\n"
+                    "theorem funProof (_ : Nat) (_ : sample ≤ 2) : sample ≤ 2 := by decide\n"
                     "theorem claim : sample ≤ 2 := rule sample checked\n").encode()
 
         with TemporaryDirectory() as tmp:
@@ -123,6 +131,9 @@ class Paired(unittest.TestCase):
                 ("¬recordedResult", "¬recordedAcceptance", "different predicate"),
                 ("¬recordedResult", "¬(FactoryFault.sample ≤ 1)", "different predicate"),
                 ("rule sample checked", "rule sample (by decide)", "discarded"),
+                ("rule sample checked", "funProof sample (rule sample checked)", "does not connect"),
+                ("rule sample checked", "(And.intro (show sample ≤ 2 from by decide) "
+                 "(rule sample checked)).left", "discarded"),
             ]:
                 with self.subTest(change=new), self.assertRaisesRegex(Failure, why):
                     inspect(source.replace(old, new))

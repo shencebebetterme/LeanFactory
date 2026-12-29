@@ -23,6 +23,12 @@ OVERLAP = dict(ranks=3, groups=3, calls=6, syncs=6, submits=6)
 OVERLAP_FIRST = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]]
 OVERLAP_SECOND = [[1, 0], [2, 0], [0, 0], [0, 1], [1, 1], [2, 1]]
 
+BATCH = ex("batch/interleaved", "batch/alternate", "batch/reused", "batch/swapped", "batch/stale",
+           "pools/stale-credit", "pools/actual-credit", "pools/late-credit", "pools/refund-credit", "pools/other-chain")
+
+PIXELS = dict(accepted=True, shuffles=16, pack_origin_errors=0, unpack_origin_errors=0,
+              packed_errors=0, decoded_errors=0, restored_errors=0, round_trip_origin_errors=0)
+
 PAIRS = {
     "groups": Pair(
         "lean-parquet", "python3 -S scripts/groups.py", *ex("groups-safe", "groups-alt", "groups-unsafe"),
@@ -285,7 +291,7 @@ theorem sameCache :
     changed.frames.map (fun f => f.rows.map Packing.KV.Row.cache) =
     KVReplay.sample.frames.map (fun f => f.rows.map Packing.KV.Row.cache) := by decide +kernel"""),
         "intro h\n  exact absurd (h 1 changed.requests[1] rfl) (by decide +kernel)",
-        captures=ex("kv/hole", "kv/positions"),
+        captures=ex("kv/hole", "kv/positions", "kv/equal", "kv/skipped", "kv/wrong"),
         deny="exact fun h => FactoryFault.KVReplay.discrepancy (h 1 _ rfl)"),
     "window": Pair(
         "lean-stablehlo", "python3 -S tools/check_window.py",
@@ -360,7 +366,7 @@ theorem exposed : changed.written[1]? = some (some (some 311)) ∧
              cachedDepths=[6, 5, 4], depths=[5, 4, 3], successful=3, originalsFound=2, mismatch=1,
              sdkReasons=[None, "replaced", None], before="13", rollback="2", after="13",
              expected=dict(item="9", units="3"), actual=dict(item="8", units="3")),
-        "node integration/evm/delivery.mjs {out}",
+        "node integration/evm/delivery.mjs --windows {out}",
         "Follow three Viem waits across an Anvil rollback. All three receipts succeed and the counter "
         "returns to 13, yet a replacement using the same nonce credits item 8 with three units intended for item 9.",
         "跟踪 Anvil 回滚前后的三次 Viem 等待。三笔交易都成功，计数器也回到 13，但同 nonce 替换把 3 个单位记给了条目 8，原请求指定的是 9。",
@@ -374,6 +380,8 @@ theorem exposed : changed.written[1]? = some (some (some 311)) ∧
   exact h.fresh changed.waits[0] (List.getElem_mem _)
     (Wallet.Delivery.rows changed.removed)[0] (List.getElem_mem _) rfl""",
         distinct=by_field("minimum"),
+        captures=ex("windows/reincluded-removed", "windows/reincluded-adopted", "windows/repriced-removed",
+                    "windows/repriced-adopted", "windows/redirected-removed", "windows/redirected-adopted"),
         deny="exact FactoryFault.DeliveryReplay.notRecovered"),
     "request-fork": Pair(
         "lean-eth-requests", "python3 -S scripts/fork.py", *ex("fork", "fork-withdrawal", "fork-stale"),
@@ -408,7 +416,7 @@ theorem stillUnique : ((visible changed.kind changed.canonical).map Request.key)
         deny="exact FactoryFault.ForkReplay.notRecovered"),
     "intent-batch": Pair(
         "lean-erc7683", "python3 -S scripts/check_batch.py",
-        *ex("batch/interleaved", "batch/alternate", "batch/reused"), "foreignDelivery",
+        *BATCH[:3], "foreignDelivery",
         link("BatchReplay", "result", "sample", "checked", "Intents.Batch.sound"),
         dict(accepted=True, reason="accepted", orders=3, rows=8, individual=True, fills=3,
              payments=3, refunds=2, distinctClaims=3),
@@ -419,7 +427,7 @@ theorem stillUnique : ((visible changed.kind changed.canonical).map Request.key)
              conflict=dict(pay=dict(chainId="137", escrow="0x" + "1"*40, orderId="42"),
                            delivery=dict(chainId="1", escrow="0x" + "1"*40, orderId="42"),
                            claim=dict(chainId="10", call="6", logIndex="1"), earlierPayment=4)),
-        "node scripts/capture_batch.mjs {out}",
+        "node scripts/capture_batch.mjs {out}/batch\nnode scripts/capture_batch.mjs --pools {out}/pools",
         "Match each payment to one earlier delivery in the same source domain. Two local pools admit "
         "order 42. A relay keyed only by ID reuses delivery 6 while all three isolated histories pass.",
         "按来源域核对每笔付款与在先交付。两个本地托管池都有 42 号订单，只按订单号索引的中继让两笔付款共用第 6 次调用的交付记录。三笔逐单检查仍通过。",
@@ -435,7 +443,8 @@ theorem stillUnique : ((visible changed.kind changed.canonical).map Request.key)
     changed.rows.map Intents.Batch.Row.transfer = BatchReplay.sample.rows.map Intents.Batch.Row.transfer :=
   by decide +kernel"""),
         "exact fun h => absurd h.once (by decide +kernel)",
-        distinct=by_field("orders.length"), captures=ex("batch/swapped", "batch/stale"),
+        distinct=by_field("orders.length"),
+        captures=BATCH[3:], relative=tuple(p.removeprefix("examples/") for p in BATCH),
         deny="exact FactoryFault.BatchReplay.violates"),
     "ties": Pair(
         "lean-safetensors", "python3 -S scripts/ties.py", *ex("ties/tied", "ties/view", "ties/split"),
@@ -469,4 +478,229 @@ theorem stillUnique : ((visible changed.kind changed.canonical).map Request.key)
   exact absurd step (by decide +kernel)""",
         distinct=by_field("source.parameters"), captures=ex("ties/shifted", "ties/silent"),
         deny="exact fun h => FactoryFault.TiedReplay.incompatible h.effect"),
+    "qdq-axis": Pair(
+        "lean-quantization", "python3 -S scripts/qdq_axis.py", *ex("axis/nchw", "axis/nhwc", "axis/omitted"),
+        "axis_mismatch", link("AxisReplay", "result", "sample", "checked", "Quantization.QAxis.Trace.sound"),
+        dict(accepted=True, positions=18, source_axis=1, target_axis=3, expected_axis=3, misrouted=0,
+             calibration_q_differences=0, calibration_dq_differences=0, probe_q_differences=0,
+             probe_dq_differences=0, runtime_mismatches=0, error=None, kernel_replay=True),
+        dict(accepted=True, positions=24, source_axis=3, target_axis=1, expected_axis=1, misrouted=0,
+             calibration_q_differences=0, calibration_dq_differences=0, probe_q_differences=0,
+             probe_dq_differences=0, runtime_mismatches=0, error=None, kernel_replay=True),
+        dict(accepted=False, positions=18, source_axis=1, target_axis=1, expected_axis=3, misrouted=12,
+             calibration_q_differences=12, calibration_dq_differences=0, probe_q_differences=12,
+             probe_dq_differences=7, runtime_mismatches=0, error="axis_mismatch", kernel_replay=True,
+             first_dq_difference=dict(run="probe", index=1, input_index=6, input=2, source_channel=1,
+                                      target_channel=0, source=0, target=2)),
+        "{python} scripts/capture_axis.py {out}",
+        "Check ONNX per-axis INT8 QDQ across Transpose. Omitting the new axis changes 12 of 18 codes "
+        "while every calibration output agrees. A second input exposes seven changed values in ORT CPU.",
+        "检查 ONNX 逐轴 INT8 QDQ 跨转置改写。漏写新轴使 18 个量化编码中的 12 个变化，校准输出全部一致。"
+        "换一个输入后 ORT CPU 出现七个输出差异。",
+        Control("Swap the first two target scales while retaining the correct axis.",
+                "交换目标前两个尺度，保持轴不变。",
+                "{ @ with plan := { @.plan with target := { @.plan.target with steps := [4, 2, 8] } } }",
+                extra="""theorem calibrationStillAgrees :
+    (List.range 18).map (fun j => (changed.plan.before changed.calibration.read j).2) =
+    (List.range 18).map (fun j => (changed.plan.after changed.calibration.read j).2) := by decide +kernel"""),
+        "intro h\n  exact absurd (h.commute (fun _ => 2) 0 (by decide +kernel)) (by decide +kernel)",
+        distinct=by_field("plan.layout.shape"),
+        deny="exact FactoryFault.AxisReplay.different"),
+    "vnni": Pair(
+        "lean-quant-audit", "python3 -S scripts/vnni.py", *ex("vnni", "vnni-alt", "vnni-bad-count"),
+        "cross-term count", link("VNNIReplay", "result", "sample", "checked", "DeploymentAudit.VNNI.sound"),
+        dict(accepted=True, error=None, layout=True, replay=True, k=37, padded=48, blocks=3,
+             crossK=48, raw=25879, output=37626, onnx=37626, delta=0),
+        dict(accepted=True, error=None, layout=True, replay=True, k=64, padded=64, blocks=4,
+             crossK=64, raw=40704, output=906176, onnx=906176, delta=0),
+        dict(accepted=False, error="cross-term count", layout=True, replay=True, k=37, padded=48,
+             blocks=3, crossK=37, raw=25879, output=58757, onnx=37626, delta=21131,
+             detail=dict(field="crossK", observed=37, expected=48)),
+        "{python} scripts/capture_vnni.py {out} --sweep",
+        "Check both VNNI accumulators against a packed U8 × S8 projection and compare with ONNX Runtime CPU. "
+        "Counting 37 logical bytes instead of 48 physical bytes in the cross term adds 21,131 to the result.",
+        "核对 U8 × S8 投影的两个 VNNI 累加器并对照 ONNX Runtime CPU。零点交叉项把实际的 48 个字节按逻辑长度 37 计入，输出增加 21,131。",
+        Control("Swap two packed weights. Every measured dword still agrees until input byte 0 changes.",
+                "交换两个打包权重，所有实测寄存器值仍然相同。改动输入首字节即可区分。",
+                "{ @ with packedW := (@.packedW.take 2).reverse ++ @.packedW.drop 2 }",
+                extra="""theorem unchanged : changed.seen = VNNIReplay.sample.seen ∧ changed.replay = true :=
+  by decide +kernel
+
+theorem probe : (changed.deploy (changed.x.set 0 0)).output = 7791 ∧
+    changed.ideal (changed.x.set 0 0) = 906 := by decide +kernel"""),
+        """intro h
+  have wrong := h.every (changed.x.set 0 0) (by decide +kernel) (by decide +kernel)
+  exact absurd wrong (by decide +kernel)""",
+        distinct=by_field("za"), captures=ex("vnni-swap", "vnni-probe"),
+        deny="exact fun h => absurd h.captured (by decide +kernel)"),
+    "batchnorm": Pair(
+        "lean-ai-labs", "python3 -S scripts/batchnorm.py",
+        *ex("batchnorm/direct", "batchnorm/cumulative", "batchnorm/checkpoint"), "num_batches_tracked",
+        link("BatchReplay", "result", "sample", "checked", "MiniAutodiff.BatchNorm.sound"),
+        dict(accepted=True, steps=4, chunks=9, training=14, evaluation=4, expected_batches=4,
+             observed_batches=4, first=None, errors=dict(training=0, buffer=0, evaluation=0, freeze=0)),
+        dict(accepted=True, steps=3, chunks=6, training=10, evaluation=4, expected_batches=4,
+             observed_batches=4, first=None, errors=dict(training=0, buffer=0, evaluation=0, freeze=0)),
+        dict(accepted=False, steps=4, chunks=9, training=14, evaluation=4, expected_batches=4,
+             observed_batches=8, first=dict(step=1, field="num_batches_tracked", expected=1, observed=2),
+             errors=dict(training=0, buffer=12, evaluation=4, freeze=0)),
+        "{python} tests/capture_batchnorm.py {out}",
+        "Rebuild every PyTorch BatchNorm1d buffer from pairwise distances. Checkpointing the layer "
+        "preserves all 14 training ticks but counts four logical batches twice and changes all four evaluation ticks.",
+        "用样本两两差值重建 PyTorch BatchNorm1d 各步状态。整层激活检查点重算使四个逻辑批次计数翻倍，"
+        "14 个训练输出刻度仍相同，4 个评估刻度全部改变。",
+        Control("Use population variance in the first running update. Keep the final buffers and outputs.",
+                "首次运行方差更新误用总体方差，保留末态和全部输出。",
+                """{ @ with steps := @.steps.modify 0 fun f =>
+  { f with after := { f.after with variance := 327680 } } }""",
+                extra="""theorem heldFixed :
+    changed.frozen = BatchReplay.sample.frozen ∧
+    changed.steps.map (·.training) = BatchReplay.sample.steps.map (·.training) ∧
+    changed.evaluation = BatchReplay.sample.evaluation := by decide +kernel"""),
+        "intro h\n  exact absurd (h.every 1).variance (by decide +kernel)", distinct=by_field("momentum"),
+        deny="exact FactoryFault.BatchReplay.notResult"),
+    "pixels": Pair(
+        "lean-crypto-tactics", "python3 -S scripts/pixels.py", *ex("pixels/top", "pixels/bottom", "pixels/swapped"),
+        "pack_origin_mismatch", link("PixelReplay", "result", "sample", "checked", "CryptoAutomation.Pixels.sound"),
+        dict(PIXELS, bottom_up=False), dict(PIXELS, bottom_up=True),
+        dict(PIXELS, accepted=False, bottom_up=False, pack_origin_errors=32, unpack_origin_errors=32,
+             packed_errors=32, decoded_errors=32, error="pack_origin_mismatch", register=1, lane=0,
+             expected=[1, 0, 0], actual=[2, 0, 0]),
+        "python3 -S scripts/capture_pixels.py {out}",
+        "Follow both Clang shuffle graphs for a 4×4 RGBA tile. Swapping two rows in both directions "
+        "restores every image, yet 32 packed bytes and 32 independently decoded bytes differ in the recording.",
+        "追踪 Clang 的两段 4×4 RGBA 重排程序。打包和解包同时互换中间两行，任意图像仍可往返还原，实测打包和独立解包却各错了 32 字节。",
+        Control("Require bottom-up rows while retaining the top-down program and all CPU outputs.",
+                "保留正序程序和全部 CPU 输出，把行序要求改为自底向上。",
+                "{ @ with bottomUp := true }",
+                extra="""theorem sameMeasurements :
+    changed.packed = PixelReplay.sample.packed ∧ changed.decoded = PixelReplay.sample.decoded ∧
+    changed.restored = PixelReplay.sample.restored := ⟨rfl, rfl, rfl⟩
+
+open CryptoAutomation.Pixels in
+theorem stillRestores (α : Type) (f : Cell → α) :
+    pipeline changed.pack changed.unpack (paint f planes) = some (paint f planes) :=
+  PixelReplay.result.roundTrip α f"""),
+        "intro h\n  exact absurd (h.encode CryptoAutomation.Pixels.Cell id) (by decide +kernel)",
+        distinct=by_field("bottomUp"),
+        deny="exact FactoryFault.PixelReplay.violates"),
+    "narrow": Pair(
+        "lean-microscaling", "python3 -S scripts/narrow.py", *ex("narrow-above", "narrow-tie", "narrow-below"),
+        "double_rounding", link("NarrowReplay", "result", "sample", "checked", "MX.Narrow.Record.sound"),
+        dict(accepted=True, error=None, detail={}, blocks=3, lanes=96, accumulator="3f803000",
+             output="3c02", comparison="3c02", direct="3c02", exact=dict(coefficient=33603585, exponent=-25),
+             residual=dict(coefficient=1, exponent=-25)),
+        dict(accepted=True, error=None, detail={}, blocks=2, lanes=64, accumulator="b87fe000",
+             output="8400", comparison="8400", direct="8400", exact=dict(coefficient=-2047, exponent=-25),
+             residual=dict(coefficient=0, exponent=0)),
+        dict(accepted=False, error="double_rounding", detail=dict(lower=15361, magnitudeSteps=1),
+             blocks=3, lanes=96, accumulator="3f803000", output="3c02", comparison="3c01", direct="3c01",
+             exact=dict(coefficient=33603583, exponent=-25), residual=dict(coefficient=-1, exponent=-25)),
+        "{python} scripts/capture_narrow.py {out}",
+        "Check MXFP4 block dots, a binary32 sum and a binary16 cast on NumPy CPU. One lane sign changes "
+        "the nearest half from 3c02 to 3c01 while both narrow stages still round correctly to the same words.",
+        "复算 NumPy CPU 的 MXFP4 块点积、binary32 总和和 binary16 转换。只改一个通道的符号，"
+        "精确点积最近的半精度字从 3c02 变成 3c01，两级舍入却仍各自正确并且读数不变。",
+        Control("Replace −0 by −4 in the final block and update that block's word, keeping the final observations.",
+                "末块的 −0 改成 −4，同步更新该块点积字，保留全部最终读数。",
+                """{ @ with blocks := @.blocks.take 2 ++ [{
+    @.blocks[2] with
+    left := ⟨@.blocks[2].left.scale, @.blocks[2].left.codes.set 1 14, by decide +kernel⟩
+    word := 0xb2800000 }] }""",
+                extra="""theorem sameNarrowing :
+    changed.accumulator = NarrowReplay.sample.accumulator ∧
+    changed.output = NarrowReplay.sample.output ∧
+    (∀ b ∈ changed.blocks, b.Exact) ∧
+    MX.Narrow.single.passes (decide (changed.ideal < 0)) changed.ideal.natAbs changed.accumulator = true ∧
+    MX.Narrow.half.passes (MX.Narrow.single.negative changed.accumulator)
+      (MX.Narrow.single.magnitude changed.accumulator) changed.output = true := by decide +kernel"""),
+        "intro h\n  exact absurd (h.nearest 0x3c01 (by decide)).1 (by decide +kernel)",
+        deny="exact FactoryFault.NarrowReplay.incorrect"),
+    "public-transfer": Pair(
+        "lean-ml-dsa-codec", "python3 -S scripts/transfer.py",
+        *ex("transfer/ordered", "transfer/alternate", "transfer/lexical"), "badOffset",
+        link("TransferReplay", "result", "sample", "checked", "MlDsa.Transfer.sound"),
+        dict(accepted=True, reason="ok", rows=3, groups=3, fragments=22, sourceBytes=10356,
+             observedBytes=10356, bytesMatch=True),
+        dict(accepted=True, reason="ok", rows=3, groups=3, fragments=12, sourceBytes=10356,
+             observedBytes=10356, bytesMatch=True),
+        dict(accepted=False, reason="badOffset", rows=3, groups=3, fragments=22, sourceBytes=10356,
+             observedBytes=10356, bytesMatch=False, row=0, part=1, expected=512, actual=1024),
+        "python3 -S scripts/capture_transfer.py {out}",
+        "Reassemble three public records from CSV fragments read through SQLite. Sorting offsets as text "
+        "places 1024 before 512. All 10,356 bytes are counted, yet their order changes.",
+        "用 SQLite 读取 CSV 分片并拼回三条公开记录。将偏移按文本排序会让 1024 排在 512 前面。"
+        "两次都读到 10,356 个字节，拼接内容却不同。",
+        Control("Increment the test ID on every fragment of row 0, preserving all bytes and offsets.",
+                "将第 0 行每个分片的用例号加一，保留所有字节和偏移。",
+                """{ @ with
+  stream := @.stream.modify 0 fun ps =>
+    ps.map fun (p : MlDsa.Transfer.Part) => { p with label := { p.label with testId := p.label.testId + 1 } } }""",
+                extra="""theorem countsUnchanged :
+    MlDsa.Transfer.counts changed = MlDsa.Transfer.counts TransferReplay.sample := by decide +kernel
+
+theorem bytesUnchanged :
+    changed.stream.map MlDsa.Transfer.payload =
+    TransferReplay.sample.stream.map MlDsa.Transfer.payload := by rfl"""),
+        """intro h
+  have ids := congrArg (fun rows : List (MlDsa.Transfer.Label × List MlDsa.Transfer.Octet) =>
+    rows.map Prod.fst) h.1
+  exact absurd ids (by decide +kernel)""",
+        distinct=by_field("stream.flatten.length"),
+        deny="exact FactoryFault.TransferReplay.refusal"),
+    "mxfp4-shards": Pair(
+        "lean-mxfp4-convert", "python3 -S scripts/check_shards.py",
+        *ex("shards/split", "shards/alternate", "shards/misaligned"), "weight_mismatch",
+        link("ShardReplay", "result", "sample", "checked", "ModelConversion.Deploy.sound"),
+        dict(accepted=True, experts=1, rows=2, groups=3, ranks=3, widths=[21, 53, 22], words=192, lane=21,
+             probes_match=True, word_mismatches=0, numeric_mismatches=0, ones_changes=0, basis_changes=0),
+        dict(accepted=True, experts=1, rows=4, groups=2, ranks=3, widths=[33, 17, 14], words=256, lane=33,
+             probes_match=True, word_mismatches=0, numeric_mismatches=0, ones_changes=0, basis_changes=0),
+        dict(accepted=False, experts=1, rows=2, groups=3, ranks=3, widths=[21, 53, 22], words=192, lane=21,
+             probes_match=True, word_mismatches=99, numeric_mismatches=98, ones_changes=0, basis_changes=2,
+             error="weight_mismatch", rank=1, expert=0, row=0, global_k=21, local_k=0, actual_word=15616,
+             expected_ticks="-510423550381407695195061911147652317184",
+             actual_ticks="340282366920938463463374607431768211456"),
+        "{envs}/lean-seq-packing/.venv/bin/python scripts/capture_shards.py --out {out}",
+        "Load GPT-OSS MXFP4 across three uneven K slices with Transformers and Gloo. Rounding the high-nibble "
+        "start down to a byte changes 99 of 192 BF16 words. Both all-ones outputs agree, both basis outputs differ.",
+        "用 Transformers 与 Gloo 分三段载入 GPT-OSS MXFP4。高半字节起点向下对齐到字节，"
+        "192 个 BF16 字中有 99 个改变。全 1 输入的两个输出均相同，基向量的两个输出均改变。",
+        Control("Apply the bias on rank 1 as well as rank 0. Recompute both probes with the same weights.",
+                "让 rank 1 与 rank 0 重复加偏置，保留全部权重并重算两组探针。",
+                """let t := { @ with shards := @.shards.modify 1 fun p => { p with bias := @.source.bias } }
+  { t with probes := ModelConversion.Deploy.replay t }""",
+            extra="""theorem sameWeights :
+    changed.shards.map (·.weights) = ShardReplay.sample.shards.map (·.weights) := by decide +kernel
+
+theorem consistentProbes : changed.probes = ModelConversion.Deploy.replay changed := by decide +kernel"""),
+        "intro h\n  exact absurd (h (⟨0, by decide +kernel⟩, ⟨0, by decide +kernel⟩) 1 (fun _ => 0)) (by decide +kernel)",
+        distinct=by_field("lane"),
+        deny="exact FactoryFault.ShardReplay.discrepancy"),
+    "vectored": Pair(
+        "lean-ml-kem-ntt", "python3 -S scripts/vectored.py",
+        *ex("vectored/body", "vectored/header", "vectored/retry"), "write_bytes",
+        link("VectoredReplay", "result", "sample", "checked", "MlKem.Vectored.sound"),
+        dict(accepted=True, reason="ok", payloadBytes=800, fileBytes=802, fileDifferences=0,
+             writeCounts=[743, 59], readCounts=[1, 410, 391, 0], unusedReadBytes=24),
+        dict(accepted=True, reason="ok", payloadBytes=1184, fileBytes=1186, fileDifferences=0,
+             writeCounts=[1, 1185], readCounts=[1, 410, 410, 365, 0], unusedReadBytes=50),
+        dict(accepted=False, reason="write_bytes", call=1, payloadBytes=800, fileBytes=802,
+             fileDifferences=27, firstFileDifference=743, expectedByte=174, actualByte=129,
+             writeCounts=[743, 59], readCounts=[1, 410, 391, 0], unusedReadBytes=24),
+        "python3 -S scripts/capture_vectored.py {out}",
+        "Reassemble public bytes after a short Linux pwritev and scattered preadv reads. "
+        "A retry view starting one byte early preserves every count but changes 27 bytes from offset 743.",
+        "用 Linux pwritev 短写后重试，再通过 preadv 分散读取，重组公开字节。"
+        "重试时将缓冲区视图提前一字节，读写计数均相同，从偏移 743 开始有 27 个字节不同。",
+        Control("Move the first read offset from 0 to 1, preserving all returned bytes.",
+                "首个读取偏移从 0 改为 1，保留全部返回字节。",
+                "{ @ with reads := @.reads.modify 0 fun c => { c with offset := 1 } }",
+                extra="""theorem sameReadback :
+    MlKem.Vectored.gather changed.reads = MlKem.Vectored.gather VectoredReplay.sample.reads := rfl"""),
+        """intro h
+  have first := h.received.steps [] changed.reads.head! changed.reads.tail rfl
+  exact absurd first.start (by decide +kernel)""",
+        distinct=by_field("payload.length"),
+        deny="exact FactoryFault.VectoredReplay.refusal"),
 }
