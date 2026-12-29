@@ -1,0 +1,26 @@
+import Lean
+-- IMPORTS
+
+/- Check only declarations owned by the named library modules. Dependencies of
+   their theorems are followed transitively, including private declarations. -/
+open Lean in
+run_cmd do
+  let header := (← getEnv).header
+  let wanted : Array Name := #[-- MODULES]
+  let mut seen : Nat := 0
+  let mut count : Nat := 0
+  for mod in header.moduleNames, data in header.moduleData do
+    if wanted.contains mod then
+      seen := seen + 1
+      for info in data.constants do
+        if info.isAxiom then
+          throwError "axiom declaration in {mod}: {info.name}"
+        if info.isTheorem then
+          count := count + 1
+          for dep in ← collectAxioms info.name do
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
+              throwError "unexpected axiom {dep} in {info.name} ({mod})"
+  unless seen == wanted.size do
+    throwError "missing imported modules, saw {seen} of {wanted.size}"
+  if count == 0 then throwError "no library theorems found"
+  logInfo m!"LEANFACTORY_AUDIT {seen} {count}"

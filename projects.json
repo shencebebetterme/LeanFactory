@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "projects": [
+    {
+      "name": "lean-arrow",
+      "revision": "abc470088fce01f8ed8e4955ce3156ffe25e8147",
+      "group": "existing"
+    },
+    {
+      "name": "lean-crypto-automation",
+      "revision": "0e82705ce8290e464a0dd0150d9db05c5039050f",
+      "group": "existing"
+    },
+    {
+      "name": "lean-ethereum-requests",
+      "revision": "8557c0466a494d0173d34272fed3143a10707e44",
+      "group": "existing"
+    },
+    {
+      "name": "lean-quantization",
+      "revision": "9afa8c0eecb7e5771281a7003e80a85df15f32ba",
+      "group": "existing"
+    },
+    {
+      "name": "lean-safetensors",
+      "revision": "a8e603b370841984d7eee69e99dc934d49ef19a0",
+      "group": "existing"
+    },
+    {
+      "name": "lean-stablehlo",
+      "revision": "5981f4281793019989172bf1db97633526814ff9",
+      "group": "existing"
+    },
+    {
+      "name": "rustcrypto-ml-dsa-codec-lean",
+      "revision": "615635d824ef5ff52520d4e34e0b5fe18fb1359f",
+      "group": "existing"
+    },
+    {
+      "name": "rustcrypto-ml-kem-ntt-lean",
+      "revision": "d3f64c004e19377ceb94b9fd884515477f9f463b",
+      "group": "existing"
+    }
+  ]
+}
