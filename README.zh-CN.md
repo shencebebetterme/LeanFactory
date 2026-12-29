@@ -1,18 +1,22 @@
-# Lean Portfolio · 项目黄页与验证审计
+# LeanFactory
 
-[English](README.md) · [样例与命令](PROJECTS.md) · [审计与复现](evidence/README.md) · [方向取舍](DIRECTIONS.zh-CN.md) · [Apache 2.0](LICENSE)
-
-**两个 LoRA 检查点通过了同一条测试，为什么训练损失从 3.121 变成 3.984？** 用实际导出的权重、两进程 PyTorch DCP 和 TRL 打包的 Llama 批次，找到第一个不匹配的位置。另一个案例从 viem 的成功回执追到 ERC-20 日志，发现少转了 1 个单位。[阅读两项实测](integrations/README.zh-CN.md)或[下载离线黄页](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)，解压后打开 [directory.html](directory.html)。
-
-[![比较两个 LoRA 输出层在 7 个监督位置的实际损失](directory/preview-zh.png)](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)
+[English](README.md) · [研究方向](DIRECTIONS.zh-CN.md) · [Apache-2.0](LICENSE)
 
 <!-- begin generated directory -->
 
-这里收录 **24 个独立 Lean 项目**。跨仓库实验涵盖[训练恢复](examples/training.zh-CN.md)、[钱包与订单](examples/settlement.zh-CN.md)和[专家路由](examples/README.zh-CN.md)。项目名打开已验证版本的中文说明，定理名直达源码，运行链接给出样例、命令和预期结果。
+**24 个开源项目 · [复验 40 组 Lean 4 证明](evidence/README.md)**
 
-24 个项目共 40 条路径通过 [L5 审计](evidence/README.md)，含 16 组[补充复验](evidence/profiles.json)。在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，也可[从框架重新采集](evidence/SOURCES.md)。
+用 Lean 4 验证 AI、数据系统、以太坊和密码学实现中的具体问题。
 
-## 推荐阅读路线
+- **PyTorch 训练** · 两个 LoRA 检查点都通过了同一项测试，为什么损失分别是 3.121 和 3.984？
+- **本地以太坊支付** · 转账 1,000，回执显示成功，为什么只到账 999？
+
+[查看两项实测](integrations/README.zh-CN.md) · [输入与假设](PROJECTS.md) · [重新采集](evidence/SOURCES.md) · [下载离线黄页](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)，解压后打开 [directory.html](directory.html)
+
+![比较两个 LoRA 输出层在 7 个监督位置的实际损失](directory/preview-zh.png)
+
+<details>
+<summary>推荐阅读路线</summary>
 
 - **重放 Llama 打包训练和本地 ERC-20 交付** · `replay`<br>[lora](https://github.com/shencebebetterme/lean-lora/blob/958f3220d787da78baba040b922064b3d786ccff/README.zh-CN.md) → [safetensors](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/README.zh-CN.md) → [resharding](https://github.com/shencebebetterme/lean-resharding/blob/cae6772deed2d8537b8418984a0937ead5b42931/README.zh-CN.md) → [seq-packing](https://github.com/shencebebetterme/lean-seq-packing/blob/b954e609f5f86f77d7654e86680ff47a917c7f77/README.zh-CN.md) → [wallet-calls](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/README.zh-CN.md) → [erc7683](https://github.com/shencebebetterme/lean-erc7683/blob/d117d0cd8d96d31fc7f123c6e23c65f1b9df9439/README.zh-CN.md)
 - **从梯度归一化读到专家分发与回传** · `parallel`<br>[seq-packing](https://github.com/shencebebetterme/lean-seq-packing/blob/b954e609f5f86f77d7654e86680ff47a917c7f77/README.zh-CN.md) → [collectives](https://github.com/shencebebetterme/lean-collectives/blob/a6560f293dd2f159ce8b1eb6dae21c5432d11f7c/README.zh-CN.md) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/blob/1b55da7f4bec1f03bb88ac9588cb51d3936a5566/README.zh-CN.md)
@@ -22,6 +26,8 @@
 - **从权重文件一路读到格式转换、修复与路由** · `release`<br>[safetensors](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/README.zh-CN.md) → [mxfp4-convert](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/README.zh-CN.md) → [quant-audit](https://github.com/shencebebetterme/lean-quant-audit/blob/84115752e0b092d2825ec52550498cca8dfedb4e/README.zh-CN.md) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/blob/1b55da7f4bec1f03bb88ac9588cb51d3936a5566/README.zh-CN.md)
 - **从钱包批次读到订单结算、预算与金库份额** · `ledger`<br>[wallet-calls](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/README.zh-CN.md) → [erc7683](https://github.com/shencebebetterme/lean-erc7683/blob/d117d0cd8d96d31fc7f123c6e23c65f1b9df9439/README.zh-CN.md) → [agent-payments](https://github.com/shencebebetterme/lean-agent-payments/blob/3aa769c524b6d03cdff7f883cd6a3ef109b03c08/README.zh-CN.md) → [reorg](https://github.com/shencebebetterme/lean-reorg/blob/2f5661f8282d3b4d9f6d41a8546f05c4d616c14e/README.zh-CN.md) → [erc-vaults](https://github.com/shencebebetterme/lean-erc-vaults/blob/7d6b5fc294c9186021085d73c98309c2faa2b207/README.zh-CN.md)
 - **从有限查表读到实现正确性证明** · `source`<br>[crypto-tactics](https://github.com/shencebebetterme/lean-crypto-tactics/blob/dd063b95d8e9b47a1d501bbdfdd2bffaa7157df4/docs/zh.md) → [ml-dsa-codec](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5a496bdff7cf75208bd3d501a5c75f6ae38bf463/docs/zh.md) → [ml-kem-ntt](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/c3de70ddcfd96cb2a8e6045a3eaceb2dfe70f225/docs/zh.md)
+
+</details>
 
 ## 按主题找项目
 

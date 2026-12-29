@@ -163,25 +163,42 @@ def homepage(rows: dict, zh: bool) -> str:
         return f"[{title}]({uri})"
 
     count = len(rows)
-    intro = (f"这里收录 **{count} 个独立 Lean 项目**。跨仓库实验涵盖[训练恢复](examples/training.zh-CN.md)、"
-             "[钱包与订单](examples/settlement.zh-CN.md)和[专家路由](examples/README.zh-CN.md)。"
-             "项目名打开已验证版本的中文说明，定理名直达源码，运行链接给出样例、命令和预期结果。"
-             if zh else
-             f"Explore **{count} independent Lean projects**. Joint proofs cover "
-             "[training](examples/training.md), [wallets and orders](examples/settlement.md), "
-             "and [expert routing](examples/README.md). Each project opens at the checked commit. "
-             "Follow a theorem to its source or choose **Run** for an example, command and expected result.")
-    assessment = ("24 个项目共 40 条路径通过 [L5 审计](evidence/README.md)，含 16 组[补充复验](evidence/profiles.json)。"
-                  "在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，"
-                  "也可[从框架重新采集](evidence/SOURCES.md)。" if zh else
-                  "The [L5 audit](evidence/README.md) covers 40 paths in 24 projects, including 16 [additional replays](evidence/profiles.json). "
-                  "The [reference](PROJECTS.md) lists each path’s assumptions, inputs and certificate command. "
-                  "You can also [recapture framework records](evidence/SOURCES.md).")
-    lines = [BEGIN, "", intro, "", assessment, "", "## 推荐阅读路线" if zh else "## Reading routes", ""]
+    paths = sum(1 + len(row["certificate"]["profiles"]) for row in rows.values())
+    archive = f"https://github.com/{OWNER}/lean-portfolio/archive/refs/heads/main.zip"
+    if zh:
+        intro = [
+            f"**{count} 个开源项目 · [复验 {paths} 组 Lean 4 证明](evidence/README.md)**",
+            "",
+            "用 Lean 4 验证 AI、数据系统、以太坊和密码学实现中的具体问题。",
+            "",
+            "- **PyTorch 训练** · 两个 LoRA 检查点都通过了同一项测试，为什么损失分别是 3.121 和 3.984？",
+            "- **本地以太坊支付** · 转账 1,000，回执显示成功，为什么只到账 999？",
+            "",
+            "[查看两项实测](integrations/README.zh-CN.md) · [输入与假设](PROJECTS.md) · "
+            f"[重新采集](evidence/SOURCES.md) · [下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
+            "",
+            "![比较两个 LoRA 输出层在 7 个监督位置的实际损失](directory/preview-zh.png)",
+        ]
+    else:
+        intro = [
+            f"**{count} open-source projects · [Replay {paths} Lean 4 proofs](evidence/README.md)**",
+            "",
+            "LeanFactory verifies specific properties of AI infrastructure, data systems, Ethereum and cryptographic implementations.",
+            "",
+            "- **PyTorch training** · Both LoRA checkpoints passed the same probe. Why did one yield a loss of 3.121 and the other 3.984?",
+            "- **Local Ethereum payments** · The receipt says success. Why did only 999 of the requested 1,000 units arrive?",
+            "",
+            "[See both experiments](integrations/README.md) · [Inputs and assumptions](PROJECTS.md) · "
+            f"[Recapture data](evidence/SOURCES.md) · [Download the guide]({archive}) and open [directory.html](directory.html)",
+            "",
+            "![Compare two LoRA heads at seven supervised positions](directory/preview-en.png)",
+        ]
+    lines = [BEGIN, "", *intro, "", "<details>",
+             "<summary>推荐阅读路线</summary>" if zh else "<summary>Reading routes</summary>", ""]
     for key, route in ROUTES.items():
         path = " → ".join(link(n, short=True) for n in route.projects)
         lines.append(f"- **{route.zh if zh else route.en}** · `{key}`<br>{path}")
-    lines.extend(["", "## 按主题找项目" if zh else "## Browse by topic", ""])
+    lines.extend(["", "</details>", "", "## 按主题找项目" if zh else "## Browse by topic", ""])
     for topic, labels in TOPICS.items():
         lines.extend(["### " + labels[int(zh)], "",
                       "| 项目 | 可以检查什么 | 证明与演示 |" if zh else

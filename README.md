@@ -1,18 +1,22 @@
-# Lean Portfolio
+# LeanFactory
 
-[中文黄页](README.zh-CN.md) · [Examples and commands](PROJECTS.md) · [Proof replays](evidence/README.md) · [Research directions (中文)](DIRECTIONS.zh-CN.md) · [Apache 2.0](LICENSE)
-
-**Why does training loss jump from 3.121 to 3.984 when both LoRA checkpoints pass the same probe?** Trace the first mismatched weight through PyTorch DCP and a TRL-packed Llama batch. In a second example a successful viem receipt hides a one-unit shortfall. [Read both experiments](integrations/README.md) or [download the offline guide](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip), unzip it and open [directory.html](directory.html).
-
-[![Compare two LoRA heads at seven supervised positions](directory/preview-en.png)](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip)
+[中文](README.zh-CN.md) · [Research directions (中文)](DIRECTIONS.zh-CN.md) · [Apache-2.0](LICENSE)
 
 <!-- begin generated directory -->
 
-Explore **24 independent Lean projects**. Joint proofs cover [training](examples/training.md), [wallets and orders](examples/settlement.md), and [expert routing](examples/README.md). Each project opens at the checked commit. Follow a theorem to its source or choose **Run** for an example, command and expected result.
+**24 open-source projects · [Replay 40 Lean 4 proofs](evidence/README.md)**
 
-The [L5 audit](evidence/README.md) covers 40 paths in 24 projects, including 16 [additional replays](evidence/profiles.json). The [reference](PROJECTS.md) lists each path’s assumptions, inputs and certificate command. You can also [recapture framework records](evidence/SOURCES.md).
+LeanFactory verifies specific properties of AI infrastructure, data systems, Ethereum and cryptographic implementations.
 
-## Reading routes
+- **PyTorch training** · Both LoRA checkpoints passed the same probe. Why did one yield a loss of 3.121 and the other 3.984?
+- **Local Ethereum payments** · The receipt says success. Why did only 999 of the requested 1,000 units arrive?
+
+[See both experiments](integrations/README.md) · [Inputs and assumptions](PROJECTS.md) · [Recapture data](evidence/SOURCES.md) · [Download the guide](https://github.com/shencebebetterme/lean-portfolio/archive/refs/heads/main.zip) and open [directory.html](directory.html)
+
+![Compare two LoRA heads at seven supervised positions](directory/preview-en.png)
+
+<details>
+<summary>Reading routes</summary>
 
 - **Recheck a packed Llama batch and a local ERC-20 delivery** · `replay`<br>[lora](https://github.com/shencebebetterme/lean-lora/tree/958f3220d787da78baba040b922064b3d786ccff) → [safetensors](https://github.com/shencebebetterme/lean-safetensors/tree/e12743b500bab53581501ebbebb59abaac7caff1) → [resharding](https://github.com/shencebebetterme/lean-resharding/tree/cae6772deed2d8537b8418984a0937ead5b42931) → [seq-packing](https://github.com/shencebebetterme/lean-seq-packing/tree/b954e609f5f86f77d7654e86680ff47a917c7f77) → [wallet-calls](https://github.com/shencebebetterme/lean-wallet-calls/tree/56d27992c702175073e4348d1801edaaa120acc0) → [erc7683](https://github.com/shencebebetterme/lean-erc7683/tree/d117d0cd8d96d31fc7f123c6e23c65f1b9df9439)
 - **From gradient normalization to expert dispatch and return** · `parallel`<br>[seq-packing](https://github.com/shencebebetterme/lean-seq-packing/tree/b954e609f5f86f77d7654e86680ff47a917c7f77) → [collectives](https://github.com/shencebebetterme/lean-collectives/tree/a6560f293dd2f159ce8b1eb6dae21c5432d11f7c) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/tree/1b55da7f4bec1f03bb88ac9588cb51d3936a5566)
@@ -22,6 +26,8 @@ The [L5 audit](evidence/README.md) covers 40 paths in 24 projects, including 16 
 - **Follow a checkpoint through conversion, repair and routing** · `release`<br>[safetensors](https://github.com/shencebebetterme/lean-safetensors/tree/e12743b500bab53581501ebbebb59abaac7caff1) → [mxfp4-convert](https://github.com/shencebebetterme/lean-mxfp4-convert/tree/e5cc4aa63218b83cac869d3abfebf6686d23f7af) → [quant-audit](https://github.com/shencebebetterme/lean-quant-audit/tree/84115752e0b092d2825ec52550498cca8dfedb4e) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/tree/1b55da7f4bec1f03bb88ac9588cb51d3936a5566)
 - **Read wallet traces, orders and share accounting** · `ledger`<br>[wallet-calls](https://github.com/shencebebetterme/lean-wallet-calls/tree/56d27992c702175073e4348d1801edaaa120acc0) → [erc7683](https://github.com/shencebebetterme/lean-erc7683/tree/d117d0cd8d96d31fc7f123c6e23c65f1b9df9439) → [agent-payments](https://github.com/shencebebetterme/lean-agent-payments/tree/3aa769c524b6d03cdff7f883cd6a3ef109b03c08) → [reorg](https://github.com/shencebebetterme/lean-reorg/tree/2f5661f8282d3b4d9f6d41a8546f05c4d616c14e) → [erc-vaults](https://github.com/shencebebetterme/lean-erc-vaults/tree/7d6b5fc294c9186021085d73c98309c2faa2b207)
 - **Go from finite tables to an implementation proof** · `source`<br>[crypto-tactics](https://github.com/shencebebetterme/lean-crypto-tactics/tree/dd063b95d8e9b47a1d501bbdfdd2bffaa7157df4) → [ml-dsa-codec](https://github.com/shencebebetterme/lean-ml-dsa-codec/tree/5a496bdff7cf75208bd3d501a5c75f6ae38bf463) → [ml-kem-ntt](https://github.com/shencebebetterme/lean-ml-kem-ntt/tree/c3de70ddcfd96cb2a8e6045a3eaceb2dfe70f225)
+
+</details>
 
 ## Browse by topic
 
@@ -86,7 +92,7 @@ python3 factory.py --root ../work clone --https finetune
 python3 factory.py --root ../work --jobs 1 demo finetune
 ```
 
-Use a repository name, a route from the table above, a topic (`training`, `data`, `inference`, `web3` or `implementation`) or a release group (`new`, `extended` or `existing`). No selector means every project. A single route is listed in reading order. Use `--jobs 1` to run it in that order.
+Use a repository name, a route from **Reading routes**, a topic (`training`, `data`, `inference`, `web3` or `implementation`) or a release group (`new`, `extended` or `existing`). No selector means every project. A single route is listed in reading order. Use `--jobs 1` to run it in that order.
 
 - `clone` leaves existing checkouts intact and rejects a mismatched commit or dirty tree. Without `--https` it uses SSH. The default root is the parent directory.
 - `demo` builds each selected package and checks the documented commands, exit codes and diagnostic text. New and extended projects include a rejected input.
