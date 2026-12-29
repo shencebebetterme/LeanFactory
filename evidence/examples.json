@@ -212,7 +212,7 @@
       "line": 182,
       "name": "lean-wallet-calls",
       "proof": "Wallet/Audit.lean",
-      "revision": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c",
+      "revision": "56d27992c702175073e4348d1801edaaa120acc0",
       "signal": "\"receipts\":2",
       "theorem": "confirmed_attribution"
     },
@@ -246,7 +246,7 @@
       "line": 51,
       "name": "lean-ai-labs",
       "proof": "MiniGPU/LowerBound.lean",
-      "revision": "94ba066580e2b68a9a136a02ead0857cf6bfa37e",
+      "revision": "d262cf83c90456449ac7bafe664464ced4383759",
       "signal": "different_addresses = 504",
       "theorem": "need_nine"
     },
@@ -280,7 +280,7 @@
       "line": 213,
       "name": "lean-safetensors",
       "proof": "SafeTensors/BF16Matrix.lean",
-      "revision": "749fa28245691b193ca7209ebc864e1b99f7648e",
+      "revision": "e12743b500bab53581501ebbebb59abaac7caff1",
       "signal": "1,075 supplied half-peak positions",
       "theorem": "changed"
     },
@@ -314,7 +314,7 @@
       "line": 49,
       "name": "lean-mxfp4-convert",
       "proof": "ModelConversion/Activation.lean",
-      "revision": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
+      "revision": "e5cc4aa63218b83cac869d3abfebf6686d23f7af",
       "signal": "",
       "theorem": "accepted_bf16"
     },
@@ -400,7 +400,7 @@
       "line": 33,
       "name": "lean-eth-requests",
       "proof": "Prague/Evidence.lean",
-      "revision": "58adc0b2277870bee5e35c2eb57645fad6b8a466",
+      "revision": "22a67c9c13f231588c930cefdee2b6b5b156b5b6",
       "signal": "\"valid\":true",
       "theorem": "payload_sound"
     },

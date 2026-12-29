@@ -6,9 +6,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Replay.verdict",
-        "sha256": "78bd030f06053630168029b619f98c2ace7119fc03ba49f29a3a4b392812ea69",
+        "resultRefuted": "Replay.semantics",
+        "sha256": "c7c183c8c4cf02333d77535253c6b7a707d5be05a8518b835afcb11ce938df48",
         "target": "Replay.capture",
-        "theorems": 3
+        "theorems": 9
       },
       "dependency": {
         "file": "Collectives.lean",
@@ -52,9 +53,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "accepted",
-        "sha256": "99f3814c264697f4719438e8092430f2583d85f43d788c439af955c0a6aa1604",
+        "resultRefuted": "rowIds",
+        "sha256": "a45a578aff57230d0448d912da7127bc09d412543bd7468ff6c3fb17c6c39079",
         "target": "plan",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Parquet.lean",
@@ -98,9 +100,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "accepted",
-        "sha256": "1f6c2050430eca87603a798bb54dc0639e0e5cc9a95ff09121a16758193a924e",
+        "resultRefuted": "consistent",
+        "sha256": "319d6c96fc3a59939b36dd559abcad86f90749c6dd269226865fda391f2b888a",
         "target": "events",
-        "theorems": 5
+        "theorems": 7
       },
       "dependency": {
         "file": "Reorg/Recovery.lean",
@@ -144,9 +147,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "ResumeCapture.accepted",
-        "sha256": "a068d1d57aa68a43a00b3ccd758c6240971adb90cc74ae5565eb744be61defd2",
+        "resultRefuted": "ResumeCapture.reassembled",
+        "sha256": "1d11ce65997c0846d80a67fcefa17b7fb1a0f45d60bc31eb38a0b01e83475b52",
         "target": "ResumeCapture.record",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Reshard/Optimizer.lean",
@@ -190,9 +194,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "MeasuredReplay.accepted",
-        "sha256": "ecc46c142c4cbc339fed928b7d2c5e0af1309d27e643a4518e4052627c622642",
+        "resultRefuted": "MeasuredReplay.sourceMean",
+        "sha256": "9f76bd078bffbda5f464631e0cccd783492830a87b25802b910cbc5336fabf6f",
         "target": "MeasuredReplay.probe",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Packing/Measured.lean",
@@ -236,9 +241,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "ConcreteVault.Accrual.recorded",
-        "sha256": "6a76b103289b4d40ad5031ec44128fdadb3b9885010ae73f3aa6f7cd56778f72",
+        "resultRefuted": "ConcreteVault.Accrual.reconciled",
+        "sha256": "d698725fe3ae59ead5c778936f3805a4b732a8dcc73c1db30ff7e2f68da96686",
         "target": "ConcreteVault.Accrual.observedCalls",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Vault/Accrual/Abi.lean",
@@ -291,9 +297,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Captured.verdict",
-        "sha256": "73f2db51d8f9b05865d30662291a4168181bb96b0bdf527182da17e6fad5e377",
+        "resultRefuted": "Captured.restored",
+        "sha256": "15aa37abbf51cbad5c490754ea7468b3695e67e29b009c4d34833a19f035f62b",
         "target": "Captured.trace",
-        "theorems": 3
+        "theorems": 8
       },
       "dependency": {
         "file": "Moe/Parallel.lean",
@@ -346,9 +353,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "checked",
-        "sha256": "589de154da1dcc3fb589cf3dc29df16b181e5961bd4b4a174e157c3d6e0ffb0e",
+        "resultRefuted": "reads",
+        "sha256": "3b551277b939309d4a260be1c26b3dcd7a2694e9f1d0f71a2edf3707675cb889",
         "target": "request",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "StableHLO/Profile.lean",
@@ -392,9 +400,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "linked",
-        "sha256": "07f42444b04db00f0c3f98a1fd61141bc7595f287e6acff9ba57d2e0e344db86",
+        "resultRefuted": "capturedMerge",
+        "sha256": "c5c83825b4849fd25b45de3503eef6529f83aef1b4ec33c14a8f2f78c7cd4f68",
         "target": "captured",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Lora/Peft.lean",
@@ -483,9 +492,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "accepted",
-        "sha256": "7dc99d544452a601e3d0a7b3b93fa3a9495df2831cd97a3a8ebdfe25e19008ee",
+        "resultRefuted": "certified",
+        "sha256": "1b54ef96f4fb15989e7b13f02ecd12378291f6b6ac13f5d86d215858cf13c3e6",
         "target": "sample",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Wallet/Evidence.lean",
@@ -519,7 +529,7 @@
       },
       "rejected": 1,
       "relocated": 0,
-      "revision": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c",
+      "revision": "56d27992c702175073e4348d1801edaaa120acc0",
       "truncated": 1,
       "verified": 0
     },
@@ -529,9 +539,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "ConcreteIntent.accepted",
-        "sha256": "4f396a2356c414599388acdc54e63d6112b6d7ffca83665b4d3faa16a0f0cc48",
+        "resultRefuted": "ConcreteIntent.every_prefix",
+        "sha256": "795fb914efa9a385b4f28916feb6b7a0917ca9d183972c781590a92f82e876ca",
         "target": "ConcreteIntent.observed",
-        "theorems": 3
+        "theorems": 8
       },
       "dependency": {
         "file": "Intents/Evidence.lean",
@@ -575,9 +586,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Recorded.replay",
-        "sha256": "7223c410888830bca703d3a647fb6fd88b7902f885c0f8187a424f5ee7c05488",
+        "resultRefuted": "Recorded.valid",
+        "sha256": "dca6cda7535d0a078ab3445e7ee00d79527c7137a7163844c40223d7777a9502",
         "target": "Recorded.c",
-        "theorems": 3
+        "theorems": 4
       },
       "dependency": {
         "file": "MiniAutodiff/Capture.lean",
@@ -611,7 +623,7 @@
       },
       "rejected": 1,
       "relocated": 0,
-      "revision": "94ba066580e2b68a9a136a02ead0857cf6bfa37e",
+      "revision": "d262cf83c90456449ac7bafe664464ced4383759",
       "truncated": 2,
       "verified": 0
     },
@@ -621,9 +633,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "ArrowKeyedCase.checkedTake",
-        "sha256": "8fd4e99d53f4839e8df8ea4e5def80318dfa4e3d2904283aeed09ffd9ccdf3f4",
+        "resultRefuted": "ArrowKeyedCase.uniqueTake",
+        "sha256": "58e274687e147eec6b685251cb3a0f072c6ce31563184e39693c1455979c42f5",
         "target": "ArrowKeyedCase.takeIndices",
-        "theorems": 3
+        "theorems": 4
       },
       "dependency": {
         "file": "Arrow/Replay.lean",
@@ -667,17 +680,18 @@
       "control": {
         "leanchecker": true,
         "refuted": "PublishedINT8.valid",
-        "sha256": "839f3b027a9fedbe380364cc4cc574ab3deaa85037c66daaf39f777111992ddf",
+        "resultRefuted": "PublishedINT8.changes",
+        "sha256": "7b6914b44842ea9423e0f7719f8d7bc26a378076ba315189076bd3864bfddf3a",
         "target": "PublishedINT8.projections",
-        "theorems": 3
+        "theorems": 7
       },
       "dependency": {
         "file": "SafeTensors/BF16Policies.lean",
-        "line": 158,
+        "line": 113,
         "record": "PublishedINT8.projections",
-        "result": "PublishedINT8.changes_if_covered",
-        "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    SafeTensors.BF16.Summary.covers s.peak s.scale = true \u2192\n      \u2200 (words : List Nat),\n        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n          (\u2200 (w : Nat), w \u2208 words \u2192 w < 65536 \u2227 SafeTensors.BF16.absolute w \u2264 s.peak) \u2192\n            s.division32.differences s.direct words = s.ideal \u2227\n              s.division32.differences s.wide words = s.division64 \u2227\n                s.division32.differences s.reciprocal32 words = s.reciprocal",
-        "rule": "SafeTensors.BF16.Summary.changes_of_coverage",
+        "result": "PublishedINT8.changes",
+        "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    \u2200 (words : List Nat),\n      SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n        (\u2200 (w : Nat), w \u2208 words \u2192 s.Accurate w) \u2192\n          s.division32.differences s.direct words = s.ideal \u2227\n            s.division32.differences s.wide words = s.division64 \u2227\n              s.division32.differences s.reciprocal32 words = s.reciprocal",
+        "rule": "SafeTensors.BF16.Summary.changes",
         "witness": "PublishedINT8.valid",
         "witnessType": "PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true"
       },
@@ -712,7 +726,7 @@
       },
       "rejected": 1,
       "relocated": 0,
-      "revision": "749fa28245691b193ca7209ebc864e1b99f7648e",
+      "revision": "e12743b500bab53581501ebbebb59abaac7caff1",
       "truncated": 1,
       "verified": 0
     },
@@ -722,9 +736,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Evidence.decision",
-        "sha256": "7bcc396a99d0d49e9a5fbe248ac86eb914a7d08b8dd63cad412e32142732f194",
+        "resultRefuted": "Evidence.allReads",
+        "sha256": "b213b154817b6d19e1e84d9f1fa1f42085e9569d6a4295ddacb5b5f1e9ba4b72",
         "target": "Evidence.transfer",
-        "theorems": 3
+        "theorems": 6
       },
       "dependency": {
         "file": "DLPack/Handoff.lean",
@@ -768,9 +783,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "CheckedPair.decision",
-        "sha256": "ac5453e4c77aaac8aaf1cce68fbbf936f93947b02595c4209243f709651dd46b",
+        "resultRefuted": "CheckedPair.outputs",
+        "sha256": "332554ea0ab2a5a4a3ee059695c6500d96c081be839117e4b35b1d797974bb1a",
         "target": "CheckedPair.dst",
-        "theorems": 5
+        "theorems": 15
       },
       "dependency": {
         "file": "ModelConversion/Activation.lean",
@@ -804,7 +820,7 @@
       },
       "rejected": 1,
       "relocated": 0,
-      "revision": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
+      "revision": "e5cc4aa63218b83cac869d3abfebf6686d23f7af",
       "truncated": 2,
       "verified": 0
     },
@@ -814,9 +830,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "GGMLReplay.verdict",
-        "sha256": "47c6c220eac6164c8556373d7f129bdd30e74f1ea5b62534c32287bd8136a404",
+        "resultRefuted": "GGMLReplay.evidence",
+        "sha256": "5a601626a00cfedea101d3cdd80eb1d6808862dfbf8d0146eb7387284b4c79d3",
         "target": "GGMLReplay.capture",
-        "theorems": 3
+        "theorems": 10
       },
       "dependency": {
         "file": "Microscaling/GGML/Replay.lean",
@@ -860,9 +877,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "MeasuredReplay.checked",
-        "sha256": "47655476f5fa6fa30597f5265550e42195633f20c1fa7d1a7dbd2a8fb0921476",
+        "resultRefuted": "MeasuredReplay.deployment",
+        "sha256": "ac3032be7ea18ddddef40116c58244317b14733497e7b3fbd47953217979f59d",
         "target": "MeasuredReplay.trace",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Quantization/MeasuredTrace.lean",
@@ -906,9 +924,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "ProjectionEvidence.sampled",
-        "sha256": "c0558e4a94bd91ddc7e5303f4e6dc5448cd307e12f05401f2fa68b070576c035",
+        "resultRefuted": "ProjectionEvidence.observations",
+        "sha256": "57ce7476b8757c89a92de1f0681f971ad83ee819ad388edf0646147390597b93",
         "target": "ProjectionEvidence.capture",
-        "theorems": 3
+        "theorems": 6
       },
       "dependency": {
         "file": "DeploymentAudit/Capture.lean",
@@ -979,9 +998,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "ConcreteCheckout.agrees",
-        "sha256": "be20912e6c6ffb1b1f5de1e9a6d27c0795f387798b5ee08536e6681792bb5476",
+        "resultRefuted": "ConcreteCheckout.accounted",
+        "sha256": "3104344e7af86b6955332c9881d292eb49368492e4111e99bca6a8137138fcae",
         "target": "ConcreteCheckout.observed",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "Payments/CheckoutEvidence.lean",
@@ -1034,9 +1054,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "accepted",
-        "sha256": "655710b149e3059d3b03f6bf4f4cbb49d8a8b262a7d62fc48759d187f326b01e",
+        "resultRefuted": "certified",
+        "sha256": "b608944a4c8ca3ca9a5cec942ba67e1bddd59f2431cde883f6e76271548e0660",
         "target": "groups",
-        "theorems": 3
+        "theorems": 4
       },
       "dependency": {
         "file": "Prague/Evidence.lean",
@@ -1070,7 +1091,7 @@
       },
       "rejected": 1,
       "relocated": 0,
-      "revision": "58adc0b2277870bee5e35c2eb57645fad6b8a466",
+      "revision": "22a67c9c13f231588c930cefdee2b6b5b156b5b6",
       "truncated": 1,
       "verified": 0
     },
@@ -1080,9 +1101,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Recorded.verdict",
-        "sha256": "094e91a47bcd4ea1927e241ab06e30e581502de2f09a0ec5fe355bdf9e6c2812",
+        "resultRefuted": "Recorded.exchange",
+        "sha256": "3193f20fb685b8dbb3fbb3cff053545e466db18614b9389494d8c14d8aa20520",
         "target": "Recorded.lanes",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "CryptoAutomation/Shuffle.lean",
@@ -1126,9 +1148,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Recorded.verdict",
-        "sha256": "89319d32ba2a6856a0371980b744aa3456060e809239f16fe5f892c74f1315e0",
+        "resultRefuted": "Recorded.result",
+        "sha256": "7c6fc3955aa2f5025290a19885e8fb0a90a0f7f53fe57338405973d59936df9d",
         "target": "Recorded.wire",
-        "theorems": 3
+        "theorems": 5
       },
       "dependency": {
         "file": "MlDsa/Rust.lean",
@@ -1172,9 +1195,10 @@
       "control": {
         "leanchecker": true,
         "refuted": "Recorded.encoded",
-        "sha256": "ed79986e035418480b01747d4f5276cd182eaf4d2dfac5c06f75674d4bb63b17",
+        "resultRefuted": "Recorded.result",
+        "sha256": "e0fd3e8c6b0f02b41d093b92d631b138a9baddc94ed7833ef2539eed24249fb4",
         "target": "Recorded.wire",
-        "theorems": 3
+        "theorems": 4
       },
       "dependency": {
         "file": "MlKem/Object/PackingReplay.lean",

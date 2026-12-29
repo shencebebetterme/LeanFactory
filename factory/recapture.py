@@ -47,6 +47,9 @@ PRIMARY = {
     ),
     "lean-ai-labs": (
         "examples/autodiff.json", "examples/bad-gradient.json",
+        *(f"examples/observations/Mini{lab}{suffix}.json"
+          for lab in ("GPU", "Tensor", "Float", "Compiler", "Collectives", "Attention", "KVCache")
+          for suffix in ("", "-bad")),
     ),
 }
 FILES = {**PRIMARY, **EXTRA}
@@ -59,8 +62,7 @@ def recapture(root, venvs, project):
     folder = root / name
     check_revision(folder, project)
     command(folder, "lake", "build")
-    env_name = "lean-seq-packing" if name == "lean-ai-labs" else name
-    python = str(venvs / env_name / ".venv/bin/python")
+    python = str(venvs / name / ".venv/bin/python")
     compared = {}
 
     def match(relative, raw):
@@ -105,9 +107,11 @@ def recapture(root, venvs, project):
             for path in ("examples/accrual.evm.json", "examples/proofs/accrual.lean"):
                 match(path, (folder / path).read_bytes())
         elif name == "lean-ai-labs":
-            rerun(python, "tests/capture_torch.py", signal="338 backward passes")
-            for path in ("examples/autodiff.json", "examples/bad-gradient.json"):
-                match(path, (folder / path).read_bytes())
+            rerun(python, "tests/capture_torch.py", "--out", work / "examples", signal="338 backward passes")
+            rerun(python, "tests/capture_experiments.py", "--out", work / "examples/observations",
+                  signal="14 CPU observations")
+            for path in PRIMARY[name]:
+                match(path, (work / path).read_bytes())
         elif name == "lean-stablehlo":
             rerun(python, "tests/profile_differential.py", signal="16 exact CPU outputs, 102 guard failures")
             mlir = work / "export.mlir"

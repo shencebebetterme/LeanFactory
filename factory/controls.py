@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from .anchors import ANCHORS
 from .projects import HERE
+from .refutations import RESULT_PROOFS
 
 
 @dataclass(frozen=True)
@@ -41,8 +42,15 @@ CONTROLS = {
         "Remove the first settlement's logs.", "去掉首笔结算的日志。",
         "@.modify 0 (fun c => { c with logs := [] })"),
     "lean-moe-routing": Control(
-        "Replace the inverse with the identity permutation.", "把逆置换替换为恒等置换。",
-        "{ @ with inverse := List.range @.inverse.length }"),
+        "Increment a restored value after the return exchange.", "将返回交换后恢复的一个值加一。",
+        "{ @ with restored := @.restored.modify 0 (· + 1) }",
+        extra="""def identityInverse := { Captured.trace with inverse := List.range Captured.trace.inverse.length }
+
+theorem wrongInverse : identityInverse.accept Captured.ranks ≠ true := by decide +kernel
+
+theorem sameRestored :
+    identityInverse.restored = identityInverse.work.map (Moe.EP.Trace.read identityInverse.responses) :=
+  Captured.restored"""),
     "lean-stablehlo": Control(
         "Admit width 9 by reducing the width step to 1.", "将宽度步长改成 1，使配置允许宽度 9。",
         "{ @ with width := { @.width with step := 1 } }",
@@ -51,11 +59,19 @@ CONTROLS = {
         "Flip one stored bit in the merged projection.", "翻转合并后实存权重的一位。",
         "{ @ with candidate := @.candidate.modify 0 (fun w => w.modify 0 (· ^^^ 1)) }"),
     "lean-wallet-calls": Control(
-        "Set recorded transaction gas use to zero.", "把实测交易耗气量改为零。",
-        "{ @ with transactions := @.transactions.modify 0 (fun tx => { tx with gasUsed := 0 }) }"),
+        "Set gas use on the first mined receipt to zero.", "将首份已打包交易收据的耗气量改为零。",
+        "{ @ with transactions := @.transactions.modify 0 (fun tx => { tx with receipt := { tx.receipt with gasUsed := 0 } }) }"),
     "lean-erc7683": Control(
-        "Flip the low bit of the packed return, preserving its size.", "翻转打包回包的最低位，长度保持不变。",
-        "{ @ with response := { @.response with value := @.response.value ^^^ 1 } }"),
+        "Duplicate the final refund event.", "重复最后的退款事件。",
+        "{ @ with events := @.events ++ @.events.drop 3 }",
+        extra="""def swapped := { ConcreteIntent.observed with
+  response := { ConcreteIntent.observed.response with value := ConcreteIntent.observed.response.value ^^^ 1 } }
+
+theorem changedResponse : Intents.checkWith Intents.ABI.pack swapped ≠ Intents.Verdict.accepted :=
+  by decide +kernel
+
+theorem retainedAccounting : Intents.PrefixAccounting swapped.order swapped.events :=
+  ConcreteIntent.every_prefix"""),
     "lean-ai-labs": Control(
         "Change a gradient while preserving the forward result.", "改变梯度，保留前向结果。",
         "{ @ with observed := @.observed.modify 0 (· + 1) }"),
@@ -107,7 +123,17 @@ def control_source(name):
     target = step.target or anchor.record
     return ((HERE / "factory/control.lean.in").read_text()
             .replace("WITNESS_NAME", anchor.witness)
+            .replace("RESULT_NAME", anchor.result)
+            .replace("RESULT_PROOF", RESULT_PROOFS[name])
             .replace("EDIT_TARGET", target)
             .replace("EDIT_VALUE", step.edit.replace("@", target))
             .replace("EDIT_PROOF", step.tactic)
             .replace("EDIT_EXTRA", step.extra))
+
+
+def intervention_check(name):
+    step, anchor = CONTROLS[name], ANCHORS[name]
+    return ((HERE / "factory/intervention.lean.in").read_text()
+            .replace("EDIT_TARGET", step.target or anchor.record)
+            .replace("RESULT_NAME", anchor.result)
+            .replace("WITNESS_NAME", anchor.witness))

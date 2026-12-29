@@ -2,7 +2,7 @@ import Lean
 import FactoryReplay
 
 /- An independent, typed intervention on the checked input. Reuse the exact
-   proposition proved by the original witness, replacing only one closed
+   types of the original witness and result, replacing only one closed
    definition. The original observation is never edited on disk. -/
 set_option maxRecDepth 65536
 set_option maxHeartbeats 50000000
@@ -10,13 +10,16 @@ namespace FactoryControl
 def changed := EDIT_VALUE
 
 open Lean in
-elab "editedWitness" : term => do
-  let .thmInfo w ← getConstInfo `WITNESS_NAME | throwError "missing witness"
+private def replaceInput (name : Name) : Lean.Elab.Term.TermElabM Expr := do
+  let .thmInfo w ← getConstInfo name | throwError "missing theorem {name}"
   let target := `EDIT_TARGET
   unless w.type.getUsedConstants.contains target do
-    throwError "witness does not mention {target}"
+    throwError "{name} does not mention {target}"
   return w.type.replace fun e =>
     if e.isConstOf target then some (mkConst ``changed) else none
+
+elab "editedWitness" : term => replaceInput `WITNESS_NAME
+elab "editedResult" : term => replaceInput `RESULT_NAME
 
 theorem refuted : ¬editedWitness := by
   EDIT_PROOF
@@ -27,6 +30,10 @@ theorem different : changed ≠ EDIT_TARGET := by
   have h := refuted
   rw [eq] at h
   exact h WITNESS_NAME
+
+/-- Refute the actual named result, including under any hypotheses it needs. -/
+theorem resultFails : ¬editedResult := by
+  RESULT_PROOF
 
 EDIT_EXTRA
 end FactoryControl

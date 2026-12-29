@@ -1,0 +1,19 @@
+/- Inspect compiled declarations in the control module independently of the
+   elaborator that generated them. Check exact negations, without unfolding
+   either the theorem or any large recording. -/
+open Lean in
+run_cmd do
+  let target := `EDIT_TARGET
+  let change := `FactoryControl.changed
+  let .defnInfo _ ← getConstInfo change | throwError "missing edited input"
+  for (src, dst) in [(`WITNESS_NAME, `FactoryControl.refuted),
+                     (`RESULT_NAME, `FactoryControl.resultFails)] do
+    let .thmInfo orig ← getConstInfo src | throwError "missing original {src}"
+    let .thmInfo neg ← getConstInfo dst | throwError "missing control {dst}"
+    unless orig.type.getUsedConstants.contains target do
+      throwError "missing {target} in {src}"
+    let edited := orig.type.replace fun e =>
+      if e.isConstOf target then some (mkConst change) else none
+    unless neg.type == mkApp (mkConst ``Not) edited do
+      throwError "{dst} does not negate the edited {src}"
+  logInfo "LEANFACTORY_REFUTATIONS 2"

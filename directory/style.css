@@ -111,8 +111,11 @@ details[open] summary {padding-bottom:10px}
 .snippet code,.types {white-space:pre-wrap; overflow-wrap:anywhere; min-width:0}
 .run {min-width:0}
 .inputs {display:flex; flex-wrap:wrap; gap:5px 15px; margin:12px 0; font:13px/1.55 var(--mono)}
-.inputs .rule {flex-basis:100%; font-weight:600}
+.inputs .rule,.inputs .profile-rule {flex-basis:100%; font-weight:600}
 .inputs a {min-width:0}
+.profile {border-top:1px solid var(--border); padding:0 0 8px}
+.profile .claim-toggle {font-family:var(--mono); font-weight:600; padding:8px 0}
+.profile-info {min-width:0}
 .claim-toggle {margin-top:9px; padding:4px 0; color:var(--ink); font-size:14px}
 .claim-toggle:before {content:"+ "; font-family:var(--mono)}
 .claim-toggle[aria-expanded=true]:before {content:"− "}

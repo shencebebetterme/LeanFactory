@@ -2,7 +2,7 @@
 
 [Validation](README.md) · [复现说明](README.zh-CN.md) · [Examples](evidence/examples.json) · [Library audit](evidence/coverage.json)
 
-**24 repositories · 557 modules · 17,974 theorem declarations**
+**24 repositories · 571 modules · 18,272 theorem declarations**
 
 Run `lake build` in the linked revision before each command. A Lean file may pass silently. The examples below were checked locally. You can also run `python3 factory.py demo start` from the hub after cloning that route.
 
@@ -79,7 +79,7 @@ Replay.verdict : Collectives.accept Replay.capture = true
 Replay.semantics : Collectives.Verified Replay.capture
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { Replay.capture with ranks := Replay.capture.ranks.modify 0 fun r =>
@@ -91,12 +91,12 @@ def changed := { Replay.capture with ranks := Replay.capture.ranks.modify 0 fun 
 
 ### lean-ai-labs
 
-[`94ba06658`](https://github.com/shencebebetterme/lean-ai-labs/tree/94ba066580e2b68a9a136a02ead0857cf6bfa37e) · [中文](https://github.com/shencebebetterme/lean-ai-labs/blob/94ba066580e2b68a9a136a02ead0857cf6bfa37e/README.zh-CN.md) · Existing · 已有 · 28 modules · 556 declarations
+[`d262cf83c`](https://github.com/shencebebetterme/lean-ai-labs/tree/d262cf83c90456449ac7bafe664464ced4383759) · [中文](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/README.zh-CN.md) · Existing · 已有 · 35 modules · 591 declarations
 
 Explore eight labs, from nine GPU address probes to a seeded gradient check on PyTorch FX data.<br>
 八个教学实验，从九组 GPU 地址探针到 PyTorch FX 带种子梯度复验。
 
-[`need_nine`](https://github.com/shencebebetterme/lean-ai-labs/blob/94ba066580e2b68a9a136a02ead0857cf6bfa37e/MiniGPU/LowerBound.lean#L51) · [`MiniGPU/Demo.lean`](https://github.com/shencebebetterme/lean-ai-labs/blob/94ba066580e2b68a9a136a02ead0857cf6bfa37e/MiniGPU/Demo.lean)
+[`need_nine`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniGPU/LowerBound.lean#L51) · [`MiniGPU/Demo.lean`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniGPU/Demo.lean)
 
 ```sh
 lake exe academy MiniGPU
@@ -104,7 +104,7 @@ lake exe academy MiniGPU
 
 Exit 0 · 退出码 0 · `different_addresses = 504`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-ai-labs/blob/94ba066580e2b68a9a136a02ead0857cf6bfa37e/examples/bad-gradient.json) · A backward hook changes a gradient from 47 to 5 while the value remains −24.<br>反向传播钩子把梯度从 47 改成 5，前向值仍为 −24。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/bad-gradient.json) · A backward hook changes a gradient from 47 to 5 while the value remains −24.<br>反向传播钩子把梯度从 47 改成 5，前向值仍为 −24。
 
 ```sh
 python3 scripts/autodiff.py examples/bad-gradient.json
@@ -114,12 +114,12 @@ Expected exit 1 · 预期退出码 1 · `"observed": [5, -29]`
 
 **L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
 
-MiniAutodiff only. Seeded gradient increments for scalar integer FX graphs with addition and multiplication. Extraction and float64 rounding remain external.<br>
-限 MiniAutodiff。证明整数标量加乘 FX 图的带种子梯度增量。导出过程与 float64 舍入仍在证明外。
+Seeded gradient increments for scalar FX addition and multiplication. Seven more CPU experiments test layout, strided views, E2M1, attention, signed division, Gloo and cache writes. Extraction and general floating-point rounding remain external.<br>
+标量加乘 FX 图的带种子梯度增量。另有七组 CPU 实验核验布局、步长视图、E2M1、注意力、有符号除法、Gloo 和缓存写入。未证明导出、通用浮点舍入或 GPU 执行。
 
-[`MiniAutodiff.Capture.check_iff`](https://github.com/shencebebetterme/lean-ai-labs/blob/94ba066580e2b68a9a136a02ead0857cf6bfa37e/MiniAutodiff/Capture.lean#L100) · 3 certificate declarations · 证书定理声明
+[`MiniAutodiff.Capture.check_iff`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniAutodiff/Capture.lean#L100) · 3 certificate declarations · 证书定理声明
 
-[`examples/autodiff.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/94ba066580e2b68a9a136a02ead0857cf6bfa37e/examples/autodiff.json)
+[`examples/autodiff.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/autodiff.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -139,10 +139,185 @@ Recorded.replay : MiniAutodiff.Capture.check Recorded.c = true
 Recorded.valid : MiniAutodiff.Capture.Accurate Recorded.c
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { Recorded.c with observed := Recorded.c.observed.modify 0 (· + 1) }
+```
+
+</details>
+
+<details><summary>MiniGPU · MiniGPU.Capture.sound</summary>
+
+Nine CPU tensor probes identify one fixed scale address per slot. Row-major reads displace 504 slots.<br>
+九轮 CPU 张量探针确定每个位置的固定读取地址。按行读取导致 504 个位置错位。
+
+[`MiniGPU.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniGPU/Capture.lean#L26) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniGPU.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniGPU.json) · [`examples/observations/MiniGPU-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniGPU-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniGPU.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniGPU.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniGPU.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniGPU.Capture.Spec Observed.sample
+```
+
+</details>
+
+<details><summary>MiniTensor · MiniTensor.Capture.sound</summary>
+
+Two basis queries determine all integer scores for the measured strided view.<br>
+用两组基向量的观测推导给定步长视图的任意整数查询得分。
+
+[`MiniTensor.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniTensor/Capture.lean#L23) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniTensor.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniTensor.json) · [`examples/observations/MiniTensor-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniTensor-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniTensor.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniTensor.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniTensor.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniTensor.Capture.Spec Observed.sample
+```
+
+</details>
+
+<details><summary>MiniFloat · MiniFloat.Capture.sound</summary>
+
+Check nearest-even E2M1 rounding on 98 observed codes, including both signs of zero.<br>
+核验含正负零的 98 个 E2M1 观测码及最近偶数舍入。
+
+[`MiniFloat.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniFloat/Capture.lean#L23) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniFloat.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniFloat.json) · [`examples/observations/MiniFloat-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniFloat-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniFloat.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniFloat.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniFloat.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniFloat.Capture.Spec Observed.sample
+```
+
+</details>
+
+<details><summary>MiniCompiler · MiniCompiler.Capture.sound</summary>
+
+Compare all signed bytes through compiled C. Right shift disagrees on 64 negative odd inputs.<br>
+穷举已编译 C 函数的有符号字节输入，右移替代除法错在 64 个负奇数上。
+
+[`MiniCompiler.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniCompiler/Capture.lean#L20) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniCompiler.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniCompiler.json) · [`examples/observations/MiniCompiler-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniCompiler-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniCompiler.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniCompiler.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniCompiler.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniCompiler.Capture.Spec Observed.sample
+```
+
+</details>
+
+<details><summary>MiniCollectives · MiniCollectives.Capture.sound</summary>
+
+Four Gloo ranks finish with equal sums under both strides. Their intermediate observations differ 18 times.<br>
+四进程 Gloo 两种步长的最终和相同，中间观测有 18 处差异。
+
+[`MiniCollectives.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniCollectives/Capture.lean#L28) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniCollectives.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniCollectives.json) · [`examples/observations/MiniCollectives-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniCollectives-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniCollectives.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniCollectives.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniCollectives.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniCollectives.Capture.Spec Observed.sample
+```
+
+</details>
+
+<details><summary>MiniAttention · MiniAttention.Capture.sound</summary>
+
+Two exact masked chunks. Omitting rescaling changes the ratio from −4/5 to +1.<br>
+两个带遮蔽的精确分块，遗漏重缩放后比值由 −4/5 变成 +1。
+
+[`MiniAttention.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniAttention/Capture.lean#L31) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniAttention.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniAttention.json) · [`examples/observations/MiniAttention-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniAttention-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniAttention.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniAttention.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniAttention.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniAttention.Capture.Spec Observed.sample
+```
+
+</details>
+
+<details><summary>MiniKVCache · MiniKVCache.Capture.sound</summary>
+
+One shared-page write. Check every physical lane and derive that the other logical view is unchanged.<br>
+一次共享页写入，核对每个物理位置并推出另一个逻辑视图保持不变。
+
+[`MiniKVCache.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/MiniKVCache/Capture.lean#L34) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/observations/MiniKVCache.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniKVCache.json) · [`examples/observations/MiniKVCache-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/d262cf83c90456449ac7bafe664464ced4383759/examples/observations/MiniKVCache-bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/experiments.py examples/observations/MiniKVCache.json --write "$out"/Proof.lean &&
+python3 -S scripts/experiments.py examples/observations/MiniKVCache.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+Observed.checked : MiniKVCache.Capture.Matches Observed.sample
+
+Observed.conclusion : MiniKVCache.Capture.Spec Observed.sample
 ```
 
 </details>
@@ -225,7 +400,7 @@ MeasuredReplay.sourceMean : ∀ {xs : List Int},
             ↑(Packing.Measured.coordinate xs k)
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { MeasuredReplay.probe with ranks := MeasuredReplay.probe.ranks.modify 0 fun r =>
@@ -284,7 +459,7 @@ linked : Lora.Peft.check record captured = true
 capturedMerge : Lora.Peft.Spec record captured
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { captured with candidate := captured.candidate.modify 0 (fun w => w.modify 0 (· ^^^ 1)) }
@@ -372,7 +547,7 @@ ResumeCapture.reassembled : ∀ {C : Type} (a : Reshard.Optimizer.Arithmetic) (g
     Reshard.Optimizer.advance a g x (Reshard.Optimizer.lookup ResumeCapture.record.saved)
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { ResumeCapture.record with loaded := ResumeCapture.record.loaded.modify 0 fun q =>
@@ -434,7 +609,7 @@ accepted : plan.all (Parquet.valid query) = true
 rowIds : Parquet.positions query true plan = Parquet.positions query false plan
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := plan.modify 1 (fun g => { g with skip := true })
@@ -495,7 +670,7 @@ ArrowKeyedCase.uniqueTake : ∀ (other : List Nat),
     other = ArrowKeyedCase.takeIndices
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := ArrowKeyedCase.takeIndices.reverse
@@ -505,12 +680,12 @@ def changed := ArrowKeyedCase.takeIndices.reverse
 
 ### lean-safetensors
 
-[`749fa2824`](https://github.com/shencebebetterme/lean-safetensors/tree/749fa28245691b193ca7209ebc864e1b99f7648e) · [中文](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/README.zh-CN.md) · Existing · 已有 · 38 modules · 1,554 declarations
+[`e12743b50`](https://github.com/shencebebetterme/lean-safetensors/tree/e12743b500bab53581501ebbebb59abaac7caff1) · [中文](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/README.zh-CN.md) · Existing · 已有 · 39 modules · 1,577 declarations
 
 Check checkpoint bytes and locate BF16 weights whose INT8 magnitude changes from 64 to 63.<br>
 核对权重文件，定位 BF16 转 INT8 时绝对值从 64 变成 63 的位置。
 
-[`changed`](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/SafeTensors/BF16Matrix.lean#L213) · [`examples/qwen_int8_excerpt.py`](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/examples/qwen_int8_excerpt.py)
+[`changed`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/SafeTensors/BF16Matrix.lean#L213) · [`examples/qwen_int8_excerpt.py`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/examples/qwen_int8_excerpt.py)
 
 ```sh
 python3 -S examples/qwen_int8_excerpt.py
@@ -518,7 +693,7 @@ python3 -S examples/qwen_int8_excerpt.py
 
 Exit 0 · 退出码 0 · `1,075 supplied half-peak positions`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/examples/qwen-bad-activation.json) · Changing an activation to zero contradicts the original INT8 code.<br>激活值改成零，原来的 INT8 编码无法通过内核复验。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/examples/qwen-bad-activation.json) · Changing an activation to zero contradicts the original INT8 code.<br>激活值改成零，原来的 INT8 编码无法通过内核复验。
 
 ```sh
 python3 -S examples/qwen_int8_excerpt.py --json --decode examples/qwen-bad-activation.json
@@ -528,12 +703,12 @@ Expected exit 1 · 预期退出码 1 · `activation_mismatch (before)`
 
 **L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
 
-Two Qwen INT8 reports. Conditional change counts require half-peak frequencies, bounds and policy coverage. The public proof checks selected score comparisons. Full-model inference is external.<br>
-两份 Qwen INT8 报告。变化计数依赖半峰频次、幅值界与舍入策略覆盖前提。公开证明核对选定分数，全模型推理在外部复验。
+The 168 Qwen INT8 summaries require frequency and per-word accuracy assumptions. Two full rows separately discharge these assumptions from 1,792 observed BF16 words and matching I8 bytes. Model extraction and full inference remain external.<br>
+Qwen INT8 的 168 份汇总需要频次与逐字精度前提。两整行另从实测的 1,792 个 BF16 权重与对应 I8 字节直接证明差异数。模型提取和完整推理在内核外。
 
-[`SafeTensors.BF16.Summary.changes_of_coverage`](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/SafeTensors/BF16Policies.lean#L158) · 26 certificate declarations · 证书定理声明
+[`SafeTensors.BF16.Summary.changes`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/SafeTensors/BF16Policies.lean#L113) · 26 certificate declarations · 证书定理声明
 
-[`docs/qwen-int8.json`](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/docs/qwen-int8.json) · [`docs/qwen-rounding.json`](https://github.com/shencebebetterme/lean-safetensors/blob/749fa28245691b193ca7209ebc864e1b99f7648e/docs/qwen-rounding.json)
+[`docs/qwen-int8.json`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/docs/qwen-int8.json) · [`docs/qwen-rounding.json`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/docs/qwen-rounding.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -550,21 +725,72 @@ Exit 0 · 退出码 0
 ```lean
 PublishedINT8.valid : PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true
 
-PublishedINT8.changes_if_covered : ∀ (s : SafeTensors.BF16.Summary),
+PublishedINT8.changes : ∀ (s : SafeTensors.BF16.Summary),
   s ∈ PublishedINT8.projections →
-    SafeTensors.BF16.Summary.covers s.peak s.scale = true →
-      ∀ (words : List Nat),
-        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency →
-          (∀ (w : Nat), w ∈ words → w < 65536 ∧ SafeTensors.BF16.absolute w ≤ s.peak) →
-            s.division32.differences s.direct words = s.ideal ∧
-              s.division32.differences s.wide words = s.division64 ∧
-                s.division32.differences s.reciprocal32 words = s.reciprocal
+    ∀ (words : List Nat),
+      SafeTensors.BF16.Policy.frequency s.peak words = s.frequency →
+        (∀ (w : Nat), w ∈ words → s.Accurate w) →
+          s.division32.differences s.direct words = s.ideal ∧
+            s.division32.differences s.wide words = s.division64 ∧
+              s.division32.differences s.reciprocal32 words = s.reciprocal
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := PublishedINT8.projections.modify 0 (fun s => { s with ideal := s.ideal + 1 })
+```
+
+</details>
+
+<details><summary>qwen · SafeTensors.BF16.Block.count</summary>
+
+Layer 21, row 567. All 896 BF16 words and matching ONNX I8 bytes. Difference counts are 3, 0, 3 for exact ratio, FP64 division and FP32 reciprocal.<br>
+第 21 层第 567 行全部 896 个 BF16 权重及对应 ONNX I8 字节。精确比例、FP64 除法、FP32 倒数乘法分别相差 3、0、3 处。
+
+[`SafeTensors.BF16.Block.count`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/SafeTensors/BF16Block.lean#L119) · [Audit · 核验](evidence/profiles.json)
+
+[`docs/qwen-int8-block.json`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/docs/qwen-int8-block.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S examples/qwen_int8_block.py --input docs/qwen-int8-block.json --json --output "$out"/issued &&
+python3 -S examples/qwen_int8_block.py --input docs/qwen-int8-block.json --json --verify-lean "$out"/issued/QwenBlock.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+QwenBlock.validated : QwenBlock.row.Valid
+
+QwenBlock.changes : QwenBlock.row.changes QwenBlock.row.model.direct = 3 ∧
+  QwenBlock.row.changes QwenBlock.row.model.wide = 0 ∧ QwenBlock.row.changes QwenBlock.row.model.reciprocal32 = 3
+```
+
+</details>
+
+<details><summary>qwen-wide · SafeTensors.BF16.Block.count</summary>
+
+Layer 0, row 1486. The same three comparisons give 0, 1, 0 differences on 896 weights.<br>
+第 0 层第 1486 行的 896 个权重。相同三项比较分别相差 0、1、0 处。
+
+[`SafeTensors.BF16.Block.count`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/SafeTensors/BF16Block.lean#L119) · [Audit · 核验](evidence/profiles.json)
+
+[`docs/qwen-int8-block-wide.json`](https://github.com/shencebebetterme/lean-safetensors/blob/e12743b500bab53581501ebbebb59abaac7caff1/docs/qwen-int8-block-wide.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S examples/qwen_int8_block.py --input docs/qwen-int8-block-wide.json --json --output "$out"/issued &&
+python3 -S examples/qwen_int8_block.py --input docs/qwen-int8-block-wide.json --json --verify-lean "$out"/issued/QwenBlock.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+QwenBlock.validated : QwenBlock.row.Valid
+
+QwenBlock.changes : QwenBlock.row.changes QwenBlock.row.model.direct = 0 ∧
+  QwenBlock.row.changes QwenBlock.row.model.wide = 1 ∧ QwenBlock.row.changes QwenBlock.row.model.reciprocal32 = 0
 ```
 
 </details>
@@ -619,7 +845,7 @@ Evidence.decision : Evidence.transfer.check = none
 Evidence.allReads : Evidence.transfer.SameReads
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { Evidence.transfer with received := { Evidence.transfer.received with dataOffset := Evidence.transfer.received.dataOffset + 2 } }
@@ -629,12 +855,12 @@ def changed := { Evidence.transfer with received := { Evidence.transfer.received
 
 ### lean-mxfp4-convert
 
-[`8ad2bc14d`](https://github.com/shencebebetterme/lean-mxfp4-convert/tree/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84) · [中文](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84/README.zh-CN.md) · Existing · 已有 · 9 modules · 299 declarations
+[`e5cc4aa63`](https://github.com/shencebebetterme/lean-mxfp4-convert/tree/e5cc4aa63218b83cac869d3abfebf6686d23f7af) · [中文](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/README.zh-CN.md) · Existing · 已有 · 11 modules · 410 declarations
 
 Compare a GPT-OSS gate/up file pair and check the exact affine map on finite BF16 inputs.<br>
 核对 GPT-OSS 的 gate/up 重排，证明有限 BF16 输入的精确仿射值保持不变。
 
-[`accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84/ModelConversion/Activation.lean#L49) · [`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84/examples/pair/tiled.json)
+[`accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/ModelConversion/Activation.lean#L49) · [`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/examples/pair/tiled.json)
 
 ```sh
 python3 -S scripts/check_pair.py examples/pair/tiled.json
@@ -642,7 +868,7 @@ python3 -S scripts/check_pair.py examples/pair/tiled.json
 
 Exit 0 · 退出码 0
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84/examples/pair/row-major.json) · A row-major scale layout doubles 32 weights with unchanged payload bytes.<br>载荷字节未变，行主序的缩放布局却让 32 个权重翻倍。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/examples/pair/row-major.json) · A row-major scale layout doubles 32 weights with unchanged payload bytes.<br>载荷字节未变，行主序的缩放布局却让 32 个权重翻倍。
 
 ```sh
 python3 -S scripts/check_pair.py examples/pair/row-major.json
@@ -652,12 +878,12 @@ Expected exit 1 · 预期退出码 1 · `byte_mismatch`
 
 **L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
 
-Two small Safetensors files embedded in a pair record. Six fields and exact finite BF16 affine outputs are covered. The full-size projection still relies on external byte observations at L4.<br>
-小投影记录内嵌两份完整 Safetensors，覆盖六个字段及有限 BF16 输入的精确仿射结果。完整大投影仍依赖外部字节观测，评 L4。
+Six Safetensors fields and exact finite BF16 affine outputs. The small pair runs offline. The full replay reads layer 0, expert 0 of GPT-OSS 20B and checks 5,760 rows. Trusts extraction and integer encoding. No GPU rounding guarantee.<br>
+两份 Safetensors 的六个字段与有限 BF16 激活的精确仿射输出。小样本离线复验，完整路径读取 GPT-OSS 20B 第 0 层第 0 个专家的 5,760 行。信任提取及整数编码，未证明 GPU 舍入。
 
-[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84/ModelConversion/Activation.lean#L49) · 6 certificate declarations · 证书定理声明
+[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/ModelConversion/Activation.lean#L49) · 6 certificate declarations · 证书定理声明
 
-[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84/examples/pair/tiled.json)
+[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/examples/pair/tiled.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -684,10 +910,42 @@ CheckedPair.outputs : ∀ (x : ModelConversion.Activation CheckedPair.dims.cols)
           CheckedPair.dims.biasOf r = none → (CheckedPair.dst.target CheckedPair.dims).affineBF16 r x = 0
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { CheckedPair.dst with scales := CheckedPair.dst.scales ^^^ 1 }
+```
+
+</details>
+
+<details><summary>row-words · ModelConversion.accepted_bf16</summary>
+
+Exercise the row and tile proof on a small pair. The optional full replay uses all 16,588,800 weights in one expert projection.<br>
+用小投影复验逐行和分块证明。可选的完整复验覆盖一个专家投影的全部 16,588,800 个权重。
+
+[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/ModelConversion/Activation.lean#L49) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/e5cc4aa63218b83cac869d3abfebf6686d23f7af/examples/pair/tiled.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/check_pair.py --row-words --emit-lean examples/pair/tiled.json > "$out"/Proof.lean &&
+python3 -S scripts/check_pair.py --row-words --verify-lean "$out"/Proof.lean examples/pair/tiled.json
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+CheckedPair.decision : ModelConversion.audit (CheckedPair.src.source CheckedPair.dims) (CheckedPair.dst.target CheckedPair.dims) = none
+
+CheckedPair.outputs : ∀ (x : ModelConversion.Activation CheckedPair.dims.cols),
+  x.invalid = none →
+    x.Valid ∧
+      (∀ (r : CheckedPair.dims.SrcBias),
+          (CheckedPair.dst.target CheckedPair.dims).affineBF16 (CheckedPair.dims.liveBias r) x =
+            (CheckedPair.src.source CheckedPair.dims).affineBF16 r x) ∧
+        ∀ (r : CheckedPair.dims.DstBias),
+          CheckedPair.dims.biasOf r = none → (CheckedPair.dst.target CheckedPair.dims).affineBF16 r x = 0
 ```
 
 </details>
@@ -744,7 +1002,7 @@ checked : request.Preserves
 reads : request.SameReads
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { request with width := { request.width with step := 1 } }
@@ -802,7 +1060,7 @@ GGMLReplay.verdict : GGMLReplay.capture.replay = MX.GGML.Verdict.accepted GGMLRe
 GGMLReplay.evidence : GGMLReplay.capture.Verified GGMLReplay.report
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { GGMLReplay.capture with blocks := GGMLReplay.capture.blocks.modify 1 (fun b => { b with word := b.word ^^^ 1 }) }
@@ -867,7 +1125,7 @@ MeasuredReplay.deployment : ∀ {i : Nat} {x : Int},
         MeasuredReplay.trace.enabled[i]? = some y ∧ (MeasuredReplay.trace.target.bind fun x => x[i]?) = some y
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { MeasuredReplay.trace with enabled := MeasuredReplay.trace.enabled.modify 0 (· + 1) }
@@ -925,7 +1183,7 @@ ProjectionEvidence.sampled : ProjectionEvidence.capture.fits ProjectionEvidence.
 ProjectionEvidence.observations : ProjectionEvidence.capture.Agrees ProjectionEvidence.original ProjectionEvidence.repaired
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { ProjectionEvidence.capture with outputs := ProjectionEvidence.capture.outputs.modify 0 fun o =>
@@ -974,7 +1232,7 @@ python3 scripts/verify_ep.py examples/ep.json examples/ep-transport.json "$out"/
 
 Exit 0 · 退出码 0
 
-**Kernel control · 内核反例** Replace the inverse with the identity permutation.<br>把逆置换替换为恒等置换。
+**Kernel control · 内核反例** Increment a restored value after the return exchange.<br>将返回交换后恢复的一个值加一。
 
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
@@ -984,10 +1242,10 @@ Captured.verdict : Captured.trace.accept Captured.ranks = true
 Captured.restored : Captured.trace.restored = List.map (Moe.EP.Trace.read Captured.trace.responses) Captured.trace.work
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
-def changed := { Captured.trace with inverse := List.range Captured.trace.inverse.length }
+def changed := { Captured.trace with restored := Captured.trace.restored.modify 0 (· + 1) }
 ```
 
 </details>
@@ -1045,7 +1303,7 @@ consistent : Reorg.recordingValid chainId blocks events = true ∧
   Reorg.Stages blocks events ∧ Reorg.replay events = Reorg.rebuild blocks
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := events.modify 6 (fun | .scan logs => .scan logs.dropLast | a => a)
@@ -1055,12 +1313,12 @@ def changed := events.modify 6 (fun | .scan logs => .scan logs.dropLast | a => a
 
 ### lean-wallet-calls
 
-[`6da35504e`](https://github.com/shencebebetterme/lean-wallet-calls/tree/6da35504eb11399d18aa65dc02b9c100ec6d4c9c) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/README.zh-CN.md) · Extended · 扩展 · 15 modules · 433 declarations
+[`56d27992c`](https://github.com/shencebebetterme/lean-wallet-calls/tree/56d27992c702175073e4348d1801edaaa120acc0) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/README.zh-CN.md) · Extended · 扩展 · 17 modules · 482 declarations
 
 Check EIP-5792 capabilities, atomicRequired and fallback. Trace viem requests to Anvil calls, logs and rollbacks.<br>
 核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪 viem 请求在 Anvil 中的执行、日志和回滚。
 
-[`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/Wallet/Audit.lean#L182) · [`examples/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/examples/atomic.json)
+[`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/Wallet/Audit.lean#L182) · [`examples/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/atomic.json)
 
 ```sh
 lake exe wallet examples/atomic.json
@@ -1068,7 +1326,7 @@ lake exe wallet examples/atomic.json
 
 Exit 0 · 退出码 0 · `"receipts":2`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/examples/unsafe-fallback.json) · A client attempts separate transactions despite a mandatory atomic batch.<br>调用方要求原子执行，客户端却尝试拆成独立交易。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/unsafe-fallback.json) · A client attempts separate transactions despite a mandatory atomic batch.<br>调用方要求原子执行，客户端却尝试拆成独立交易。
 
 ```sh
 lake exe wallet examples/unsafe-fallback.json
@@ -1081,7 +1339,7 @@ Expected exit 1 · 预期退出码 1 · `"reason":"serial_fallback"`
 Bind viem requests to Anvil Multicall frames and four logs, including identical calls.<br>
 核对 viem 请求、Anvil 的 Multicall 执行帧及四条日志，区分内容相同的调用。
 
-[`confirmed_atomic`](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/Wallet/Evm.lean#L255) · [`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/examples/evm/atomic.json)
+[`confirmed_atomic`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/Wallet/Evm.lean#L255) · [`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/evm/atomic.json)
 
 ```sh
 .lake/build/bin/wallet --evm examples/evm/atomic.json
@@ -1089,7 +1347,7 @@ Bind viem requests to Anvil Multicall frames and four logs, including identical 
 
 Exit 0 · 退出码 0 · `"logOwners":[0,0,1,1]`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/examples/evm/mismatch.json) · The request changed while its receipt and journal stayed the same.<br>回执和执行日志保持不变，请求数据却被改写。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/evm/mismatch.json) · The request changed while its receipt and journal stayed the same.<br>回执和执行日志保持不变，请求数据却被改写。
 
 ```sh
 .lake/build/bin/wallet --evm examples/evm/mismatch.json
@@ -1099,12 +1357,12 @@ Expected exit 1 · 预期退出码 1 · `"reason":"calldata"`
 
 **L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
 
-Attribution of calls, logs, rollback and skipped calls in the supported EVM wallet capture. Trusts the execution journal and chain context.<br>
-支持的 EVM 钱包批次中调用与日志的归属、回滚和跳过情况。信任执行日志和链上下文。
+Attribution, rollback and skipped calls on local EVM batches. Additional proofs cover wallet decisions and complete viem retries for two RPC errors. Trusts capture, chain context and log attribution in ordinary mode. No finality claim.<br>
+本地 EVM 批次的归属、回滚与跳过项。另核验普通钱包决策及两种 RPC 错误下的完整 viem 重试。信任采集和链上下文，普通模式还信任日志归属。未证明终局性。
 
-[`Wallet.Evm.Capture.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/Wallet/Evidence.lean#L62) · 13 certificate declarations · 证书定理声明
+[`Wallet.Evm.Capture.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/Wallet/Evidence.lean#L62) · 13 certificate declarations · 证书定理声明
 
-[`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/6da35504eb11399d18aa65dc02b9c100ec6d4c9c/examples/evm/atomic.json)
+[`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/evm/atomic.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1114,7 +1372,7 @@ python3 scripts/verify.py examples/evm/atomic.json "$out"/Proof.lean
 
 Exit 0 · 退出码 0
 
-**Kernel control · 内核反例** Set recorded transaction gas use to zero.<br>把实测交易耗气量改为零。
+**Kernel control · 内核反例** Set gas use on the first mined receipt to zero.<br>将首份已打包交易收据的耗气量改为零。
 
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
@@ -1133,10 +1391,104 @@ certified : sample.Evidence ∧
                 some "0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521"]
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
-def changed := { sample with transactions := sample.transactions.modify 0 (fun tx => { tx with gasUsed := 0 }) }
+def changed := { sample with transactions := sample.transactions.modify 0 (fun tx => { tx with receipt := { tx.receipt with gasUsed := 0 } }) }
+```
+
+</details>
+
+<details><summary>wallet · Wallet.Recording.evidence</summary>
+
+Atomic SDK batch. Check polling, receipt attribution and transaction hashes from a supplied journal.<br>
+原子 SDK 批次。给定执行日志，核验轮询、收据归属和交易哈希。
+
+[`Wallet.Recording.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/Wallet/Recording.lean#L146) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/sdk/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/sdk/atomic.json)
+
+```sh
+out=$(mktemp -d) &&
+.lake/build/bin/wallet --certificate "$out"/Proof.lean examples/sdk/atomic.json &&
+python3 scripts/verify.py --wallet examples/sdk/atomic.json "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+accepted : sample.valid = true
+
+certified : sample.Evidence ∧
+  sample.trace.decision =
+    { valid := true, confirmed := true, phase := "confirmed", fallback := "blocked", rpcError := none,
+      atomicCapability := Wallet.Atomic.supported, calls := 3, polls := 2, receipts := 1,
+      transactionByCall :=
+        [some "0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521",
+          some "0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521",
+          some "0x8db3af6e7d528494027fe77e7e9607dd84c8affc002471a44e37bdd46d5f7521"],
+      reason := none }
+```
+
+</details>
+
+<details><summary>viem-allowed · Wallet.Evm.FallbackRun.evidence</summary>
+
+A controlled −32601 followed by mined transactions. The policy allows fallback.<br>
+受控注入 −32601，后续交易实际打包。策略允许降级。
+
+[`Wallet.Evm.FallbackRun.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/Wallet/Retry.lean#L71) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/viem/method-not-found.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/viem/method-not-found.json)
+
+```sh
+out=$(mktemp -d) &&
+.lake/build/bin/wallet --viem --certificate "$out"/Proof.lean examples/viem/method-not-found.json &&
+python3 scripts/verify.py --viem examples/viem/method-not-found.json "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+executed : sample.executionMatches = true
+
+certified : sample.Evidence ∧
+  sample.decision =
+    { valid := true, confirmed := false, executionMatches := true, rpcError := -32601, sdkStatus := 600,
+      phase := "serial_submitted", fallback := "observed", transactionByCall := [], observedCommitted := [0, 2],
+      reason := none }
+```
+
+</details>
+
+<details><summary>viem-blocked · Wallet.Evm.FallbackRun.evidence</summary>
+
+Anvil returned −32602. The SDK submitted transactions. Issuance exits 1 for policy refusal. Verification exits 0 for a correct rejection proof.<br>
+Anvil 返回 −32602，SDK 仍然提交。策略拒绝使发证退出 1，拒绝证明正确使核验退出 0。
+
+[`Wallet.Evm.FallbackRun.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/Wallet/Retry.lean#L71) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/viem/anvil.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/56d27992c702175073e4348d1801edaaa120acc0/examples/viem/anvil.json)
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+.lake/build/bin/wallet --viem --certificate "$out"/Proof.lean examples/viem/anvil.json || status=$?
+test "$status" -eq 1
+} &&
+python3 scripts/verify.py --viem examples/viem/anvil.json "$out"/Proof.lean
+```
+
+Issue · 发证 1 · Verify · 核验 0
+
+```lean
+executed : sample.executionMatches = true
+
+certified : sample.Evidence ∧
+  sample.decision =
+    { valid := false, confirmed := false, executionMatches := true, rpcError := -32602, sdkStatus := 600,
+      phase := "fallback_blocked", fallback := "blocked", transactionByCall := [], observedCommitted := [0, 2],
+      reason := some "serial_fallback" }
 ```
 
 </details>
@@ -1181,7 +1533,7 @@ python3 scripts/verify_intent.py examples/filled.json "$out"/Proof.lean
 
 Exit 0 · 退出码 0
 
-**Kernel control · 内核反例** Flip the low bit of the packed return, preserving its size.<br>翻转打包回包的最低位，长度保持不变。
+**Kernel control · 内核反例** Duplicate the final refund event.<br>重复最后的退款事件。
 
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
@@ -1191,10 +1543,10 @@ ConcreteIntent.accepted : Intents.checkWith Intents.ABI.pack ConcreteIntent.obse
 ConcreteIntent.every_prefix : Intents.PrefixAccounting ConcreteIntent.observed.order ConcreteIntent.observed.events
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
-def changed := { ConcreteIntent.observed with response := { ConcreteIntent.observed.response with value := ConcreteIntent.observed.response.value ^^^ 1 } }
+def changed := { ConcreteIntent.observed with events := ConcreteIntent.observed.events ++ ConcreteIntent.observed.events.drop 3 }
 ```
 
 </details>
@@ -1251,7 +1603,7 @@ ConcreteCheckout.accounted : Payments.Checkout.SafeReport ConcreteCheckout.limit
   ConcreteCheckout.observed
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := { ConcreteCheckout.observed with permits := ConcreteCheckout.observed.permits + 1 }
@@ -1312,7 +1664,7 @@ ConcreteVault.Accrual.reconciled : (List.map Vault.Accrual.Abi.receipts Concrete
   Vault.Accrual.Abi.finalTreasury ConcreteVault.Accrual.observed
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := ConcreteVault.Accrual.observedCalls.modify 0 (fun c => { c with logs := [] })
@@ -1322,12 +1674,12 @@ def changed := ConcreteVault.Accrual.observedCalls.modify 0 (fun c => { c with l
 
 ### lean-eth-requests
 
-[`58adc0b22`](https://github.com/shencebebetterme/lean-eth-requests/tree/58adc0b2277870bee5e35c2eb57645fad6b8a466) · [中文](https://github.com/shencebebetterme/lean-eth-requests/blob/58adc0b2277870bee5e35c2eb57645fad6b8a466/README.zh-CN.md) · Existing · 已有 · 14 modules · 422 declarations
+[`22a67c9c1`](https://github.com/shencebebetterme/lean-eth-requests/tree/22a67c9c13f231588c930cefdee2b6b5b156b5b6) · [中文](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/README.zh-CN.md) · Existing · 已有 · 16 modules · 502 declarations
 
 Reconstruct Electra payloads from a local EVM capture and reject empty typed Prague requests.<br>
 从本地 EVM 采集记录还原 Electra 载荷，并拒绝只有类型字节的 Prague 请求。
 
-[`payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/58adc0b2277870bee5e35c2eb57645fad6b8a466/Prague/Evidence.lean#L33) · [`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/58adc0b2277870bee5e35c2eb57645fad6b8a466/examples/evm-electra.json)
+[`payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/Prague/Evidence.lean#L33) · [`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-electra.json)
 
 ```sh
 .lake/build/bin/requests --strict examples/evm-electra.json
@@ -1335,7 +1687,7 @@ Reconstruct Electra payloads from a local EVM capture and reject empty typed Pra
 
 Exit 0 · 退出码 0 · `"valid":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-eth-requests/blob/58adc0b2277870bee5e35c2eb57645fad6b8a466/examples/tag-only.json) · A type tag has no payload.<br>请求只剩类型字节，没有载荷。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/tag-only.json) · A type tag has no payload.<br>请求只剩类型字节，没有载荷。
 
 ```sh
 .lake/build/bin/requests --strict examples/tag-only.json
@@ -1345,12 +1697,12 @@ Expected exit 1 · 预期退出码 1 · `EmptyExecutionRequest`
 
 **L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
 
-Prague execution request envelopes and typed Electra payloads. Covers order, uniqueness and byte reconstruction. Trusts event provenance. Block validity and signatures remain external.<br>
-Prague 请求数组和 Electra 类型化载荷的顺序、唯一性与字节还原。信任事件来源，未证明区块有效性与签名。
+Electra order, uniqueness and byte reconstruction. Encoding, production and fee queues have separate observations. Assume complete logs, trusted callers, empty initial queues, one system call per block and excess up to 2,048. Block validity is external.<br>
+Electra 顺序、唯一性与字节还原。编码、生产和费用队列有独立实测记录。假定日志完整、调用者可信、起始队列为空、每块一次系统调用且超额量不超过 2,048。未证明区块有效性。
 
-[`Prague.Electra.payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/58adc0b2277870bee5e35c2eb57645fad6b8a466/Prague/Evidence.lean#L33) · 3 certificate declarations · 证书定理声明
+[`Prague.Electra.payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/Prague/Evidence.lean#L33) · 3 certificate declarations · 证书定理声明
 
-[`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/58adc0b2277870bee5e35c2eb57645fad6b8a466/examples/evm-electra.json)
+[`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-electra.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1370,10 +1722,85 @@ accepted : Prague.Electra.diagnose groups = none
 certified : Prague.Electra.PayloadEvidence groups
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := groups.modify 0 List.dropLast
+```
+
+</details>
+
+<details><summary>encode · Prague.Electra.Production.encode_sound</summary>
+
+Derive canonical Electra bytes from typed deposit, withdrawal and consolidation requests.<br>
+由类型化存款、提款和合并请求核验 Electra 编码。
+
+[`Prague.Electra.Production.encode_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/Prague/Production.lean#L17) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/evm-encode.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-encode.json) · [`examples/evm-encode.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-encode.observed.json)
+
+```sh
+out=$(mktemp -d) &&
+.lake/build/bin/requests --certificate "$out"/Proof.lean examples/evm-encode.json --observed examples/evm-encode.observed.json &&
+python3 scripts/verify.py examples/evm-encode.json "$out"/Proof.lean --observed examples/evm-encode.observed.json
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+accepted : Prague.Electra.Production.encode subject = some observed
+
+certified : Prague.Electra.Production.Encoded subject observed
+```
+
+</details>
+
+<details><summary>produce · Prague.Electra.Production.produce_sound</summary>
+
+Check request production from deposit logs, system returns and queue tails.<br>
+核验存款日志、系统返回和队列尾部对应的请求生产结果。
+
+[`Prague.Electra.Production.produce_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/Prague/Production.lean#L93) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/evm-produce.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-produce.json) · [`examples/evm-produce.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-produce.observed.json)
+
+```sh
+out=$(mktemp -d) &&
+.lake/build/bin/requests --certificate "$out"/Proof.lean examples/evm-produce.json --observed examples/evm-produce.observed.json &&
+python3 scripts/verify.py examples/evm-produce.json "$out"/Proof.lean --observed examples/evm-produce.observed.json
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+accepted : Prague.Electra.Production.produce subject = some observed
+
+certified : Prague.Electra.Production.Produced subject observed
+```
+
+</details>
+
+<details><summary>queues · Prague.Electra.Production.queues_sound</summary>
+
+Block-by-block admission, fee, excess and FIFO order with empty initial queues.<br>
+从空队列出发逐块核对准入、费用、超额与先进先出顺序。
+
+[`Prague.Electra.Production.queues_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/Prague/Production.lean#L297) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/evm-queues.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-queues.json) · [`examples/evm-queues.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/22a67c9c13f231588c930cefdee2b6b5b156b5b6/examples/evm-queues.observed.json)
+
+```sh
+out=$(mktemp -d) &&
+.lake/build/bin/requests --certificate "$out"/Proof.lean examples/evm-queues.json --observed examples/evm-queues.observed.json &&
+python3 scripts/verify.py examples/evm-queues.json "$out"/Proof.lean --observed examples/evm-queues.observed.json
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+```lean
+accepted : Prague.Electra.Production.queues subject = some observed
+
+certified : Prague.Electra.Production.Certified subject observed
 ```
 
 </details>
@@ -1431,7 +1858,7 @@ Recorded.exchange : ∀ (α : Type) (x : Nat → α) (i : Nat),
   i < 16 → CryptoAutomation.Shuffle.reads Recorded.lanes x i = some (x (CryptoAutomation.Shuffle.otherHalf i))
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := Recorded.lanes.modify 0 (fun _ => 9)
@@ -1490,7 +1917,7 @@ Recorded.result : ∃ fields,
   MlDsa.Rust.decode Recorded.level Recorded.wire = some fields ∧ MlDsa.Rust.encode Recorded.level fields = Recorded.wire
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := Recorded.wire.dropLast
@@ -1552,7 +1979,7 @@ Recorded.result : ∀ (rest : MlKem.Object.Encoder.Region),
       some Recorded.wire
 ```
 
-The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
 def changed := Recorded.wire.dropLast

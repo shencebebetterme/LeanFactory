@@ -8,7 +8,9 @@ import unittest
 from factory.anchors import Anchor
 from factory.certificates import CASES, alternate, dependency_check
 from factory.projects import HERE, Failure, command, read_json, read_lock
-from factory.scorecard import certificates, evaluate, reports
+from factory.controls import intervention_check
+from factory.profiles import PROFILES
+from factory.scorecard import additional, certificates, evaluate, evaluate_profiles, reports
 
 
 class Scorecard(unittest.TestCase):
@@ -20,9 +22,9 @@ class Scorecard(unittest.TestCase):
         self.assertEqual(len(data), 24)
         self.assertEqual(sum(len(p["inputs"]) for p in data.values()), 36)
         self.assertEqual(sum(c["theorems"] for c in data.values()), 224)
-        self.assertEqual(sum(len(c["compared"]) for c in captures.values()), 72)
+        self.assertEqual(sum(len(c["compared"]) for c in captures.values()), 98)
         self.assertEqual(sum(c["theorems"] for c in captures.values()), 328)
-        self.assertEqual(sum(p["control"]["theorems"] for p in proofs.values()), 76)
+        self.assertEqual(sum(p["control"]["theorems"] for p in proofs.values()), 147)
         for name, card in data.items():
             self.assertEqual(card["commands"], CASES[name].commands())
             self.assertIn(card["record"], card["witnessType"])
@@ -40,6 +42,7 @@ class Scorecard(unittest.TestCase):
             lambda c, l: c[0].update(verified=False),
             lambda c, l: c[0]["control"].update(leanchecker=False),
             lambda c, l: c[0]["control"].update(target="different.input"),
+            lambda c, l: c[0]["control"].update(resultRefuted=c[0]["dependency"]["witness"]),
             lambda c, l: c[0]["control"].update(sha256="a" * 64),
             lambda c, l: c[0].update(commands="echo success"),
             lambda c, l: c[0].update(diagnostic=""),
@@ -60,6 +63,34 @@ class Scorecard(unittest.TestCase):
             edit(certs["projects"], live["projects"])
             with self.subTest(location=edit.__code__.co_firstlineno), self.assertRaises(Failure):
                 evaluate(certs, live)
+
+    def test_profiles(self):
+        _, captures = reports()
+        rows = additional(captures)
+        self.assertEqual(list(rows), list(PROFILES))
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(sum(len(r["inputs"]) for r in rows.values()), 19)
+        self.assertEqual(sum(r["theorems"] for r in rows.values()), 117)
+        self.assertEqual(sum(r["rejection"] is not None for r in rows.values()), 7)
+        self.assertFalse(rows["viem-blocked"]["observation"]["valid"])
+        self.assertEqual((rows["viem-blocked"]["issued"], rows["viem-blocked"]["verified"]), (1, 0))
+        original = read_json(HERE / "evidence/profiles.json")
+        for change in [
+            lambda rs: rs["MiniFloat"]["rejection"].update(exit=True),
+            lambda rs: rs["MiniGPU"]["inputs"].clear(),
+            lambda rs: rs["viem-blocked"]["observation"].update(valid=True),
+            lambda rs: rs["viem-blocked"].update(issued=0),
+            lambda rs: rs["qwen"]["observation"].update(division64_differences=False),
+            lambda rs: rs["qwen-wide"].update(inputs=rs["qwen"]["inputs"]),
+            lambda rs: rs["queues"]["dependency"].update(rule="True.intro"),
+            lambda rs: rs["produce"].update(commands="echo success"),
+            lambda rs: rs["encode"].update(verified=False),
+            lambda rs: rs["row-words"].update(leanchecker=False),
+        ]:
+            report = deepcopy(original)
+            change({r["label"]: r for r in report["profiles"]})
+            with self.subTest(location=change.__code__.co_firstlineno), self.assertRaises(Failure):
+                evaluate_profiles(report, captures)
 
     def test_ambiguous_manifest(self):
         with TemporaryDirectory() as tmp:
@@ -92,6 +123,7 @@ class Scorecard(unittest.TestCase):
                 Anchor("claim", "sample", "accepted", "sound"))
             def probe(accepted=": sample = 7 := rfl", claim=": 7 = sample := sound sample accepted"):
                 lean("FactoryReplay", "import Rule\ndef sample : Nat := 7\n"
+                     "abbrev Alias (n : Nat) := 7 = n\n"
                      f"theorem accepted {accepted}\n"
                      f"theorem claim {claim}\n-- sound sample accepted\n")
                 return lean("Audit", check)
@@ -109,3 +141,42 @@ class Scorecard(unittest.TestCase):
                       claim=": 7 = sample := sound sample (accepted rfl)")
             with self.assertRaisesRegex(Failure, "assumes its conclusion"):
                 probe(claim="(_h : 7 = sample) : 7 = sample := sound sample accepted")
+            with self.assertRaisesRegex(Failure, "assumes its conclusion"):
+                probe(claim="(_h : Alias sample) : 7 = sample := sound sample accepted")
+            with self.assertRaisesRegex(Failure, "discards|omits its rule"):
+                probe(claim=": 7 = sample := by\n  have _unused := sound sample accepted\n  exact accepted.symm")
+            with self.assertRaisesRegex(Failure, "discards|omits its witness"):
+                probe(claim=": 7 = sample := (fun _ : sample = 7 => sound sample rfl) accepted")
+            with self.assertRaisesRegex(Failure, "assumes its conclusion"):
+                probe(claim="(_h : True ∧ Alias sample) : 7 = sample := sound sample accepted")
+            with self.assertRaisesRegex(Failure, "assumes its conclusion in reverse"):
+                probe(claim="(_h : sample = 7) : 7 = sample := sound sample accepted")
+            with self.assertRaisesRegex(Failure, "discards data|omits its record"):
+                probe(claim=": 7 = (fun _ : Nat => 7) sample := sound sample accepted")
+
+    def test_control_rejects_a_different_true_theorem(self):
+        # All three controls are true, but only the first one negates the
+        # original result under exactly the substitution that was tested.
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "Probe.lean"
+            base = """import Lean
+namespace Recorded
+def c : Nat := 7
+theorem replay : c = 7 := rfl
+theorem valid : c + 1 = 8 := rfl
+end Recorded
+namespace FactoryControl
+def changed : Nat := 8
+theorem refuted : ¬ (changed = 7) := by decide +kernel
+theorem resultFails : ¬ (PROPOSITION) := by decide +kernel
+end FactoryControl
+"""
+            def run(proposition, audit):
+                src.write_text(base.replace("PROPOSITION", proposition) + audit)
+                return command(HERE, "lean", "--trust=0", "-DwarningAsError=true", str(src))
+            check = intervention_check("lean-ai-labs")
+            self.assertIn("LEANFACTORY_REFUTATIONS 2", run("changed + 1 = 8", check))
+            for wrong in ("changed = 7", "changed + 1 = 6"):
+                run(wrong, "")
+                with self.subTest(wrong=wrong), self.assertRaisesRegex(Failure, "does not negate"):
+                    run(wrong, check)

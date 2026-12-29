@@ -81,14 +81,26 @@ def run_lines(item: dict) -> list[str]:
 def certificate_lines(c: dict) -> list[str]:
     links = " · ".join(f"[`{i['path']}`]({i['url']})" for i in c["inputs"])
     more = " · [Source check · 来源核对](evidence/SOURCES.md)"
-    return ["**L5 scope · L5 适用范围**" + more, "", c["en"] + "<br>", c["zh"], "",
+    lines = ["**L5 scope · L5 适用范围**" + more, "", c["en"] + "<br>", c["zh"], "",
             f"[`{c['rule']}`]({c['proofUrl']}) · {c['theorems']} certificate declarations · 证书定理声明", "",
             links, "", "```sh", c["commands"], "```", "", "Exit 0 · 退出码 0", "",
             f"**Kernel control · 内核反例** {c['fault']['en']}<br>{c['fault']['zh']}", "",
             "<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>", "",
             "```lean", f"{c['witness']} : {c['witnessType']}", "", f"{c['result']} : {c['resultType']}",
-            "```", "", "The same acceptance condition is false after this edit. 改动后内核证明同一验收条件不成立。", "",
+            "```", "", "This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。", "",
             "```lean", "def changed := " + c["fault"]["edit"], "```", "", "</details>", ""]
+    for entry in c["profiles"]:
+        inputs = " · ".join(f"[`{i['path']}`]({i['url']})" for i in entry["inputs"])
+        lines.extend([
+            f"<details><summary>{entry['label']} · {entry['rule']}</summary>", "",
+            entry["en"] + "<br>", entry["zh"], "",
+            f"[`{entry['rule']}`]({entry['proofUrl']}) · [Audit · 核验](evidence/profiles.json)", "",
+            inputs, "", "```sh", entry["commands"], "```", "",
+            f"Issue · 发证 {entry['issued']} · Verify · 核验 {entry['verified']}", "",
+            "```lean", f"{entry['witness']} : {entry['witnessType']}", "",
+            f"{entry['result']} : {entry['resultType']}", "```", "", "</details>", "",
+        ])
+    return lines
 
 
 def catalog(rows: dict | None = None) -> str:
@@ -156,10 +168,10 @@ def homepage(rows: dict, zh: bool) -> str:
              "[training](examples/training.md), [wallets and orders](examples/settlement.md), "
              "and [expert routing](examples/README.md). Each project opens at the checked commit. "
              "Follow a theorem to its source or choose **Run** for an example, command and expected result.")
-    assessment = ("每个项目列出一条通过 [L5 审计](evidence/README.md)的路径。"
+    assessment = ("24 个项目各有一条通过 [L5 审计](evidence/README.md)的路径，另列 16 组[补充复验](evidence/profiles.json)。"
                   "在[运行手册](PROJECTS.md)可查假设、绑定的输入和证书命令，"
                   "也可[从框架重新采集](evidence/SOURCES.md)。" if zh else
-                  "Each project has one path that passed the [L5 audit](evidence/README.md). "
+                  "The [L5 audit](evidence/README.md) covers one path per project and lists 16 [additional replays](evidence/profiles.json). "
                   "The [reference](PROJECTS.md) lists its assumptions, inputs and certificate command. "
                   "You can also [recapture framework records](evidence/SOURCES.md).")
     lines = [BEGIN, "", intro, "", assessment, "", "## 推荐阅读路线" if zh else "## Reading routes", ""]

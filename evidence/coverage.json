@@ -66,10 +66,10 @@
     },
     {
       "dirty": false,
-      "modules": 15,
+      "modules": 17,
       "name": "lean-wallet-calls",
-      "revision": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c",
-      "theorems": 433
+      "revision": "56d27992c702175073e4348d1801edaaa120acc0",
+      "theorems": 482
     },
     {
       "dirty": false,
@@ -80,10 +80,10 @@
     },
     {
       "dirty": false,
-      "modules": 28,
+      "modules": 35,
       "name": "lean-ai-labs",
-      "revision": "94ba066580e2b68a9a136a02ead0857cf6bfa37e",
-      "theorems": 556
+      "revision": "d262cf83c90456449ac7bafe664464ced4383759",
+      "theorems": 591
     },
     {
       "dirty": false,
@@ -94,10 +94,10 @@
     },
     {
       "dirty": false,
-      "modules": 38,
+      "modules": 39,
       "name": "lean-safetensors",
-      "revision": "749fa28245691b193ca7209ebc864e1b99f7648e",
-      "theorems": 1554
+      "revision": "e12743b500bab53581501ebbebb59abaac7caff1",
+      "theorems": 1577
     },
     {
       "dirty": false,
@@ -108,10 +108,10 @@
     },
     {
       "dirty": false,
-      "modules": 9,
+      "modules": 11,
       "name": "lean-mxfp4-convert",
-      "revision": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
-      "theorems": 299
+      "revision": "e5cc4aa63218b83cac869d3abfebf6686d23f7af",
+      "theorems": 410
     },
     {
       "dirty": false,
@@ -143,10 +143,10 @@
     },
     {
       "dirty": false,
-      "modules": 14,
+      "modules": 16,
       "name": "lean-eth-requests",
-      "revision": "58adc0b2277870bee5e35c2eb57645fad6b8a466",
-      "theorems": 422
+      "revision": "22a67c9c13f231588c930cefdee2b6b5b156b5b6",
+      "theorems": 502
     },
     {
       "dirty": false,

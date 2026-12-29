@@ -28,13 +28,36 @@ run_cmd do
     throwError "Proof {result} omits its witness {witness}"
   unless claim.value.getUsedConstants.contains rule do
     throwError "Proof {result} omits its rule {rule}"
-  -- Compare instantiated binders syntactically. Do not reduce large
-  -- observations, or treat arbitrary logical equivalence as decidable.
+  -- Drop dead local proofs and unused lambda arguments. Restrict unfolding
+  -- to reducible aliases so the audit does not evaluate large data records.
   Lean.Elab.Command.liftTermElabM do
-    Lean.Meta.forallTelescope claim.type fun args conclusion => do
-      for arg in args do
-        if (← Lean.Meta.inferType arg) == conclusion then
-          throwError "Claim {result} assumes its conclusion"
+    for (n, t) in [(witness, checked.type), (result, claim.type)] do
+      let type ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce t)
+      unless type.getUsedConstants.contains record do
+        throwError "Statement {n} discards data {record}"
+    let body ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce claim.value)
+    for dep in [rule, witness] do
+      unless body.getUsedConstants.contains dep do
+        throwError "Claim {result} discards {dep}"
+    Lean.Meta.withReducible do
+      if (← Lean.Meta.whnf checked.type).isForall then
+        throwError "Witness {witness} has undischarged parameters"
+      Lean.Meta.forallTelescopeReducing claim.type fun args conclusion => do
+        let target ← Lean.Meta.whnf conclusion
+        let rec comparePremise (p : Expr) : Lean.Meta.MetaM Unit := do
+          let t ← Lean.Meta.whnf p
+          if ← Lean.Meta.isDefEq t target then
+            throwError "Claim {result} assumes its conclusion"
+          if t.isAppOfArity ``And 2 then
+            comparePremise t.appFn!.appArg!
+            comparePremise t.appArg!
+          if t.isAppOfArity ``Eq 3 && target.isAppOfArity ``Eq 3 then
+            if (← Lean.Meta.isDefEq t.appArg! target.appFn!.appArg!) &&
+               (← Lean.Meta.isDefEq t.appFn!.appArg! target.appArg!) then
+              throwError "Claim {result} assumes its conclusion in reverse"
+        for arg in args do
+          let premise ← Lean.Meta.inferType arg
+          if ← Lean.Meta.isProp premise then comparePremise premise
     let premise ← Lean.Meta.ppExpr checked.type
     let statement ← Lean.Meta.ppExpr claim.type
     let types := Json.arr #[toJson premise.pretty, toJson statement.pretty]

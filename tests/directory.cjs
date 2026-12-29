@@ -11,6 +11,7 @@ const url = pathToFileURL(join(root,"directory.html")).href;
 const examples = JSON.parse(readFileSync(join(root,"evidence/examples.json"))).projects;
 const {tables,rounding,attention} = JSON.parse(readFileSync(join(root,"evidence/gallery.json")));
 const certificates = JSON.parse(readFileSync(join(root,"evidence/certificates.json"))).projects;
+const profiles = JSON.parse(readFileSync(join(root,"evidence/profiles.json"))).profiles;
 const names = examples.map(e => e.name);
 const visible = page => page.locator(".project").evaluateAll(rows => rows.map(el => el.dataset.name));
 
@@ -41,6 +42,11 @@ async function links(page) {
     name:d.dataset.name, proofs:[...d.querySelectorAll("a.proof")].map(el=>el.href),
     examples:[...d.querySelectorAll(".files a:last-child")].map(el=>el.href), repo:d.querySelector(".meta a").href,
     codes:[...d.querySelectorAll("code")].map(el=>el.textContent),
+    extra:[...d.querySelectorAll(".profile")].map(block => ({
+      label:block.dataset.profile, rule:block.querySelector(".profile-rule").href,
+      inputs:[...block.querySelectorAll(".profile-input")].map(i => i.href),
+      types:block.querySelector(".types").textContent
+    })),
     rule:d.querySelector(".rule").href, claims:d.querySelector(".types").textContent,
     inputs:[...d.querySelectorAll(".input")].map(el=>el.href),
     bad:[...d.querySelectorAll(".badlink")].map(el=>el.href)
@@ -58,8 +64,18 @@ async function links(page) {
     assert.equal(row.rule,blob + dep.file + "#L" + dep.line);
     assert.deepEqual(row.inputs, cert.inputs.map(i=>blob+i.path));
     assert.ok(row.claims.includes(dep.witnessType) && row.claims.includes(dep.resultType));
+    const extras = profiles.filter(entry=>entry.project===row.name);
+    assert.deepEqual(row.extra.map(e=>e.label), extras.map(e=>e.label));
+    row.extra.forEach((entry,i) => {
+      const r = extras[i];
+      const dep = r.dependency;
+      assert.equal(entry.rule,blob+dep.file+"#L"+dep.line);
+      assert.ok(entry.types.includes(dep.resultType) && entry.types.includes(dep.witnessType));
+      const inputs = Object.keys(r.inputs).concat(r.rejection?[r.rejection.path]:[]);
+      assert.deepEqual(entry.inputs.sort(), inputs.map(path=>blob+path).sort());
+    });
     assert.deepEqual(row.codes,runs.flatMap(e=>e.counterexample ?
-      [e.command, e.counterexample.command] : [e.command]).concat(cert.commands));
+      [e.command, e.counterexample.command] : [e.command]).concat(cert.commands, extras.map(e=>e.commands)));
     assert.deepEqual(row.bad,runs.flatMap(e=>e.counterexample ? [blob + e.counterexample.example] : []));
   }
   await page.click("#lab");
@@ -89,6 +105,16 @@ async function browse(page) {
     await page.fill("#search",word);
     assert.deepEqual(await visible(page),[{"Trace.restored_exact":"lean-moe-routing",
       "采集和策略选择":"lean-microscaling","adapter_config.json":"lean-lora"}[word]]);
+  }
+  for (const entry of profiles) {
+    await page.fill("#search",entry.dependency.rule);
+    const detail = page.locator(".project[data-name=" + entry.project + "]");
+    if (!await detail.evaluate(d=>d.open)) await detail.locator("summary").click();
+    const section = detail.locator("[data-profile=" + entry.label + "]");
+    await section.locator("button.claim-toggle").click();
+    assert.equal(await section.locator(".profile-info").isVisible(),true);
+    await section.locator(".copy").click();
+    assert.equal(await page.evaluate(() => window.lastCommand),entry.commands);
   }
   await page.fill("#search","PACKING normalized");
   assert.deepEqual(await visible(page),["lean-seq-packing"]);

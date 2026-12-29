@@ -7,9 +7,9 @@
     "lean-erc7683": "d117d0cd8d96d31fc7f123c6e23c65f1b9df9439",
     "lean-lora": "958f3220d787da78baba040b922064b3d786ccff",
     "lean-resharding": "cae6772deed2d8537b8418984a0937ead5b42931",
-    "lean-safetensors": "749fa28245691b193ca7209ebc864e1b99f7648e",
+    "lean-safetensors": "e12743b500bab53581501ebbebb59abaac7caff1",
     "lean-seq-packing": "b954e609f5f86f77d7654e86680ff47a917c7f77",
-    "lean-wallet-calls": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c"
+    "lean-wallet-calls": "56d27992c702175073e4348d1801edaaa120acc0"
   },
   "sha256": {
     "training/ddp.safetensors": "d6b7c393c077b14059975c75457c67501060ec2d22bfab8f02650a5a65c89cf9",

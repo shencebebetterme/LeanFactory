@@ -192,7 +192,21 @@
     {
       "compared": {
         "examples/autodiff.json": "0cb16e4c977c91a2686f222622cf893519dc0ee5e37f6b9eb029972c71b77710",
-        "examples/bad-gradient.json": "1c9c0472ad1d153e158abdbc12c2615b6e5a4e43a53deded8ce253df01a88908"
+        "examples/bad-gradient.json": "1c9c0472ad1d153e158abdbc12c2615b6e5a4e43a53deded8ce253df01a88908",
+        "examples/observations/MiniAttention-bad.json": "be15c6520ba7556015576dfd721c49f39bb6c6d24f0276e179f4c932f1a594c6",
+        "examples/observations/MiniAttention.json": "670d9424869d7770a15f630be946cdc59c1fb5e5c3a444d8afff6180e2bebddb",
+        "examples/observations/MiniCollectives-bad.json": "506b1a84c8b73091c834785975646c9ecf3eb8090e96526868fae3f7e078be6c",
+        "examples/observations/MiniCollectives.json": "3edf4d3947ea9b87cc3d1bbf81b365382164d024fbd4df3a9b6ef0e3016db6a8",
+        "examples/observations/MiniCompiler-bad.json": "be46327140968026d2122a1b6cc7a29e3626b511fc4523d24bc83fa216155b11",
+        "examples/observations/MiniCompiler.json": "db5be3bf491c66c274e6566815be422a516b2219cac47bbce2cdff0e7169e54b",
+        "examples/observations/MiniFloat-bad.json": "cb7ad1d537eb424c2a8b41ce77f4798d34c3b228bac985a3370a60fb9f6457d5",
+        "examples/observations/MiniFloat.json": "dc7817ae5640c7cbbb18f790dbd475319f1015ad72d317d4341b7eb219954b32",
+        "examples/observations/MiniGPU-bad.json": "4ad3a7e9bdb3b2bd448ab6db927a5b6b01a5c6a6ac8e6e6f2cabe420308837bd",
+        "examples/observations/MiniGPU.json": "acaf9653f20fce6e6e551244e6d8a531791ba4c24fd58cb4ea89d7c353148dd2",
+        "examples/observations/MiniKVCache-bad.json": "3ed1c6fa50d2be5874aef0ecfb6b494097466cff6870cf2b16f9de3c7f217d60",
+        "examples/observations/MiniKVCache.json": "eede905e00785f53ab2ff91e15d4c54c95e93a5ec4d05c52b2d210fc6ab88fbd",
+        "examples/observations/MiniTensor-bad.json": "62c84df19fc4d95f4e419763334cbbbe003ca40fa6c48f528f5bab1271c320e9",
+        "examples/observations/MiniTensor.json": "82ebdbe2ebf229122ac2508d949dc1adb54324c8f929b9e06ba8a580cea2e8e6"
       },
       "dependency": {
         "file": "MiniAutodiff/Capture.lean",
@@ -206,7 +220,7 @@
       },
       "name": "lean-ai-labs",
       "proofSHA256": "f7361a91be65de50cdb6eb983fc196979827a153941d4008d36fe20a02c8162c",
-      "revision": "94ba066580e2b68a9a136a02ead0857cf6bfa37e",
+      "revision": "d262cf83c90456449ac7bafe664464ced4383759",
       "theorems": 3
     },
     {
@@ -240,7 +254,9 @@
         "examples/evm/mismatch.json": "d6111524c3bb08e9cc03deb6be71bb68c61720d66215c140a8c48a4ce0978ac8",
         "examples/evm/partial.json": "fe32805ad04c6a8c99ea80baf2c0e4e8e81e14c3b234aeeb00cec49df38a46c2",
         "examples/evm/reverted.json": "bf3688e98d64fdb59dbaee86d85e51ddd1b88a472cc7bab7658df5733d4fbefe",
-        "examples/viem/anvil.json": "5045ef0f0b1af4e831317c91576492de80015dd707fd3d1ea62040e2cc695327"
+        "examples/sdk/atomic.json": "d5adca1c51ce6ee46aa917c48dddadf8dfcaa3c47a097a71275e7d8d95779db0",
+        "examples/viem/anvil.json": "5045ef0f0b1af4e831317c91576492de80015dd707fd3d1ea62040e2cc695327",
+        "examples/viem/method-not-found.json": "f580734ec3c330f5710b98ffd4a883db8be23812f934803bbd64895b5d1f074f"
       },
       "dependency": {
         "file": "Wallet/Evidence.lean",
@@ -254,7 +270,7 @@
       },
       "name": "lean-wallet-calls",
       "proofSHA256": "d10ca66ea86c7521298405e3ddedad3de3728b8c1bba068a9f23fa3f03e0ce4f",
-      "revision": "6da35504eb11399d18aa65dc02b9c100ec6d4c9c",
+      "revision": "56d27992c702175073e4348d1801edaaa120acc0",
       "theorems": 13
     },
     {
@@ -300,7 +316,13 @@
     },
     {
       "compared": {
-        "examples/evm-electra.json": "b2cd7c08fe908f4635b1c215a1b1e2803554910637e1cc22ddad58f3d45e77af"
+        "examples/evm-electra.json": "b2cd7c08fe908f4635b1c215a1b1e2803554910637e1cc22ddad58f3d45e77af",
+        "examples/evm-encode.json": "d7cad1f3a256b3a8633635a69203c3d12ab9f6251e120c8170456ccd79b362ce",
+        "examples/evm-encode.observed.json": "ed9ee16a73556f55f39e94b91dda64b7d113b6a16762410ffb18586ebe38e901",
+        "examples/evm-produce.json": "5c6ec47e38012d4a1b96c35933311cd9d8b0cc3b8e0901b17f06bc592ed7177f",
+        "examples/evm-produce.observed.json": "ca1d96480f661fcadf36e3039a26f38ff14e33833c36b9f1379043a98e629119",
+        "examples/evm-queues.json": "2037175972ed92f99a1276bc753ceab20fe43cc069761c5db16f7c14e2f52088",
+        "examples/evm-queues.observed.json": "2dc2a7c8245ad5a4e3c37503ec34b4e580d25b9b202fcade5c7c646a1a332d24"
       },
       "dependency": {
         "file": "Prague/Evidence.lean",
@@ -314,7 +336,7 @@
       },
       "name": "lean-eth-requests",
       "proofSHA256": "40000a036cd09a4b590c98fc41dec897270d7d3bd9dfa84c701d5830441212e7",
-      "revision": "58adc0b2277870bee5e35c2eb57645fad6b8a466",
+      "revision": "22a67c9c13f231588c930cefdee2b6b5b156b5b6",
       "theorems": 3
     },
     {
@@ -339,6 +361,8 @@
     },
     {
       "compared": {
+        "examples/full.json": "b3f95f385960282305aae92d0f7dc83bdcf90899d93c28bb305fabf29ef7b65c",
+        "examples/gpt_oss.json": "562af7b7a925a1f881f88904f1d77c146eb09acd1b4d05e3d4b6be69e56ddc16",
         "examples/pair/row-major.json": "aaa2897bea89b63f625cf70d561510ed0f81dd882a7d44f2e7dd2d41122de55d",
         "examples/pair/tiled.json": "1df870669c9b5dd2f36a144975ab72993360dae568fbb0e352d3e537ef96e055"
       },
@@ -354,7 +378,7 @@
       },
       "name": "lean-mxfp4-convert",
       "proofSHA256": "e8d760b2e1de08d51be2fd7df21a57581a3d57613ccae44de2eed90fe5d9e42f",
-      "revision": "8ad2bc14dcf7082fe8b22cb4e9ecba9ac2152a84",
+      "revision": "e5cc4aa63218b83cac869d3abfebf6686d23f7af",
       "theorems": 6
     },
     {
@@ -486,22 +510,24 @@
     },
     {
       "compared": {
+        "docs/qwen-int8-block-wide.json": "5888ac23fb9078790c526d88fdccf4f3b24e895e711e30e5a27029f4d8cda5dc",
+        "docs/qwen-int8-block.json": "d8e0db62d75d91399f32b55b8c008016e42c7439c7882056e38a646b5d55f016",
         "docs/qwen-int8.json": "568f561543fc246a4f43940887e7b85dfde6530d8c1eb6dbe37db255cfde1589",
         "docs/qwen-rounding.json": "07103de20d402aa98fcf5a9f68f9e78e9dd5d3a4719e0d3c8b1b80893597b6e4"
       },
       "dependency": {
         "file": "SafeTensors/BF16Policies.lean",
-        "line": 158,
+        "line": 113,
         "record": "PublishedINT8.projections",
-        "result": "PublishedINT8.changes_if_covered",
-        "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    SafeTensors.BF16.Summary.covers s.peak s.scale = true \u2192\n      \u2200 (words : List Nat),\n        SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n          (\u2200 (w : Nat), w \u2208 words \u2192 w < 65536 \u2227 SafeTensors.BF16.absolute w \u2264 s.peak) \u2192\n            s.division32.differences s.direct words = s.ideal \u2227\n              s.division32.differences s.wide words = s.division64 \u2227\n                s.division32.differences s.reciprocal32 words = s.reciprocal",
-        "rule": "SafeTensors.BF16.Summary.changes_of_coverage",
+        "result": "PublishedINT8.changes",
+        "resultType": "\u2200 (s : SafeTensors.BF16.Summary),\n  s \u2208 PublishedINT8.projections \u2192\n    \u2200 (words : List Nat),\n      SafeTensors.BF16.Policy.frequency s.peak words = s.frequency \u2192\n        (\u2200 (w : Nat), w \u2208 words \u2192 s.Accurate w) \u2192\n          s.division32.differences s.direct words = s.ideal \u2227\n            s.division32.differences s.wide words = s.division64 \u2227\n              s.division32.differences s.reciprocal32 words = s.reciprocal",
+        "rule": "SafeTensors.BF16.Summary.changes",
         "witness": "PublishedINT8.valid",
         "witnessType": "PublishedINT8.projections.all SafeTensors.BF16.Summary.check = true"
       },
       "name": "lean-safetensors",
       "proofSHA256": "e431eeefbfd6561c533e3ada03f1a7e2e8f0766c72acf07b064aae79ef805b93",
-      "revision": "749fa28245691b193ca7209ebc864e1b99f7648e",
+      "revision": "e12743b500bab53581501ebbebb59abaac7caff1",
       "theorems": 26
     }
   ],

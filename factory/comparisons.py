@@ -1,4 +1,5 @@
 """Optional sources for the other fourteen projects. The Qwen model stays local."""
+import json
 import os
 from pathlib import Path
 
@@ -8,12 +9,16 @@ from .certificates import CASES, invoke
 EXTRA = {
     "lean-lora": CASES["lean-lora"].files + ("examples/half/run.json",),
     "lean-wallet-calls": ("examples/evm/atomic.json", "examples/evm/reverted.json",
-                          "examples/evm/partial.json", "examples/evm/mismatch.json", "examples/viem/anvil.json"),
+                          "examples/evm/partial.json", "examples/evm/mismatch.json", "examples/viem/anvil.json",
+                          "examples/sdk/atomic.json", "examples/viem/method-not-found.json"),
     "lean-erc7683": ("examples/filled.json", "examples/expired.json", "examples/aborted.json"),
     "lean-agent-payments": ("examples/checkout.sdk.json", "examples/checkout-review.sdk.json"),
-    "lean-eth-requests": ("examples/evm-electra.json",),
+    "lean-eth-requests": ("examples/evm-electra.json", *(
+        f"examples/evm-{mode}{suffix}.json" for mode in ("encode", "produce", "queues")
+        for suffix in ("", ".observed"))),
     "lean-dlpack": ("examples/numpy/transpose.json", "examples/numpy/stale.json"),
-    "lean-mxfp4-convert": ("examples/pair/tiled.json", "examples/pair/row-major.json"),
+    "lean-mxfp4-convert": ("examples/pair/tiled.json", "examples/pair/row-major.json",
+                           "examples/gpt_oss.json", "examples/full.json"),
     "lean-microscaling": ("examples/ggml-cpu.json", "examples/ggml-fma.json", "examples/ggml-bad-prefix.json"),
     "lean-quantization": ("examples/measured/fit.json", "examples/measured/fit.onnx",
                           "examples/measured/fit.tosa", "examples/measured/conflict.json",
@@ -22,7 +27,8 @@ EXTRA = {
     "lean-crypto-tactics": ("examples/shuffle/halves.ll", "examples/shuffle/duplicate.ll"),
     "lean-ml-dsa-codec": tuple(f"examples/signature{n}.txt" for n in (44, 65, 87)),
     "lean-ml-kem-ntt": tuple(f"examples/encoding{n}.json" for n in (2, 3, 4)),
-    "lean-safetensors": CASES["lean-safetensors"].files,
+    "lean-safetensors": CASES["lean-safetensors"].files + (
+        "docs/qwen-int8-block.json", "docs/qwen-int8-block-wide.json"),
 }
 
 
@@ -55,13 +61,22 @@ def compare(folder: Path, venvs: Path, work: Path, match):
         run("env", f"PYTHON={python}", "node", "tests/checkout_diff.mjs", signal="68 traces, 356 submissions")
         checked(*fixtures)
     elif name == "lean-eth-requests":
-        match(fixtures[0], run("node", "tests/evm_diff.mjs", "--capture"))
+        match(fixtures[0], run("node", "tests/evm_diff.mjs", "--capture",
+                               signal="Replayed 3 production recordings"))
+        checked(*fixtures[1:])
     elif name == "lean-dlpack":
         for i, path in enumerate(fixtures):
             match(path, run(python, "tools/capture_numpy.py", *(["--stale"] if i else [])))
     elif name == "lean-mxfp4-convert":
         run(python, "-W", "error", "tests/pair_sdk.py", signal="61 outputs changed")
-        checked(*fixtures)
+        checked(*fixtures[:2])
+        dest = work / "full"
+        fresh = json.loads(run("python3", "-S", "examples/gpt_oss.py", "--fetch", "--compare",
+                               "--verify-full", "--save-full", dest))
+        full = fresh.pop("full_certificates")
+        for path, obj in zip(fixtures[2:], (fresh, full), strict=True):
+            match(path, (json.dumps(obj, sort_keys=True, indent=2) + "\n").encode())
+        run(python, "-W", "error", "tests/pair_sdk.py", "--full", dest, signal="6176186 live weights changed")
     elif name == "lean-microscaling":
         src = os.environ.get("GGML_SOURCE")
         flags = ["--checkout", src] if src else ["--download"]
@@ -102,5 +117,9 @@ def compare(folder: Path, venvs: Path, work: Path, match):
                      "--experiment", assets / "tokenizer.json", signal="Checking 290 tensors")
         match(fixtures[0], result)
         match(fixtures[1], (work / "decode/decoding.json").read_bytes())
+        run(python, "examples/capture_int8_block.py", "--source", assets / "model.safetensors",
+            "--onnx", model, "--output", work / "rows")
+        for path in fixtures[2:]:
+            match(path, (work / "rows" / Path(path).name).read_bytes())
     else:
         raise ValueError(f"no source check for {name}")

@@ -15,7 +15,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from .anchors import ANCHORS, Anchor
-from .controls import CONTROLS, control_source
+from .controls import CONTROLS, RESULT_PROOFS, control_source, intervention_check
 from .projects import AUDIT, HERE, TOOLCHAIN, Failure, Project, check_revision, command, modules, read_lock
 
 
@@ -28,6 +28,8 @@ class Case:
     fault: str
     mismatch: int = 2
     reason: str = "certificate mismatch"
+    filename: str = "PublishedINT8.lean"
+    emit_status: int = 0
 
     def argv(self, template: str, files: list[Path], proof: Path) -> list[str]:
         # Only the local registry supplies commands. Never run commands from a report.
@@ -35,12 +37,17 @@ class Case:
                 for word in shlex.split(template)]
 
     def commands(self) -> str:
-        """Copyable shell equivalent of the positive replay, with a fresh output directory."""
+        """Copyable shell equivalent of the checked replay, with a fresh output directory."""
         files = [Path(path) for path in self.files]
         proof = self.proof_path(Path("PROOF_DIR"))
         emit = shlex.join(self.argv(self.emit, files, proof))
         if self.stdout:
             emit += " > " + str(proof)
+        if self.emit_status:
+            emit = f"""{{ status=0
+{emit} || status=$?
+test "$status" -eq {self.emit_status}
+}}"""
         verify = shlex.join(self.argv(self.verify, files, proof))
         return ("out=$(mktemp -d) &&\n" + emit + " &&\n" + verify).replace("PROOF_DIR", '"$out"')
 
@@ -50,7 +57,7 @@ class Case:
 
     def proof_path(self, directory: Path) -> Path:
         if "{out}" in self.emit:
-            return directory / "issued" / "PublishedINT8.lean"
+            return directory / "issued" / self.filename
         return directory / "Proof.lean"
 
 
@@ -205,7 +212,7 @@ def invoke(folder: Path, args: list[str], status: int = 0, signal: str = "", *,
 def issue(folder: Path, case: Case, files: list[Path], scratch: Path) -> Path:
     scratch.mkdir()
     proof = case.proof_path(scratch)
-    result = invoke(folder, case.argv(case.emit, files, proof))
+    result = invoke(folder, case.argv(case.emit, files, proof), case.emit_status)
     if case.stdout:
         proof.write_bytes(result)
     if not proof.is_file() or proof.is_symlink() or not proof.stat().st_size:
@@ -239,7 +246,7 @@ def declaration(folder: Path, module: str, anchor: Anchor) -> dict:
     return dict(**asdict(anchor), file=relative, line=matches[0])
 
 
-def kernel_audit(folder: Path, scratch: Path, source: bytes) -> tuple[int, dict]:
+def kernel_audit(folder: Path, scratch: Path, source: bytes, anchor: Anchor | None = None) -> tuple[int, dict]:
     """Recompile the freshly issued original, check its theorem dependencies, replay its olean."""
     module = "FactoryReplay"
     verified = scratch / (module + ".lean")
@@ -251,7 +258,7 @@ def kernel_audit(folder: Path, scratch: Path, source: bytes) -> tuple[int, dict]
                     f"--root={scratch}", "-o", str(olean), str(verified)])
     audit = AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module)
     probe = scratch / "Audit.lean"
-    anchor = ANCHORS[folder.name]
+    anchor = anchor or ANCHORS[folder.name]
     probe.write_text(audit + "\n" + dependency_check(anchor))
     paths = command(folder, "lake", "env", "printenv", "LEAN_PATH").strip()
     env = ["lake", "env", "env", "LEAN_PATH=" + str(scratch) + os.pathsep + paths]
@@ -272,7 +279,7 @@ def kernel_audit(folder: Path, scratch: Path, source: bytes) -> tuple[int, dict]
 
 
 def control_audit(folder: Path, scratch: Path) -> dict:
-    """Prove that a single edit refutes exactly the original compiled acceptance condition."""
+    """Refute the compiled witness and the compiled result with the same edit."""
     module = "FactoryControl"
     probe = scratch / (module + ".lean")
     source = control_source(folder.name)
@@ -282,15 +289,17 @@ def control_audit(folder: Path, scratch: Path) -> dict:
     invoke(folder, env + ["lean", "--trust=0", "-s64000", "-DwarningAsError=true", f"--root={scratch}",
                           "-o", str(probe.with_suffix(".olean")), str(probe)])
     audit = scratch / "ControlAudit.lean"
-    audit.write_text(AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module))
+    audit.write_text(AUDIT.replace("-- IMPORTS", "import " + module).replace("-- MODULES", "`" + module)
+                     + "\n" + intervention_check(folder.name))
     log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(audit)])
     matches = re.findall(rb"^LEANFACTORY_AUDIT 1 ([0-9]+)$", log, re.M)
-    if len(matches) != 1 or int(matches[0]) < 2:
+    if (len(matches) != 1 or int(matches[0]) < 3 or
+            log.splitlines().count(b"LEANFACTORY_REFUTATIONS 2") != 1):
         raise Failure(f"{folder.name} incomplete typed intervention: {log[-500:]}")
     invoke(folder, env + ["leanchecker", module])
     step, anchor = CONTROLS[folder.name], ANCHORS[folder.name]
     return dict(target=step.target or anchor.record, sha256=sha(source.encode()), leanchecker=True,
-                theorems=int(matches[0]), refuted=anchor.witness)
+                theorems=int(matches[0]), refuted=anchor.witness, resultRefuted=anchor.result)
 
 
 def reject_case(folder: Path, case: Case, files: list[Path], scratch: Path) -> None:
@@ -371,7 +380,7 @@ def check_one(root: Path, project: Project, artifacts: Path | None = None) -> di
 
 def run(root: Path, jobs: int, artifacts: Path | None = None) -> dict:
     projects = read_lock()
-    if CASES.keys() != {p.name for p in projects} or not CASES.keys() == ANCHORS.keys() == CONTROLS.keys():
+    if CASES.keys() != {p.name for p in projects} or not CASES.keys() == ANCHORS.keys() == CONTROLS.keys() == RESULT_PROOFS.keys():
         raise Failure("certificate registry and project lock disagree")
     if artifacts is not None:
         artifacts.mkdir()

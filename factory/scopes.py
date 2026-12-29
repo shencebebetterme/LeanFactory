@@ -46,33 +46,29 @@ SCOPES = {
         "outputs. Trusts tensor selection and capture. Arbitrary floating-point rounding is outside scope.",
         "一层 PEFT 投影的六份原文件。按精确有理数核对实存权重和输出。信任张量选择与采集，未覆盖任意浮点舍入。"),
     "lean-wallet-calls": Scope(
-        "Attribution of calls, logs, rollback and skipped calls in the supported EVM wallet capture. "
-        "Trusts the execution journal and chain context.",
-        "支持的 EVM 钱包批次中调用与日志的归属、回滚和跳过情况。信任执行日志和链上下文。"),
+        "Attribution, rollback and skipped calls on local EVM batches. Additional proofs cover wallet decisions and complete viem retries for two RPC errors. Trusts capture, chain context and log attribution in ordinary mode. No finality claim.",
+        "本地 EVM 批次的归属、回滚与跳过项。另核验普通钱包决策及两种 RPC 错误下的完整 viem 重试。信任采集和链上下文，普通模式还信任日志归属。未证明终局性。"),
     "lean-erc7683": Scope(
         "One finalized resolver order under a fixed ERC-7683 protocol. Covers ABI values, prefix accounting "
         "and recipient. Trusts custody, finality and exact transfers.",
         "固定 ERC-7683 resolver 协议下单笔终局订单的 ABI、逐前缀会计与收款人。信任托管、终局性与精确转账。"),
     "lean-ai-labs": Scope(
-        "MiniAutodiff only. Seeded gradient increments for scalar integer FX graphs with addition and "
-        "multiplication. Extraction and float64 rounding remain external.",
-        "限 MiniAutodiff。证明整数标量加乘 FX 图的带种子梯度增量。导出过程与 float64 舍入仍在证明外。"),
+        "Seeded gradient increments for scalar FX addition and multiplication. Seven more CPU experiments test layout, strided views, E2M1, attention, signed division, Gloo and cache writes. Extraction and general floating-point rounding remain external.",
+        "标量加乘 FX 图的带种子梯度增量。另有七组 CPU 实验核验布局、步长视图、E2M1、注意力、有符号除法、Gloo 和缓存写入。未证明导出、通用浮点舍入或 GPU 执行。"),
     "lean-apache-arrow": Scope(
         "Unique take indices and per-row differences for ordinary --by-id. File replay also checks partition "
         "order and IPC indices. Trusts PyArrow decoding and stable ID assignment.",
         "普通 --by-id 模式下重排索引的唯一性和逐行差异。文件复验还检查分区顺序和 IPC 索引。信任 PyArrow 解码与稳定 ID 分配。"),
     "lean-safetensors": Scope(
-        "Two Qwen INT8 reports. Conditional change counts require half-peak frequencies, bounds and policy "
-        "coverage. The public proof checks selected score comparisons. Full-model inference is external.",
-        "两份 Qwen INT8 报告。变化计数依赖半峰频次、幅值界与舍入策略覆盖前提。公开证明核对选定分数，全模型推理在外部复验。"),
+        "The 168 Qwen INT8 summaries require frequency and per-word accuracy assumptions. Two full rows separately discharge these assumptions from 1,792 observed BF16 words and matching I8 bytes. Model extraction and full inference remain external.",
+        "Qwen INT8 的 168 份汇总需要频次与逐字精度前提。两整行另从实测的 1,792 个 BF16 权重与对应 I8 字节直接证明差异数。模型提取和完整推理在内核外。"),
     "lean-dlpack": Scope(
         "Read addresses across a versioned CPU DLPack handoff. Trusts the NumPy ABI and common allocation. "
         "Lifetime events, writes and GPU execution are outside the model.",
         "版本化 CPU DLPack 交接中的读取地址。信任 NumPy ABI 和共同分配区。未证明释放时序、写入和 GPU 执行。"),
     "lean-mxfp4-convert": Scope(
-        "Two small Safetensors files embedded in a pair record. Six fields and exact finite BF16 affine "
-        "outputs are covered. The full-size projection still relies on external byte observations at L4.",
-        "小投影记录内嵌两份完整 Safetensors，覆盖六个字段及有限 BF16 输入的精确仿射结果。完整大投影仍依赖外部字节观测，评 L4。"),
+        "Six Safetensors fields and exact finite BF16 affine outputs. The small pair runs offline. The full replay reads layer 0, expert 0 of GPT-OSS 20B and checks 5,760 rows. Trusts extraction and integer encoding. No GPU rounding guarantee.",
+        "两份 Safetensors 的六个字段与有限 BF16 激活的精确仿射输出。小样本离线复验，完整路径读取 GPT-OSS 20B 第 0 层第 0 个专家的 5,760 行。信任提取及整数编码，未证明 GPU 舍入。"),
     "lean-microscaling": Scope(
         "All finite MXFP4 × Q8_0 prefix words under the declared split or fused policy, up to 16 blocks "
         "per proof. Trusts capture and policy choice. Backend dispatch is outside scope.",
@@ -90,9 +86,8 @@ SCOPES = {
         "Trusts the recorded external results and host state. Network settlement is outside scope.",
         "给定 SDK 记录下 AP2 与 x402 结算决策、额度预留与许可。信任外部结果及主机状态，未证明网络清算。"),
     "lean-eth-requests": Scope(
-        "Prague execution request envelopes and typed Electra payloads. Covers order, uniqueness and byte "
-        "reconstruction. Trusts event provenance. Block validity and signatures remain external.",
-        "Prague 请求数组和 Electra 类型化载荷的顺序、唯一性与字节还原。信任事件来源，未证明区块有效性与签名。"),
+        "Electra order, uniqueness and byte reconstruction. Encoding, production and fee queues have separate observations. Assume complete logs, trusted callers, empty initial queues, one system call per block and excess up to 2,048. Block validity is external.",
+        "Electra 顺序、唯一性与字节还原。编码、生产和费用队列有独立实测记录。假定日志完整、调用者可信、起始队列为空、每块一次系统调用且超额量不超过 2,048。未证明区块有效性。"),
     "lean-crypto-tactics": Scope(
         "The single supported Clang IR shuffle exchanges two eight-byte halves for all lane values. "
         "Trusts the narrow IR reader. Whole-program compiler behavior is outside scope.",
@@ -105,4 +100,56 @@ SCOPES = {
         "Public serialization of two to four rows plus a 32-byte suffix under two packing models. "
         "Trusts the recorded rows and linked-code extraction. Coverage ends at the byte format.",
         "两个打包模型下 2 至 4 行与 32 字节后缀的公开序列化。信任所给行数据和链接代码提取，结论限于字节格式。"),
+}
+
+# Each caption accompanies a checked command, its input links and its actual Lean rule.
+EXTRA_SCOPES = {
+    "MiniGPU": Scope(
+        "Nine CPU tensor probes identify one fixed scale address per slot. Row-major reads displace 504 slots.",
+        "九轮 CPU 张量探针确定每个位置的固定读取地址。按行读取导致 504 个位置错位。"),
+    "MiniTensor": Scope(
+        "Two basis queries determine all integer scores for the measured strided view.",
+        "用两组基向量的观测推导给定步长视图的任意整数查询得分。"),
+    "MiniFloat": Scope(
+        "Check nearest-even E2M1 rounding on 98 observed codes, including both signs of zero.",
+        "核验含正负零的 98 个 E2M1 观测码及最近偶数舍入。"),
+    "MiniAttention": Scope(
+        "Two exact masked chunks. Omitting rescaling changes the ratio from −4/5 to +1.",
+        "两个带遮蔽的精确分块，遗漏重缩放后比值由 −4/5 变成 +1。"),
+    "MiniCompiler": Scope(
+        "Compare all signed bytes through compiled C. Right shift disagrees on 64 negative odd inputs.",
+        "穷举已编译 C 函数的有符号字节输入，右移替代除法错在 64 个负奇数上。"),
+    "MiniCollectives": Scope(
+        "Four Gloo ranks finish with equal sums under both strides. Their intermediate observations differ 18 times.",
+        "四进程 Gloo 两种步长的最终和相同，中间观测有 18 处差异。"),
+    "MiniKVCache": Scope(
+        "One shared-page write. Check every physical lane and derive that the other logical view is unchanged.",
+        "一次共享页写入，核对每个物理位置并推出另一个逻辑视图保持不变。"),
+    "wallet": Scope(
+        "Atomic SDK batch. Check polling, receipt attribution and transaction hashes from a supplied journal.",
+        "原子 SDK 批次。给定执行日志，核验轮询、收据归属和交易哈希。"),
+    "viem-allowed": Scope(
+        "A controlled −32601 followed by mined transactions. The policy allows fallback.",
+        "受控注入 −32601，后续交易实际打包。策略允许降级。"),
+    "viem-blocked": Scope(
+        "Anvil returned −32602. The SDK submitted transactions. Issuance exits 1 for policy refusal. Verification exits 0 for a correct rejection proof.",
+        "Anvil 返回 −32602，SDK 仍然提交。策略拒绝使发证退出 1，拒绝证明正确使核验退出 0。"),
+    "encode": Scope(
+        "Derive canonical Electra bytes from typed deposit, withdrawal and consolidation requests.",
+        "由类型化存款、提款和合并请求核验 Electra 编码。"),
+    "produce": Scope(
+        "Check request production from deposit logs, system returns and queue tails.",
+        "核验存款日志、系统返回和队列尾部对应的请求生产结果。"),
+    "queues": Scope(
+        "Block-by-block admission, fee, excess and FIFO order with empty initial queues.",
+        "从空队列出发逐块核对准入、费用、超额与先进先出顺序。"),
+    "qwen": Scope(
+        "Layer 21, row 567. All 896 BF16 words and matching ONNX I8 bytes. Difference counts are 3, 0, 3 for exact ratio, FP64 division and FP32 reciprocal.",
+        "第 21 层第 567 行全部 896 个 BF16 权重及对应 ONNX I8 字节。精确比例、FP64 除法、FP32 倒数乘法分别相差 3、0、3 处。"),
+    "qwen-wide": Scope(
+        "Layer 0, row 1486. The same three comparisons give 0, 1, 0 differences on 896 weights.",
+        "第 0 层第 1486 行的 896 个权重。相同三项比较分别相差 0、1、0 处。"),
+    "row-words": Scope(
+        "Exercise the row and tile proof on a small pair. The optional full replay uses all 16,588,800 weights in one expert projection.",
+        "用小投影复验逐行和分块证明。可选的完整复验覆盖一个专家投影的全部 16,588,800 个权重。"),
 }
