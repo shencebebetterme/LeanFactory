@@ -24,7 +24,7 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     assert.equal(paired.length,report.filter(r=>r.pair).length);
     assert.ok(paired.length>=8);
     assert.equal(manifest.entries.length,40+paired.length);
-    assert.equal(Object.keys(manifest.files).length,228+12*paired.length);
+    assert.equal(Object.keys(manifest.files).length,231+12*paired.length);
     assert.equal(await page.locator("#list button").count(),manifest.entries.length);
     for(const e of paired){
       const r=report.find(row=>row.label===e.label),p=r.pair;
@@ -32,6 +32,15 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
       assert.equal(e.modules.length,9);
       assert.equal(e.inputs.length,3);
       assert.equal(manifest.files[e.modules[7]].sha,p.contrast.sha256);
+      assert.deepEqual(e.replays,p.replays);
+      assert.deepEqual(e.replays.map(x=>x.exit),[0,2,2,2,0,2,2,2,1]);
+    }
+    const scans=manifest.entries.filter(r=>r.scan);
+    assert.deepEqual(scans.map(r=>r.key).sort(),["groups","nested"]);
+    assert.deepEqual(scans[0].scan,scans[1].scan);
+    const scanReport=JSON.parse(fs.readFileSync(join(home,"evidence/scan.json")));
+    for(const [k,h] of [["file","parquetSHA256"],["proof","proofSourceSHA256"],["cases","moduleSHA256"]]){
+      assert.equal(manifest.files[scans[0].scan[k]].sha,scanReport[h]);
     }
     assert.ok((await page.locator("#title").textContent()).includes("MiniCollectives"));
     for(const [path,file] of Object.entries(manifest.files)){
@@ -52,14 +61,29 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
               observed.open=true;
               document.getElementById("all").click();
               if(!document.querySelector("#measurements .different"))throw new Error(active.key);
+              const grid=[...document.querySelectorAll("#matrix button")];
+              if(grid.length!==9)throw new Error("missing verifier checks");
+              grid.forEach((b,k)=>{
+                b.click();
+                const test=active.replays[k];
+                if(+b.dataset.status!==test.exit||b.getAttribute("aria-pressed")!=="true")throw new Error(active.key);
+                const buttons=[...document.querySelectorAll("#selected-check button")];
+                if(buttons.length!==2)throw new Error("missing checked files");
+                for(const [i,digest] of [test.inputSHA256,test.proofSHA256].entries()){
+                  const path=buttons[i].dataset.file;
+                  if(data.files[path].sha!==digest)throw new Error(path);
+                  if(!document.getElementById("selected-check").textContent.includes(digest))throw new Error(digest);
+                }
+              });
               const labels=[...document.querySelectorAll("#tabs button")].map(b=>b.textContent);
-              if(labels.length!==9||new Set(labels).size!==9)throw new Error(active.key);
+              if(labels.length!==(active.scan?11:9)||new Set(labels).size!==labels.length)throw new Error(active.key);
               document.getElementById("all").click();
             }
             for(const b of document.querySelectorAll(".bar button")){
               if(![320,1440].includes(innerWidth)&&!b.getAttribute("data-file").includes("FactoryControl"))continue;
               b.click();
               const selected=b.dataset.file;
+              if(selected.endsWith(".parquet")&&!document.getElementById("source").textContent.includes("PAR1"))throw new Error("bad Parquet preview");
               if(!document.getElementById("get").href.endsWith(data.files[selected].data))throw new Error(selected);
               if(document.body.scrollWidth>innerWidth+1)check.push([active.key,b.textContent,document.body.scrollWidth]);
             }

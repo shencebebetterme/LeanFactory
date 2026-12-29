@@ -12,9 +12,9 @@
     "lean-lora": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
     "lean-quantization": "92136b6727f4c9e7e29d3097522c65701ec7ac29",
     "lean-resharding": "c703530be3ae6d9425bdab9c54789408254c2dbd",
-    "lean-seq-packing": "bdd51d06ec699646c83382dc7d91b059a1b38678",
-    "lean-stablehlo": "fb86038aaea7bfc04dd2972f31827e533fb26a15",
-    "lean-wallet-calls": "452e953be922ef9673237260530c80497d070bf1"
+    "lean-seq-packing": "f45a28b6c6b48d2a6288d8a58ed474e7adb64f25",
+    "lean-stablehlo": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+    "lean-wallet-calls": "7c11d2781c265675114b1943216f704dbf6b107d"
   },
   "rounding": {
     "line": 52,

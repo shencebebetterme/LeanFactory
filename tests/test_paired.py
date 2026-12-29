@@ -27,6 +27,7 @@ class Paired(unittest.TestCase):
             for key in ("first", "second", "bad"):
                 self.assertTrue(getattr(spec, key).endswith(".json"))
             self.assertTrue(more[label]["pair"]["contrast"]["rejection"])
+            self.assertTrue(more[label]["pair"]["contrast"]["resultRefuted"])
             self.assertEqual(more[label]["pair"]["fault"]["exit"], 1)
             self.assertEqual(set(spec.files) - live[spec.project]["compared"].keys(), set())
         self.assertEqual(len(origins), len(PAIRS))
@@ -49,6 +50,12 @@ class Paired(unittest.TestCase):
         validate_pair(label, primary, live[name])
         for edit in [
             lambda r, p, l: p.update(originalOnPeer=0),
+            lambda r, p, l: p["replays"].pop(),
+            lambda r, p, l: p["replays"][0].update(exit=False),
+            lambda r, p, l: p["replays"][1].update(exit=0),
+            lambda r, p, l: p["replays"][2].update(inputSHA256=p["fault"]["sha256"]),
+            lambda r, p, l: p["replays"][3].update(proofSHA256=p["proofSHA256"]),
+            lambda r, p, l: p["replays"][8].update(exit=0),
             lambda r, p, l: p.update(peerOnOriginal=False),
             lambda r, p, l: p.update(proofSHA256=r["proofSHA256"]),
             lambda r, p, l: p["inputs"][0].update(path=r["inputs"][0]["path"]),
@@ -61,6 +68,8 @@ class Paired(unittest.TestCase):
             lambda r, p, l: p["fault"]["observation"].update(lost=[]),
             lambda r, p, l: p["fault"]["observation"].update(lostLocal=[[True, 1]]),
             lambda r, p, l: p["contrast"].update(rejection=False),
+            lambda r, p, l: p["contrast"].update(resultRefuted=False),
+            lambda r, p, l: p["contrast"].update(resultRefuted=1),
             lambda r, p, l: p["contrast"].update(distinct=1),
             lambda r, p, l: p["contrast"].update(sameValue=False),
             lambda r, p, l: p["contrast"].update(leanchecker=False),
@@ -79,7 +88,7 @@ class Paired(unittest.TestCase):
 
     def test_exact_compiled_comparisons(self):
         spec = replace(PAIRS["groups"], anchor=link("", "claim", "sample", "checked", "rule"),
-                       distinct="decide +kernel")
+                       distinct="decide +kernel", deny="decide +kernel")
 
         def good(n):
             return (f"import Rule\ndef sample : Nat := {n}\n"
@@ -103,11 +112,16 @@ class Paired(unittest.TestCase):
                 compile_module("FactoryContrast", text.encode())
                 return compile_module("Verify", audit)
 
-            self.assertIn("LEANFACTORY_REFUSAL 1", inspect(source))
+            self.assertIn("LEANFACTORY_REFUSAL 2", inspect(source))
+            # A failed check need not falsify the result. At 2, < 2 fails but ≤ 2 holds.
+            with self.assertRaises(Failure):
+                inspect(contrast_source(spec, good(1), good(0), fault.replace(b":= 3", b":= 2")))
             for old, new, why in [
                 ("sample ≠ FactorySecond.sample", "(0 : Nat) ≠ 1", "wrong contrast"),
                 ("sample = FactoryFormat.sample", "sample = sample", "wrong contrast"),
                 ("¬recordedAcceptance", "¬(FactoryFault.sample < 1)", "different predicate"),
+                ("¬recordedResult", "¬recordedAcceptance", "different predicate"),
+                ("¬recordedResult", "¬(FactoryFault.sample ≤ 1)", "different predicate"),
                 ("rule sample checked", "rule sample (by decide)", "discarded"),
             ]:
                 with self.subTest(change=new), self.assertRaisesRegex(Failure, why):

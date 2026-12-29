@@ -56,7 +56,7 @@ class Bundle(unittest.TestCase):
     def test_changed_report_cannot_supply_instructions(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.assertEqual(len(RECORDS), 10)
+            self.assertEqual(len(RECORDS), 11)
             for record in RECORDS:
                 name = record + ".json"
                 raw = (HERE / "evidence" / name).read_bytes()

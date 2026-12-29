@@ -1,15 +1,21 @@
-/- This proof concerns the failed observation itself and the exact compiled
-   acceptance proposition. Substitute *all* local input definitions, since a
-   recording can include a policy or another parameter outside its payload. -/
+/- This proof concerns the recorded failure itself. The witness and the
+   conclusion can be different propositions. Refute both, substituting
+   every local input (including policies) in the compiled statements. -/
 open Lean in
-elab "recordedAcceptance" : term => do
+private def onFault (name : Name) : Lean.Elab.Term.TermElabM Expr := do
   let env ← getEnv
-  let .thmInfo w ← getConstInfo `WITNESS_NAME | throwError "missing acceptance theorem"
+  let .thmInfo w ← getConstInfo name | throwError "missing theorem {name}"
   return w.type.replace fun e =>
     if e.isConst && ((env.getModuleIdxFor? e.constName!).map fun i =>
        env.header.moduleNames[i.toNat]!) == some `FactoryReplay then
       some (mkConst (`FactoryFault ++ e.constName!) e.constLevels!)
     else none
 
+elab "recordedAcceptance" : term => onFault `WITNESS_NAME
+elab "recordedResult" : term => onFault `RESULT_NAME
+
 theorem rejection : ¬recordedAcceptance := by
   REFUSAL_TACTIC
+
+theorem resultFails : ¬recordedResult := by
+  DENY_TACTIC

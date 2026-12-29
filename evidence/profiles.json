@@ -562,7 +562,7 @@
       "project": "lean-wallet-calls",
       "proofSHA256": "c822d8b0162f48a424fb1e950b625185e2c33e621e2ea492e09edf0186ced09b",
       "rejection": null,
-      "revision": "452e953be922ef9673237260530c80497d070bf1",
+      "revision": "7c11d2781c265675114b1943216f704dbf6b107d",
       "stale": 1,
       "theorems": 4,
       "truncated": 1,
@@ -615,7 +615,7 @@
       "project": "lean-wallet-calls",
       "proofSHA256": "d635fec05ac089fe5c0c0ab100b618eb93441f4048a5d1304069ea2658caf829",
       "rejection": null,
-      "revision": "452e953be922ef9673237260530c80497d070bf1",
+      "revision": "7c11d2781c265675114b1943216f704dbf6b107d",
       "stale": 1,
       "theorems": 7,
       "truncated": 1,
@@ -668,7 +668,7 @@
       "project": "lean-wallet-calls",
       "proofSHA256": "1bc47b17a19a83e313e5beea3a494716c6250e9577565d4f3698226fd1f3c776",
       "rejection": null,
-      "revision": "452e953be922ef9673237260530c80497d070bf1",
+      "revision": "7c11d2781c265675114b1943216f704dbf6b107d",
       "stale": 1,
       "theorems": 7,
       "truncated": 1,
@@ -725,7 +725,7 @@
       "project": "lean-eth-requests",
       "proofSHA256": "1cb72815a34a14716f022cc7e933e59638b25551b9d38256a3723502cb2fde07",
       "rejection": null,
-      "revision": "cfbc1033c8621f286d52f76ee70d6d376075c26c",
+      "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
       "stale": 1,
       "theorems": 5,
       "truncated": 1,
@@ -782,7 +782,7 @@
       "project": "lean-eth-requests",
       "proofSHA256": "6439076abdf688df9e8dfe3f6dfd72182beddd28159a0b0ba921e526ea8c2b88",
       "rejection": null,
-      "revision": "cfbc1033c8621f286d52f76ee70d6d376075c26c",
+      "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
       "stale": 1,
       "theorems": 3,
       "truncated": 1,
@@ -839,7 +839,7 @@
       "project": "lean-eth-requests",
       "proofSHA256": "eecfb54e383095eda6943db1e4c0b3f264115a8e343ebb35463e50feeea1d037",
       "rejection": null,
-      "revision": "cfbc1033c8621f286d52f76ee70d6d376075c26c",
+      "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
       "stale": 1,
       "theorems": 4,
       "truncated": 1,
@@ -893,7 +893,7 @@
       "project": "lean-safetensors",
       "proofSHA256": "42c889c84fef0b574c07198cf257d68ec18e1201a298589e7fd35be746d242b2",
       "rejection": null,
-      "revision": "b430660d30b0847fc02667126a3174f2c5169017",
+      "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
       "stale": 1,
       "theorems": 16,
       "truncated": 1,
@@ -947,7 +947,7 @@
       "project": "lean-safetensors",
       "proofSHA256": "a2dd0fc8249ca5572127c5414a71fedce150c73408f66a7d8ac58a7d79339bc5",
       "rejection": null,
-      "revision": "b430660d30b0847fc02667126a3174f2c5169017",
+      "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
       "stale": 1,
       "theorems": 16,
       "truncated": 1,
@@ -1073,9 +1073,10 @@
           "leanchecker": true,
           "record": "GroupReplay.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "68ce5c86ecd86dcec0580309bbdb68cd26e54ce764cc671bd6e1a1dcfbca0869",
-          "theorems": 24
+          "sha256": "2ec974c40e730b1de4b872261f1d51eea5ac0a0ac872e110a8044cf524ed5a92",
+          "theorems": 25
         },
         "dependency": {
           "file": "ParquetGroups.lean",
@@ -1188,6 +1189,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/groups-safe.json",
+            "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+            "proofFor": "examples/groups-safe.json",
+            "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5"
+          },
+          {
+            "exit": 2,
+            "input": "examples/groups-safe.json",
+            "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+            "proofFor": "examples/groups-alt.json",
+            "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064"
+          },
+          {
+            "exit": 2,
+            "input": "examples/groups-safe.json",
+            "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+            "proofFor": "examples/groups-unsafe.json",
+            "proofSHA256": "76bf7ab9f350bd5bd4a685bba97ed08a95aa66a40ae9cf15750c84fe3263ed98"
+          },
+          {
+            "exit": 2,
+            "input": "examples/groups-alt.json",
+            "inputSHA256": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
+            "proofFor": "examples/groups-safe.json",
+            "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5"
+          },
+          {
+            "exit": 0,
+            "input": "examples/groups-alt.json",
+            "inputSHA256": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
+            "proofFor": "examples/groups-alt.json",
+            "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064"
+          },
+          {
+            "exit": 2,
+            "input": "examples/groups-alt.json",
+            "inputSHA256": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
+            "proofFor": "examples/groups-unsafe.json",
+            "proofSHA256": "76bf7ab9f350bd5bd4a685bba97ed08a95aa66a40ae9cf15750c84fe3263ed98"
+          },
+          {
+            "exit": 2,
+            "input": "examples/groups-unsafe.json",
+            "inputSHA256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e",
+            "proofFor": "examples/groups-safe.json",
+            "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5"
+          },
+          {
+            "exit": 2,
+            "input": "examples/groups-unsafe.json",
+            "inputSHA256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e",
+            "proofFor": "examples/groups-alt.json",
+            "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064"
+          },
+          {
+            "exit": 1,
+            "input": "examples/groups-unsafe.json",
+            "inputSHA256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e",
+            "proofFor": "examples/groups-unsafe.json",
+            "proofSHA256": "76bf7ab9f350bd5bd4a685bba97ed08a95aa66a40ae9cf15750c84fe3263ed98"
+          }
+        ],
         "theorems": 5,
         "truncated": 2,
         "verified": 0
@@ -1257,9 +1323,10 @@
           "leanchecker": true,
           "record": "ContinuationReplay.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "b9663e41d2e5d69026397197472d5129c59eafe6ea9eb42d3c48696080cbc51e",
-          "theorems": 36
+          "sha256": "d8013b26dcf3ba3f729d59d657f7b3da08249c35018e945602b4d3953dd702dd",
+          "theorems": 37
         },
         "dependency": {
           "file": "Reshard/Continuation.lean",
@@ -1339,6 +1406,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "496b5132bd08f7fa74641ce8e2b7b436edb7f601725f4add3a612faaacee048f",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/continuation/replay.json",
+            "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+            "proofFor": "examples/continuation/replay.json",
+            "proofSHA256": "3e47861089e5eaf870b34d7235d5f232b4c433e70493ee26261a461cfe1ba6c1"
+          },
+          {
+            "exit": 2,
+            "input": "examples/continuation/replay.json",
+            "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+            "proofFor": "examples/continuation/reseeded.json",
+            "proofSHA256": "496b5132bd08f7fa74641ce8e2b7b436edb7f601725f4add3a612faaacee048f"
+          },
+          {
+            "exit": 2,
+            "input": "examples/continuation/replay.json",
+            "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+            "proofFor": "examples/continuation/rng-drift.json",
+            "proofSHA256": "dec890082550d5f66397471c00812c5f860f310b2b4485fc937ec6996b2c447d"
+          },
+          {
+            "exit": 2,
+            "input": "examples/continuation/reseeded.json",
+            "inputSHA256": "1db1a2201602fa7fda69c2fbd77523b00515939519e53dd63b87c1cd828b5f2c",
+            "proofFor": "examples/continuation/replay.json",
+            "proofSHA256": "3e47861089e5eaf870b34d7235d5f232b4c433e70493ee26261a461cfe1ba6c1"
+          },
+          {
+            "exit": 0,
+            "input": "examples/continuation/reseeded.json",
+            "inputSHA256": "1db1a2201602fa7fda69c2fbd77523b00515939519e53dd63b87c1cd828b5f2c",
+            "proofFor": "examples/continuation/reseeded.json",
+            "proofSHA256": "496b5132bd08f7fa74641ce8e2b7b436edb7f601725f4add3a612faaacee048f"
+          },
+          {
+            "exit": 2,
+            "input": "examples/continuation/reseeded.json",
+            "inputSHA256": "1db1a2201602fa7fda69c2fbd77523b00515939519e53dd63b87c1cd828b5f2c",
+            "proofFor": "examples/continuation/rng-drift.json",
+            "proofSHA256": "dec890082550d5f66397471c00812c5f860f310b2b4485fc937ec6996b2c447d"
+          },
+          {
+            "exit": 2,
+            "input": "examples/continuation/rng-drift.json",
+            "inputSHA256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081",
+            "proofFor": "examples/continuation/replay.json",
+            "proofSHA256": "3e47861089e5eaf870b34d7235d5f232b4c433e70493ee26261a461cfe1ba6c1"
+          },
+          {
+            "exit": 2,
+            "input": "examples/continuation/rng-drift.json",
+            "inputSHA256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081",
+            "proofFor": "examples/continuation/reseeded.json",
+            "proofSHA256": "496b5132bd08f7fa74641ce8e2b7b436edb7f601725f4add3a612faaacee048f"
+          },
+          {
+            "exit": 1,
+            "input": "examples/continuation/rng-drift.json",
+            "inputSHA256": "5f73265294adf5a54083c2baf806a5a072a9c02850306960511d52d93ef48081",
+            "proofFor": "examples/continuation/rng-drift.json",
+            "proofSHA256": "dec890082550d5f66397471c00812c5f860f310b2b4485fc937ec6996b2c447d"
+          }
+        ],
         "theorems": 10,
         "truncated": 2,
         "verified": 0
@@ -1408,9 +1540,10 @@
           "leanchecker": true,
           "record": "Observed.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "5ca028592816bdf8d5f639a57f7c658c0e982958760abd8ffe5852a173b2a2de",
-          "theorems": 79
+          "sha256": "a3b1e350feb70aad6319610b3cddccdf1776670e8d7fc51ffcdc39f29fcf83dc",
+          "theorems": 80
         },
         "dependency": {
           "file": "Lora/Mixed.lean",
@@ -1497,6 +1630,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/mixed.json",
+            "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+            "proofFor": "examples/mixed.json",
+            "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade"
+          },
+          {
+            "exit": 2,
+            "input": "examples/mixed.json",
+            "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+            "proofFor": "examples/mixed-reversed.json",
+            "proofSHA256": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472"
+          },
+          {
+            "exit": 2,
+            "input": "examples/mixed.json",
+            "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+            "proofFor": "examples/mixed-bad.json",
+            "proofSHA256": "26ae3aa1cfa1492a64f716a818a1d63c816ea53d5e6c3e01b7e6c2f9e130f707"
+          },
+          {
+            "exit": 2,
+            "input": "examples/mixed-reversed.json",
+            "inputSHA256": "8b213593f1aea5c13b1d13ee2ed1f0589f097b470e11bc89267763e7f28beb6b",
+            "proofFor": "examples/mixed.json",
+            "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade"
+          },
+          {
+            "exit": 0,
+            "input": "examples/mixed-reversed.json",
+            "inputSHA256": "8b213593f1aea5c13b1d13ee2ed1f0589f097b470e11bc89267763e7f28beb6b",
+            "proofFor": "examples/mixed-reversed.json",
+            "proofSHA256": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472"
+          },
+          {
+            "exit": 2,
+            "input": "examples/mixed-reversed.json",
+            "inputSHA256": "8b213593f1aea5c13b1d13ee2ed1f0589f097b470e11bc89267763e7f28beb6b",
+            "proofFor": "examples/mixed-bad.json",
+            "proofSHA256": "26ae3aa1cfa1492a64f716a818a1d63c816ea53d5e6c3e01b7e6c2f9e130f707"
+          },
+          {
+            "exit": 2,
+            "input": "examples/mixed-bad.json",
+            "inputSHA256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9",
+            "proofFor": "examples/mixed.json",
+            "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade"
+          },
+          {
+            "exit": 2,
+            "input": "examples/mixed-bad.json",
+            "inputSHA256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9",
+            "proofFor": "examples/mixed-reversed.json",
+            "proofSHA256": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472"
+          },
+          {
+            "exit": 1,
+            "input": "examples/mixed-bad.json",
+            "inputSHA256": "29cc3504dedfa3e7a04bce2deb3cb529efd0b7a9a5256a9b2a82ec36cdc09be9",
+            "proofFor": "examples/mixed-bad.json",
+            "proofSHA256": "26ae3aa1cfa1492a64f716a818a1d63c816ea53d5e6c3e01b7e6c2f9e130f707"
+          }
+        ],
         "theorems": 55,
         "truncated": 2,
         "verified": 0
@@ -1567,9 +1765,10 @@
           "leanchecker": true,
           "record": "ReceiptReplay.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "dc053e7f4c505bdac3f360acfc5f1e0065c57a58c0249b5b83a7d7ab83d579fe",
-          "theorems": 14
+          "sha256": "40d44478282b5ba0c669daf8d9350bd43177f16366e74eca8f7b0d8f0283e17d",
+          "theorems": 15
         },
         "dependency": {
           "file": "Reorg/Receipts.lean",
@@ -1650,6 +1849,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/receipt-window.json",
+            "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+            "proofFor": "examples/receipt-window.json",
+            "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc"
+          },
+          {
+            "exit": 2,
+            "input": "examples/receipt-window.json",
+            "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+            "proofFor": "examples/receipt-narrow.json",
+            "proofSHA256": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7"
+          },
+          {
+            "exit": 2,
+            "input": "examples/receipt-window.json",
+            "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+            "proofFor": "examples/receipt-collision.json",
+            "proofSHA256": "f4ef47ad65c2a33c4d72edabcc0318c3676808658021df051192d5221e9b22ce"
+          },
+          {
+            "exit": 2,
+            "input": "examples/receipt-narrow.json",
+            "inputSHA256": "f1711352f29f7c8ccbad6156b9dad224b1200884ebd593e3cf3816a2979227ac",
+            "proofFor": "examples/receipt-window.json",
+            "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc"
+          },
+          {
+            "exit": 0,
+            "input": "examples/receipt-narrow.json",
+            "inputSHA256": "f1711352f29f7c8ccbad6156b9dad224b1200884ebd593e3cf3816a2979227ac",
+            "proofFor": "examples/receipt-narrow.json",
+            "proofSHA256": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7"
+          },
+          {
+            "exit": 2,
+            "input": "examples/receipt-narrow.json",
+            "inputSHA256": "f1711352f29f7c8ccbad6156b9dad224b1200884ebd593e3cf3816a2979227ac",
+            "proofFor": "examples/receipt-collision.json",
+            "proofSHA256": "f4ef47ad65c2a33c4d72edabcc0318c3676808658021df051192d5221e9b22ce"
+          },
+          {
+            "exit": 2,
+            "input": "examples/receipt-collision.json",
+            "inputSHA256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b",
+            "proofFor": "examples/receipt-window.json",
+            "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc"
+          },
+          {
+            "exit": 2,
+            "input": "examples/receipt-collision.json",
+            "inputSHA256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b",
+            "proofFor": "examples/receipt-narrow.json",
+            "proofSHA256": "40e8009e8f69eff8cc209088df13696be6167e056d73ebb1002f78388c6ebbc7"
+          },
+          {
+            "exit": 1,
+            "input": "examples/receipt-collision.json",
+            "inputSHA256": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b",
+            "proofFor": "examples/receipt-collision.json",
+            "proofSHA256": "f4ef47ad65c2a33c4d72edabcc0318c3676808658021df051192d5221e9b22ce"
+          }
+        ],
         "theorems": 3,
         "truncated": 2,
         "verified": 0
@@ -1731,9 +1995,10 @@
           "leanchecker": true,
           "record": "Observed.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "09a6abd46b3b6ac690d0e7130353bb17ea43396cd073570fc3ac9b114f080d25",
-          "theorems": 16
+          "sha256": "593aa206be840d7205c31aaa678b8fb50d52517328fea1932058de85c3aaca9e",
+          "theorems": 17
         },
         "dependency": {
           "file": "DLPack/Lifetime.lean",
@@ -1839,6 +2104,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/lifetime/numpy.json",
+            "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+            "proofFor": "examples/lifetime/numpy.json",
+            "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5"
+          },
+          {
+            "exit": 2,
+            "input": "examples/lifetime/numpy.json",
+            "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+            "proofFor": "examples/lifetime/numpy-alt.json",
+            "proofSHA256": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea"
+          },
+          {
+            "exit": 2,
+            "input": "examples/lifetime/numpy.json",
+            "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+            "proofFor": "examples/lifetime/numpy-bad.json",
+            "proofSHA256": "3b378b4934cbcb0d7541131496846ab650407275529f04ff8e250b7b52c7bd5c"
+          },
+          {
+            "exit": 2,
+            "input": "examples/lifetime/numpy-alt.json",
+            "inputSHA256": "0abea62078a8d52260cace2c6f6d4a34cb24ba35d155a1cab57c77a77e27009a",
+            "proofFor": "examples/lifetime/numpy.json",
+            "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5"
+          },
+          {
+            "exit": 0,
+            "input": "examples/lifetime/numpy-alt.json",
+            "inputSHA256": "0abea62078a8d52260cace2c6f6d4a34cb24ba35d155a1cab57c77a77e27009a",
+            "proofFor": "examples/lifetime/numpy-alt.json",
+            "proofSHA256": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea"
+          },
+          {
+            "exit": 2,
+            "input": "examples/lifetime/numpy-alt.json",
+            "inputSHA256": "0abea62078a8d52260cace2c6f6d4a34cb24ba35d155a1cab57c77a77e27009a",
+            "proofFor": "examples/lifetime/numpy-bad.json",
+            "proofSHA256": "3b378b4934cbcb0d7541131496846ab650407275529f04ff8e250b7b52c7bd5c"
+          },
+          {
+            "exit": 2,
+            "input": "examples/lifetime/numpy-bad.json",
+            "inputSHA256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0",
+            "proofFor": "examples/lifetime/numpy.json",
+            "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5"
+          },
+          {
+            "exit": 2,
+            "input": "examples/lifetime/numpy-bad.json",
+            "inputSHA256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0",
+            "proofFor": "examples/lifetime/numpy-alt.json",
+            "proofSHA256": "ed3dd0182b4b1863f5867702f0004cf1292df28c72c7ecaecda9b38ff764b0ea"
+          },
+          {
+            "exit": 1,
+            "input": "examples/lifetime/numpy-bad.json",
+            "inputSHA256": "9233e9f26587c6177003ce8b924363e068e6e52b11f4151899d33e7c6defc4b0",
+            "proofFor": "examples/lifetime/numpy-bad.json",
+            "proofSHA256": "3b378b4934cbcb0d7541131496846ab650407275529f04ff8e250b7b52c7bd5c"
+          }
+        ],
         "theorems": 3,
         "truncated": 2,
         "verified": 0
@@ -1923,9 +2253,10 @@
           "leanchecker": true,
           "record": "WorkerReplay.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "7c58eab1b60dfc555dcf6f8d9a0267f6c22ed83a0392324a76c6ec59e6240a0b",
-          "theorems": 21
+          "sha256": "90d9c727614a56bc56a2eb5924206deb61741cbca9fcc2eacde4950cecbbe15e",
+          "theorems": 23
         },
         "dependency": {
           "file": "Moe/Workers.lean",
@@ -2038,6 +2369,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/workers.json",
+            "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+            "proofFor": "examples/workers.json",
+            "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424"
+          },
+          {
+            "exit": 2,
+            "input": "examples/workers.json",
+            "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+            "proofFor": "examples/workers-alt.json",
+            "proofSHA256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca"
+          },
+          {
+            "exit": 2,
+            "input": "examples/workers.json",
+            "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+            "proofFor": "examples/workers-bad.json",
+            "proofSHA256": "d5be94b0ad2dcd7feeccacb1c872c05a2cc207b6ba202432d5d1274a10b97ee6"
+          },
+          {
+            "exit": 2,
+            "input": "examples/workers-alt.json",
+            "inputSHA256": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",
+            "proofFor": "examples/workers.json",
+            "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424"
+          },
+          {
+            "exit": 0,
+            "input": "examples/workers-alt.json",
+            "inputSHA256": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",
+            "proofFor": "examples/workers-alt.json",
+            "proofSHA256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca"
+          },
+          {
+            "exit": 2,
+            "input": "examples/workers-alt.json",
+            "inputSHA256": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",
+            "proofFor": "examples/workers-bad.json",
+            "proofSHA256": "d5be94b0ad2dcd7feeccacb1c872c05a2cc207b6ba202432d5d1274a10b97ee6"
+          },
+          {
+            "exit": 2,
+            "input": "examples/workers-bad.json",
+            "inputSHA256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003",
+            "proofFor": "examples/workers.json",
+            "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424"
+          },
+          {
+            "exit": 2,
+            "input": "examples/workers-bad.json",
+            "inputSHA256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003",
+            "proofFor": "examples/workers-alt.json",
+            "proofSHA256": "64b622dc7f761d239915641d4487cf223981247b875b8b82e00824cb1fd940ca"
+          },
+          {
+            "exit": 1,
+            "input": "examples/workers-bad.json",
+            "inputSHA256": "334e042179f1d184dbd10525b4729fdb1e6c56dd28c51a1909951830c0735003",
+            "proofFor": "examples/workers-bad.json",
+            "proofSHA256": "d5be94b0ad2dcd7feeccacb1c872c05a2cc207b6ba202432d5d1274a10b97ee6"
+          }
+        ],
         "theorems": 5,
         "truncated": 2,
         "verified": 0
@@ -2106,9 +2502,10 @@
           "leanchecker": true,
           "record": "SettlementReplay.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "9fbcaac06bcf908e75278643cc9014b34d227d5eb4ffee2e1684fd38666038fd",
-          "theorems": 23
+          "sha256": "6d09e3fc7adf2acb71b44a23d978ebdb86968dc968cb153db6007f3ce81ba028",
+          "theorems": 24
         },
         "dependency": {
           "file": "Payments/SettlementSafety.lean",
@@ -2184,6 +2581,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/settlement-retry.json",
+            "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+            "proofFor": "examples/settlement-retry.json",
+            "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2"
+          },
+          {
+            "exit": 2,
+            "input": "examples/settlement-retry.json",
+            "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+            "proofFor": "examples/settlement-pending.json",
+            "proofSHA256": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b"
+          },
+          {
+            "exit": 2,
+            "input": "examples/settlement-retry.json",
+            "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+            "proofFor": "examples/settlement-duplicate.json",
+            "proofSHA256": "06281e85e8c918dc0fce96f3338d6139a56633f9c534d67ae24fc69d4853b6a1"
+          },
+          {
+            "exit": 2,
+            "input": "examples/settlement-pending.json",
+            "inputSHA256": "8fe58da9e849829eb26c771726dd3661ebcda147c6ee23704250bd73e94a19c9",
+            "proofFor": "examples/settlement-retry.json",
+            "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2"
+          },
+          {
+            "exit": 0,
+            "input": "examples/settlement-pending.json",
+            "inputSHA256": "8fe58da9e849829eb26c771726dd3661ebcda147c6ee23704250bd73e94a19c9",
+            "proofFor": "examples/settlement-pending.json",
+            "proofSHA256": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b"
+          },
+          {
+            "exit": 2,
+            "input": "examples/settlement-pending.json",
+            "inputSHA256": "8fe58da9e849829eb26c771726dd3661ebcda147c6ee23704250bd73e94a19c9",
+            "proofFor": "examples/settlement-duplicate.json",
+            "proofSHA256": "06281e85e8c918dc0fce96f3338d6139a56633f9c534d67ae24fc69d4853b6a1"
+          },
+          {
+            "exit": 2,
+            "input": "examples/settlement-duplicate.json",
+            "inputSHA256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173",
+            "proofFor": "examples/settlement-retry.json",
+            "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2"
+          },
+          {
+            "exit": 2,
+            "input": "examples/settlement-duplicate.json",
+            "inputSHA256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173",
+            "proofFor": "examples/settlement-pending.json",
+            "proofSHA256": "c3dcc285af82b75839a7f821c90ce815d84f1929066749176da3a68b1516910b"
+          },
+          {
+            "exit": 1,
+            "input": "examples/settlement-duplicate.json",
+            "inputSHA256": "ce4edc9e6bd0959d5e34a044bf74ec00d0ca6a0742dedb2f1bdaf18343987173",
+            "proofFor": "examples/settlement-duplicate.json",
+            "proofSHA256": "06281e85e8c918dc0fce96f3338d6139a56633f9c534d67ae24fc69d4853b6a1"
+          }
+        ],
         "theorems": 5,
         "truncated": 2,
         "verified": 0
@@ -2252,9 +2714,10 @@
           "leanchecker": true,
           "record": "ConcreteVault.Custody.sample",
           "rejection": true,
+          "resultRefuted": true,
           "sameValue": true,
-          "sha256": "88eb9d501de4c588bfd9cc3ebb63ee29cbeb4dc1d65fdc9baa0bf634eabce1ed",
-          "theorems": 20
+          "sha256": "206da6fef7b38c2d08ed44080f272a662f29697d1749c396f0a75f184bf168c0",
+          "theorems": 21
         },
         "dependency": {
           "file": "Vault/Custody/History.lean",
@@ -2333,6 +2796,71 @@
         "originalOnPeer": 2,
         "peerOnOriginal": 2,
         "proofSHA256": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/custody.evm.json",
+            "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+            "proofFor": "examples/custody.evm.json",
+            "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913"
+          },
+          {
+            "exit": 2,
+            "input": "examples/custody.evm.json",
+            "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+            "proofFor": "examples/custody-late-fill.evm.json",
+            "proofSHA256": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4"
+          },
+          {
+            "exit": 2,
+            "input": "examples/custody.evm.json",
+            "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+            "proofFor": "examples/custody-double-refund.evm.json",
+            "proofSHA256": "2605b251641e02228c3ae5a02284e1d972338af435c9893d7b9b75b66f8e36b3"
+          },
+          {
+            "exit": 2,
+            "input": "examples/custody-late-fill.evm.json",
+            "inputSHA256": "2cdd216860a8bd8468d3ebbea6225711494c7ac103b17d7835eab5ee78f2a539",
+            "proofFor": "examples/custody.evm.json",
+            "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913"
+          },
+          {
+            "exit": 0,
+            "input": "examples/custody-late-fill.evm.json",
+            "inputSHA256": "2cdd216860a8bd8468d3ebbea6225711494c7ac103b17d7835eab5ee78f2a539",
+            "proofFor": "examples/custody-late-fill.evm.json",
+            "proofSHA256": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4"
+          },
+          {
+            "exit": 2,
+            "input": "examples/custody-late-fill.evm.json",
+            "inputSHA256": "2cdd216860a8bd8468d3ebbea6225711494c7ac103b17d7835eab5ee78f2a539",
+            "proofFor": "examples/custody-double-refund.evm.json",
+            "proofSHA256": "2605b251641e02228c3ae5a02284e1d972338af435c9893d7b9b75b66f8e36b3"
+          },
+          {
+            "exit": 2,
+            "input": "examples/custody-double-refund.evm.json",
+            "inputSHA256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2",
+            "proofFor": "examples/custody.evm.json",
+            "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913"
+          },
+          {
+            "exit": 2,
+            "input": "examples/custody-double-refund.evm.json",
+            "inputSHA256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2",
+            "proofFor": "examples/custody-late-fill.evm.json",
+            "proofSHA256": "aa5f1d8bdcb7c579031336aa1e49431fb7136d3bfe2830db693305518e84e4d4"
+          },
+          {
+            "exit": 1,
+            "input": "examples/custody-double-refund.evm.json",
+            "inputSHA256": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2",
+            "proofFor": "examples/custody-double-refund.evm.json",
+            "proofSHA256": "2605b251641e02228c3ae5a02284e1d972338af435c9893d7b9b75b66f8e36b3"
+          }
+        ],
         "theorems": 5,
         "truncated": 2,
         "verified": 0
@@ -2343,6 +2871,2200 @@
       "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
       "stale": 2,
       "theorems": 5,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/overlap.py examples/overlap.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/overlap.py examples/overlap.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "OverlapReplay.checked",
+        "resultRefuted": "OverlapReplay.result",
+        "sha256": "5717b651fcbdadd6fcb3d885a3c8d2c7e3885581f3160f9a07c0d46401fae318",
+        "target": "OverlapReplay.sample",
+        "theorems": 10
+      },
+      "dependency": {
+        "file": "Overlap.lean",
+        "line": 446,
+        "record": "OverlapReplay.sample",
+        "result": "OverlapReplay.result",
+        "resultType": "Collectives.Overlap.Result OverlapReplay.sample",
+        "rule": "Collectives.Overlap.sound",
+        "ruleType": "\u2200 {s : Collectives.Overlap.Recording}, Collectives.Overlap.check s = true \u2192 Collectives.Overlap.Result s",
+        "witness": "OverlapReplay.checked",
+        "witnessType": "Collectives.Overlap.check OverlapReplay.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "ffe2dff318c304e7520f8d31ca152bf50cd25c15ab606d0ce629bb8b1c293ca5",
+          "alternateSHA256": "81293ac455f07e23d3e2fc7e1e25806c73aaa32c567104dcf3e7d7c6fde49928",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/overlap.json",
+          "sha256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3"
+        }
+      ],
+      "issued": 0,
+      "label": "overlap",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "blocked": [],
+        "calls": 6,
+        "drain": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "error": null,
+        "groups": 3,
+        "order": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ranks": 3,
+        "retries": 0,
+        "submits": 6,
+        "syncs": 6,
+        "timeouts": 0,
+        "waitAttempts": 6
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/overlap.py examples/overlap-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/overlap.py examples/overlap-alt.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "OverlapReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "2d41d6ec3970be631280d9786f1c879d2f42b2f940c08f6a85127648628a5700",
+          "theorems": 48
+        },
+        "dependency": {
+          "file": "Overlap.lean",
+          "line": 446,
+          "record": "OverlapReplay.sample",
+          "result": "OverlapReplay.result",
+          "resultType": "Collectives.Overlap.Result OverlapReplay.sample",
+          "rule": "Collectives.Overlap.sound",
+          "ruleType": "\u2200 {s : Collectives.Overlap.Recording}, Collectives.Overlap.check s = true \u2192 Collectives.Overlap.Result s",
+          "witness": "OverlapReplay.checked",
+          "witnessType": "Collectives.Overlap.check OverlapReplay.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/overlap.py examples/overlap-cycle.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/overlap.py examples/overlap-cycle.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/overlap.py examples/overlap-cycle.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "wait_cycle",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "175168c2839ec6422fc793f8dfe649755282e8bddf18aab74c29b20acc4ef02d",
+              "alternateSHA256": "5291e0cfbf4dd5594cf7027e0519b9ff1082ecb1c0b2006b9bc264f78689d033",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/overlap-cycle.json",
+              "sha256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "blocked": [
+              [
+                [
+                  0,
+                  1
+                ],
+                1,
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                2,
+                [
+                  2,
+                  1
+                ]
+              ],
+              [
+                [
+                  2,
+                  1
+                ],
+                0,
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "calls": 6,
+            "drain": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "error": "wait_cycle",
+            "groups": 3,
+            "order": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "ranks": 3,
+            "retries": 1,
+            "submits": 6,
+            "syncs": 6,
+            "timeouts": 1,
+            "waitAttempts": 7
+          },
+          "path": "examples/overlap-cycle.json",
+          "proofSHA256": "9d37d01c955d17bf0b17a17550608e2893c4d8dce737cffbb89554b9a8f4634b",
+          "sha256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "16a065186c60429196996a55e453bc199c9c975a108fe335e26e385a3b1e90bf",
+            "alternateSHA256": "b39420415623299f0884ddd6df2410134e54b3797211653baa7228b93b9b6c94",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/overlap-alt.json",
+            "sha256": "9ecbbb2a0c68ef35f6d6e063ae4df351c6183d8bcae95b918217a2957ca76ce5"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "blocked": [],
+          "calls": 6,
+          "drain": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "error": null,
+          "groups": 3,
+          "order": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "ranks": 3,
+          "retries": 0,
+          "submits": 6,
+          "syncs": 6,
+          "timeouts": 0,
+          "waitAttempts": 6
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "b75b4939b2115c2af347ca4bf361b69269456585139e7d8e3b43c618da2e57cf",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/overlap.json",
+            "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+            "proofFor": "examples/overlap.json",
+            "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3"
+          },
+          {
+            "exit": 2,
+            "input": "examples/overlap.json",
+            "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+            "proofFor": "examples/overlap-alt.json",
+            "proofSHA256": "b75b4939b2115c2af347ca4bf361b69269456585139e7d8e3b43c618da2e57cf"
+          },
+          {
+            "exit": 2,
+            "input": "examples/overlap.json",
+            "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+            "proofFor": "examples/overlap-cycle.json",
+            "proofSHA256": "9d37d01c955d17bf0b17a17550608e2893c4d8dce737cffbb89554b9a8f4634b"
+          },
+          {
+            "exit": 2,
+            "input": "examples/overlap-alt.json",
+            "inputSHA256": "9ecbbb2a0c68ef35f6d6e063ae4df351c6183d8bcae95b918217a2957ca76ce5",
+            "proofFor": "examples/overlap.json",
+            "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3"
+          },
+          {
+            "exit": 0,
+            "input": "examples/overlap-alt.json",
+            "inputSHA256": "9ecbbb2a0c68ef35f6d6e063ae4df351c6183d8bcae95b918217a2957ca76ce5",
+            "proofFor": "examples/overlap-alt.json",
+            "proofSHA256": "b75b4939b2115c2af347ca4bf361b69269456585139e7d8e3b43c618da2e57cf"
+          },
+          {
+            "exit": 2,
+            "input": "examples/overlap-alt.json",
+            "inputSHA256": "9ecbbb2a0c68ef35f6d6e063ae4df351c6183d8bcae95b918217a2957ca76ce5",
+            "proofFor": "examples/overlap-cycle.json",
+            "proofSHA256": "9d37d01c955d17bf0b17a17550608e2893c4d8dce737cffbb89554b9a8f4634b"
+          },
+          {
+            "exit": 2,
+            "input": "examples/overlap-cycle.json",
+            "inputSHA256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e",
+            "proofFor": "examples/overlap.json",
+            "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3"
+          },
+          {
+            "exit": 2,
+            "input": "examples/overlap-cycle.json",
+            "inputSHA256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e",
+            "proofFor": "examples/overlap-alt.json",
+            "proofSHA256": "b75b4939b2115c2af347ca4bf361b69269456585139e7d8e3b43c618da2e57cf"
+          },
+          {
+            "exit": 1,
+            "input": "examples/overlap-cycle.json",
+            "inputSHA256": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e",
+            "proofFor": "examples/overlap-cycle.json",
+            "proofSHA256": "9d37d01c955d17bf0b17a17550608e2893c4d8dce737cffbb89554b9a8f4634b"
+          }
+        ],
+        "theorems": 13,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-collectives",
+      "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3",
+      "rejection": null,
+      "revision": "56d640719b9dc8c62e500e89206d88844a090715",
+      "stale": 2,
+      "theorems": 13,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/kv.py examples/kv/swap.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/kv.py examples/kv/swap.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "KVReplay.checked",
+        "resultRefuted": "KVReplay.result",
+        "sha256": "1545e3de74d56933a75932d13bf3e9aa6ded0f329c3b4cfd0bcb3304a4fdae7c",
+        "target": "KVReplay.sample",
+        "theorems": 9
+      },
+      "dependency": {
+        "file": "Packing/KV.lean",
+        "line": 332,
+        "record": "KVReplay.sample",
+        "result": "KVReplay.result",
+        "resultType": "\u2200 (i : Nat) (s : Packing.KV.Source),\n  KVReplay.sample.requests[i]? = some s \u2192\n    Packing.KV.stream KVReplay.sample i = Packing.KV.independent KVReplay.sample.layers s",
+        "rule": "Packing.KV.decode_equivalence",
+        "ruleType": "\u2200 {t : Packing.KV.Trace},\n  Packing.KV.check t = true \u2192\n    \u2200 (i : Nat) (s : Packing.KV.Source),\n      t.requests[i]? = some s \u2192 Packing.KV.stream t i = Packing.KV.independent t.layers s",
+        "witness": "KVReplay.checked",
+        "witnessType": "Packing.KV.check KVReplay.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "671246238363ea74af8368b38224c2d344cc6307a0dfd5b4e155179a94c8b9cf",
+          "alternateSHA256": "b9dfa6c00e714f310199cffbcaff2089290cc8708d919d230ca5f9a0587a7d97",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/kv/swap.json",
+          "sha256": "b71ccb8174c3c26b940e7d851ac346448cc00095e60f093b4cbc237ab21a5abc"
+        }
+      ],
+      "issued": 0,
+      "label": "kv-decode",
+      "leanchecker": true,
+      "observation": {
+        "cache_words": 352,
+        "frames": 3,
+        "greedy_changes": 0,
+        "layers": 2,
+        "logit_changes": 0,
+        "logits": 80,
+        "queries": 10,
+        "requests": 2,
+        "valid": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/kv.py examples/kv/compact.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/kv.py examples/kv/compact.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "KVReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "835bdd9c0c9352b921b00ff6bea445ebdc61df0f70f0d72723dfec54d75f05dc",
+          "theorems": 30
+        },
+        "dependency": {
+          "file": "Packing/KV.lean",
+          "line": 332,
+          "record": "KVReplay.sample",
+          "result": "KVReplay.result",
+          "resultType": "\u2200 (i : Nat) (s : Packing.KV.Source),\n  KVReplay.sample.requests[i]? = some s \u2192\n    Packing.KV.stream KVReplay.sample i = Packing.KV.independent KVReplay.sample.layers s",
+          "rule": "Packing.KV.decode_equivalence",
+          "ruleType": "\u2200 {t : Packing.KV.Trace},\n  Packing.KV.check t = true \u2192\n    \u2200 (i : Nat) (s : Packing.KV.Source),\n      t.requests[i]? = some s \u2192 Packing.KV.stream t i = Packing.KV.independent t.layers s",
+          "witness": "KVReplay.checked",
+          "witnessType": "Packing.KV.check KVReplay.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/kv.py examples/kv/stale.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/kv.py examples/kv/stale.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/kv.py examples/kv/stale.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "cache_history",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "bca97c727b20ad4e37d4b567054236c197695c830cbac4f881bc2159e1cbfe25",
+              "alternateSHA256": "aa369e95bd94758602cd88fa8435d42d35074bfd83c4c93ff5f3973a294a1276",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/kv/stale.json",
+              "sha256": "d0ab3184e6d79cb43c1972834e1cb97eaf6317c782e888ffc7896317982251ca"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "cache_words": 352,
+            "divergent_request": 1,
+            "error": "cache_history",
+            "first": {
+              "actual": -288,
+              "channel": 0,
+              "expected": -863,
+              "field": "key",
+              "frame": 1,
+              "layer": 1,
+              "request": 1,
+              "row": 0,
+              "slot": 1
+            },
+            "frames": 3,
+            "greedy_changes": 0,
+            "layers": 2,
+            "logit_changes": 40,
+            "logits": 80,
+            "queries": 10,
+            "requests": 2,
+            "valid": false
+          },
+          "path": "examples/kv/stale.json",
+          "proofSHA256": "152f876ab78800b5edbe7d3ce5f8732220aff528b3df333a0595704ae7ca6405",
+          "sha256": "d0ab3184e6d79cb43c1972834e1cb97eaf6317c782e888ffc7896317982251ca",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "0b74b6cee7b25df16c0573b038a28ebc1e194d9d8d32221ee23b647b79848249",
+            "alternateSHA256": "e6c6a39d5407375519d4c966a2bb507e105fbdc372e826d29eb8e38431dabdb8",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/kv/compact.json",
+            "sha256": "60b1c637c0ada5d5f67f5b9252329408eaa15f0900220962bad35481b97b0d39"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "cache_words": 400,
+          "frames": 3,
+          "greedy_changes": 0,
+          "layers": 2,
+          "logit_changes": 0,
+          "logits": 64,
+          "queries": 8,
+          "requests": 2,
+          "valid": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "f7c91b2ff3a150a1c3221cd69ecd1fd1ab71c58b50179255ba9169e3ff8b00ef",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/kv/swap.json",
+            "inputSHA256": "b71ccb8174c3c26b940e7d851ac346448cc00095e60f093b4cbc237ab21a5abc",
+            "proofFor": "examples/kv/swap.json",
+            "proofSHA256": "4e68cd912a01c07a821b8d313da8b578b48aa8f79524b1d814d57924511407f4"
+          },
+          {
+            "exit": 2,
+            "input": "examples/kv/swap.json",
+            "inputSHA256": "b71ccb8174c3c26b940e7d851ac346448cc00095e60f093b4cbc237ab21a5abc",
+            "proofFor": "examples/kv/compact.json",
+            "proofSHA256": "f7c91b2ff3a150a1c3221cd69ecd1fd1ab71c58b50179255ba9169e3ff8b00ef"
+          },
+          {
+            "exit": 2,
+            "input": "examples/kv/swap.json",
+            "inputSHA256": "b71ccb8174c3c26b940e7d851ac346448cc00095e60f093b4cbc237ab21a5abc",
+            "proofFor": "examples/kv/stale.json",
+            "proofSHA256": "152f876ab78800b5edbe7d3ce5f8732220aff528b3df333a0595704ae7ca6405"
+          },
+          {
+            "exit": 2,
+            "input": "examples/kv/compact.json",
+            "inputSHA256": "60b1c637c0ada5d5f67f5b9252329408eaa15f0900220962bad35481b97b0d39",
+            "proofFor": "examples/kv/swap.json",
+            "proofSHA256": "4e68cd912a01c07a821b8d313da8b578b48aa8f79524b1d814d57924511407f4"
+          },
+          {
+            "exit": 0,
+            "input": "examples/kv/compact.json",
+            "inputSHA256": "60b1c637c0ada5d5f67f5b9252329408eaa15f0900220962bad35481b97b0d39",
+            "proofFor": "examples/kv/compact.json",
+            "proofSHA256": "f7c91b2ff3a150a1c3221cd69ecd1fd1ab71c58b50179255ba9169e3ff8b00ef"
+          },
+          {
+            "exit": 2,
+            "input": "examples/kv/compact.json",
+            "inputSHA256": "60b1c637c0ada5d5f67f5b9252329408eaa15f0900220962bad35481b97b0d39",
+            "proofFor": "examples/kv/stale.json",
+            "proofSHA256": "152f876ab78800b5edbe7d3ce5f8732220aff528b3df333a0595704ae7ca6405"
+          },
+          {
+            "exit": 2,
+            "input": "examples/kv/stale.json",
+            "inputSHA256": "d0ab3184e6d79cb43c1972834e1cb97eaf6317c782e888ffc7896317982251ca",
+            "proofFor": "examples/kv/swap.json",
+            "proofSHA256": "4e68cd912a01c07a821b8d313da8b578b48aa8f79524b1d814d57924511407f4"
+          },
+          {
+            "exit": 2,
+            "input": "examples/kv/stale.json",
+            "inputSHA256": "d0ab3184e6d79cb43c1972834e1cb97eaf6317c782e888ffc7896317982251ca",
+            "proofFor": "examples/kv/compact.json",
+            "proofSHA256": "f7c91b2ff3a150a1c3221cd69ecd1fd1ab71c58b50179255ba9169e3ff8b00ef"
+          },
+          {
+            "exit": 1,
+            "input": "examples/kv/stale.json",
+            "inputSHA256": "d0ab3184e6d79cb43c1972834e1cb97eaf6317c782e888ffc7896317982251ca",
+            "proofFor": "examples/kv/stale.json",
+            "proofSHA256": "152f876ab78800b5edbe7d3ce5f8732220aff528b3df333a0595704ae7ca6405"
+          }
+        ],
+        "theorems": 8,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-seq-packing",
+      "proofSHA256": "4e68cd912a01c07a821b8d313da8b578b48aa8f79524b1d814d57924511407f4",
+      "rejection": null,
+      "revision": "f45a28b6c6b48d2a6288d8a58ed474e7adb64f25",
+      "stale": 2,
+      "theorems": 8,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S tools/check_window.py examples/window/wrapped.json --write \"$out\"/Proof.lean &&\npython3 -S tools/check_window.py examples/window/wrapped.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "WindowReplay.checked",
+        "resultRefuted": "WindowReplay.result",
+        "sha256": "8e04211f89652afb032ca6ac4823bd151ae1b09c3f2c692e080ade9fd337c49d",
+        "target": "WindowReplay.sample",
+        "theorems": 9
+      },
+      "dependency": {
+        "file": "StableHLO/Window.lean",
+        "line": 553,
+        "record": "WindowReplay.sample",
+        "result": "WindowReplay.result",
+        "resultType": "StableHLO.Window.Correct WindowReplay.sample",
+        "rule": "StableHLO.Window.sound",
+        "ruleType": "\u2200 {r : StableHLO.Window.Record}, StableHLO.Window.check r = true \u2192 StableHLO.Window.Correct r",
+        "witness": "WindowReplay.checked",
+        "witnessType": "StableHLO.Window.check WindowReplay.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "87481c6aff39660d71ace17b1edb6e787ec56bf40d2b28e95495e13792f2d495",
+          "alternateSHA256": "b04928d6459af58ca8e930a52d4aa8ff8b4f823dbbdbd7ac3fc03b8e8fe74300",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/window/wrapped.json",
+          "sha256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59"
+        }
+      ],
+      "issued": 0,
+      "label": "window",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "origin_mismatches": 0,
+        "source_offsets": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "start_tuples": 4320,
+        "target_offsets": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "word_mismatches": 0,
+        "words": 26,
+        "wrap": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S tools/check_window.py examples/window/saturated.json --write \"$out\"/Proof.lean &&\npython3 -S tools/check_window.py examples/window/saturated.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "WindowReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "2b1de7bac072ff6f390f6eef5d509505b55e90c0f3604ec529e8aee05ff05628",
+          "theorems": 25
+        },
+        "dependency": {
+          "file": "StableHLO/Window.lean",
+          "line": 553,
+          "record": "WindowReplay.sample",
+          "result": "WindowReplay.result",
+          "resultType": "StableHLO.Window.Correct WindowReplay.sample",
+          "rule": "StableHLO.Window.sound",
+          "ruleType": "\u2200 {r : StableHLO.Window.Record}, StableHLO.Window.check r = true \u2192 StableHLO.Window.Correct r",
+          "witness": "WindowReplay.checked",
+          "witnessType": "StableHLO.Window.check WindowReplay.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S tools/check_window.py examples/window/omitted.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S tools/check_window.py examples/window/omitted.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S tools/check_window.py examples/window/omitted.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "negative_start",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "241b0b1551e518eb36e95dc8e53e626ddef6c36d79ecd2a34646c2618ce50e05",
+              "alternateSHA256": "be349166c2cbc4414e60e6ee9faf2c2bb0ab8833c2cb99a2eb7168c5dd6a4e51",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/window/omitted.json",
+              "sha256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "detail": {
+              "actual": 20,
+              "axis": "write_row",
+              "expected": 2,
+              "index": [
+                0,
+                2
+              ],
+              "port": "cache",
+              "source_offsets": [
+                1,
+                2,
+                1,
+                3
+              ],
+              "starts": [
+                -1,
+                7,
+                1,
+                -1
+              ],
+              "target_offsets": [
+                0,
+                2,
+                1,
+                3
+              ]
+            },
+            "error": "negative_start",
+            "origin_mismatches": 18,
+            "source_offsets": [
+              1,
+              2,
+              1,
+              3
+            ],
+            "start_tuples": 4320,
+            "target_offsets": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "word_mismatches": 0,
+            "words": 26,
+            "wrap": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "path": "examples/window/omitted.json",
+          "proofSHA256": "2d1e3628907efb6588df4ea1560a9e538c63425b11c3e77ec0b059fe626ce493",
+          "sha256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "15f6a452470a3d874f19ec6534b92b06a4ee70df1187d1d942ab8793b67b1ea9",
+            "alternateSHA256": "ac2d5319875652eff20eb85a4df53bfb520fce59137e47b9b49c35350cd3f5bc",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/window/saturated.json",
+            "sha256": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "origin_mismatches": 0,
+          "source_offsets": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "start_tuples": 3240,
+          "target_offsets": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "word_mismatches": 0,
+          "words": 17,
+          "wrap": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "c034c55cb608eb4444266706d2d928f03614d28a2a3713f7c4f3eadaf2400ebb",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/window/wrapped.json",
+            "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+            "proofFor": "examples/window/wrapped.json",
+            "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6"
+          },
+          {
+            "exit": 2,
+            "input": "examples/window/wrapped.json",
+            "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+            "proofFor": "examples/window/saturated.json",
+            "proofSHA256": "c034c55cb608eb4444266706d2d928f03614d28a2a3713f7c4f3eadaf2400ebb"
+          },
+          {
+            "exit": 2,
+            "input": "examples/window/wrapped.json",
+            "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+            "proofFor": "examples/window/omitted.json",
+            "proofSHA256": "2d1e3628907efb6588df4ea1560a9e538c63425b11c3e77ec0b059fe626ce493"
+          },
+          {
+            "exit": 2,
+            "input": "examples/window/saturated.json",
+            "inputSHA256": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea",
+            "proofFor": "examples/window/wrapped.json",
+            "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6"
+          },
+          {
+            "exit": 0,
+            "input": "examples/window/saturated.json",
+            "inputSHA256": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea",
+            "proofFor": "examples/window/saturated.json",
+            "proofSHA256": "c034c55cb608eb4444266706d2d928f03614d28a2a3713f7c4f3eadaf2400ebb"
+          },
+          {
+            "exit": 2,
+            "input": "examples/window/saturated.json",
+            "inputSHA256": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea",
+            "proofFor": "examples/window/omitted.json",
+            "proofSHA256": "2d1e3628907efb6588df4ea1560a9e538c63425b11c3e77ec0b059fe626ce493"
+          },
+          {
+            "exit": 2,
+            "input": "examples/window/omitted.json",
+            "inputSHA256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
+            "proofFor": "examples/window/wrapped.json",
+            "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6"
+          },
+          {
+            "exit": 2,
+            "input": "examples/window/omitted.json",
+            "inputSHA256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
+            "proofFor": "examples/window/saturated.json",
+            "proofSHA256": "c034c55cb608eb4444266706d2d928f03614d28a2a3713f7c4f3eadaf2400ebb"
+          },
+          {
+            "exit": 1,
+            "input": "examples/window/omitted.json",
+            "inputSHA256": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
+            "proofFor": "examples/window/omitted.json",
+            "proofSHA256": "2d1e3628907efb6588df4ea1560a9e538c63425b11c3e77ec0b059fe626ce493"
+          }
+        ],
+        "theorems": 5,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-stablehlo",
+      "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6",
+      "rejection": null,
+      "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+      "stale": 2,
+      "theorems": 3,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/nested.py examples/nested-safe.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/nested.py examples/nested-safe.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "NestedReplay.checked",
+        "resultRefuted": "NestedReplay.result",
+        "sha256": "fe4d82ab7fcfcbf883c142c7c6dc6ee2704b83fa399328f967b05f28e7a30879",
+        "target": "NestedReplay.sample",
+        "theorems": 8
+      },
+      "dependency": {
+        "file": "Arrow/Nested.lean",
+        "line": 132,
+        "record": "NestedReplay.sample",
+        "result": "NestedReplay.result",
+        "resultType": "Arrow.Nested.Writeback NestedReplay.sample",
+        "rule": "Arrow.Nested.sound",
+        "ruleType": "\u2200 {t : Arrow.Nested.Trace}, t.check = true \u2192 Arrow.Nested.Writeback t",
+        "witness": "NestedReplay.checked",
+        "witnessType": "NestedReplay.sample.check = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "5c6a075a53b05eb94486d2dce4bc321bcf05e7c0055c61c658b77cdab2962ba9",
+          "alternateSHA256": "116a431ff882ae8c06d1a2d074ce7063912b3bab78bb1124fb5d3ce0199b6fd8",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/nested-safe.json",
+          "sha256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f"
+        }
+      ],
+      "issued": 0,
+      "label": "nested",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "children": 8,
+        "chunks": 6,
+        "emptyLists": 1,
+        "error": null,
+        "groups": 7,
+        "maskChunks": 4,
+        "nullFields": 2,
+        "nullFlags": 5,
+        "nullLists": 1,
+        "nullStructs": 2,
+        "ownerErrors": [],
+        "parents": [
+          3,
+          3,
+          3,
+          3,
+          16,
+          16,
+          16,
+          16
+        ],
+        "payloadErrors": [],
+        "rows": 21,
+        "selected": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "verified": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/nested.py examples/nested-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/nested.py examples/nested-alt.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "NestedReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "6998282563213d076fe612f1ea24984fbc6a5988cfa7f76d6886d226ac7cc250",
+          "theorems": 31
+        },
+        "dependency": {
+          "file": "Arrow/Nested.lean",
+          "line": 132,
+          "record": "NestedReplay.sample",
+          "result": "NestedReplay.result",
+          "resultType": "Arrow.Nested.Writeback NestedReplay.sample",
+          "rule": "Arrow.Nested.sound",
+          "ruleType": "\u2200 {t : Arrow.Nested.Trace}, t.check = true \u2192 Arrow.Nested.Writeback t",
+          "witness": "NestedReplay.checked",
+          "witnessType": "NestedReplay.sample.check = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/nested.py examples/nested-local.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/nested.py examples/nested-local.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/nested.py examples/nested-local.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "child_owner",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "edaf3d0f48fb9f11e70c1e2266d12bb53bb349f0c1202004389eff9f8df3fe27",
+              "alternateSHA256": "819574bf05d7a1bd973c47dea4d111724100ddbf2e2336586280baa3c74e74ec",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/nested-local.json",
+              "sha256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "children": 8,
+            "error": "child_owner",
+            "firstOwner": {
+              "actual": [
+                3,
+                1,
+                1,
+                0
+              ],
+              "expected": [
+                16,
+                5,
+                1,
+                0
+              ],
+              "index": 4
+            },
+            "groups": 7,
+            "maskErrors": [],
+            "nestedErrors": [],
+            "ownerErrors": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "parents": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "payloadErrors": [],
+            "rows": 21,
+            "selected": [
+              3,
+              9,
+              10,
+              16
+            ],
+            "selectedErrors": [],
+            "verified": true
+          },
+          "path": "examples/nested-local.json",
+          "proofSHA256": "6d9653ed8e90163682774f8267195d9c1df5d0afdabc65f39b2a0534aad215e2",
+          "sha256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "5a95a09b20842dd4b5cbbf3b05a7a7ea7d1fb760d6ca24f47ea4a4ec77aaa70d",
+            "alternateSHA256": "0210eb15da24fecb8d34a1f65ac921bdc9d7ab4e032d0a64bda1657921a3505a",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/nested-alt.json",
+            "sha256": "65ba98d30ea575d65b9451b3a49ceaf6db41f491003915eb221cd2817c74a9af"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "children": 5,
+          "error": null,
+          "groups": 7,
+          "nullFields": 1,
+          "nullStructs": 1,
+          "ownerErrors": [],
+          "parents": [
+            12,
+            12,
+            15,
+            15,
+            15
+          ],
+          "payloadErrors": [],
+          "rows": 21,
+          "selected": [
+            12,
+            15
+          ],
+          "verified": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/nested-safe.json",
+            "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+            "proofFor": "examples/nested-safe.json",
+            "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35"
+          },
+          {
+            "exit": 2,
+            "input": "examples/nested-safe.json",
+            "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+            "proofFor": "examples/nested-alt.json",
+            "proofSHA256": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c"
+          },
+          {
+            "exit": 2,
+            "input": "examples/nested-safe.json",
+            "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+            "proofFor": "examples/nested-local.json",
+            "proofSHA256": "6d9653ed8e90163682774f8267195d9c1df5d0afdabc65f39b2a0534aad215e2"
+          },
+          {
+            "exit": 2,
+            "input": "examples/nested-alt.json",
+            "inputSHA256": "65ba98d30ea575d65b9451b3a49ceaf6db41f491003915eb221cd2817c74a9af",
+            "proofFor": "examples/nested-safe.json",
+            "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35"
+          },
+          {
+            "exit": 0,
+            "input": "examples/nested-alt.json",
+            "inputSHA256": "65ba98d30ea575d65b9451b3a49ceaf6db41f491003915eb221cd2817c74a9af",
+            "proofFor": "examples/nested-alt.json",
+            "proofSHA256": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c"
+          },
+          {
+            "exit": 2,
+            "input": "examples/nested-alt.json",
+            "inputSHA256": "65ba98d30ea575d65b9451b3a49ceaf6db41f491003915eb221cd2817c74a9af",
+            "proofFor": "examples/nested-local.json",
+            "proofSHA256": "6d9653ed8e90163682774f8267195d9c1df5d0afdabc65f39b2a0534aad215e2"
+          },
+          {
+            "exit": 2,
+            "input": "examples/nested-local.json",
+            "inputSHA256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707",
+            "proofFor": "examples/nested-safe.json",
+            "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35"
+          },
+          {
+            "exit": 2,
+            "input": "examples/nested-local.json",
+            "inputSHA256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707",
+            "proofFor": "examples/nested-alt.json",
+            "proofSHA256": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c"
+          },
+          {
+            "exit": 1,
+            "input": "examples/nested-local.json",
+            "inputSHA256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707",
+            "proofFor": "examples/nested-local.json",
+            "proofSHA256": "6d9653ed8e90163682774f8267195d9c1df5d0afdabc65f39b2a0534aad215e2"
+          }
+        ],
+        "theorems": 8,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-apache-arrow",
+      "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
+      "rejection": null,
+      "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
+      "stale": 2,
+      "theorems": 8,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/delivery.py examples/delivery/reincluded.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/delivery.py examples/delivery/reincluded.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "DeliveryReplay.checked",
+        "resultRefuted": "DeliveryReplay.result",
+        "sha256": "739f6f7224fce218a3a3f52097f52ecdb2d94a3e3bfacbdd4f19a4aaacf52006",
+        "target": "DeliveryReplay.sample",
+        "theorems": 7
+      },
+      "dependency": {
+        "file": "Wallet/DeliveryProof.lean",
+        "line": 277,
+        "record": "DeliveryReplay.sample",
+        "result": "DeliveryReplay.result",
+        "resultType": "Wallet.Delivery.Recovered DeliveryReplay.sample",
+        "rule": "Wallet.Delivery.sound",
+        "ruleType": "\u2200 {x : Wallet.Delivery.Trace}, Wallet.Delivery.check x = true \u2192 Wallet.Delivery.Recovered x",
+        "witness": "DeliveryReplay.checked",
+        "witnessType": "Wallet.Delivery.check DeliveryReplay.sample = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "d748b5aa9e0f7db640804d71ac343e31bd1e4918ec1e54903856a52ec5ce969b",
+          "alternateSHA256": "716c3a7db2581a0a9861e1487714e99b08fd599595f0af1c7dac856ef53a5dd6",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/delivery/reincluded.json",
+          "sha256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b"
+        }
+      ],
+      "issued": 0,
+      "label": "wallet-delivery",
+      "leanchecker": true,
+      "observation": {
+        "after": "13",
+        "before": "13",
+        "cachedDepths": [
+          5,
+          4,
+          3
+        ],
+        "depths": [
+          4,
+          3,
+          2
+        ],
+        "minimum": 2,
+        "mismatch": null,
+        "newHead": 7,
+        "oldDepths": [
+          4,
+          3,
+          2
+        ],
+        "oldHead": 6,
+        "originalsFound": 3,
+        "reason": null,
+        "rollback": "2",
+        "sdkReasons": [
+          null,
+          null,
+          null
+        ],
+        "slots": 3,
+        "successful": 3,
+        "valid": true
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/delivery.py examples/delivery/repriced.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/delivery.py examples/delivery/repriced.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "DeliveryReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "48db0d86c6365fc87c13842645435e907733dcb7d55d345f5175d2165237861c",
+          "theorems": 23
+        },
+        "dependency": {
+          "file": "Wallet/DeliveryProof.lean",
+          "line": 277,
+          "record": "DeliveryReplay.sample",
+          "result": "DeliveryReplay.result",
+          "resultType": "Wallet.Delivery.Recovered DeliveryReplay.sample",
+          "rule": "Wallet.Delivery.sound",
+          "ruleType": "\u2200 {x : Wallet.Delivery.Trace}, Wallet.Delivery.check x = true \u2192 Wallet.Delivery.Recovered x",
+          "witness": "DeliveryReplay.checked",
+          "witnessType": "Wallet.Delivery.check DeliveryReplay.sample = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/delivery.py examples/delivery/redirected.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/delivery.py examples/delivery/redirected.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/delivery.py examples/delivery/redirected.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "replacement_input",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "188b6138622abc0fcde2b4ed27dc2544145b422f254cf638a55a8ca0e83066d7",
+              "alternateSHA256": "e674ab4bb27df1c995831a792beb602bc1e337435bd2bc6e9cb27f3df3081581",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/delivery/redirected.json",
+              "sha256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "actual": {
+              "item": "8",
+              "units": "3"
+            },
+            "after": "13",
+            "before": "13",
+            "cachedDepths": [
+              6,
+              5,
+              4
+            ],
+            "depths": [
+              5,
+              4,
+              3
+            ],
+            "expected": {
+              "item": "9",
+              "units": "3"
+            },
+            "minimum": 3,
+            "mismatch": 1,
+            "newHead": 8,
+            "oldHead": 7,
+            "originalsFound": 2,
+            "reason": "replacement_input",
+            "rollback": "2",
+            "sdkReasons": [
+              null,
+              "replaced",
+              null
+            ],
+            "slots": 3,
+            "successful": 3,
+            "valid": false
+          },
+          "path": "examples/delivery/redirected.json",
+          "proofSHA256": "6db41a3a7a6597bef8fd74633c6443606f1c6ffa22f203002938e9c24d6747a1",
+          "sha256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "6158eff39108e1e5888af05e812478994da0b6f35f37ba1edc4aecb4e2fb0438",
+            "alternateSHA256": "343d779e88e29f24ebb161d9142a4a147f3090368e4c4403b2c3a2b3db7e0b73",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/delivery/repriced.json",
+            "sha256": "a740b8b2074606050c0ae7ab90eae298cf56676b17def2a7092ff1a4451491fd"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "after": "13",
+          "before": "13",
+          "cachedDepths": [
+            6,
+            5,
+            4
+          ],
+          "depths": [
+            5,
+            4,
+            3
+          ],
+          "minimum": 3,
+          "mismatch": null,
+          "newHead": 8,
+          "oldDepths": [
+            5,
+            4,
+            3
+          ],
+          "oldHead": 7,
+          "originalsFound": 2,
+          "reason": null,
+          "rollback": "2",
+          "sdkReasons": [
+            null,
+            "repriced",
+            null
+          ],
+          "slots": 3,
+          "successful": 3,
+          "valid": true
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/delivery/reincluded.json",
+            "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+            "proofFor": "examples/delivery/reincluded.json",
+            "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706"
+          },
+          {
+            "exit": 2,
+            "input": "examples/delivery/reincluded.json",
+            "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+            "proofFor": "examples/delivery/repriced.json",
+            "proofSHA256": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913"
+          },
+          {
+            "exit": 2,
+            "input": "examples/delivery/reincluded.json",
+            "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+            "proofFor": "examples/delivery/redirected.json",
+            "proofSHA256": "6db41a3a7a6597bef8fd74633c6443606f1c6ffa22f203002938e9c24d6747a1"
+          },
+          {
+            "exit": 2,
+            "input": "examples/delivery/repriced.json",
+            "inputSHA256": "a740b8b2074606050c0ae7ab90eae298cf56676b17def2a7092ff1a4451491fd",
+            "proofFor": "examples/delivery/reincluded.json",
+            "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706"
+          },
+          {
+            "exit": 0,
+            "input": "examples/delivery/repriced.json",
+            "inputSHA256": "a740b8b2074606050c0ae7ab90eae298cf56676b17def2a7092ff1a4451491fd",
+            "proofFor": "examples/delivery/repriced.json",
+            "proofSHA256": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913"
+          },
+          {
+            "exit": 2,
+            "input": "examples/delivery/repriced.json",
+            "inputSHA256": "a740b8b2074606050c0ae7ab90eae298cf56676b17def2a7092ff1a4451491fd",
+            "proofFor": "examples/delivery/redirected.json",
+            "proofSHA256": "6db41a3a7a6597bef8fd74633c6443606f1c6ffa22f203002938e9c24d6747a1"
+          },
+          {
+            "exit": 2,
+            "input": "examples/delivery/redirected.json",
+            "inputSHA256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005",
+            "proofFor": "examples/delivery/reincluded.json",
+            "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706"
+          },
+          {
+            "exit": 2,
+            "input": "examples/delivery/redirected.json",
+            "inputSHA256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005",
+            "proofFor": "examples/delivery/repriced.json",
+            "proofSHA256": "1055e577717a19a7e0bf2a2165974a0f86dd19ed1a7fb66e25dfce8b6593a913"
+          },
+          {
+            "exit": 1,
+            "input": "examples/delivery/redirected.json",
+            "inputSHA256": "29829849060a72b59e32e64beed39e8ce39418139e89b2cd90b6ecc0b03ee005",
+            "proofFor": "examples/delivery/redirected.json",
+            "proofSHA256": "6db41a3a7a6597bef8fd74633c6443606f1c6ffa22f203002938e9c24d6747a1"
+          }
+        ],
+        "theorems": 5,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-wallet-calls",
+      "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706",
+      "rejection": null,
+      "revision": "7c11d2781c265675114b1943216f704dbf6b107d",
+      "stale": 2,
+      "theorems": 5,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/fork.py examples/fork.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/fork.py examples/fork.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "ForkReplay.checked",
+        "resultRefuted": "ForkReplay.result",
+        "sha256": "dfc5a06fba3970c0c1ea53d0fefbadef566846fa2635913bd8301016790741ff",
+        "target": "ForkReplay.sample",
+        "theorems": 9
+      },
+      "dependency": {
+        "file": "Prague/Fork.lean",
+        "line": 357,
+        "record": "ForkReplay.sample",
+        "result": "ForkReplay.result",
+        "resultType": "Prague.Electra.Fork.Recovered ForkReplay.sample",
+        "rule": "Prague.Electra.Fork.sound",
+        "ruleType": "\u2200 {t : Prague.Electra.Fork.Trace}, Prague.Electra.Fork.scan t = none \u2192 Prague.Electra.Fork.Recovered t",
+        "witness": "ForkReplay.checked",
+        "witnessType": "Prague.Electra.Fork.scan ForkReplay.sample = none"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "70d367316f45cf9dbfd384f7e033dc024749fa07399e405e5f10b2bb955aa560",
+          "alternateSHA256": "ea32c51303656bc237dd6a334f6582787bf2a724f1982e85d6d1bf186acf188b",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/fork.json",
+          "sha256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b"
+        }
+      ],
+      "issued": 0,
+      "label": "request-fork",
+      "leanchecker": true,
+      "observation": {
+        "abandoned": 2,
+        "admissions": 10,
+        "common": 1,
+        "emitted": 9,
+        "kind": "consolidation",
+        "replacement": 4,
+        "rollback": [
+          2,
+          3
+        ],
+        "valid": true,
+        "waiting": 1
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/fork.py examples/fork-withdrawal.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/fork.py examples/fork-withdrawal.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "ForkReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "90e376dcfb0b513038491fc4742de024c84abe902f7c6d90688c79c52c98cbe3",
+          "theorems": 19
+        },
+        "dependency": {
+          "file": "Prague/Fork.lean",
+          "line": 357,
+          "record": "ForkReplay.sample",
+          "result": "ForkReplay.result",
+          "resultType": "Prague.Electra.Fork.Recovered ForkReplay.sample",
+          "rule": "Prague.Electra.Fork.sound",
+          "ruleType": "\u2200 {t : Prague.Electra.Fork.Trace}, Prague.Electra.Fork.scan t = none \u2192 Prague.Electra.Fork.Recovered t",
+          "witness": "ForkReplay.checked",
+          "witnessType": "Prague.Electra.Fork.scan ForkReplay.sample = none"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/fork.py examples/fork-stale.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/fork.py examples/fork-stale.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/fork.py examples/fork-stale.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "returnSource",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "8d492f6b7c59298733902e52b9041cee6ed0509c2617a76feed85e60fab5d74e",
+              "alternateSHA256": "6ceac14d5b29a9b8b74e437e1d974230e95010ae14851461f2586611c22c3fa3",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/fork-stale.json",
+              "sha256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "abandoned": 2,
+            "admissions": 10,
+            "common": 1,
+            "emitted": 9,
+            "error": "returnSource",
+            "expected": [
+              30,
+              0,
+              3
+            ],
+            "index": 0,
+            "kind": "consolidation",
+            "observed": [
+              20,
+              0,
+              3
+            ],
+            "replacement": 4,
+            "rollback": [
+              2,
+              3
+            ],
+            "row": 1,
+            "stage": "replacement",
+            "valid": false,
+            "waiting": 1
+          },
+          "path": "examples/fork-stale.json",
+          "proofSHA256": "8c5e46ccfb585912a8ed30ac8c82060e157a4a32c100a5d264658cdfbd6e5e29",
+          "sha256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "0f4f8ed3f13f12a30f3597f2e97ff8166140023c3e7fbe253810328f75420076",
+            "alternateSHA256": "e2a21075bd386805fed808956cd1a8056711bb5ee78499dbab56506740da19b0",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/fork-withdrawal.json",
+            "sha256": "5c487936f1fbc039a93ed7cfc008af30df7d25ba83e272683948fb5ee13b9778"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "abandoned": 1,
+          "admissions": 18,
+          "common": 2,
+          "emitted": 18,
+          "kind": "withdrawal",
+          "replacement": 2,
+          "rollback": [
+            16,
+            17
+          ],
+          "valid": true,
+          "waiting": 0
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "4017de4f8ea9378dd8b22e542dc0a764ef0947c4bd9c63d6cee439758b688495",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/fork.json",
+            "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+            "proofFor": "examples/fork.json",
+            "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40"
+          },
+          {
+            "exit": 2,
+            "input": "examples/fork.json",
+            "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+            "proofFor": "examples/fork-withdrawal.json",
+            "proofSHA256": "4017de4f8ea9378dd8b22e542dc0a764ef0947c4bd9c63d6cee439758b688495"
+          },
+          {
+            "exit": 2,
+            "input": "examples/fork.json",
+            "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+            "proofFor": "examples/fork-stale.json",
+            "proofSHA256": "8c5e46ccfb585912a8ed30ac8c82060e157a4a32c100a5d264658cdfbd6e5e29"
+          },
+          {
+            "exit": 2,
+            "input": "examples/fork-withdrawal.json",
+            "inputSHA256": "5c487936f1fbc039a93ed7cfc008af30df7d25ba83e272683948fb5ee13b9778",
+            "proofFor": "examples/fork.json",
+            "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40"
+          },
+          {
+            "exit": 0,
+            "input": "examples/fork-withdrawal.json",
+            "inputSHA256": "5c487936f1fbc039a93ed7cfc008af30df7d25ba83e272683948fb5ee13b9778",
+            "proofFor": "examples/fork-withdrawal.json",
+            "proofSHA256": "4017de4f8ea9378dd8b22e542dc0a764ef0947c4bd9c63d6cee439758b688495"
+          },
+          {
+            "exit": 2,
+            "input": "examples/fork-withdrawal.json",
+            "inputSHA256": "5c487936f1fbc039a93ed7cfc008af30df7d25ba83e272683948fb5ee13b9778",
+            "proofFor": "examples/fork-stale.json",
+            "proofSHA256": "8c5e46ccfb585912a8ed30ac8c82060e157a4a32c100a5d264658cdfbd6e5e29"
+          },
+          {
+            "exit": 2,
+            "input": "examples/fork-stale.json",
+            "inputSHA256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4",
+            "proofFor": "examples/fork.json",
+            "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40"
+          },
+          {
+            "exit": 2,
+            "input": "examples/fork-stale.json",
+            "inputSHA256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4",
+            "proofFor": "examples/fork-withdrawal.json",
+            "proofSHA256": "4017de4f8ea9378dd8b22e542dc0a764ef0947c4bd9c63d6cee439758b688495"
+          },
+          {
+            "exit": 1,
+            "input": "examples/fork-stale.json",
+            "inputSHA256": "f04a801e9746fcb5eb671f82ce1f6d902cae9909042cd5a7afd3f79d92a8ecd4",
+            "proofFor": "examples/fork-stale.json",
+            "proofSHA256": "8c5e46ccfb585912a8ed30ac8c82060e157a4a32c100a5d264658cdfbd6e5e29"
+          }
+        ],
+        "theorems": 3,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-eth-requests",
+      "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40",
+      "rejection": null,
+      "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+      "stale": 2,
+      "theorems": 3,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/check_batch.py examples/batch/interleaved.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/check_batch.py examples/batch/interleaved.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "BatchReplay.checked",
+        "resultRefuted": "BatchReplay.result",
+        "sha256": "d71caa9783d6554b020d25a25b8da44ebcfaac326c435e80673774f959312ff4",
+        "target": "BatchReplay.sample",
+        "theorems": 8
+      },
+      "dependency": {
+        "file": "Intents/Batch.lean",
+        "line": 547,
+        "record": "BatchReplay.sample",
+        "result": "BatchReplay.result",
+        "resultType": "Intents.Batch.Settlement BatchReplay.sample",
+        "rule": "Intents.Batch.sound",
+        "ruleType": "\u2200 {t : Intents.Batch.Trace}, Intents.Batch.judge t = Intents.Batch.Verdict.accepted \u2192 Intents.Batch.Settlement t",
+        "witness": "BatchReplay.checked",
+        "witnessType": "Intents.Batch.judge BatchReplay.sample = Intents.Batch.Verdict.accepted"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "f1c2cdad2ca194873ab7aaef22b885e43a0f1423d065343394b6911203507a4d",
+          "alternateSHA256": "c161d7d70e9fc5720d41d4dd3bfab6ce1add3f445992c00fe5131f8ed107ae57",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/batch/interleaved.json",
+          "sha256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba"
+        }
+      ],
+      "issued": 0,
+      "label": "intent-batch",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "distinctClaims": 3,
+        "fills": 3,
+        "individual": true,
+        "orders": 3,
+        "payments": 3,
+        "reason": "accepted",
+        "refunds": 2,
+        "rows": 8
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/check_batch.py examples/batch/alternate.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/check_batch.py examples/batch/alternate.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "BatchReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "715d77fc2b62de5c6c4873a2e8fe344b320aa812164f01ebf6be8c132ae3075b",
+          "theorems": 33
+        },
+        "dependency": {
+          "file": "Intents/Batch.lean",
+          "line": 547,
+          "record": "BatchReplay.sample",
+          "result": "BatchReplay.result",
+          "resultType": "Intents.Batch.Settlement BatchReplay.sample",
+          "rule": "Intents.Batch.sound",
+          "ruleType": "\u2200 {t : Intents.Batch.Trace}, Intents.Batch.judge t = Intents.Batch.Verdict.accepted \u2192 Intents.Batch.Settlement t",
+          "witness": "BatchReplay.checked",
+          "witnessType": "Intents.Batch.judge BatchReplay.sample = Intents.Batch.Verdict.accepted"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/check_batch.py examples/batch/reused.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/check_batch.py examples/batch/reused.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/check_batch.py examples/batch/reused.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "foreignDelivery",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "90a2036b7f78a422e40ba4c3686aeea366450cfe3e6840f88fe038b1fcc3d272",
+              "alternateSHA256": "0b67b23f3aa2e2e14d0304d24e9e37c3251c920117c7a27cb8f25c2a34c5c00f",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/batch/reused.json",
+              "sha256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "conflict": {
+              "claim": {
+                "call": "6",
+                "chainId": "10",
+                "logIndex": "1"
+              },
+              "delivery": {
+                "chainId": "1",
+                "escrow": "0x1111111111111111111111111111111111111111",
+                "orderId": "42"
+              },
+              "earlierPayment": 4,
+              "pay": {
+                "chainId": "137",
+                "escrow": "0x1111111111111111111111111111111111111111",
+                "orderId": "42"
+              }
+            },
+            "distinctClaims": 2,
+            "eventIndex": 5,
+            "fills": 3,
+            "individual": true,
+            "orders": 3,
+            "payments": 3,
+            "reason": "foreignDelivery",
+            "refunds": 2,
+            "rows": 8
+          },
+          "path": "examples/batch/reused.json",
+          "proofSHA256": "6c6c03422618afebdfe9f6637b7c94363a25e353ee891607d2bd401bfa80e875",
+          "sha256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "852f597ed155bcbf4655363bad53353e564dd788434dffd4df5ae68d2a1d3686",
+            "alternateSHA256": "f0219e9b1a5c4742d1ef188cef198eb9260ff7d4fedaf39f165e5521be18549d",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/batch/alternate.json",
+            "sha256": "cefc48d6697c4158bff2b1ee0e1ae15c6382c54d2f7b6047228f8379b4b77dfd"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "distinctClaims": 4,
+          "fills": 4,
+          "individual": true,
+          "orders": 4,
+          "payments": 4,
+          "reason": "accepted",
+          "refunds": 3,
+          "rows": 11
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "5dd8dbf828796a984d14b8487e319260bf89f0a57f4d2c63f438bf868560d634",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/batch/interleaved.json",
+            "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+            "proofFor": "examples/batch/interleaved.json",
+            "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114"
+          },
+          {
+            "exit": 2,
+            "input": "examples/batch/interleaved.json",
+            "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+            "proofFor": "examples/batch/alternate.json",
+            "proofSHA256": "5dd8dbf828796a984d14b8487e319260bf89f0a57f4d2c63f438bf868560d634"
+          },
+          {
+            "exit": 2,
+            "input": "examples/batch/interleaved.json",
+            "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+            "proofFor": "examples/batch/reused.json",
+            "proofSHA256": "6c6c03422618afebdfe9f6637b7c94363a25e353ee891607d2bd401bfa80e875"
+          },
+          {
+            "exit": 2,
+            "input": "examples/batch/alternate.json",
+            "inputSHA256": "cefc48d6697c4158bff2b1ee0e1ae15c6382c54d2f7b6047228f8379b4b77dfd",
+            "proofFor": "examples/batch/interleaved.json",
+            "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114"
+          },
+          {
+            "exit": 0,
+            "input": "examples/batch/alternate.json",
+            "inputSHA256": "cefc48d6697c4158bff2b1ee0e1ae15c6382c54d2f7b6047228f8379b4b77dfd",
+            "proofFor": "examples/batch/alternate.json",
+            "proofSHA256": "5dd8dbf828796a984d14b8487e319260bf89f0a57f4d2c63f438bf868560d634"
+          },
+          {
+            "exit": 2,
+            "input": "examples/batch/alternate.json",
+            "inputSHA256": "cefc48d6697c4158bff2b1ee0e1ae15c6382c54d2f7b6047228f8379b4b77dfd",
+            "proofFor": "examples/batch/reused.json",
+            "proofSHA256": "6c6c03422618afebdfe9f6637b7c94363a25e353ee891607d2bd401bfa80e875"
+          },
+          {
+            "exit": 2,
+            "input": "examples/batch/reused.json",
+            "inputSHA256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef",
+            "proofFor": "examples/batch/interleaved.json",
+            "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114"
+          },
+          {
+            "exit": 2,
+            "input": "examples/batch/reused.json",
+            "inputSHA256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef",
+            "proofFor": "examples/batch/alternate.json",
+            "proofSHA256": "5dd8dbf828796a984d14b8487e319260bf89f0a57f4d2c63f438bf868560d634"
+          },
+          {
+            "exit": 1,
+            "input": "examples/batch/reused.json",
+            "inputSHA256": "4bf1d264bde3b98a197d593aaf64906223e8542186c2979a62b363619a466aef",
+            "proofFor": "examples/batch/reused.json",
+            "proofSHA256": "6c6c03422618afebdfe9f6637b7c94363a25e353ee891607d2bd401bfa80e875"
+          }
+        ],
+        "theorems": 7,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-erc7683",
+      "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114",
+      "rejection": null,
+      "revision": "ab5f2c94ada6a2982e3f25ba997ad26967bc734a",
+      "stale": 2,
+      "theorems": 7,
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/ties.py examples/ties/tied.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/ties.py examples/ties/tied.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "TiedReplay.checked",
+        "resultRefuted": "TiedReplay.result",
+        "sha256": "8941259cf079fde3d055b824d331c1d758011905ff6641b95815a54b07c459bf",
+        "target": "TiedReplay.sample",
+        "theorems": 8
+      },
+      "dependency": {
+        "file": "SafeTensors/Ties.lean",
+        "line": 345,
+        "record": "TiedReplay.sample",
+        "result": "TiedReplay.result",
+        "resultType": "TiedReplay.sample.Preserved",
+        "rule": "SafeTensors.Ties.sound",
+        "ruleType": "\u2200 {r : SafeTensors.Ties.Record}, r.check = true \u2192 r.Preserved",
+        "witness": "TiedReplay.checked",
+        "witnessType": "TiedReplay.sample.check = true"
+      },
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "7fe6069e9071f1858c7bb87abd93e89cd9acac14bdb13709dcfcb289f08a5c0d",
+          "alternateSHA256": "0d5bdb041be18082284987513537dddda9ec40514cc15228bd107612960d1062",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/ties/tied.json",
+          "sha256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867"
+        }
+      ],
+      "issued": 0,
+      "label": "ties",
+      "leanchecker": true,
+      "observation": {
+        "accepted": true,
+        "cells": 8,
+        "counter_differences": 0,
+        "error": null,
+        "gradient_differences": 0,
+        "head_cells": 8,
+        "initial_differences": 0,
+        "losses": [
+          "74",
+          "74"
+        ],
+        "observed": true,
+        "offsets": [
+          0,
+          0
+        ],
+        "parameters": [
+          1,
+          1
+        ],
+        "update_differences": 0
+      },
+      "pair": {
+        "appendedSource": 2,
+        "commands": "out=$(mktemp -d) &&\npython3 -S scripts/ties.py examples/ties/view.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/ties.py examples/ties/view.json --verify \"$out\"/Proof.lean",
+        "contrast": {
+          "distinct": true,
+          "leanchecker": true,
+          "record": "TiedReplay.sample",
+          "rejection": true,
+          "resultRefuted": true,
+          "sameValue": true,
+          "sha256": "774927ca542eee5a54fdd83957227b098c3009430f9c5c1f781df1afdb5ae2bf",
+          "theorems": 37
+        },
+        "dependency": {
+          "file": "SafeTensors/Ties.lean",
+          "line": 345,
+          "record": "TiedReplay.sample",
+          "result": "TiedReplay.result",
+          "resultType": "TiedReplay.sample.Preserved",
+          "rule": "SafeTensors.Ties.sound",
+          "ruleType": "\u2200 {r : SafeTensors.Ties.Record}, r.check = true \u2192 r.Preserved",
+          "witness": "TiedReplay.checked",
+          "witnessType": "TiedReplay.sample.check = true"
+        },
+        "fault": {
+          "appendedSource": 2,
+          "command": "python3 -S scripts/ties.py examples/ties/split.json",
+          "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/ties.py examples/ties/split.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/ties.py examples/ties/split.json --verify \"$out\"/Proof.lean",
+          "diagnostic": "parameter_identity",
+          "exit": 1,
+          "goodOnFault": 2,
+          "inputs": [
+            {
+              "alternateProofOnOriginal": 2,
+              "alternateProofSHA256": "a5b839c6c34c36742d3214a244930e950031801a89ae18842b3a9c11e14f7aa9",
+              "alternateSHA256": "7649488ef69869d760729cb9a80ef7a34f1a67172a3c802be1afb1bfd5fffb3e",
+              "mutation": "append LF",
+              "originalProofOnAlternate": 2,
+              "path": "examples/ties/split.json",
+              "sha256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75"
+            }
+          ],
+          "issued": 1,
+          "observation": {
+            "accepted": false,
+            "cells": 8,
+            "counter_differences": 8,
+            "error": "parameter_identity",
+            "gradient_differences": 14,
+            "head_cells": 8,
+            "initial_differences": 0,
+            "losses": [
+              "74",
+              "74"
+            ],
+            "observed": true,
+            "offsets": [
+              0,
+              0
+            ],
+            "parameters": [
+              1,
+              2
+            ],
+            "update_differences": 8
+          },
+          "path": "examples/ties/split.json",
+          "proofSHA256": "27f6e35db77dea6369ab2d95b9907cbf6d18cbcef9a0b97e17a5395648d68da7",
+          "sha256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75",
+          "truncated": 2,
+          "verified": 1,
+          "wrongOnGood": 2
+        },
+        "inputs": [
+          {
+            "alternateProofOnOriginal": 2,
+            "alternateProofSHA256": "39264e8c45ce77a26c02c2d85fb26583e8db3a9cf4ae6d279a688d4e946ec720",
+            "alternateSHA256": "fc1b67edd9bc88eda87a62d6462e693387bea7b8c5f047ee118a7e33fcb598a9",
+            "mutation": "append LF",
+            "originalProofOnAlternate": 2,
+            "path": "examples/ties/view.json",
+            "sha256": "52f20f25dc077e1e7740bb4ed64cc552aed481fa823c6a1dd126906763429452"
+          }
+        ],
+        "issued": 0,
+        "leanchecker": true,
+        "observation": {
+          "accepted": true,
+          "cells": 8,
+          "counter_differences": 0,
+          "error": null,
+          "gradient_differences": 0,
+          "head_cells": 4,
+          "initial_differences": 0,
+          "losses": [
+            "18",
+            "18"
+          ],
+          "observed": true,
+          "offsets": [
+            2,
+            2
+          ],
+          "parameters": [
+            2,
+            2
+          ],
+          "update_differences": 0
+        },
+        "originalOnPeer": 2,
+        "peerOnOriginal": 2,
+        "proofSHA256": "233c40309b84aca6f204d1e74c8797671396de761b38f5dc3bb4d9b4a065f188",
+        "replays": [
+          {
+            "exit": 0,
+            "input": "examples/ties/tied.json",
+            "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+            "proofFor": "examples/ties/tied.json",
+            "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4"
+          },
+          {
+            "exit": 2,
+            "input": "examples/ties/tied.json",
+            "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+            "proofFor": "examples/ties/view.json",
+            "proofSHA256": "233c40309b84aca6f204d1e74c8797671396de761b38f5dc3bb4d9b4a065f188"
+          },
+          {
+            "exit": 2,
+            "input": "examples/ties/tied.json",
+            "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+            "proofFor": "examples/ties/split.json",
+            "proofSHA256": "27f6e35db77dea6369ab2d95b9907cbf6d18cbcef9a0b97e17a5395648d68da7"
+          },
+          {
+            "exit": 2,
+            "input": "examples/ties/view.json",
+            "inputSHA256": "52f20f25dc077e1e7740bb4ed64cc552aed481fa823c6a1dd126906763429452",
+            "proofFor": "examples/ties/tied.json",
+            "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4"
+          },
+          {
+            "exit": 0,
+            "input": "examples/ties/view.json",
+            "inputSHA256": "52f20f25dc077e1e7740bb4ed64cc552aed481fa823c6a1dd126906763429452",
+            "proofFor": "examples/ties/view.json",
+            "proofSHA256": "233c40309b84aca6f204d1e74c8797671396de761b38f5dc3bb4d9b4a065f188"
+          },
+          {
+            "exit": 2,
+            "input": "examples/ties/view.json",
+            "inputSHA256": "52f20f25dc077e1e7740bb4ed64cc552aed481fa823c6a1dd126906763429452",
+            "proofFor": "examples/ties/split.json",
+            "proofSHA256": "27f6e35db77dea6369ab2d95b9907cbf6d18cbcef9a0b97e17a5395648d68da7"
+          },
+          {
+            "exit": 2,
+            "input": "examples/ties/split.json",
+            "inputSHA256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75",
+            "proofFor": "examples/ties/tied.json",
+            "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4"
+          },
+          {
+            "exit": 2,
+            "input": "examples/ties/split.json",
+            "inputSHA256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75",
+            "proofFor": "examples/ties/view.json",
+            "proofSHA256": "233c40309b84aca6f204d1e74c8797671396de761b38f5dc3bb4d9b4a065f188"
+          },
+          {
+            "exit": 1,
+            "input": "examples/ties/split.json",
+            "inputSHA256": "a6a6d0417df3a99374d9acc9d0b35180ce3b3690255dcaf22759200ef77f1e75",
+            "proofFor": "examples/ties/split.json",
+            "proofSHA256": "27f6e35db77dea6369ab2d95b9907cbf6d18cbcef9a0b97e17a5395648d68da7"
+          }
+        ],
+        "theorems": 7,
+        "truncated": 2,
+        "verified": 0
+      },
+      "project": "lean-safetensors",
+      "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4",
+      "rejection": null,
+      "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+      "stale": 2,
+      "theorems": 7,
       "truncated": 2,
       "verified": 0
     }

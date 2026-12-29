@@ -110,8 +110,8 @@ def certificate_lines(c: dict) -> list[str]:
                 f"**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `{pair['diagnostic']}`", "",
                 "```sh", pair["fault"], "```", "",
                 "Lean proves the two accepted records differ, trailing whitespace leaves the first value "
-                "unchanged and the failed observation violates the original check.<br>",
-                "Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，失败记录不满足原验收条件。", "",
+                "unchanged and the recorded fault refutes both the original check and the named conclusion.<br>",
+                "Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。", "",
             ])
         lines.extend(["</details>", ""])
     return lines

@@ -197,7 +197,7 @@ def validate_pair(label, row, capture):
     validate_dependency(label, pair["dependency"], spec.anchor)
     require(equal_json(row["dependency"], pair["dependency"]), label + " same specialization")
     require(spec.refusal and status(contrast, leanchecker=True, record=spec.anchor.record,
-                                   distinct=True, sameValue=True, rejection=True)
+                                   distinct=True, sameValue=True, rejection=True, resultRefuted=True)
             and positive(contrast["theorems"]) and contrast["theorems"] >= 8
             and digest(contrast["sha256"]), label + " contrast")
     expected = dict(path=spec.bad, command=spec.fault_command, commands=spec.negative.commands(), exit=1,
@@ -214,6 +214,12 @@ def validate_pair(label, row, capture):
         sources.update([evidence["proofSHA256"], item["alternateProofSHA256"]])
         inputs.update([item["sha256"], item["alternateSHA256"]])
     require(len(sources) == 7 and len(inputs) == 6, label + " repeated digest")
+    proofs = [row, pair, fault]
+    names = [spec.first, spec.second, spec.bad]
+    grid = [dict(input=src, proofFor=issuer, exit=(int(src == spec.bad) if src == issuer else 2),
+                 inputSHA256=cap[src], proofSHA256=evidence["proofSHA256"])
+            for src in names for issuer, evidence in zip(names, proofs, strict=True)]
+    require(equal_json(pair.get("replays"), grid), label + " input and proof combinations")
 
 
 def pair_card(label, row):

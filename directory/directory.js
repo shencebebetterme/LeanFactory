@@ -231,8 +231,8 @@ function additionalProfile(entry) {
   info.append(explanation, nav, commandLine(entry.commands, 0, codes));
   if (entry.pair) {
     info.append(node("p", "hint", t(
-      "Compare a second valid capture, then verify the recorded failure. All six swapped proofs exit 2.",
-      "换一份合法记录对比，再验证实测反例。六种错配组合都返回 2。")),
+      "The recorded fault refutes both acceptance and the original result. All six swapped proofs exit 2.",
+      "实测反例同时推翻验收条件和原结论。六种证书错配都返回 2。")),
       commandLine(entry.pair.peer, 0, t("Independent observation", "另一份实测记录")),
       commandLine(entry.pair.fault, 1, entry.pair.diagnostic));
   }

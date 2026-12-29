@@ -12,7 +12,7 @@
 
 - [专家通信](examples/exchange.zh-CN.md)从三次 Gloo 交换追到实际槽位的输入、权重和激活。错读可能被 ReLU 掩盖。下一步可记录浮点内核的累加次序，检查哪些整数模型下的等式仍然成立。
 - [链重组](PROJECTS.md#lean-reorg)用完整区块交易列表和逐笔收据核对过滤后的日志。Ganache 同块第二笔交易的收据从 0 重新编号，扫描则从 3 开始。下一步可用独立节点核对同一高度区间，降低两份记录同时漏报的风险。
-- [Parquet](PROJECTS.md#lean-parquet)已在同样扫描 11 行的两个计划里定位到漏掉的行号 3。当前单独运行 DataFusion 的叶节点，整条查询另跑。下一步可用查询执行过程本身输出的行组编号核对叶节点复跑结果。
+- [Parquet](PROJECTS.md#lean-parquet)已在同样扫描 11 行的两个计划里定位到漏掉的行号 3。[联合证明](examples/scan.zh-CN.md)继续追踪到 Arrow 的子项地址。即使 8 个值都正确，也能识别 4 个错写的父行。DataFusion 的叶节点和整条查询仍分别执行。下一步可用查询执行过程本身输出的行组编号核对叶节点复跑结果。
 
 ## 分片恢复、序列打包和钱包回执
 
@@ -21,10 +21,10 @@
 | 投入建议 | 现有工作和边界 | 已经能重放的失败 | 下一步值得取的证据 |
 |---|---|---|---|
 | 1 · [分片重组](PROJECTS.md#lean-resharding) | [PyTorch DCP](https://docs.pytorch.org/docs/2.10/distributed.checkpoint.html) 支持更换加载布局。[实测](https://github.com/shencebebetterme/lean-resharding/blob/c703530be3ae6d9425bdab9c54789408254c2dbd/docs/hugging-face.zh-CN.md)连接 Hugging Face 索引、物理位置、读取计划和本地字节。 | 交换索引中的两项文件名，加载结果依然完全相同。恢复另一份合法 LoRA 权重也能通过单次探针。CPU 随机状态差一次抽样，AdamW 检查仍通过，首步 17 个更新值全部改变。 | 选取使用同一权重别名或切片存储的真实导出，确认哪些版本允许节省重复写入，再扩展当前每个张量完整落在一个文件的约束。 |
-| 2 · [序列打包](PROJECTS.md#lean-seq-packing) | [TRL](https://huggingface.co/docs/trl/v0.26.2/en/sft_trainer) 和 [Llama 记录](https://github.com/shencebebetterme/lean-seq-packing/blob/bdd51d06ec699646c83382dc7d91b059a1b38678/docs/SFT.zh-CN.md)已覆盖提示词和助手掩码、注意力可见范围与 DDP。 | 只增加二维全 1 掩码，位置与标签都正确，21 个张量的梯度却全部改变。 | 用同一批次比较另一注意力后端。分别记录位置重置、掩码构造、可见范围与梯度，先判断统一的因果区间模型是否适用。 |
-| 3 · [钱包批次](PROJECTS.md#lean-wallet-calls) | [EIP-5792](https://eips.ethereum.org/EIPS/eip-5792) 定义能力和批次状态。[viem 与 Anvil](https://github.com/shencebebetterme/lean-wallet-calls/blob/452e953be922ef9673237260530c80497d070bf1/integration/evm/README.zh-CN.md)提供调用顺序、回滚和日志数据。 | SDK 可以实际逐笔提交被本地策略禁止的重试。成功的原子回执也可能对应少交付 1 个代币单位的执行。 | 用另一节点独立重放相同批次，比较内部调用与事件的排序，区分 Anvil 版本约定和通用协议约束。 |
+| 2 · [序列打包](PROJECTS.md#lean-seq-packing) | [TRL](https://huggingface.co/docs/trl/v0.26.2/en/sft_trainer) 和 [Llama 记录](https://github.com/shencebebetterme/lean-seq-packing/blob/f45a28b6c6b48d2a6288d8a58ed474e7adb64f25/docs/SFT.zh-CN.md)已覆盖提示词和助手掩码、注意力可见范围与 DDP。 | 只增加二维全 1 掩码就使 21 个张量的梯度全部改变。分块解码漏换末层缓存时，80 个 logit 变了 40 个，10 次贪心选择仍相同。 | 用同一批次比较另一注意力后端。分别记录位置重置、掩码构造、可见范围与梯度，先判断统一的因果区间模型是否适用。 |
+| 3 · [钱包批次](PROJECTS.md#lean-wallet-calls) | [EIP-5792](https://eips.ethereum.org/EIPS/eip-5792) 定义能力和批次状态。[viem 与 Anvil](https://github.com/shencebebetterme/lean-wallet-calls/blob/7c11d2781c265675114b1943216f704dbf6b107d/integration/evm/README.zh-CN.md)提供调用顺序、回滚和日志数据。 | SDK 可以实际逐笔提交被本地策略禁止的重试。同一 nonce 的替换交易可保持三次成功与总数 13，却把原定给条目 9 的 3 个单位记给条目 8。 | 用另一节点独立重放相同批次，比较内部调用与事件的排序，区分 Anvil 版本约定和通用协议约束。 |
 | 与训练链一起维护 · [LoRA 合并](PROJECTS.md#lean-lora) | [Grassmann-LoRA](https://github.com/inSeas0n/grassmann-lora) 研究多适配器几何，[TVA](https://github.com/Infini-AI-Lab/TVA) 处理 Triton 内核。这里按 [PEFT](https://huggingface.co/docs/peft/en/package_reference/lora) 的存储方向和缩放规则检查合并，还追踪每一行实际分派的适配器。 | 精确输出为 6147 的输入，FP16 合并与分开计算得到 6144 和 6148。混批里两行错派可以保留全部 60 个输出值。 | 记录实际导出器每一步的 dtype 和舍入位置，再选择可证明的误差界。 |
-| 跟踪接口 · [意图订单](PROJECTS.md#lean-erc7683) | [ERC-7683 草案](https://ercs.ethereum.org/ERCS/erc-7683) 提供 resolver 接口。本项目选用预存资金、单次交付的具体协议。 | 付款 101 加退款 9 正好用完 110，收款人仍然可能错误。 | 先取得第二种 resolver 的 ABI 记录，再判断哪些条件可以跨协议复用。 |
+| 跟踪接口 · [意图订单](PROJECTS.md#lean-erc7683) | [ERC-7683 草案](https://ercs.ethereum.org/ERCS/erc-7683) 提供 resolver 接口。本项目选用预存资金、单次交付的具体协议。 | 两个托管池使用相同订单号时，逐单历史全部通过，仍可能重复引用同一次交付。 | 先取得第二种 resolver 的 ABI 记录，再判断哪些条件可以跨协议复用。 |
 | 继续扩展 · [多资产金库](PROJECTS.md#lean-erc-vaults) | [ERC-7575](https://ercs.ethereum.org/ERCS/erc-7575) 允许多个资产入口共享份额。价值等式还依赖模型额外指定的固定正价格。 | 提取时错误地向下取整，可以用价值 10 的份额取出价值 12 的资产。 | 逐步比对另一份实现的存入、铸造、取出与赎回，价格变化和费用单独建模。 |
 
 ## 模型部署方向的优先级

@@ -15,12 +15,13 @@ from .profiles import PROFILES, LABS
 from .pair_cases import PAIRS
 from .paired import contrast_source, contrast_audit
 from .projects import HERE, Failure, check_revision, command, read_lock
+from .scan import SOURCES, assemble
 from .scorecard import additional, certificates, reports
 
 
 READER = HERE / "reader"
 RECORDS = ("coverage", "examples", "certificates", "profiles", "handoff", "gallery",
-           "settlement", "exchange", "reorg", "implementation")
+           "settlement", "exchange", "scan", "reorg", "implementation")
 
 
 def relative(path: str):
@@ -59,6 +60,42 @@ def modules(name, label, evidence):
         yield "Refused.lean", pair["fault"]["proofSHA256"]
         yield "FactoryContrast.lean", pair["contrast"]["sha256"]
         yield "ContrastAudit.lean", sha(contrast_audit(PAIRS[label]).encode())
+
+
+def scan_assets(root, payload, entries):
+    """Tie the two-project theorem to the same six replays shown by the reader."""
+    record = json.loads(payload["evidence/scan.json"])
+    projects = {p.name: p.revision for p in read_lock()}
+    ids = {profile: PAIRS[profile].project for profile in SOURCES}
+    pins = {name: projects[name] for name in ids.values()}
+    if pins != record["revisions"]:
+        raise Failure("scan revisions differ from the project lock")
+    proofs = {}
+    for key, (prefix, _) in SOURCES.items():
+        for suffix, filename in (("Good", "FactoryReplay"), ("Alt", "Peer"), ("Fault", "Refused")):
+            label = prefix + suffix
+            proof = payload[f"proofs/{key}/{filename}.lean"]
+            meta = record["inputs"][label]
+            raw = payload[f"inputs/{ids[key]}/{meta['source']}"]
+            if (ids[key] != meta["project"] or sha(proof) != meta["proofSHA256"] or
+                    sha(raw) != meta["inputSHA256"] or json.loads(raw)["source"]["sha256"] != record["parquetSHA256"]):
+                raise Failure(f"scan inputs or certificates differ for {label}")
+            proofs[label] = proof
+    cases = assemble(proofs)
+    if sha(cases) != record["moduleSHA256"]:
+        raise Failure("scan module differs from its recorded proof")
+    source, proof = "proofs/scan/ScanCases.lean", "proofs/scan/Scan.lean"
+    payload[source] = cases
+    payload[proof] = checked(HERE, "examples/Scan.lean", record["proofSourceSHA256"])
+    folder, path = root / ids["groups"], "examples/groups.parquet"
+    parquet = checked(folder, path, record["parquetSHA256"])
+    if parquet != invoke(folder, ["git", "show", pins[ids["groups"]] + ":" + path]):
+        raise Failure("Parquet file differs from its pinned Git object")
+    file = f"inputs/{ids['groups']}/{path}"
+    payload[file] = parquet
+    for item in entries:
+        if item["key"] in SOURCES:
+            item["scan"] = dict(cases=source, proof=proof, file=file)
 
 
 def render(revision, entries, payload):
@@ -127,16 +164,18 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
                                 inputs=inputs, dep=evidence["dependency"], url=detail["proofUrl"],
                                 en=detail["en"], zh=detail["zh"], change=detail["fault"],
                                 verify=evidence["verified"], issue=evidence.get("issued", 0),
-                                commands=detail["commands"], pair=detail.get("pair")))
+                                commands=detail["commands"], pair=detail.get("pair"),
+                                replays=evidence["pair"]["replays"] if label in PAIRS else []))
     counts = (len(entries), sum(x.startswith("proofs/") for x in payload), sum(x.startswith("inputs/") for x in payload))
     paths = len(primary) + len(more)
     files = 4 * paths + len(LABS) + 5 * len(PAIRS)
     samples = len({(item["name"], file) for item in entries for file in item["inputs"]})
     if counts != (paths, files, samples) or len({r["key"] for r in entries}) != paths:
         raise Failure(f"inconsistent archive contents: {counts}")
+    scan_assets(root, payload, entries)
     readme = (READER / "README.md.in").read_text()
-    for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files,
-                       "NPAIR": len(PAIRS), "NDATA": samples}.items():
+    for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files + 2,
+                       "NPAIR": len(PAIRS), "NDATA": samples + 1}.items():
         readme = readme.replace(key, str(value))
     payload["README.md"] = readme.encode()
     payload["index.html"] = render(revision, entries, payload)

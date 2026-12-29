@@ -49,7 +49,16 @@ function showAsset(target){
  $("bytes").textContent=file.size.toLocaleString("en-US")+" B";
  $("sha").textContent="SHA-256  "+file.sha;
  const binary=filename.endsWith(".safetensors");
- if(binary){
+ if(filename.endsWith(".parquet")){
+   const hex=(b)=>b.toString(16).padStart(2,"0");
+   const lines=[];
+   for(let i=0;i<buf.length;i+=16){
+     const row=buf.slice(i,i+16);
+     lines.push(i.toString(16).padStart(8,"0")+"  "+Array.from(row,hex).join(" ").padEnd(47)+"  "+
+       Array.from(row,b=>b>=32&&b<127?String.fromCharCode(b):".").join(""));
+   }
+   $("source").textContent=lines.join("\n");
+ }else if(binary){
    const width=Number(new DataView(buf.buffer).getBigUint64(0,true));
    const fields=JSON.parse(new TextDecoder().decode(buf.slice(8,width+8)));
    const hex=Array.from(buf.slice(8+width),b=>b.toString(16).padStart(2,"0")).join(" ");
@@ -61,13 +70,52 @@ function showAsset(target){
  link("get",tr("下载原文件 ↓","Save original ↓"),"data:application/octet-stream;base64,"+file.data);
  $("get").download=filename;
 }
+function showChecks(){
+ const e=active;
+ $("matrix-title").textContent=tr("同一文件名下的九次复验","Nine replays with fixed filenames");
+ $("obs-title").textContent=tr("实测字段 · 横线表示未列出","Observed fields · a dash marks a missing field");
+ const table=$("matrix");
+ table.replaceChildren();
+ const head=table.createTHead().insertRow(),body=table.createTBody();
+ const tags=["A","B",tr("反例","Fault")],codes=[tr("通过","Pass"),tr("拒绝","Refusal"),tr("错配","Mismatch")];
+ const input=tr("输入","Input"),proof=tr("证书","Proof");
+ for(const name of [input,...tags.map(n=>proof+" "+n)]){
+   const th=element("th",name);th.scope="col";head.append(th);
+ }
+ const detail=$("selected-check");
+ const choose=(x,btn,i,j)=>{
+   table.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+   const status=element("strong",input+" "+tags[i]+" · "+proof+" "+tags[j]+" · "+tr("退出码 ","Exit ")+x.exit);
+   detail.replaceChildren(status);
+   for(const [title,file,hash] of [[input,e.inputs[i],x.inputSHA256],[proof,e.modules[[0,4,6][j]],x.proofSHA256]]){
+     const b=element("button",title+" · "+file.split("/").at(-1));
+     b.dataset.file=file;
+     b.onclick=()=>{showAsset(file);$("file").scrollIntoView({block:"center"})};
+     detail.append(b,element("code","SHA-256  "+hash));
+   }
+ };
+ tags.forEach((name,i)=>{
+   const row=body.insertRow(),th=element("th",name);
+   th.scope="row";row.append(th);
+   tags.forEach((label,j)=>{
+     const x=e.replays[i*3+j],text=x.exit+" · "+codes[x.exit];
+     const b=element("button",text);
+     b.setAttribute("aria-label",input+" "+name+", "+proof+" "+label+", "+text);
+     b.dataset.status=x.exit;
+     b.onclick=()=>choose(x,b,i,j);
+     row.insertCell().append(b);
+   });
+ });
+ table.querySelector("button[data-status='1']").click();
+}
+
 function comparison(){
  const pair=active.pair;
  $("observed").hidden=!pair;
  if(!pair)return;
  $("compare").textContent=tr("对照两份正例与实测反例","Compare two successes and a recorded fault");
- $("check").textContent=tr("内核证明 A 和 B 取值不同，末尾换行不改变 A 的值，反例不满足同一验收条件。六种输入与证书错配均返回 2。下表列出实测字段，横线表示该项未列出。",
-   "Lean proves A differs from B, a trailing newline preserves A and the fault fails the same check. All six swapped proofs exit 2. A dash marks an unreported field.");
+ $("check").textContent=tr("内核证明 A 和 B 对应不同记录，末尾换行不改变 A 的值。将实测反例代入后，验收条件和原结论均不成立。选择下表中的退出码，可查看这次复验用的原文件。",
+   "Lean proves A and B differ and a trailing newline preserves A. The recorded fault refutes both acceptance and the original result. Select an exit code to inspect the exact input and proof.");
  const table=$("measurements");
  table.replaceChildren();
  const head=table.createTHead().insertRow(),body=table.createTBody();
@@ -109,6 +157,7 @@ function show(){
      tr("联合证明","Comparison"),tr("联合审计","Comparison audit"));
  }else names.push(tr("故障证书","Fault proof"));
  comparison();
+ if(r.pair)showChecks();
  const add=(parent,file,name,bad=false)=>{
    const b=element("button",name);b.dataset.file=file;
    if(bad)b.className="bad";
@@ -120,6 +169,13 @@ function show(){
  r.inputs.forEach((file,i)=>add("inputs",file,(r.pair?tags[i]+" · ":"")+file.split("/").slice(2).join("/"),
    r.pair?i===2:file.endsWith("-bad.json")));
  $("cli").textContent="python3 factory.py --root ../work clone "+r.name+" --https\npython3 factory.py --root ../work certify "+r.name+" --profile "+r.label+" --artifacts ../proofs-"+r.key+" --report ../"+r.key+".json";
+ if(r.scan){
+   add("tabs",r.scan.proof,tr("跨仓定理","Scan to writeback"));
+   add("tabs",r.scan.cases,tr("六份记录","Six recordings"));
+   add("inputs",r.scan.file,tr("原始文件","Source file")+" · groups.parquet");
+   const other=r.key==="groups"?"lean-apache-arrow":"lean-parquet";
+   $("cli").textContent+="\n\n# "+tr("两仓联合复验","Replay both projects")+"\npython3 factory.py --root ../work clone "+other+" --https\npython3 -m factory.scan --root ../work --out ../scan.json";
+ }
  $("child").textContent="lake build\n"+r.commands+(r.pair?"\n\n# "+tags[1]+"\n"+r.pair.peer+"\n\n# "+tags[2]+" · exit 1\n"+r.pair.fault:"");
  $("shell").textContent=r.pair?tr("在锁定版本的子仓库中复验 A、B 和反例。反例最后一条命令返回 1。",
    "Replay A, B and the fault at the pinned child revision. The final check exits 1 for the fault."):

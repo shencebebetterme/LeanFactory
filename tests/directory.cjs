@@ -97,12 +97,12 @@ async function browse(page) {
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
     configurable:true, value:{writeText: async s => {window.lastCommand=s;}}
   }));
-  await page.locator(".cert .copy").click();
+  await page.locator(".cert > :not(.profile) .copy").click();
   assert.equal(await page.evaluate(() => window.lastCommand),
     certificates.find(e=>e.name==="lean-erc7683").commands);
-  await page.locator(".claim-toggle").press("Enter");
-  assert.equal(await page.locator(".types").isVisible(), true);
-  assert.equal(await page.locator(".claim-toggle").getAttribute("aria-expanded"), "true");
+  await page.locator(".cert > .claim-toggle").press("Enter");
+  assert.equal(await page.locator(".cert > .types").isVisible(), true);
+  assert.equal(await page.locator(".cert > .claim-toggle").getAttribute("aria-expanded"), "true");
   await page.locator(".copy").nth(1).click();
   assert.equal(await page.evaluate(() => window.lastCommand), "lake exe intents examples/wrong-recipient.json");
   for (const word of ["Trace.restored_exact","采集和策略选择","adapter_config.json"]) {

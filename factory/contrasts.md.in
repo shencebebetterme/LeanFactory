@@ -30,11 +30,15 @@ Each [profile](profiles.json) has an independent [typed edit](../factory/control
 |---|---|
 | `Peer.lean` | The second run proves the same statements on a different typed record. The result uses its own witness and the same library theorem. 第二份记录取值不同，结论依赖自己的已验事实和同一条库定理。 |
 | `Formatted.lean` | A trailing newline changes the input bytes and certificate, while the typed record equals A. 在 A 末尾加换行，输入字节和证书都变化，Lean 值不变。 |
-| `Refused.lean` | The recording violates A's acceptance statement after replacing all local inputs. 把本地输入替换为失败记录后，内核证明原验收条件不成立。 |
+| `Refused.lean` | Use the failure's data definitions for both statements from A. The kernel proves both negations. 将实测反例中的数据定义代入 A 的验收条件和原结论，内核逐一证明两者都不成立。 |
 
-The last statement establishes a rejection by that check. For instance, missing statistics can prevent justified pruning even when observed results happen to agree. The independent control and the measured failure can target different fields.
+Rejection alone would leave open whether the claimed result still holds. Each row requires a second proof against the result itself. This can depend on a single field in a conjunction. For example, a worker may read the wrong feature and return the expected value. Nothing implies that every other field also fails.
 
-拒绝证明的结论是这条检查未通过。统计信息不足时，即使观测结果恰好一致，也可能无法为剪枝提供依据。独立的类型化改动和实测反例可以针对不同字段。
+The driver runs all nine input and proof combinations under identical filenames. The three correct pairings have exit codes 0, 0 and 1. The other six return 2. [The report](profiles.json) records the two hashes and exit code for each check.
+
+只证明检查拒绝，仍然无法判断原结论是否成立。表中各项另有一份针对原结论的反证。若结论由多个条件组成，只要有一项不成立就足够。例如工作进程读错了特征，仍可能返回完全正确的值。
+
+复验程序把三份输入与三份证书放在相同文件名下逐一组合。三种正确配对的退出码是 0、0、1，六种错配都返回 2。[报告](profiles.json)逐项记录输入摘要、证明摘要和退出码。
 
 Inspect `FactoryContrast.lean` and `ContrastAudit.lean` in the artifact directory. The [auditor](../factory/contrast.lean.in) checks names, dependencies and the exact comparison operands in the compiled module. The [refusal audit](../factory/refusal_check.lean.in) checks the negated proposition independently. The [live replay](recapture.json) compares fresh files with their Git objects and reissues all three proofs. The pinned exporter, decoding and completeness of observations remain trusted. Regenerate sources in a trusted checkout before compiling them.
 

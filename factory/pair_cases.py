@@ -19,6 +19,10 @@ LIFETIME = dict(adoptions=1, aliases=2, copies=1, events=19, reads=4, refusals=1
                 word_mismatches=0)
 CUSTODY = dict(checked=21, logs=28, posted="115", prefixes=22, reverts=4, valid=True)
 
+OVERLAP = dict(ranks=3, groups=3, calls=6, syncs=6, submits=6)
+OVERLAP_FIRST = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]]
+OVERLAP_SECOND = [[1, 0], [2, 0], [0, 0], [0, 1], [1, 1], [2, 1]]
+
 PAIRS = {
     "groups": Pair(
         "lean-parquet", "python3 -S scripts/groups.py", *ex("groups-safe", "groups-alt", "groups-unsafe"),
@@ -42,7 +46,8 @@ PAIRS = {
     changed.coherent = true ∧ changed.leaf = GroupReplay.sample.leaf ∧
     changed.filtered = GroupReplay.sample.filtered ∧ changed.lost = [3] := by decide +kernel"""),
         "exact fun h => absurd h.1 (by decide +kernel)", captures=("examples/groups.parquet",),
-        distinct=by_field("kept")),
+        distinct=by_field("kept"),
+        deny="exact fun h => FactoryFault.GroupReplay.lostRows h.1"),
     "continuation": Pair(
         "lean-resharding", "python3 -S scripts/continuation.py",
         *ex("continuation/replay", "continuation/reseeded", "continuation/rng-drift"),
@@ -66,7 +71,12 @@ PAIRS = {
         fun g n => (List.replicate n 1, g), fun _ _ => 0, fun _ _ _ _ => 0⟩ 1)
   exact absurd ids (by decide +kernel)""",
         distinct=by_field("saved.order"),
-        captures=ex("continuation/cursor", "continuation/order", "continuation/scheduler")),
+        captures=ex("continuation/cursor", "continuation/order", "continuation/scheduler"),
+        deny="""intro h
+  let e : Reshard.Continuation.Engine :=
+    ⟨⟨id, id, id, 1, Nat.add, Nat.sub, Nat.mul, Nat.div, id, Nat.pow⟩,
+     fun g n => (List.replicate n 1, g), fun _ _ => 0, fun _ _ _ _ => 0⟩
+  exact FactoryFault.ContinuationReplay.divergingRun e (h _ 1)"""),
     "mixed": Pair(
         "lean-lora", "python3 -S scripts/verify_mixed.py", *ex("mixed", "mixed-reversed", "mixed-bad"),
         "routing mismatch", link("Observed", "conclusion", "sample", "checked", "Lora.Mixed.sound"),
@@ -88,7 +98,8 @@ PAIRS = {
     changed.isolated = Observed.sample.isolated ∧ changed.bank = Observed.sample.bank :=
   ⟨rfl, rfl, rfl, rfl⟩"""),
         "intro h\n  exact absurd (congrFun (h.1 0 (Lora.basis 0)) 0) (by decide +kernel)",
-        captures=ex("mixed-partial"), distinct=by_field("activeNames")),
+        captures=ex("mixed-partial"), distinct=by_field("activeNames"),
+        deny="exact FactoryFault.Observed.counterexample"),
     "receipt-window": Pair(
         "lean-reorg", "python3 -S scripts/receipts.py",
         *ex("receipt-window", "receipt-narrow", "receipt-collision"), "receipt_log_index",
@@ -112,7 +123,8 @@ PAIRS = {
   have complete := h.coverage changed.blocks[1] (List.getElem_mem _)
   obtain ⟨r, slot⟩ := complete.forward 1 changed.blocks[1].transactions[1] rfl
   have impossible : none = some r := slot.located
-  contradiction""", distinct=by_field("query.first"), captures=ex("receipt-stale", "receipt-omission")),
+  contradiction""", distinct=by_field("query.first"), captures=ex("receipt-stale", "receipt-omission"),
+        deny="exact FactoryFault.ReceiptReplay.inconsistent"),
     "lifetime": Pair(
         "lean-dlpack", "python3 -S tools/check_lifetime.py",
         *ex("lifetime/numpy", "lifetime/numpy-alt", "lifetime/numpy-bad"), "copy_aliases_parent",
@@ -139,7 +151,8 @@ theorem sameCount : changed[0].events.count .release = Observed.sample[0].events
   have dropped := (h changed[0] (List.getElem_mem _)).noEarly
     (changed[0].events.take 7) (changed[0].events.drop 8) (by decide +kernel)
     ⟨1, 0⟩ (by decide +kernel) rfl
-  exact absurd dropped (by decide +kernel)"""),
+  exact absurd dropped (by decide +kernel)""",
+        deny="exact FactoryFault.Observed.conclusion"),
     "workers": Pair(
         "lean-moe-routing", "python3 -S scripts/workers.py", *ex("workers", "workers-alt", "workers-bad"),
         "worker_input", link("WorkerReplay", "result", "sample", "checked", "Moe.Workers.Trace.sound"),
@@ -164,7 +177,8 @@ theorem sameCount : changed[0].events.count .release = Observed.sample[0].events
     changed.combined = WorkerReplay.sample.combined ∧ changed.restored = WorkerReplay.sample.restored :=
   by decide +kernel"""),
         "exact fun h => absurd h.2.2.2 (by decide +kernel)", distinct=by_field("combined"),
-        captures=ex("workers-output-bad", "extended/redistributed")),
+        captures=ex("workers-output-bad", "extended/redistributed"),
+        deny="exact fun h => absurd h.2.2.2 (by decide +kernel)"),
     "settlement-retry": Pair(
         "lean-agent-payments", "python3 -S scripts/verify_settlement.py",
         *ex("settlement-retry", "settlement-pending", "settlement-duplicate"), "duplicate_charge",
@@ -186,7 +200,8 @@ theorem sameCount : changed[0].events.count .release = Observed.sample[0].events
   { f with observed := { f.observed with charges := extra ++ f.observed.charges } }""",
                 extra="theorem sameFinal : changed.getLast? = SettlementReplay.sample.getLast? := by decide +kernel"),
         "intro h\n  exact absurd (h.every changed[6] (List.getElem_mem _)).once (by decide +kernel)",
-        distinct=by_field("length")),
+        distinct=by_field("length"),
+        deny="exact FactoryFault.SettlementReplay.uncovered"),
     "custody": Pair(
         "lean-erc-vaults", "python3 -S scripts/verify_custody.py",
         *ex("custody.evm", "custody-late-fill.evm", "custody-double-refund.evm"), "refund transfer mismatch",
@@ -211,5 +226,247 @@ theorem sameCount : changed[0].events.count .release = Observed.sample[0].events
 theorem stillConservesAssets :
     let b := (Vault.Custody.journal changed 8).last
     b.ownerAssets + b.escrowAssets + b.receiverAssets = b.assetSupply := by decide +kernel"""),
-        "intro h\n  exact absurd (h 8).1 (by decide +kernel)", create_directory=True),
+        "intro h\n  exact absurd (h 8).1 (by decide +kernel)", create_directory=True,
+        deny="exact FactoryFault.ConcreteVault.Custody.violation"),
+    "overlap": Pair(
+        "lean-collectives", "python3 -S scripts/overlap.py", *ex("overlap", "overlap-alt", "overlap-cycle"),
+        "wait_cycle", link("OverlapReplay", "result", "sample", "checked", "Collectives.Overlap.sound"),
+        dict(OVERLAP, accepted=True, error=None, waitAttempts=6, timeouts=0, retries=0,
+             order=OVERLAP_FIRST, drain=OVERLAP_FIRST, blocked=[]),
+        dict(OVERLAP, accepted=True, error=None, waitAttempts=6, timeouts=0, retries=0,
+             order=OVERLAP_SECOND, drain=OVERLAP_SECOND, blocked=[]),
+        dict(OVERLAP, accepted=False, error="wait_cycle", waitAttempts=7, timeouts=1, retries=1,
+             order=OVERLAP_FIRST[:3], drain=OVERLAP_FIRST,
+             blocked=[[[0, 1], 1, [1, 1]], [[1, 1], 2, [2, 1]], [[2, 1], 0, [0, 1]]]),
+        "{python} scripts/capture_overlap.py --out {out}",
+        "Check progress across three overlapping Gloo groups under blocking waits. Rank 0 hits a 150 ms "
+        "timeout, submits the missing call and retries. All six group observations match the good run.",
+        "检查三个重叠 Gloo 子组在阻塞等待模型下能否推进。rank 0 等待 150 毫秒超时，补交缺失调用后重试，六次组内通信的观测与正例完全一致。",
+        Control("Move one wait before rank 0's second asynchronous submission.",
+                "将一次等待移到 rank 0 的第二次异步提交之前。",
+                """{ @ with streams := @.streams.modify 0 fun p => p.take 3 ++ ((p.drop 3).take 2).reverse ++ p.drop 5 }""",
+                extra="""theorem sameGroups : changed.groups = OverlapReplay.sample.groups := rfl
+
+theorem sameCounts : Collectives.Overlap.statistics changed =
+    Collectives.Overlap.statistics OverlapReplay.sample := by decide +kernel
+
+theorem allLocalChecks : Collectives.Overlap.localOK changed = true := by decide +kernel"""),
+        """intro h
+  exact Collectives.Overlap.blocked (m := Collectives.Overlap.requested changed)
+    [(0, 0), (1, 0), (2, 0)] (by decide +kernel) h.strict.feasible""",
+        distinct=by_field("streams"),
+        deny="exact fun h => FactoryFault.OverlapReplay.recovery.2.1 h.strict.feasible"),
+    "kv-decode": Pair(
+        "lean-seq-packing", "python3 -S scripts/kv.py", *ex("kv/swap", "kv/compact", "kv/stale"),
+        "cache_history", link("KVReplay", "result", "sample", "checked", "Packing.KV.decode_equivalence"),
+        dict(valid=True, layers=2, requests=2, frames=3, queries=10, cache_words=352, logits=80,
+             logit_changes=0, greedy_changes=0),
+        dict(valid=True, layers=2, requests=2, frames=3, queries=8, cache_words=400, logits=64,
+             logit_changes=0, greedy_changes=0),
+        dict(valid=False, layers=2, requests=2, frames=3, queries=10, cache_words=352, logits=80,
+             logit_changes=40, greedy_changes=0, error="cache_history", divergent_request=1,
+             first=dict(actual=-288, channel=0, expected=-863, field="key", frame=1, layer=1,
+                        request=1, row=0, slot=1)),
+        "{python} scripts/capture_kv.py --out {out}",
+        "Follow Llama DynamicCache through left padding, a row swap, chunked decoding and compaction. "
+        "Skipping the last layer's swap changes 40 of 80 logits but preserves all ten greedy choices.",
+        "跟踪 Llama DynamicCache 的左填充、行交换、分块解码与缩批。漏掉最后一层的行交换，"
+        "80 个 logit 中有 40 个改变，10 次贪心选择却全部相同。",
+        Control("Let layer 1 read the next token instead of the current token. Keep all cached values and logits.",
+                "把第 1 层读到的当前词元换成下一个词元，保留所有缓存值和 logit。",
+                """{ @ with frames := @.frames.modify 1 fun f =>
+  { f with rows := f.rows.modify 0 fun r =>
+    { r with queries := r.queries.modify 0 fun q =>
+      { q with reads := q.reads.modify 1 (fun _ => [1, 2, 4]) } } } }""",
+                extra="""theorem sameLogits :
+    (Packing.KV.stream changed 1).map Packing.KV.Event.logits =
+    (Packing.KV.stream KVReplay.sample 1).map Packing.KV.Event.logits := by decide +kernel
+theorem sameCache :
+    changed.frames.map (fun f => f.rows.map Packing.KV.Row.cache) =
+    KVReplay.sample.frames.map (fun f => f.rows.map Packing.KV.Row.cache) := by decide +kernel"""),
+        "intro h\n  exact absurd (h 1 changed.requests[1] rfl) (by decide +kernel)",
+        captures=ex("kv/hole", "kv/positions"),
+        deny="exact fun h => FactoryFault.KVReplay.discrepancy (h 1 _ rfl)"),
+    "window": Pair(
+        "lean-stablehlo", "python3 -S tools/check_window.py",
+        *ex("window/wrapped", "window/saturated", "window/omitted"), "negative_start",
+        link("WindowReplay", "result", "sample", "checked", "StableHLO.Window.sound"),
+        dict(accepted=True, words=26, word_mismatches=0, origin_mismatches=0, start_tuples=4320,
+             source_offsets=[1, 2, 1, 3], target_offsets=[1, 2, 1, 3], wrap=[True]*4),
+        dict(accepted=True, words=17, word_mismatches=0, origin_mismatches=0, start_tuples=3240,
+             source_offsets=[0, 1, 0, 1], target_offsets=[0, 1, 0, 1], wrap=[False]*4),
+        dict(accepted=False, words=26, word_mismatches=0, origin_mismatches=18, start_tuples=4320,
+             source_offsets=[1, 2, 1, 3], target_offsets=[0, 2, 1, 3], wrap=[False, True, True, True],
+             error="negative_start", detail=dict(actual=20, axis="write_row", expected=2, index=[0, 2],
+                 port="cache", source_offsets=[1, 2, 1, 3], starts=[-1, 7, 1, -1],
+                 target_offsets=[0, 2, 1, 3])),
+        "{python} tools/capture_window.py --out {out}",
+        "Check a transposed JAX dynamic write and read across four signed index ranges. Dropping the "
+        "write-row correction keeps all 26 output words but changes 18 source addresses on XLA CPU.",
+        "核对 JAX 转置部署下动态写入和读取的四个有符号索引区间。去掉写行的负索引修正后，"
+        "XLA CPU 实测 26 个输出值全部相同，18 个来源地址却改变。",
+        Control("Drop the read-row sign correction. The recorded call still agrees, but row −1 is also admitted.",
+                "去掉读行的负索引修正。实测调用仍然吻合，但配置还允许第 −1 行。",
+                "{ @ with plan := { @.plan with readRow := { @.plan.readRow with wrap := false } } }",
+                extra="""theorem sameSampledOutputs : changed.replay = true ∧
+    changed.source = changed.target := by decide +kernel"""),
+        """intro h
+  have eq := h.uniform { changed.starts with readRow := -1 } (by decide +kernel)
+    StableHLO.Window.Origin .original .patch .view ⟨0, 0⟩ (by decide +kernel)
+  exact absurd eq (by decide +kernel)""",
+        distinct=by_field("plan.size"),
+        deny="exact fun h => FactoryFault.WindowReplay.mismatch h.uniform"),
+    "nested": Pair(
+        "lean-apache-arrow", "python3 -S scripts/nested.py", *ex("nested-safe", "nested-alt", "nested-local"),
+        "child_owner", link("NestedReplay", "result", "sample", "checked", "Arrow.Nested.sound"),
+        dict(verified=True, accepted=True, error=None, groups=7, rows=21, chunks=6, maskChunks=4, nullFlags=5,
+             selected=[3, 9, 10, 16], nullLists=1, emptyLists=1, children=8, nullStructs=2, nullFields=2,
+             parents=[3, 3, 3, 3, 16, 16, 16, 16], ownerErrors=[], payloadErrors=[]),
+        dict(verified=True, accepted=True, error=None, groups=7, rows=21, selected=[12, 15], children=5,
+             parents=[12, 12, 15, 15, 15], nullStructs=1, nullFields=1, ownerErrors=[], payloadErrors=[]),
+        dict(verified=True, accepted=False, error="child_owner", groups=7, rows=21, selected=[3, 9, 10, 16],
+             children=8, parents=[3, 3, 3, 3, 3, 3, 3, 3], maskErrors=[], selectedErrors=[], nestedErrors=[],
+             ownerErrors=[4, 5, 6, 7], payloadErrors=[],
+             firstOwner=dict(index=4, expected=[16, 5, 1, 0], actual=[3, 1, 1, 0])),
+        "{python} scripts/capture_nested.py {out}",
+        "Filter sliced nullable lists of structs and check each flattened IPC write by file row, group, "
+        "row in group and child slot. Using chunk-local parent indices on the whole table redirects "
+        "four children from row 16 to row 3 while all eight payloads agree.",
+        "过滤切片后的可空结构体列表，逐项核对 IPC 写回的文件行号、行组、组内行号和子项位置。"
+        "把块内父索引用于全表，会把第 16 行的四个子项写到第 3 行，八项载荷仍完全一致。",
+        Control("Set one struct validity bit, exposing the hidden field 311 without changing any field bytes.",
+                "置位一个结构体有效位，字段字节不变，原先隐藏的 311 变为可见。",
+                """{ @ with flat := @.flat.modify 0 fun s =>
+  { s with present := some ⟨#[223]⟩ } }""",
+                extra="""theorem sameFields : changed.owners = NestedReplay.sample.owners ∧
+    changed.flat.map (·.data) = NestedReplay.sample.flat.map (·.data) := ⟨rfl, rfl⟩
+
+theorem exposed : changed.written[1]? = some (some (some 311)) ∧
+    NestedReplay.sample.written[1]? = some none ∧ changed.report.payloadErrors = [1] :=
+  by decide +kernel"""),
+        "exact fun h => absurd h.flat (by decide +kernel)", distinct=by_field("query.atUs"),
+        deny="exact FactoryFault.NestedReplay.result"),
+    "wallet-delivery": Pair(
+        "lean-wallet-calls", "python3 -S scripts/delivery.py",
+        *ex("delivery/reincluded", "delivery/repriced", "delivery/redirected"), "replacement_input",
+        link("DeliveryReplay", "result", "sample", "checked", "Wallet.Delivery.sound"),
+        dict(valid=True, reason=None, slots=3, minimum=2, oldHead=6, newHead=7, oldDepths=[4, 3, 2],
+             cachedDepths=[5, 4, 3], depths=[4, 3, 2], successful=3, originalsFound=3, mismatch=None,
+             sdkReasons=[None, None, None], before="13", rollback="2", after="13"),
+        dict(valid=True, reason=None, slots=3, minimum=3, oldHead=7, newHead=8, oldDepths=[5, 4, 3],
+             cachedDepths=[6, 5, 4], depths=[5, 4, 3], successful=3, originalsFound=2, mismatch=None,
+             sdkReasons=[None, "repriced", None], before="13", rollback="2", after="13"),
+        dict(valid=False, reason="replacement_input", slots=3, minimum=3, oldHead=7, newHead=8,
+             cachedDepths=[6, 5, 4], depths=[5, 4, 3], successful=3, originalsFound=2, mismatch=1,
+             sdkReasons=[None, "replaced", None], before="13", rollback="2", after="13",
+             expected=dict(item="9", units="3"), actual=dict(item="8", units="3")),
+        "node integration/evm/delivery.mjs {out}",
+        "Follow three Viem waits across an Anvil rollback. All three receipts succeed and the counter "
+        "returns to 13, yet a replacement using the same nonce credits item 8 with three units intended for item 9.",
+        "跟踪 Anvil 回滚前后的三次 Viem 等待。三笔交易都成功，计数器也回到 13，但同 nonce 替换把 3 个单位记给了条目 8，原请求指定的是 9。",
+        Control("Restore the first orphaned receipt position, keeping the same transaction hash.",
+                "将首份回执位置换回旧分支，交易哈希保持不变。",
+                """{ @ with waits := @.waits.modify 0 fun w =>
+  { w with resolved := (Wallet.Delivery.rows @.removed)[0].location } }""",
+                extra="""theorem sameHashes : changed.waits.map (·.resolved.txHash) =
+    DeliveryReplay.sample.waits.map (·.resolved.txHash) := by decide +kernel"""),
+        """intro h
+  exact h.fresh changed.waits[0] (List.getElem_mem _)
+    (Wallet.Delivery.rows changed.removed)[0] (List.getElem_mem _) rfl""",
+        distinct=by_field("minimum"),
+        deny="exact FactoryFault.DeliveryReplay.notRecovered"),
+    "request-fork": Pair(
+        "lean-eth-requests", "python3 -S scripts/fork.py", *ex("fork", "fork-withdrawal", "fork-stale"),
+        "returnSource", link("ForkReplay", "result", "sample", "checked", "Prague.Electra.Fork.sound"),
+        dict(valid=True, kind="consolidation", common=1, abandoned=2, replacement=4,
+             admissions=10, emitted=9, waiting=1, rollback=[2, 3]),
+        dict(valid=True, kind="withdrawal", common=2, abandoned=1, replacement=2,
+             admissions=18, emitted=18, waiting=0, rollback=[16, 17]),
+        dict(valid=False, kind="consolidation", common=1, abandoned=2, replacement=4,
+             admissions=10, emitted=9, waiting=1, rollback=[2, 3], stage="replacement", index=0,
+             error="returnSource", row=1, observed=[20, 0, 3], expected=[30, 0, 3]),
+        "node tests/fork_capture.mjs {out}",
+        "Revert and replay a Prague queue in EthereumJS. Reusing a cached source for slot 3 cites "
+        "orphan block 20 instead of 30, even with identical EVM log, return and live storage bytes.",
+        "在 EthereumJS 回退并重放 Prague 队列。复用槽位 3 的来源缓存，把区块 30 误记为废弃区块 20，"
+        "全部 EVM 日志、返回值和存活队列字节仍相同。",
+        Control("Swap the admission ordinals of two byte-identical requests, preserving slots.",
+                "交换两笔字节相同的请求在块内的准入序号，保留槽位。",
+                """{ @ with common := @.common.modify 0 fun f =>
+  { f with sent := f.sent.map fun (r : Prague.Electra.Fork.Row) =>
+    { r with request := { r.request with ordinal := 1 - r.request.ordinal } } } }""",
+                extra="""open Prague.Electra.Fork
+
+def evm (t : Trace) :=
+  t.canonical.map fun f => (f.parent, f.events, f.sent.map (fun r => (r.body, r.slot)), f.after)
+
+theorem sameBytesAndSlots : evm changed = evm ForkReplay.sample := by decide +kernel
+
+theorem stillUnique : ((visible changed.kind changed.canonical).map Request.key).Nodup :=
+  by decide +kernel"""),
+        "exact fun h => absurd (h.canonical.fifo 1) (by decide +kernel)", distinct=by_field("kind"),
+        deny="exact FactoryFault.ForkReplay.notRecovered"),
+    "intent-batch": Pair(
+        "lean-erc7683", "python3 -S scripts/check_batch.py",
+        *ex("batch/interleaved", "batch/alternate", "batch/reused"), "foreignDelivery",
+        link("BatchReplay", "result", "sample", "checked", "Intents.Batch.sound"),
+        dict(accepted=True, reason="accepted", orders=3, rows=8, individual=True, fills=3,
+             payments=3, refunds=2, distinctClaims=3),
+        dict(accepted=True, reason="accepted", orders=4, rows=11, individual=True, fills=4,
+             payments=4, refunds=3, distinctClaims=4),
+        dict(accepted=False, reason="foreignDelivery", eventIndex=5, orders=3, rows=8,
+             individual=True, fills=3, payments=3, refunds=2, distinctClaims=2,
+             conflict=dict(pay=dict(chainId="137", escrow="0x" + "1"*40, orderId="42"),
+                           delivery=dict(chainId="1", escrow="0x" + "1"*40, orderId="42"),
+                           claim=dict(chainId="10", call="6", logIndex="1"), earlierPayment=4)),
+        "node scripts/capture_batch.mjs {out}",
+        "Match each payment to one earlier delivery in the same source domain. Two local pools admit "
+        "order 42. A relay keyed only by ID reuses delivery 6 while all three isolated histories pass.",
+        "按来源域核对每笔付款与在先交付。两个本地托管池都有 42 号订单，只按订单号索引的中继让两笔付款共用第 6 次调用的交付记录。三笔逐单检查仍通过。",
+        Control("Cite order 42's receipt on the payment for order 7 in the same pool.",
+                "把同一托管池中 7 号订单的付款依据改为 42 号订单的交付记录。",
+                """{ @ with rows := @.rows.modify 2 fun r =>
+  { r with action := match r.action with
+      | .pay _ n => .pay @.rows[0].site n
+      | other => other } }""",
+                extra="""theorem stillLocal :
+    Intents.Batch.individually changed = true ∧
+    Intents.Batch.pools changed = Intents.Batch.pools BatchReplay.sample ∧
+    changed.rows.map Intents.Batch.Row.transfer = BatchReplay.sample.rows.map Intents.Batch.Row.transfer :=
+  by decide +kernel"""),
+        "exact fun h => absurd h.once (by decide +kernel)",
+        distinct=by_field("orders.length"), captures=ex("batch/swapped", "batch/stale"),
+        deny="exact FactoryFault.BatchReplay.violates"),
+    "ties": Pair(
+        "lean-safetensors", "python3 -S scripts/ties.py", *ex("ties/tied", "ties/view", "ties/split"),
+        "parameter_identity", link("TiedReplay", "result", "sample", "checked", "SafeTensors.Ties.sound"),
+        dict(accepted=True, observed=True, error=None, cells=8, head_cells=8, parameters=[1, 1],
+             offsets=[0, 0], losses=["74", "74"], initial_differences=0, gradient_differences=0,
+             update_differences=0, counter_differences=0),
+        dict(accepted=True, observed=True, error=None, cells=8, head_cells=4, parameters=[2, 2],
+             offsets=[2, 2], losses=["18", "18"], initial_differences=0, gradient_differences=0,
+             update_differences=0, counter_differences=0),
+        dict(accepted=False, observed=True, error="parameter_identity", cells=8, head_cells=8, parameters=[1, 2],
+             offsets=[0, 0], losses=["74", "74"], initial_differences=0, gradient_differences=14,
+             update_differences=8, counter_differences=8),
+        "{python} scripts/capture_ties.py --out {out}",
+        "Check a strict Safetensors reload against PyTorch parameter identity and view offsets. Two leaves "
+        "share the same storage and preserve all 16 initial values and loss 74, yet SGD changes all 8 results.",
+        "核对 Safetensors 严格加载前后的 PyTorch 参数身份与视图偏移。两个参数仍共享存储，"
+        "16 个初始读数和损失 74 均相同，一步 SGD 后 8 个物理位置的结果全部不同。",
+        Control("Give the head its own optimizer slot while keeping all recorded values and gradients.",
+                "给输出头分配独立参数和优化器槽位，保留全部实测权重与梯度。",
+                "{ @ with loaded := { @.loaded with parameters := 2, "
+                "head := { @.loaded.head with parameter := 1, slot := 1 } } }",
+                extra="""theorem sameMeasurements :
+    changed.loaded.metadata changed.shape = true ∧
+    changed.source.initial = changed.loaded.initial ∧
+    changed.source.gradients = changed.loaded.gradients ∧
+    changed.source.updated = changed.loaded.updated ∧
+    changed.source.loss = changed.loaded.loss := by decide +kernel"""),
+        """intro h
+  have step := h.effect (fun _ _ w _ => w + 1) ([], []) 0 (by decide +kernel) 0
+  exact absurd step (by decide +kernel)""",
+        distinct=by_field("source.parameters"), captures=ex("ties/shifted", "ties/silent"),
+        deny="exact fun h => FactoryFault.TiedReplay.incompatible h.effect"),
 }

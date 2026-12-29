@@ -4,7 +4,7 @@
   "projects": [
     {
       "name": "lean-collectives",
-      "revision": "6089090a79e95eb7e548f74d8c6ec1e434316036",
+      "revision": "56d640719b9dc8c62e500e89206d88844a090715",
       "group": "new"
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "name": "lean-seq-packing",
-      "revision": "bdd51d06ec699646c83382dc7d91b059a1b38678",
+      "revision": "f45a28b6c6b48d2a6288d8a58ed474e7adb64f25",
       "group": "extended"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "name": "lean-stablehlo",
-      "revision": "fb86038aaea7bfc04dd2972f31827e533fb26a15",
+      "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
       "group": "extended"
     },
     {
@@ -49,12 +49,12 @@
     },
     {
       "name": "lean-wallet-calls",
-      "revision": "452e953be922ef9673237260530c80497d070bf1",
+      "revision": "7c11d2781c265675114b1943216f704dbf6b107d",
       "group": "extended"
     },
     {
       "name": "lean-erc7683",
-      "revision": "560f1919b851ba5afbb0ff60c67d13b05cc7e867",
+      "revision": "ab5f2c94ada6a2982e3f25ba997ad26967bc734a",
       "group": "existing"
     },
     {
@@ -64,12 +64,12 @@
     },
     {
       "name": "lean-apache-arrow",
-      "revision": "00d7299b91bdf2a176946e57d325e589b3ca17d4",
+      "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
       "group": "existing"
     },
     {
       "name": "lean-safetensors",
-      "revision": "b430660d30b0847fc02667126a3174f2c5169017",
+      "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
       "group": "existing"
     },
     {
@@ -104,7 +104,7 @@
     },
     {
       "name": "lean-eth-requests",
-      "revision": "cfbc1033c8621f286d52f76ee70d6d376075c26c",
+      "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
       "group": "existing"
     },
     {

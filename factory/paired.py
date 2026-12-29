@@ -37,6 +37,7 @@ class Pair:
     create_directory: bool = False
     reason: str = "certificate mismatch"
     relative: tuple[str, ...] = ()
+    deny: str = "decide +kernel"
 
     @property
     def files(self):
@@ -155,7 +156,9 @@ def contrast_source(spec: Pair, second: bytes, formatted: bytes, fault: bytes | 
     if fault:
         participants.append(("FactoryFault", fault))
         refusal = (HERE / "factory/refusal.lean.in").read_text().replace(
-            "WITNESS_NAME", spec.anchor.witness).replace("REFUSAL_TACTIC", spec.refusal)
+            "WITNESS_NAME", spec.anchor.witness).replace(
+            "RESULT_NAME", spec.anchor.result).replace(
+            "REFUSAL_TACTIC", spec.refusal).replace("DENY_TACTIC", spec.deny)
     for ns, content in participants:
         modules, block = wrap_certificate(ns, content)
         imports.extend(modules)
@@ -203,11 +206,37 @@ def verify_contrast(folder, scratch, spec, other: bytes, formatted: bytes, fault
     log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(audit)])
     matches = re.findall(rb"^LEANFACTORY_AUDIT 1 ([0-9]+)$", log, re.M)
     if (len(matches) != 1 or int(matches[0]) < 6 or log.splitlines().count(b"LEANFACTORY_CONTRAST 2") != 1 or
-            log.splitlines().count(b"LEANFACTORY_REFUSAL 1") != int(bool(spec.refusal))):
+            log.splitlines().count(b"LEANFACTORY_REFUSAL 2") != int(bool(spec.refusal))):
         raise Failure(f"{folder.name} incomplete contrast: {log[-500:]}")
     invoke(folder, env + ["leanchecker", "FactoryContrast"])
     return dict(sha256=sha(source.encode()), theorems=int(matches[0]), leanchecker=True,
-                record=spec.anchor.record, distinct=True, sameValue=True, rejection=bool(spec.refusal))
+                record=spec.anchor.record, distinct=True, sameValue=True, rejection=bool(spec.refusal),
+                resultRefuted=bool(spec.refusal))
+
+
+def replay_grid(folder: Path, spec: Pair, work: Path, proofs: tuple[bytes, bytes, bytes]) -> list[dict]:
+    """All nine combinations use identical paths, including the three valid pairings."""
+    work.mkdir()
+    sample, certificate = work / "record.json", work / "Proof.lean"
+    cases = (spec.case, spec.second_case, spec.negative)
+    entries = []
+    for i, (case, expected) in enumerate(zip(cases, (spec.expect, spec.other, spec.failure), strict=True)):
+        src = case.files[0]
+        raw = bound_file(folder, src)
+        for j, code in enumerate(proofs):
+            sample.write_bytes(raw)
+            certificate.write_bytes(code)
+            status = case.verify_status if i == j else case.mismatch
+            signal = "" if i == j else case.reason
+            output = invoke(folder, case.argv(case.verify, [sample], certificate), status, signal)
+            if (sample.is_symlink() or certificate.is_symlink() or
+                    sample.read_bytes() != raw or certificate.read_bytes() != code):
+                raise Failure(f"{folder.name} verification changed its inputs")
+            if i == j:
+                expect_values(parse_json(output, src), expected)
+            entries.append(dict(input=src, proofFor=cases[j].files[0], exit=status,
+                                inputSHA256=sha(raw), proofSHA256=sha(code)))
+    return entries
 
 
 def check_pair(folder: Path, spec: Pair, scratch: Path, original: Path, primary: list[dict]):
@@ -223,11 +252,6 @@ def check_pair(folder: Path, spec: Pair, scratch: Path, original: Path, primary:
     pairs, checked = file_checks(folder, case, [path], [other], area, proof)
     expect_values(parse_json(checked, spec.second), spec.other)
     second = proof.read_bytes()
-    for files, candidate in [([path], original), ([folder / spec.first], proof)]:
-        before = candidate.read_bytes()
-        invoke(folder, case.argv(case.verify, files, candidate), case.mismatch, case.reason)
-        if candidate.read_bytes() != before:
-            raise Failure("cross-pair verification changed a proof")
     count, dep = kernel_audit(folder, area, second, spec.anchor)
     fault_bytes = bound_file(folder, spec.bad)
     fault = fault_run(folder, spec, folder / spec.bad)
@@ -236,32 +260,24 @@ def check_pair(folder: Path, spec: Pair, scratch: Path, original: Path, primary:
     formatted = spec.case.proof_path(scratch / "alternate0").read_bytes()
     if sha(formatted) != primary[0]["alternateProofSHA256"]:
         raise Failure("alternate proof changed")
-    failure_source = None
+    if not spec.refusal or not spec.deny:
+        raise Failure(f"missing refusal proofs for {spec.project}")
     failed = [folder / spec.bad]
-    if spec.refusal:
-        root = scratch / "negative"
-        root.mkdir()
-        refused = issue(folder, spec.negative, failed, root / "issued")
-        mutations, note = file_checks(folder, spec.negative, failed, [fault_bytes], root, refused)
-        expect_values(parse_json(note, spec.bad), spec.failure)
-        failure_source = refused.read_bytes()
-        (scratch / "Refused.lean").write_bytes(failure_source)
-        fault.update(proofSHA256=sha(failure_source), inputs=mutations, verified=1, issued=1,
-                     wrongOnGood=case.mismatch, appendedSource=case.mismatch, truncated=case.mismatch)
-        for good in (folder / spec.first, path):
-            invoke(folder, case.argv(case.verify, [good], refused), case.mismatch, case.reason)
-        if refused.read_bytes() != failure_source:
-            raise Failure("modified refusal proof")
-    for good in (proof, original):
-        before = good.read_bytes()
-        invoke(folder, case.argv(case.verify, failed, good), case.mismatch, case.reason)
-        if good.read_bytes() != before:
-            raise Failure("modified success proof")
-    fault["goodOnFault"] = case.mismatch
+    root = scratch / "negative"
+    root.mkdir()
+    refused = issue(folder, spec.negative, failed, root / "issued")
+    mutations, note = file_checks(folder, spec.negative, failed, [fault_bytes], root, refused)
+    expect_values(parse_json(note, spec.bad), spec.failure)
+    failure_source = refused.read_bytes()
+    (scratch / "Refused.lean").write_bytes(failure_source)
+    grid = replay_grid(folder, spec, scratch / "grid", (original.read_bytes(), second, failure_source))
+    fault.update(proofSHA256=sha(failure_source), inputs=mutations, verified=1, issued=1,
+                 wrongOnGood=case.mismatch, goodOnFault=case.mismatch, appendedSource=case.mismatch,
+                 truncated=case.mismatch)
     audit = verify_contrast(folder, scratch, spec, second, formatted, failure_source)
     (scratch / "Peer.lean").write_bytes(second)
     (scratch / "Formatted.lean").write_bytes(formatted)
     return dict(inputs=pairs, proofSHA256=sha(second), verified=0, issued=0, observation=spec.other,
                 commands=case.commands(), theorems=count, dependency=dep, leanchecker=True,
                 originalOnPeer=case.mismatch, peerOnOriginal=case.mismatch, truncated=case.mismatch,
-                appendedSource=case.mismatch, fault=fault, contrast=audit)
+                appendedSource=case.mismatch, fault=fault, contrast=audit, replays=grid)

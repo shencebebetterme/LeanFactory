@@ -1,0 +1,242 @@
+{
+  "audit": {
+    "certificates": 6,
+    "modules": 2,
+    "theorems": 72
+  },
+  "inputs": {
+    "ArrowAlt": {
+      "inputSHA256": "65ba98d30ea575d65b9451b3a49ceaf6db41f491003915eb221cd2817c74a9af",
+      "observation": {
+        "accepted": true,
+        "children": 5,
+        "error": null,
+        "groups": 7,
+        "nullFields": 1,
+        "nullStructs": 1,
+        "ownerErrors": [],
+        "parents": [
+          12,
+          12,
+          15,
+          15,
+          15
+        ],
+        "payloadErrors": [],
+        "rows": 21,
+        "selected": [
+          12,
+          15
+        ],
+        "verified": true
+      },
+      "project": "lean-apache-arrow",
+      "proofSHA256": "b271245127b01adafbbc147aa487a55e6a96733a2d96083da8a8bb67b8745d1c",
+      "source": "examples/nested-alt.json"
+    },
+    "ArrowFault": {
+      "inputSHA256": "46806b42ec50f165b1d84233482ff3a0a6930f38a38892ddfd7a32b1b213b707",
+      "observation": {
+        "accepted": false,
+        "children": 8,
+        "error": "child_owner",
+        "firstOwner": {
+          "actual": [
+            3,
+            1,
+            1,
+            0
+          ],
+          "expected": [
+            16,
+            5,
+            1,
+            0
+          ],
+          "index": 4
+        },
+        "groups": 7,
+        "maskErrors": [],
+        "nestedErrors": [],
+        "ownerErrors": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "parents": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "payloadErrors": [],
+        "rows": 21,
+        "selected": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "selectedErrors": [],
+        "verified": true
+      },
+      "project": "lean-apache-arrow",
+      "proofSHA256": "6d9653ed8e90163682774f8267195d9c1df5d0afdabc65f39b2a0534aad215e2",
+      "source": "examples/nested-local.json"
+    },
+    "ArrowGood": {
+      "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+      "observation": {
+        "accepted": true,
+        "children": 8,
+        "chunks": 6,
+        "emptyLists": 1,
+        "error": null,
+        "groups": 7,
+        "maskChunks": 4,
+        "nullFields": 2,
+        "nullFlags": 5,
+        "nullLists": 1,
+        "nullStructs": 2,
+        "ownerErrors": [],
+        "parents": [
+          3,
+          3,
+          3,
+          3,
+          16,
+          16,
+          16,
+          16
+        ],
+        "payloadErrors": [],
+        "rows": 21,
+        "selected": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "verified": true
+      },
+      "project": "lean-apache-arrow",
+      "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
+      "source": "examples/nested-safe.json"
+    },
+    "ScanAlt": {
+      "inputSHA256": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
+      "observation": {
+        "accepted": true,
+        "full": [
+          12,
+          15
+        ],
+        "groups": 7,
+        "hits": [
+          12,
+          15
+        ],
+        "kept": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "lost": [],
+        "rows": 21,
+        "scanRows": 14,
+        "unjustified": [],
+        "verified": true
+      },
+      "project": "lean-parquet",
+      "proofSHA256": "12bd0da70bdb4cb0fda1fb0fc428bd7aeed57acf81f92da7ee687dbfc99cf064",
+      "source": "examples/groups-alt.json"
+    },
+    "ScanFault": {
+      "inputSHA256": "799fdf6259aaac401f9fd4364da8f3c671f49180f8ca3c7eb62f53eb7e6c215e",
+      "observation": {
+        "accepted": false,
+        "full": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "groups": 7,
+        "hits": [
+          9,
+          10,
+          16
+        ],
+        "kept": [
+          3,
+          4,
+          5
+        ],
+        "lost": [
+          3
+        ],
+        "lostLocal": [
+          [
+            1,
+            1
+          ]
+        ],
+        "rows": 21,
+        "scanRows": 11,
+        "unjustified": [
+          1
+        ],
+        "verified": true
+      },
+      "project": "lean-parquet",
+      "proofSHA256": "76bf7ab9f350bd5bd4a685bba97ed08a95aa66a40ae9cf15750c84fe3263ed98",
+      "source": "examples/groups-unsafe.json"
+    },
+    "ScanGood": {
+      "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+      "observation": {
+        "accepted": true,
+        "full": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "groups": 7,
+        "hits": [
+          3,
+          9,
+          10,
+          16
+        ],
+        "kept": [
+          1,
+          3,
+          5
+        ],
+        "lost": [],
+        "rows": 21,
+        "scanRows": 11,
+        "unjustified": [],
+        "verified": true
+      },
+      "project": "lean-parquet",
+      "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
+      "source": "examples/groups-safe.json"
+    }
+  },
+  "moduleSHA256": "bf488429b1ba2ac4160ab05b98c9f01e6aec3c6be1b4ab5cf870ffaf5bfe63d0",
+  "parquetSHA256": "bec7f7129bbcaaa23b5231c01703dbac14cfb448ed4f3a6099b82da349d84d85",
+  "proofSourceSHA256": "bd06a4d2880d686256de1cd7577b9fc4067e2d3d4ba57cd93647f57b37495b6f",
+  "revisions": {
+    "lean-apache-arrow": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
+    "lean-parquet": "2b3fa2b1b1b7aa7bf13d5c0ae3c460df36bb519c"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}
