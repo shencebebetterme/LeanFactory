@@ -148,17 +148,17 @@ const cases = [
     proof: data.base + "/blob/main/examples/Scan.lean"
   },
   {
-    name: ["Fork", "分叉"],
+    name: ["Fork", "分叉"], chart: "fork",
     title: ["Did a successful transaction fulfill the request?", "交易成功后，钱包请求兑现了吗？"],
     min: 1, initial: 3, label: ["Run", "记录"], domain: data.joins.runs,
     legend: ["Logs / Wallet / Joint proof · Last two cases are derived",
-             "区间查询 / 钱包确认 / 联合证明　·　末两项为合成反例"],
+             "日志 / 钱包 / 联合证明 · 末两项为合成反例"],
     key: d => joined(d) ? "group" : "diff",
     mark: d => [d.logs.valid, d.wallet.valid, joined(d)].map(verdict).join(""),
     format: d => pick(forkLabels[d.name]) + t(" · Total ", " · 总数 ") +
       d.wallet.before + " → " + d.wallet.rollback + " → " + d.wallet.after,
     description: ({wallet:w, logs:l, widths}) => widths.some(n => n !== 32) ?
-      t("Same integer, different ABI width ", "整数相同，ABI 宽度不同 ") + widths.find(n => n !== 32) + " B ≠ 32 B" :
+      t("Same integer, different ABI width ", "数值相同，宽度不同 ") + widths.find(n => n !== 32) + " B ≠ 32 B" :
       !l.valid ?
       t("Old block hash at log ", "旧区块哈希出现在日志 ") + l.firstDifference :
       (!w.valid ? t("Item ", "条目 ") + w.expected.item + " → " + w.actual.item +

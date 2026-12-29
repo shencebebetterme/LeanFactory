@@ -7,6 +7,7 @@ from .anchors import ANCHORS
 from .certificates import CASES, alternate, declaration, sha
 from .controls import CONTROLS, RESULT_PROOFS, control_source, template
 from .projects import HERE, TOOLCHAIN, Failure, command, equal_json, read_lock, read_json
+from .json_forms import FORMS, INVALID, encodings, malformed
 from .pair_cases import PAIRS
 from .recapture import FILES, NAMES
 from .profile_controls import control as profile_change, include_observation
@@ -179,10 +180,51 @@ def validate_sources(root: Path):
             require(sha(raw) == item["sha256"] and
                     sha(alternate(Path(item["path"]), raw)) == item["alternateSHA256"], name)
             faulty += 1
+        for r in entries:
+            if "pair" in r:
+                check_json_sources(r["pair"], read(r["inputs"][0]["path"]))
         for path, expected in captures[name]["compared"].items():
             require(sha(read(path)) == expected, name + "/" + path)
     print(f"Verified {len(proofs) + len(extra)} certificate paths, {count} input bindings, "
           f"{faulty} additional fault recordings and {len(captures)} capture manifests")
+
+
+def check_json_sources(pair, raw):
+    """Regenerate accepted and malformed variants from the actual Git input."""
+    record = pair["encodings"]
+    rows = record["replays"]
+    blobs = encodings(raw)
+    for style, i in zip(FORMS, (4, 8), strict=True):
+        require(sha(blobs[style]) == rows[i]["inputSHA256"], "derived JSON " + style)
+    for label, data in malformed(raw).items():
+        require(sha(data) == record["malformed"][label]["sha256"], "invalid JSON " + label)
+    return blobs
+
+
+def validate_encodings(label, row, sources, inputs):
+    record = row["pair"]["encodings"]
+    rs = record["replays"]
+    require(len(rs) == 9, label + " JSON comparisons")
+    names = ("Original", *FORMS)
+    # The diagonal binds A, compact A and reordered A to three independent proofs.
+    diagonal = [rs[i] for i in (0, 4, 8)]
+    require(status(diagonal[0], inputSHA256=row["inputs"][0]["sha256"], proofSHA256=row["proofSHA256"]),
+            label + " encoding baseline")
+    for d in diagonal[1:]:
+        require(digest(d["inputSHA256"]) and digest(d["proofSHA256"]), label + " encoding digest")
+        inputs.add(d["inputSHA256"])
+        sources.add(d["proofSHA256"])
+    require(len(inputs) == 8 and len(sources) == 9, label + " duplicate encoding")
+    expected = [dict(input=src, proofFor=dst, exit=0 if i == j else 2,
+                     inputSHA256=diagonal[i]["inputSHA256"], proofSHA256=diagonal[j]["proofSHA256"])
+                for i, src in enumerate(names) for j, dst in enumerate(names)]
+    require(equal_json(rs, expected), label + " encoding comparisons")
+    bad = record["malformed"]
+    require(set(bad) == set(INVALID), label + " malformed input list")
+    for key, item in bad.items():
+        require(digest(item["sha256"]) and item["sha256"] not in inputs
+                and status(item, issue=2, verify=2, emitted=False), label + " malformed " + key)
+        inputs.add(item["sha256"])
 
 
 def validate_pair(label, row, capture):
@@ -197,8 +239,9 @@ def validate_pair(label, row, capture):
     validate_dependency(label, pair["dependency"], spec.anchor)
     require(equal_json(row["dependency"], pair["dependency"]), label + " same specialization")
     require(spec.refusal and status(contrast, leanchecker=True, record=spec.anchor.record,
-                                   distinct=True, sameValue=True, rejection=True, resultRefuted=True)
-            and positive(contrast["theorems"]) and contrast["theorems"] >= 8
+                                   distinct=True, sameValue=True, compactValue=True, reorderedValue=True,
+                                   rejection=True, resultRefuted=True)
+            and positive(contrast["theorems"]) and contrast["theorems"] >= 10
             and digest(contrast["sha256"]), label + " contrast")
     expected = dict(path=spec.bad, command=spec.fault_command, commands=spec.negative.commands(), exit=1,
                     diagnostic=spec.diagnostic,
@@ -214,6 +257,7 @@ def validate_pair(label, row, capture):
         sources.update([evidence["proofSHA256"], item["alternateProofSHA256"]])
         inputs.update([item["sha256"], item["alternateSHA256"]])
     require(len(sources) == 7 and len(inputs) == 6, label + " repeated digest")
+    validate_encodings(label, row, sources, inputs)
     proofs = [row, pair, fault]
     names = [spec.first, spec.second, spec.bad]
     grid = [dict(input=src, proofFor=issuer, exit=(int(src == spec.bad) if src == issuer else 2),

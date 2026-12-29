@@ -13,11 +13,12 @@ from .certificates import audit_source, dependency_check, invoke, sha
 from .controls import CONTROLS, intervention_check
 from .profile_controls import control
 from .profiles import PROFILES, LABS
+from .json_forms import FORMS
 from .pair_cases import PAIRS
 from .paired import contrast_source, contrast_audit
 from .projects import HERE, Failure, check_revision, command, read_lock
 from .scan import SOURCES, assemble
-from .scorecard import additional, certificates, reports
+from .scorecard import additional, certificates, check_json_sources, reports
 
 
 READER = HERE / "reader"
@@ -61,6 +62,8 @@ def modules(name, label, evidence):
         yield "Refused.lean", pair["fault"]["proofSHA256"]
         yield "FactoryContrast.lean", pair["contrast"]["sha256"]
         yield "ContrastAudit.lean", sha(contrast_audit(PAIRS[label]).encode())
+        for style, i in zip(FORMS, (4, 8), strict=True):
+            yield style + ".lean", pair["encodings"]["replays"][i]["proofSHA256"]
 
 
 def scan_assets(root, payload, entries):
@@ -201,7 +204,8 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
                 samples.extend([*pair["inputs"], pair["fault"]])
                 peer, formatted, refusal, comparison = (payload[f"proofs/{key}/{f}.lean"] for f in
                     ["Peer", "Formatted", "Refused", "FactoryContrast"])
-                expected = contrast_source(PAIRS[label], peer, formatted, refusal)
+                variants = {style: payload[f"proofs/{key}/{style}.lean"] for style in FORMS}
+                expected = contrast_source(PAIRS[label], peer, formatted, refusal, variants)
                 if comparison != expected.encode():
                     raise Failure(f"{label} comparison differs from its packaged observations")
             for sample in samples:
@@ -212,23 +216,34 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
                 target = f"inputs/{name}/{path}"
                 payload[target] = raw
                 inputs.append(target)
+            forms = None
+            if label in PAIRS:
+                form_inputs = [inputs[0]]
+                form_proofs = [sources[0]]
+                for style, raw in check_json_sources(pair, payload[inputs[0]]).items():
+                    target = f"inputs/derived/{key}/{style}.json"
+                    payload[target] = raw
+                    form_inputs.append(target)
+                    form_proofs.append(f"proofs/{key}/{style}.lean")
+                forms = dict(inputs=form_inputs, proofs=form_proofs, **pair["encodings"])
             entries.append(dict(key=key, label=label, name=name, revision=project.revision, modules=sources,
                                 inputs=inputs, dep=evidence["dependency"], url=detail["proofUrl"],
                                 en=detail["en"], zh=detail["zh"], change=detail["fault"],
                                 verify=evidence["verified"], issue=evidence.get("issued", 0),
-                                commands=detail["commands"], pair=detail.get("pair"),
+                                commands=detail["commands"], pair=detail.get("pair"), forms=forms,
                                 replays=evidence["pair"]["replays"] if label in PAIRS else []))
     counts = (len(entries), sum(x.startswith("proofs/") for x in payload), sum(x.startswith("inputs/") for x in payload))
     paths = len(primary) + len(more)
-    files = 4 * paths + len(LABS) + 5 * len(PAIRS)
+    files = 4 * paths + len(LABS) + (5 + len(FORMS)) * len(PAIRS)
     samples = len({(item["name"], file) for item in entries for file in item["inputs"]})
+    samples += len(FORMS) * len(PAIRS)
     if counts != (paths, files, samples) or len({r["key"] for r in entries}) != paths:
         raise Failure(f"inconsistent archive contents: {counts}")
     scan_assets(root, payload, entries)
     branch_assets(run, root, payload, entries)
     readme = (READER / "README.md.in").read_text()
     for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files + 4,
-                       "NPAIR": len(PAIRS), "NDATA": samples + 9}.items():
+                       "NPAIR": len(PAIRS), "NDATA": samples + 9, "NDERIVED": len(FORMS) * len(PAIRS) + 2}.items():
         readme = readme.replace(key, str(value))
     payload["README.md"] = readme.encode()
     payload["index.html"] = render(revision, entries, payload)

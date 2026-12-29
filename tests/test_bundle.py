@@ -29,13 +29,16 @@ class Bundle(unittest.TestCase):
             if evidence.get("rejection"):
                 self.assertEqual(expected["Rejected.lean"], sha(evidence["rejection"]["source"].encode()))
             if label in PAIRS:
-                self.assertEqual(len(expected), 9)
+                self.assertEqual(len(expected), 11)
+                for key, i in [("Compact", 4), ("Reordered", 8)]:
+                    row = evidence["pair"]["encodings"]["replays"][i]
+                    self.assertEqual(expected[key + ".lean"], row["proofSHA256"])
                 self.assertEqual(expected["Refused.lean"], evidence["pair"]["fault"]["proofSHA256"])
                 self.assertEqual(expected["FactoryContrast.lean"], evidence["pair"]["contrast"]["sha256"])
                 self.assertEqual(expected["Peer.lean"], evidence["pair"]["proofSHA256"])
                 self.assertEqual(expected["Formatted.lean"], evidence["inputs"][0]["alternateProofSHA256"])
             count += len(expected)
-        self.assertEqual(count, 167 + 9 * len(PAIRS))
+        self.assertEqual(count, 167 + 11 * len(PAIRS))
 
     def test_symlinks_and_mismatches(self):
         with tempfile.TemporaryDirectory() as tmp:

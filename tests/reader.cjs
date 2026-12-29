@@ -24,16 +24,25 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     assert.equal(paired.length,report.filter(r=>r.pair).length);
     assert.equal(paired.length,24);
     assert.equal(manifest.entries.length,40+paired.length);
-    assert.equal(Object.keys(manifest.files).length,241+12*paired.length);
+    assert.equal(Object.keys(manifest.files).length,241+16*paired.length);
     assert.equal(await page.locator("#list button").count(),manifest.entries.length);
     for(const e of paired){
       const r=report.find(row=>row.label===e.label),p=r.pair;
       assert.deepEqual(e.pair.observations,[r.observation,p.observation,p.fault.observation]);
-      assert.equal(e.modules.length,9);
+      assert.equal(e.modules.length,11);
       assert.equal(e.inputs.length,3);
       assert.equal(manifest.files[e.modules[7]].sha,p.contrast.sha256);
       assert.deepEqual(e.replays,p.replays);
       assert.deepEqual(e.replays.map(x=>x.exit),[0,2,2,2,0,2,2,2,1]);
+      assert.deepEqual(e.forms.replays,p.encodings.replays);
+      assert.deepEqual(e.forms.replays.map(x=>x.exit),[0,2,2,2,0,2,2,2,0]);
+      assert.equal(Object.keys(e.forms.malformed).length,10);
+      const raw=e.forms.inputs.map(k=>Buffer.from(manifest.files[k].data,"base64").toString());
+      assert.equal(new Set(raw).size,3);
+      const original=JSON.parse(raw[0]);
+      assert.deepEqual(JSON.parse(raw[1]),original);
+      assert.deepEqual(JSON.parse(raw[2]),original);
+      assert.deepEqual(Object.keys(JSON.parse(raw[2])),Object.keys(original).reverse());
     }
     const scans=manifest.entries.filter(r=>r.scan);
     assert.deepEqual(scans.map(r=>r.key).sort(),["groups","nested"]);
@@ -75,22 +84,27 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
               observed.open=true;
               document.getElementById("all").click();
               if(!document.querySelector("#measurements .different"))throw new Error(active.key);
-              const grid=[...document.querySelectorAll("#matrix button")];
-              if(grid.length!==9)throw new Error("missing verifier checks");
-              grid.forEach((b,k)=>{
-                b.click();
-                const test=active.replays[k];
-                if(+b.dataset.status!==test.exit||b.getAttribute("aria-pressed")!=="true")throw new Error(active.key);
-                const buttons=[...document.querySelectorAll("#selected-check button")];
-                if(buttons.length!==2)throw new Error("missing checked files");
-                for(const [i,digest] of [test.inputSHA256,test.proofSHA256].entries()){
-                  const path=buttons[i].dataset.file;
-                  if(data.files[path].sha!==digest)throw new Error(path);
-                  if(!document.getElementById("selected-check").textContent.includes(digest))throw new Error(digest);
-                }
-              });
+              for(const forms of [false,true]){
+                const mode=document.getElementById(forms?"by-json":"by-case");
+                mode.click();
+                if(mode.getAttribute("aria-pressed")!=="true")throw new Error("missing mode");
+                const grid=[...document.querySelectorAll("#matrix button")];
+                if(grid.length!==9)throw new Error("missing verifier checks");
+                grid.forEach((b,k)=>{
+                  b.click();
+                  const test=(forms?active.forms:active).replays[k];
+                  if(+b.dataset.status!==test.exit||b.getAttribute("aria-pressed")!=="true")throw new Error(active.key);
+                  const buttons=[...document.querySelectorAll("#selected-check button")];
+                  if(buttons.length!==2)throw new Error("missing checked files");
+                  for(const [i,digest] of [test.inputSHA256,test.proofSHA256].entries()){
+                    const path=buttons[i].dataset.file;
+                    if(data.files[path].sha!==digest)throw new Error(path);
+                    if(!document.getElementById("selected-check").textContent.includes(digest))throw new Error(digest);
+                  }
+                });
+              }
               const labels=[...document.querySelectorAll("#tabs button")].map(b=>b.textContent);
-              if(labels.length!==(active.scan||active.branch?11:9)||new Set(labels).size!==labels.length)throw new Error(active.key);
+              if(labels.length!==(active.scan||active.branch?13:11)||new Set(labels).size!==labels.length)throw new Error(active.key);
               document.getElementById("all").click();
             }
             for(const b of document.querySelectorAll(".bar button")){

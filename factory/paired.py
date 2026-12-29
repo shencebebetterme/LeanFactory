@@ -10,6 +10,7 @@ import shlex
 from .anchors import Anchor
 from .certificates import Case, audit_source, clean_terms, file_checks, invoke, issue, kernel_audit, sha
 from .controls import Control
+from .json_forms import FORMS, encodings, malformed
 from .projects import HERE, Failure, command, equal_json, parse_json
 
 
@@ -146,10 +147,14 @@ def wrap_certificate(namespace: str, raw: bytes) -> tuple[list[str], str]:
     return imports, "\n".join([f"namespace {namespace}", *lines, f"end {namespace}"])
 
 
-def contrast_source(spec: Pair, second: bytes, formatted: bytes, fault: bytes | None = None) -> str:
+def contrast_source(spec: Pair, second: bytes, formatted: bytes, fault: bytes | None,
+                    variants: dict[str, bytes]) -> str:
     imports = ["import Lean", "import FactoryReplay"]
     scopes = []
     participants = [("FactorySecond", second), ("FactoryFormat", formatted)]
+    if tuple(variants) != FORMS:
+        raise Failure("missing or unexpected JSON comparison sources")
+    participants.extend(("Factory" + key, value) for key, value in variants.items())
     refusal = ""
     if bool(spec.refusal) != bool(fault):
         raise Failure("refusal proof disagrees with registry")
@@ -180,6 +185,12 @@ theorem distinct : {record} ≠ FactorySecond.{record} := by
 theorem sameValue : {record} = FactoryFormat.{record} := by
   rfl
 
+theorem compactValue : {record} = FactoryCompact.{record} := by
+  rfl
+
+theorem reorderedValue : {record} = FactoryReordered.{record} := by
+  rfl
+
 {refusal}end FactoryContrast
 """
 
@@ -193,8 +204,8 @@ def contrast_audit(spec: Pair) -> str:
     return audit_source("FactoryContrast", clean_terms() + checks)
 
 
-def verify_contrast(folder, scratch, spec, other: bytes, formatted: bytes, fault: bytes | None):
-    source = contrast_source(spec, other, formatted, fault)
+def verify_contrast(folder, scratch, spec, other: bytes, formatted: bytes, fault: bytes | None, variants):
+    source = contrast_source(spec, other, formatted, fault, variants)
     probe = scratch / "FactoryContrast.lean"
     probe.write_text(source)
     paths = command(folder, "lake", "env", "printenv", "LEAN_PATH").strip()
@@ -205,24 +216,24 @@ def verify_contrast(folder, scratch, spec, other: bytes, formatted: bytes, fault
     audit.write_text(contrast_audit(spec))
     log = invoke(folder, env + ["lean", "-DwarningAsError=true", str(audit)])
     matches = re.findall(rb"^LEANFACTORY_AUDIT 1 ([0-9]+)$", log, re.M)
-    if (len(matches) != 1 or int(matches[0]) < 6 or log.splitlines().count(b"LEANFACTORY_CONTRAST 2") != 1 or
+    if (len(matches) != 1 or int(matches[0]) < 10 or log.splitlines().count(b"LEANFACTORY_CONTRAST 4") != 1 or
             log.splitlines().count(b"LEANFACTORY_REFUSAL 2") != int(bool(spec.refusal))):
         raise Failure(f"{folder.name} incomplete contrast: {log[-500:]}")
     invoke(folder, env + ["leanchecker", "FactoryContrast"])
     return dict(sha256=sha(source.encode()), theorems=int(matches[0]), leanchecker=True,
-                record=spec.anchor.record, distinct=True, sameValue=True, rejection=bool(spec.refusal),
+                record=spec.anchor.record, distinct=True, sameValue=True, compactValue=True,
+                reorderedValue=True, rejection=bool(spec.refusal),
                 resultRefuted=bool(spec.refusal))
 
 
-def replay_grid(folder: Path, spec: Pair, work: Path, proofs: tuple[bytes, bytes, bytes]) -> list[dict]:
-    """All nine combinations use identical paths, including the three valid pairings."""
+def replay_grid(folder: Path, work: Path, rows: list, proofs: tuple[bytes, bytes, bytes]) -> list[dict]:
+    """Rows supply a label, the raw input, its CLI mode and the expected observation."""
+    if len(rows) != 3 or len(proofs) != 3:
+        raise Failure("expected a three by three replay grid")
     work.mkdir()
     sample, certificate = work / "record.json", work / "Proof.lean"
-    cases = (spec.case, spec.second_case, spec.negative)
     entries = []
-    for i, (case, expected) in enumerate(zip(cases, (spec.expect, spec.other, spec.failure), strict=True)):
-        src = case.files[0]
-        raw = bound_file(folder, src)
+    for i, (src, raw, case, expected) in enumerate(rows):
         for j, code in enumerate(proofs):
             sample.write_bytes(raw)
             certificate.write_bytes(code)
@@ -234,9 +245,44 @@ def replay_grid(folder: Path, spec: Pair, work: Path, proofs: tuple[bytes, bytes
                 raise Failure(f"{folder.name} verification changed its inputs")
             if i == j:
                 expect_values(parse_json(output, src), expected)
-            entries.append(dict(input=src, proofFor=cases[j].files[0], exit=status,
+            entries.append(dict(input=src, proofFor=rows[j][0], exit=status,
                                 inputSHA256=sha(raw), proofSHA256=sha(code)))
     return entries
+
+
+def check_encodings(folder: Path, spec: Pair, scratch: Path, raw: bytes, proof: bytes):
+    """Same typed data, different file bytes, plus malformed variants that must never issue a proof."""
+    root = scratch / "json"
+    root.mkdir()
+    case = spec.case
+    source = root / "record.json"
+    records = [("Original", raw, case, spec.expect)]
+    generated, rejected = {}, {}
+    for style, data in encodings(raw).items():
+        source.write_bytes(data)
+        fresh = issue(folder, case, [source], root / style).read_bytes()
+        if source.is_symlink() or source.read_bytes() != data:
+            raise Failure(f"{folder.name} changed {style} input")
+        generated[style] = fresh
+        (scratch / (style + ".lean")).write_bytes(fresh)
+        records.append((style, data, case, spec.expect))
+    grid = replay_grid(folder, root / "grid", records, (proof, *generated.values()))
+    target = root / "Proof.lean"
+    for name, data in malformed(raw).items():
+        source.write_bytes(data)
+        invoke(folder, case.argv(case.emit, [source], target), 2)
+        if target.exists() or target.is_symlink():
+            raise Failure(f"{folder.name} issued a proof for invalid input {name}")
+        if source.is_symlink() or source.read_bytes() != data:
+            raise Failure(f"{folder.name} changed invalid input {name}")
+        target.write_bytes(proof)
+        invoke(folder, case.argv(case.verify, [source], target), 2)
+        if (source.is_symlink() or source.read_bytes() != data or target.is_symlink()
+                or target.read_bytes() != proof):
+            raise Failure(f"{folder.name} changed files while verifying {name}")
+        target.unlink()
+        rejected[name] = dict(sha256=sha(data), issue=2, verify=2, emitted=False)
+    return dict(replays=grid, malformed=rejected), generated
 
 
 def check_pair(folder: Path, spec: Pair, scratch: Path, original: Path, primary: list[dict]):
@@ -270,14 +316,18 @@ def check_pair(folder: Path, spec: Pair, scratch: Path, original: Path, primary:
     expect_values(parse_json(note, spec.bad), spec.failure)
     failure_source = refused.read_bytes()
     (scratch / "Refused.lean").write_bytes(failure_source)
-    grid = replay_grid(folder, spec, scratch / "grid", (original.read_bytes(), second, failure_source))
+    raw = bound_file(folder, spec.first)
+    rows = [(spec.first, raw, spec.case, spec.expect), (spec.second, other, spec.second_case, spec.other),
+            (spec.bad, fault_bytes, spec.negative, spec.failure)]
+    grid = replay_grid(folder, scratch / "grid", rows, (original.read_bytes(), second, failure_source))
+    forms, sources = check_encodings(folder, spec, scratch, raw, original.read_bytes())
     fault.update(proofSHA256=sha(failure_source), inputs=mutations, verified=1, issued=1,
                  wrongOnGood=case.mismatch, goodOnFault=case.mismatch, appendedSource=case.mismatch,
                  truncated=case.mismatch)
-    audit = verify_contrast(folder, scratch, spec, second, formatted, failure_source)
+    audit = verify_contrast(folder, scratch, spec, second, formatted, failure_source, sources)
     (scratch / "Peer.lean").write_bytes(second)
     (scratch / "Formatted.lean").write_bytes(formatted)
     return dict(inputs=pairs, proofSHA256=sha(second), verified=0, issued=0, observation=spec.other,
                 commands=case.commands(), theorems=count, dependency=dep, leanchecker=True,
                 originalOnPeer=case.mismatch, peerOnOriginal=case.mismatch, truncated=case.mismatch,
-                appendedSource=case.mismatch, fault=fault, contrast=audit, replays=grid)
+                appendedSource=case.mismatch, fault=fault, contrast=audit, replays=grid, encodings=forms)

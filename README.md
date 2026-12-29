@@ -6,7 +6,7 @@
 
 LeanFactory brings together **24 open-source Lean 4 verification libraries** for AI infrastructure, data systems, Ethereum and cryptographic implementations.
 
-This repository pins each library version and provides a single CLI to [replay 64 proofs locally](evidence/README.md). Each project includes two successful runs and one recorded failure. Inspect their inputs and assumptions to see which change breaks the claim.
+This repository pins each library version and provides a single CLI to [replay 64 proofs locally](evidence/README.md). Each project includes two successful runs and one recorded failure. Compare their outcomes, then test whether the certificate detects changes to the JSON encoding of the same value.
 
 [Run guide](PROJECTS.md) · [Compare recordings](evidence/COMPARISONS.md) · [Recapture framework data](evidence/SOURCES.md) · [Download the offline guide](https://github.com/shencebebetterme/LeanFactory/archive/refs/heads/main.zip) and open [directory.html](directory.html)
 

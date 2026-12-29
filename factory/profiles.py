@@ -157,7 +157,8 @@ def check_profile(root, pins, label, artifacts):
             out.mkdir()
             for filename in ("FactoryReplay.lean", "Audit.lean", "FactoryControl.lean", "ControlAudit.lean",
                              *(["Rejected.lean"] if rejected else []),
-                             *(["Peer.lean", "Formatted.lean", "FactoryContrast.lean", "ContrastAudit.lean"]
+                             *(["Peer.lean", "Formatted.lean", "Compact.lean", "Reordered.lean",
+                                "FactoryContrast.lean", "ContrastAudit.lean"]
                                if pair else []),
                              *(["Refused.lean"] if pair and PAIRS[label].refusal else [])):
                 (out / filename).write_bytes((scratch / filename).read_bytes())

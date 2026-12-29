@@ -20,7 +20,7 @@ function setAddress(){
 function directory(scroll){
  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
  shown=data.entries.filter(e=>{
-   const text=[e.name,e.label,e.zh,e.en,e.dep.rule,e.dep.result,e.dep.witness,e.change.zh,e.change.en,e.pair?.diagnostic,e.pair?.limits.en,e.pair?.limits.zh,...e.inputs,...Object.values(e.branch?.files||{}),e.scan?.file].join(" ").toLowerCase();
+   const text=[e.name,e.label,e.zh,e.en,e.dep.rule,e.dep.result,e.dep.witness,e.change.zh,e.change.en,e.pair?.diagnostic,e.pair?.limits.en,e.pair?.limits.zh,...e.inputs,...(e.forms?.inputs||[]),...Object.values(e.branch?.files||{}),e.scan?.file].join(" ").toLowerCase();
    return words.every(w=>text.includes(w));
  });
  $("count").textContent=tr("显示 "+shown.length+" / "+total+" 条路径","Showing "+shown.length+" of "+total+" paths");
@@ -70,14 +70,30 @@ function showAsset(target){
  link("get",tr("下载原文件 ↓","Save original ↓"),"data:application/octet-stream;base64,"+file.data);
  $("get").download=filename;
 }
-function showChecks(){
+function showChecks(asJSON=false){
  const e=active;
+ const mode=$("grid-mode");
+ mode.setAttribute("aria-label",tr("对照方式","Compare by"));
+ for(const [id,json,text] of [["by-case",false,tr("不同记录","Different runs")],["by-json",true,tr("同一记录的 JSON","Same record as JSON")]]){
+   const b=$(id);
+   b.textContent=text;
+   b.setAttribute("aria-pressed",String(json===asJSON));
+   b.onclick=()=>showChecks(json);
+ }
+ const series=asJSON?e.forms:{inputs:e.inputs,proofs:[e.modules[0],e.modules[4],e.modules[6]],replays:e.replays};
+ const invalid=Object.keys(e.forms.malformed).length;
+ $("check").textContent=asJSON?
+   tr("A、去空白和逐层反转键序的 JSON 在 Lean 中取值相同。证书只匹配各自的原始字节。另有 "+invalid+" 份非法输入在发证和核验时均返回 2，不生成证明。",
+      "Lean reads the same value from A, compact JSON and JSON with each object’s keys reversed. Proofs only match their own bytes. "+invalid+" invalid inputs returned 2 on both issue and verify, with no proof emitted."):
+   tr("内核证明 A 和 B 对应不同记录，末尾换行不改变 A 的值。实测反例使验收条件和原结论同时失效。点选退出码可查看原文件。",
+      "Lean proves A and B differ and a trailing newline preserves A. The fault refutes acceptance and the original result. Select an exit code to inspect the files.");
  $("matrix-title").textContent=tr("同一文件名下的九次复验","Nine replays with fixed filenames");
  $("obs-title").textContent=tr("实测字段 · 横线表示未列出","Observed fields · a dash marks a missing field");
  const table=$("matrix");
  table.replaceChildren();
  const head=table.createTHead().insertRow(),body=table.createTBody();
- const tags=["A","B",tr("反例","Fault")],codes=[tr("通过","Pass"),tr("拒绝","Refusal"),tr("错配","Mismatch")];
+ const tags=asJSON?["A",tr("紧凑","Compact"),tr("键序反转","Reordered")]:["A","B",tr("反例","Fault")];
+ const codes=[tr("通过","Pass"),tr("拒绝","Refusal"),tr("错配","Mismatch")];
  const input=tr("输入","Input"),proof=tr("证书","Proof");
  for(const name of [input,...tags.map(n=>proof+" "+n)]){
    const th=element("th",name);th.scope="col";head.append(th);
@@ -87,7 +103,7 @@ function showChecks(){
    table.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
    const status=element("strong",input+" "+tags[i]+" · "+proof+" "+tags[j]+" · "+tr("退出码 ","Exit ")+x.exit);
    detail.replaceChildren(status);
-   for(const [title,file,hash] of [[input,e.inputs[i],x.inputSHA256],[proof,e.modules[[0,4,6][j]],x.proofSHA256]]){
+   for(const [title,file,hash] of [[input,series.inputs[i],x.inputSHA256],[proof,series.proofs[j],x.proofSHA256]]){
      const b=element("button",title+" · "+file.split("/").at(-1));
      b.dataset.file=file;
      b.onclick=()=>{showAsset(file);$("file").scrollIntoView({block:"center"})};
@@ -98,7 +114,7 @@ function showChecks(){
    const row=body.insertRow(),th=element("th",name);
    th.scope="row";row.append(th);
    tags.forEach((label,j)=>{
-     const x=e.replays[i*3+j],text=x.exit+" · "+codes[x.exit];
+     const x=series.replays[i*3+j],text=x.exit+" · "+codes[x.exit];
      const b=element("button",text);
      b.setAttribute("aria-label",input+" "+name+", "+proof+" "+label+", "+text);
      b.dataset.status=x.exit;
@@ -106,7 +122,7 @@ function showChecks(){
      row.insertCell().append(b);
    });
  });
- table.querySelector("button[data-status='1']").click();
+ body.rows[2].cells[3].querySelector("button").click();
 }
 
 function comparison(){
@@ -114,8 +130,6 @@ function comparison(){
  $("observed").hidden=!pair;
  if(!pair)return;
  $("compare").textContent=tr("对照两份正例与实测反例","Compare two successes and a recorded fault");
- $("check").textContent=tr("内核证明 A 和 B 对应不同记录，末尾换行不改变 A 的值。将实测反例代入后，验收条件和原结论均不成立。选择下表中的退出码，可查看这次复验用的原文件。",
-   "Lean proves A and B differ and a trailing newline preserves A. The recorded fault refutes both acceptance and the original result. Select an exit code to inspect the exact input and proof.");
  const table=$("measurements");
  table.replaceChildren();
  const head=table.createTHead().insertRow(),body=table.createTBody();
@@ -156,7 +170,8 @@ function show(){
  const names=[tr("证书","Proof"),tr("反证","Control"),tr("依赖审计","Dependencies"),tr("反证审计","Control audit")];
  if(r.pair){
    names.push(tr("另一正例","Second proof"),tr("换行变体","Reformatted"),tr("拒绝证书","Refusal"),
-     tr("联合证明","Comparison"),tr("联合审计","Comparison audit"));
+     tr("联合证明","Comparison"),tr("联合审计","Comparison audit"),
+     tr("紧凑 JSON 证书","Compact proof"),tr("键序反转证书","Reordered proof"));
  }else names.push(tr("故障证书","Fault proof"));
  comparison();
  if(r.pair)showChecks();
@@ -170,6 +185,10 @@ function show(){
  const tags=[tr("正例 A","Pass A"),tr("正例 B","Pass B"),tr("反例","Fail")];
  r.inputs.forEach((file,i)=>add("inputs",file,(r.pair?tags[i]+" · ":"")+file.split("/").slice(2).join("/"),
    r.pair?i===2:file.endsWith("-bad.json")));
+ if(r.forms){
+   add("inputs",r.forms.inputs[1],tr("A 的紧凑版","Compact A")+" · Compact.json");
+   add("inputs",r.forms.inputs[2],tr("A 的键序反转版","Reordered A")+" · Reordered.json");
+ }
  $("cli").textContent="python3 factory.py --root ../work clone "+r.name+" --https\npython3 factory.py --root ../work certify "+r.name+" --profile "+r.label+" --artifacts ../proofs-"+r.key+" --report ../"+r.key+".json";
  if(r.scan){
    add("tabs",r.scan.proof,tr("跨仓定理","Scan to writeback"));

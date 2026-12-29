@@ -67,7 +67,7 @@ def contrasts(rows):
                      f"[Fault · 反例]({f})<br>[`{r['rule']}`]({r['proofUrl']}) | {r['en']}<br>{r['zh']} | "
                      f"{limits['en']}<br>{limits['zh']} |")
     n = len(cases)
-    stats = f"**{n} paths · {3*n} recordings · {6*n} rejected proof swaps**"
+    stats = f"**{n} paths · {3*n} recordings · {2*n} JSON variants · {12*n} rejected swaps in two grids**"
     text = (HERE / "factory/contrasts.md.in").read_text()
     if not BOUNDARIES.keys() <= cases.keys():
         raise Failure("boundary tests reference an unknown profile")

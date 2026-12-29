@@ -143,8 +143,8 @@ test "$status" -eq 1
 python3 -S scripts/overlap.py examples/overlap-cycle.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -462,8 +462,8 @@ test "$status" -eq 1
 python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -620,8 +620,8 @@ test "$status" -eq 1
 python3 -S scripts/kv.py examples/kv/stale.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -736,8 +736,8 @@ test "$status" -eq 1
 python3 -S scripts/verify_mixed.py examples/mixed-bad.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -899,8 +899,8 @@ test "$status" -eq 1
 python3 -S scripts/continuation.py examples/continuation/rng-drift.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1046,8 +1046,8 @@ test "$status" -eq 1
 python3 -S scripts/groups.py examples/groups-unsafe.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1167,8 +1167,8 @@ test "$status" -eq 1
 python3 -S scripts/nested.py examples/nested-local.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1366,8 +1366,8 @@ test "$status" -eq 1
 python3 -S scripts/ties.py examples/ties/split.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1482,8 +1482,8 @@ test "$status" -eq 1
 python3 -S tools/check_lifetime.py examples/lifetime/numpy-bad.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1658,8 +1658,8 @@ test "$status" -eq 1
 python3 -S scripts/check_shards.py examples/shards/misaligned.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1776,8 +1776,8 @@ test "$status" -eq 1
 python3 -S tools/check_window.py examples/window/omitted.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -1892,8 +1892,8 @@ test "$status" -eq 1
 python3 -S scripts/narrow.py examples/narrow-below.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2020,8 +2020,8 @@ test "$status" -eq 1
 python3 -S scripts/qdq_axis.py examples/axis/omitted.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2138,8 +2138,8 @@ test "$status" -eq 1
 python3 -S scripts/vnni.py examples/vnni-bad-count.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2262,8 +2262,8 @@ test "$status" -eq 1
 python3 -S scripts/workers.py examples/workers-bad.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2384,8 +2384,8 @@ test "$status" -eq 1
 python3 -S scripts/receipts.py examples/receipt-collision.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2636,8 +2636,8 @@ test "$status" -eq 1
 python3 -S scripts/delivery.py examples/delivery/redirected.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2753,8 +2753,8 @@ test "$status" -eq 1
 python3 -S scripts/check_batch.py examples/batch/reused.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2877,8 +2877,8 @@ test "$status" -eq 1
 python3 -S scripts/verify_settlement.py examples/settlement-duplicate.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -2999,8 +2999,8 @@ test "$status" -eq 1
 python3 -S scripts/verify_custody.py examples/custody-double-refund.evm.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -3205,8 +3205,8 @@ test "$status" -eq 1
 python3 -S scripts/fork.py examples/fork-stale.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -3328,8 +3328,8 @@ test "$status" -eq 1
 python3 -S scripts/pixels.py examples/pixels/swapped.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -3446,8 +3446,8 @@ test "$status" -eq 1
 python3 -S scripts/transfer.py examples/transfer/lexical.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>
 
@@ -3572,7 +3572,7 @@ test "$status" -eq 1
 python3 -S scripts/vectored.py examples/vectored/retry.json --verify "$out"/Proof.lean
 ```
 
-Lean proves the two accepted records differ, trailing whitespace leaves the first value unchanged and the recorded fault refutes both the original check and the named conclusion.<br>
-Lean 证明两个通过验收的记录取值不同，末尾换行不会改变第一份输入的值，实测反例使原验收条件和原结论同时失效。
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
 
 </details>

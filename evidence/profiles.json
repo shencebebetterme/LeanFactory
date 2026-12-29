@@ -1069,14 +1069,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/groups.py examples/groups-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/groups.py examples/groups-alt.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "GroupReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "2ec974c40e730b1de4b872261f1d51eea5ac0a0ac872e110a8044cf524ed5a92",
-          "theorems": 25
+          "sha256": "cb394c906cda8de15e152a564bf33467ba7483cad75e627412afc9964f5fe22d",
+          "theorems": 37
         },
         "dependency": {
           "file": "ParquetGroups.lean",
@@ -1088,6 +1090,135 @@
           "ruleType": "\u2200 {t : Parquet.Multi.Trace},\n  t.accept = true \u2192\n    t.hits = t.expected \u2227\n      t.baseline = t.expected \u2227\n        t.duck = t.expected \u2227\n          (\u2200 (side : Parquet.Multi.Guard), Parquet.Multi.filterSQL t.query side t.scan = t.reference) \u2227\n            (\u2200 (g : Parquet.Multi.Chunk),\n                g \u2208 t.groups \u2192\n                  \u2200 (r : Parquet.Multi.Row), r \u2208 g.rows \u2192 (r.fst \u2208 List.map Prod.fst t.scan \u2194 g.index \u2208 t.kept)) \u2227\n              \u2200 (g : Parquet.Multi.Chunk),\n                g \u2208 t.groups \u2192\n                  \u00acg.index \u2208 t.kept \u2192\n                    \u2200 (x : Parquet.Cell),\n                      Parquet.covers g.input.stats x = true \u2192 \u00acParquet.selected t.query.predicate x = true",
           "witness": "GroupReplay.checked",
           "witnessType": "GroupReplay.sample.accept = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b57a467fdba2f070839350d5d0381c95dcae688ba288d704825a52dc22afd7d8",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b90c7f9f84793dff06b9a3edf19235ca2b7a4a02683241334675c01ba42e18a3",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "cb294307a94459d794b927545e7d407fc6ddb8856a24f0a95486ca4123f183aa",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "c002707132c04c05cdf44883374a1f245ab5d359b64b1d246ad126db77d71311",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a5099189f617dd316f51af29e3d103885b45a581e031ba2ebff7ef35bfb71efd",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "dfe842a3c882e0a3fce6f9fb119a3b2a3b65441f538aacb29c43cf6a26cfd802",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4c036e9109c96a26dfdad0c1821732e4ce90ca11d71bd0550aa1efe76c4ff70a",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+              "proofFor": "Original",
+              "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+              "proofFor": "Compact",
+              "proofSHA256": "2892273fcfcbae3a7d04dacaf5c29dbbfcd129c6dc9f56a3dd9740844f0e61a2"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
+              "proofFor": "Reordered",
+              "proofSHA256": "f114bbd67952d7953813b0654a7c2d52de0865b9eb673024224fff850e6892a8"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "8acbd9713b598b1be58b392fe3a053e2daafcb9814e124521d31dde967504608",
+              "proofFor": "Original",
+              "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "8acbd9713b598b1be58b392fe3a053e2daafcb9814e124521d31dde967504608",
+              "proofFor": "Compact",
+              "proofSHA256": "2892273fcfcbae3a7d04dacaf5c29dbbfcd129c6dc9f56a3dd9740844f0e61a2"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "8acbd9713b598b1be58b392fe3a053e2daafcb9814e124521d31dde967504608",
+              "proofFor": "Reordered",
+              "proofSHA256": "f114bbd67952d7953813b0654a7c2d52de0865b9eb673024224fff850e6892a8"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b507ce7a54aa6263839645655c10a947f5e2a07c8d8a8e33ecc8274bc10355fd",
+              "proofFor": "Original",
+              "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b507ce7a54aa6263839645655c10a947f5e2a07c8d8a8e33ecc8274bc10355fd",
+              "proofFor": "Compact",
+              "proofSHA256": "2892273fcfcbae3a7d04dacaf5c29dbbfcd129c6dc9f56a3dd9740844f0e61a2"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "b507ce7a54aa6263839645655c10a947f5e2a07c8d8a8e33ecc8274bc10355fd",
+              "proofFor": "Reordered",
+              "proofSHA256": "f114bbd67952d7953813b0654a7c2d52de0865b9eb673024224fff850e6892a8"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -1319,14 +1450,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/continuation.py examples/continuation/reseeded.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/continuation.py examples/continuation/reseeded.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "ContinuationReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "da56e6419a6b865a66cf9837ef496688d1234d1ad940d8dfa8a07f51ce2d27c2",
-          "theorems": 41
+          "sha256": "35b00f74b7d8c528f61c2fe0c945f47c86a459fb73e25ad5ef729aa6501ffc4a",
+          "theorems": 67
         },
         "dependency": {
           "file": "Reshard/Continuation.lean",
@@ -1338,6 +1471,135 @@
           "ruleType": "\u2200 {t : Reshard.Continuation.Record},\n  Reshard.Continuation.checkpointOK t = true \u2192\n    \u2200 (e : Reshard.Continuation.Engine) (fuel : Nat),\n      Reshard.Continuation.distributed t e fuel = Reshard.Continuation.uninterrupted t e fuel",
           "witness": "ContinuationReplay.checked",
           "witnessType": "Reshard.Continuation.checkpointOK ContinuationReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f0b085caa87ad60a4588e550de2d607bcca78b4f88373e711b6a209c639a1f5a",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "10c3cba1c1119ef8dbdbfcba0c739c7e3baf9fd167742d5d59f221cea7d8c4f7",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a3c4e4f10bb0246b96bbdd741e72dbe0128f3242b0584930260b889b76f2f19e",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "7a930fdab81eea3ee55eb5bc0d45654a2cbf90604fc956b9c32379e3a1a4eff9",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "40c564f9b7873074d30022a2525b07793b9febc2f76ed93e5181cdc79390762f",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e7d1f0747cb45d22e112239a0bbfccb5c0d7d98a9b46033371c605703b2a1712",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "7dd5a1026fdce59e59c2d7c656f84df4fb48db78b34275e80436f4db87ad2706",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+              "proofFor": "Original",
+              "proofSHA256": "b3063f3f9e8ca1518abdf024c66f0bb9c3fe8e0b6dde7c77fbd520af21f65007"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+              "proofFor": "Compact",
+              "proofSHA256": "7a2850698318642898055e0018ab9eba5e7b672679610cfceb0290007d8e04b9"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "cb9063e14057dc8c3133030d74e76ea745def928ec819cdebb8f59e32f30ce1d",
+              "proofFor": "Reordered",
+              "proofSHA256": "99e5fc3c4573a99bbaa69929cc5e6745749acc03fe495a4ef8fdcd29a3095e06"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "d72e9f1f225f55b26caf6b5f2fda1de13359b682e66b4ac34760d89b19126087",
+              "proofFor": "Original",
+              "proofSHA256": "b3063f3f9e8ca1518abdf024c66f0bb9c3fe8e0b6dde7c77fbd520af21f65007"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "d72e9f1f225f55b26caf6b5f2fda1de13359b682e66b4ac34760d89b19126087",
+              "proofFor": "Compact",
+              "proofSHA256": "7a2850698318642898055e0018ab9eba5e7b672679610cfceb0290007d8e04b9"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "d72e9f1f225f55b26caf6b5f2fda1de13359b682e66b4ac34760d89b19126087",
+              "proofFor": "Reordered",
+              "proofSHA256": "99e5fc3c4573a99bbaa69929cc5e6745749acc03fe495a4ef8fdcd29a3095e06"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "fea610c1a81296b57662a01b6b2984db43d2ac3925149258c1edf7c78f9f972f",
+              "proofFor": "Original",
+              "proofSHA256": "b3063f3f9e8ca1518abdf024c66f0bb9c3fe8e0b6dde7c77fbd520af21f65007"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "fea610c1a81296b57662a01b6b2984db43d2ac3925149258c1edf7c78f9f972f",
+              "proofFor": "Compact",
+              "proofSHA256": "7a2850698318642898055e0018ab9eba5e7b672679610cfceb0290007d8e04b9"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "fea610c1a81296b57662a01b6b2984db43d2ac3925149258c1edf7c78f9f972f",
+              "proofFor": "Reordered",
+              "proofSHA256": "99e5fc3c4573a99bbaa69929cc5e6745749acc03fe495a4ef8fdcd29a3095e06"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -1536,14 +1798,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_mixed.py examples/mixed-reversed.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_mixed.py examples/mixed-reversed.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "Observed.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "a3b1e350feb70aad6319610b3cddccdf1776670e8d7fc51ffcdc39f29fcf83dc",
-          "theorems": 80
+          "sha256": "f236caff4d8b29a8cf27575df38f3e759c11da4fb4999c79925d56c1e37cbc4a",
+          "theorems": 88
         },
         "dependency": {
           "file": "Lora/Mixed.lean",
@@ -1555,6 +1819,135 @@
           "ruleType": "\u2200 {n m o i : Nat} {t : Lora.Mixed.Record n m o i}, Lora.Mixed.Matches t \u2192 Lora.Mixed.Spec t",
           "witness": "Observed.checked",
           "witnessType": "Lora.Mixed.Matches Observed.sample"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ff748740958316fb2e28a0b03f7809c4addf6d7077a8691edfb2ad8e931ef28a",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "edcf414a36b2228d959f31001e53b3ef0d44cd6c729a49aa06d2b6d05cc974b2",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "6ae667111758c98f29e321da7c38daf41f2b2a7e48b1ce0c1756e20c596861aa",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "8afebd3150e66c3fb3aeef03ab127bf19d807c8741c9df08bc0a9766e812ec8f",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5aded347a07f17e304a4215c4d346a39fd9e71626c6826559a892e7253b5d786",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f7259cc85630c027136d03ea189228c40b0a27c011f7cd9f3bef1c852ce8ae85",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "fdae272eb7db52b1885cffa29585faebaf98e26e83079962364c8ab4351f3f43",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+              "proofFor": "Original",
+              "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+              "proofFor": "Compact",
+              "proofSHA256": "8c5e0b0023a83c5ca2ae7cc85ebc1aa431316549957f92d217447cc9939e7338"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "8205347bad1d183ffdd6c504200f59dba9194aeebaa6a55a288a1fac927b27fd",
+              "proofFor": "Reordered",
+              "proofSHA256": "c4113ae5d9f1485a65416ca9efb328d230951cb2c2f48046a0de141994af26d4"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "935038aa855a6be7d533106999e4aa56cd0d72d8d3434c67c10b7a6f2024ee8b",
+              "proofFor": "Original",
+              "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "935038aa855a6be7d533106999e4aa56cd0d72d8d3434c67c10b7a6f2024ee8b",
+              "proofFor": "Compact",
+              "proofSHA256": "8c5e0b0023a83c5ca2ae7cc85ebc1aa431316549957f92d217447cc9939e7338"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "935038aa855a6be7d533106999e4aa56cd0d72d8d3434c67c10b7a6f2024ee8b",
+              "proofFor": "Reordered",
+              "proofSHA256": "c4113ae5d9f1485a65416ca9efb328d230951cb2c2f48046a0de141994af26d4"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b11ac39fe49ebf0e3a01937ba27220fb85dde3befc3a92bbe23f8381113ab3e0",
+              "proofFor": "Original",
+              "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b11ac39fe49ebf0e3a01937ba27220fb85dde3befc3a92bbe23f8381113ab3e0",
+              "proofFor": "Compact",
+              "proofSHA256": "8c5e0b0023a83c5ca2ae7cc85ebc1aa431316549957f92d217447cc9939e7338"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "b11ac39fe49ebf0e3a01937ba27220fb85dde3befc3a92bbe23f8381113ab3e0",
+              "proofFor": "Reordered",
+              "proofSHA256": "c4113ae5d9f1485a65416ca9efb328d230951cb2c2f48046a0de141994af26d4"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -1761,14 +2154,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/receipts.py examples/receipt-narrow.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/receipts.py examples/receipt-narrow.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "ReceiptReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "40d44478282b5ba0c669daf8d9350bd43177f16366e74eca8f7b0d8f0283e17d",
-          "theorems": 15
+          "sha256": "40dc566f553403e4b19e7ea1237430e20f7a023788570d45eb223cc98eba5b02",
+          "theorems": 23
         },
         "dependency": {
           "file": "Reorg/Receipts.lean",
@@ -1780,6 +2175,135 @@
           "ruleType": "\u2200 {w : Reorg.Receipts.Window}, Reorg.Receipts.audit w = true \u2192 Reorg.Receipts.Corresponds w",
           "witness": "ReceiptReplay.checked",
           "witnessType": "Reorg.Receipts.audit ReceiptReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a39d33765f89354399fe34029f9f8fc002e62bddd8709635c24d6643cbf71ee0",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e4bc7dbe63d04e77b8ef17ad9a517287e47f3453d68d8e33fb5c4d3999d7490e",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "18034c7d31fb57c44c59158531b22c8f5b39e80f0e5971c120c9b3f38820ba1a",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "1d048ae31fca4ab3520226f07a35a464f2f361d3799060f8dec0e6b22a11cb50",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f249e2b8a4da211cc16239d42107c9c204f149dadc2731d4a2f0785da9f02715",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5c77b736fd2bd9b3525dea977fc0970e0b7e9694d7159f851a1fa8fd638a3bbf",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "89dbad76cf09d93153f801b838361aa113c466cdf030b137dd4fb5ba50417759",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+              "proofFor": "Original",
+              "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+              "proofFor": "Compact",
+              "proofSHA256": "93d4a105cf64b4c2beb5fd652891f052be0c1dad3439f2dc6e4192dfd8ca0408"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "3a6893d3f3237ecfbdb64db8c0ffc472cccb41008d8ded0638e512d28089d48e",
+              "proofFor": "Reordered",
+              "proofSHA256": "b00bf82d24584961288d021008472a7f682e9b207800616f3e09f2dc9e1cda09"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "812a183c8c9d593186d281097130c6ec75ce5eab83745f26b81a12663ffb9f91",
+              "proofFor": "Original",
+              "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "812a183c8c9d593186d281097130c6ec75ce5eab83745f26b81a12663ffb9f91",
+              "proofFor": "Compact",
+              "proofSHA256": "93d4a105cf64b4c2beb5fd652891f052be0c1dad3439f2dc6e4192dfd8ca0408"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "812a183c8c9d593186d281097130c6ec75ce5eab83745f26b81a12663ffb9f91",
+              "proofFor": "Reordered",
+              "proofSHA256": "b00bf82d24584961288d021008472a7f682e9b207800616f3e09f2dc9e1cda09"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "4ca75351c5ea3f98e92ca2ad003b94df905fa2124d6fcdd21b1690d852aa6cea",
+              "proofFor": "Original",
+              "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "4ca75351c5ea3f98e92ca2ad003b94df905fa2124d6fcdd21b1690d852aa6cea",
+              "proofFor": "Compact",
+              "proofSHA256": "93d4a105cf64b4c2beb5fd652891f052be0c1dad3439f2dc6e4192dfd8ca0408"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "4ca75351c5ea3f98e92ca2ad003b94df905fa2124d6fcdd21b1690d852aa6cea",
+              "proofFor": "Reordered",
+              "proofSHA256": "b00bf82d24584961288d021008472a7f682e9b207800616f3e09f2dc9e1cda09"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -1991,14 +2515,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-alt.json --write \"$out\"/Proof.lean &&\npython3 -S tools/check_lifetime.py examples/lifetime/numpy-alt.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "Observed.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "593aa206be840d7205c31aaa678b8fb50d52517328fea1932058de85c3aaca9e",
-          "theorems": 17
+          "sha256": "aa36944c83b5645fb64c5b1dda536ad119eca515e645b8221f6e61d635987ed4",
+          "theorems": 25
         },
         "dependency": {
           "file": "DLPack/Lifetime.lean",
@@ -2010,6 +2536,135 @@
           "ruleType": "\u2200 {ts : List DLPack.Lifetime.Trace}, DLPack.Lifetime.check ts = none \u2192 DLPack.Lifetime.SafeBatch ts",
           "witness": "Observed.checked",
           "witnessType": "DLPack.Lifetime.check Observed.sample = none"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ae24cd3d85b11d055c606fd38320ce2dedef4bafd86f355f97892234ff8037e8",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "aa24d81994130b716199e70543faf68f433f9b9f202efd84b375c1bd18f031a3",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e17b88347e1b5aa9c7859f7ae07d65f2f265ce671cb92778f9c45ccc3c1d79d7",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a59812ec3df5c4b1297523b2490a0dbc053c2f06774d0be2e0adab1d708c94be",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3dc01b5c4daea435da61679507205d65a3b3570fb74d00b12121aa1d4f7f1f72",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5864ee518f766510b72854318847563abf0bf71a161be73b38adb194d70e38dc",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f4805e100556ea4659a1513a752d2c909e86d71539b95ead18c8e775bd165da2",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+              "proofFor": "Original",
+              "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+              "proofFor": "Compact",
+              "proofSHA256": "5e7b3651ddc5f5d7a530200d0bdecc0accfceca1dd8dbd0dc824db287a780320"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "86ce6fef30c37b5c6e9b1ebd4efcd07d1a0d394f210f5ceebf03152799b6939b",
+              "proofFor": "Reordered",
+              "proofSHA256": "9641f805f58529b95ec7779eed7edba95d8847565d067f6f59a0f978729378ff"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "2f7de927d033e953d307d45a576833f9b6f2bf1deb97adc2db0566265d98653e",
+              "proofFor": "Original",
+              "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "2f7de927d033e953d307d45a576833f9b6f2bf1deb97adc2db0566265d98653e",
+              "proofFor": "Compact",
+              "proofSHA256": "5e7b3651ddc5f5d7a530200d0bdecc0accfceca1dd8dbd0dc824db287a780320"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "2f7de927d033e953d307d45a576833f9b6f2bf1deb97adc2db0566265d98653e",
+              "proofFor": "Reordered",
+              "proofSHA256": "9641f805f58529b95ec7779eed7edba95d8847565d067f6f59a0f978729378ff"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b934727d19964d11221067697fdf993ad52c67a48c61cb2b424243ddcb6b6205",
+              "proofFor": "Original",
+              "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b934727d19964d11221067697fdf993ad52c67a48c61cb2b424243ddcb6b6205",
+              "proofFor": "Compact",
+              "proofSHA256": "5e7b3651ddc5f5d7a530200d0bdecc0accfceca1dd8dbd0dc824db287a780320"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "b934727d19964d11221067697fdf993ad52c67a48c61cb2b424243ddcb6b6205",
+              "proofFor": "Reordered",
+              "proofSHA256": "9641f805f58529b95ec7779eed7edba95d8847565d067f6f59a0f978729378ff"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -2249,14 +2904,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/workers.py examples/workers-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/workers.py examples/workers-alt.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "WorkerReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "90d9c727614a56bc56a2eb5924206deb61741cbca9fcc2eacde4950cecbbe15e",
-          "theorems": 23
+          "sha256": "a406f1c7d64a0dc6a9677029185cd98fedfc6e2901a74fdf48d6f18ff20ba9e9",
+          "theorems": 35
         },
         "dependency": {
           "file": "Moe/Workers.lean",
@@ -2268,6 +2925,135 @@
           "ruleType": "\u2200 {t : Moe.Workers.Trace},\n  t.verdict = Moe.Workers.Verdict.ok \u2192\n    t.combined = t.single \u2227\n      t.restored = List.map t.response t.work \u2227\n        t.inverse.Perm (List.range t.wire.length) \u2227 t.observed.Perm (List.map t.expected t.work.zipIdx)",
           "witness": "WorkerReplay.checked",
           "witnessType": "WorkerReplay.sample.verdict = Moe.Workers.Verdict.ok"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "dafd3e213816d444baf6e1f07edb92cfd7579ed53a7fec914d844aa8c0f00955",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "91d065a833a81ac40c15c45f0dacbcbf5fd28369ecc4755a1e565a9c735e448e",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "db750e0735095b8e680fd79ec9169eb3a744989cb524825273f772a1d1de974a",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5d7be9e1863bf09c0a6a0aabe21d05e3c60e9862db943fe17ea61296191dd9b9",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5a4fd69eae9c99c5648518c64dbd9e851ac60a21827d49672f88dd81edea989f",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "56049e3915b546ae91a5286126bee638025f34ad29359c9a15014e1da9ef2dea",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3441aa90a7641ffbff2d1861c0c00139df1ebebd29422847575ea097cebae406",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+              "proofFor": "Original",
+              "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+              "proofFor": "Compact",
+              "proofSHA256": "09a1e2b10c364f469031ca12e66ffec3cd8f63a4c71e19d59a83ed2a878c40c1"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "425a7d0065469bcee8ffc0a3d5c95e9975120e6c96115b438608c608138474a7",
+              "proofFor": "Reordered",
+              "proofSHA256": "b8787e5361aff5866dc3e1d849b3a23b72db094139ae9b7f833613bcbb9d121c"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "2cb7cbbae2dbb55c02e4e9839dd7f2123a48a3a821211020ddb6bc83c5f9aae9",
+              "proofFor": "Original",
+              "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "2cb7cbbae2dbb55c02e4e9839dd7f2123a48a3a821211020ddb6bc83c5f9aae9",
+              "proofFor": "Compact",
+              "proofSHA256": "09a1e2b10c364f469031ca12e66ffec3cd8f63a4c71e19d59a83ed2a878c40c1"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "2cb7cbbae2dbb55c02e4e9839dd7f2123a48a3a821211020ddb6bc83c5f9aae9",
+              "proofFor": "Reordered",
+              "proofSHA256": "b8787e5361aff5866dc3e1d849b3a23b72db094139ae9b7f833613bcbb9d121c"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "9394cda0e140aedb1f34e85fb023a75af500c42ffce07d33fb7af1d436532885",
+              "proofFor": "Original",
+              "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "9394cda0e140aedb1f34e85fb023a75af500c42ffce07d33fb7af1d436532885",
+              "proofFor": "Compact",
+              "proofSHA256": "09a1e2b10c364f469031ca12e66ffec3cd8f63a4c71e19d59a83ed2a878c40c1"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "9394cda0e140aedb1f34e85fb023a75af500c42ffce07d33fb7af1d436532885",
+              "proofFor": "Reordered",
+              "proofSHA256": "b8787e5361aff5866dc3e1d849b3a23b72db094139ae9b7f833613bcbb9d121c"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -2498,14 +3284,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_settlement.py examples/settlement-pending.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_settlement.py examples/settlement-pending.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "SettlementReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "6d09e3fc7adf2acb71b44a23d978ebdb86968dc968cb153db6007f3ce81ba028",
-          "theorems": 24
+          "sha256": "256b98e96fc7db07f5cab54d9020d030b1bc93121a1fef42a51cb8a8b73caadc",
+          "theorems": 36
         },
         "dependency": {
           "file": "Payments/SettlementSafety.lean",
@@ -2517,6 +3305,135 @@
           "ruleType": "\u2200 {p : Payments.AP2.Policy} {u : Payments.AP2.Usage} {requests : List Payments.Checkout.Submission}\n  {frames : List Payments.Settlement.Frame},\n  Payments.Settlement.accepts p u requests frames = true \u2192 Payments.Settlement.SafeTrace p u requests frames",
           "witness": "SettlementReplay.checked",
           "witnessType": "Payments.Settlement.accepts SettlementReplay.limits SettlementReplay.prior SettlementReplay.requests\n    SettlementReplay.sample =\n  true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "11ec814e0b7746d89eae8518a6024203552f33894aaff0a53a5c39bb09f105a9",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "c324cd3a4f5b1c58848ec95b276ad118083583b400f8cdc36b48f8793b528df2",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "c7d5c82ca459abef37fb830b93ca543132a4e06a348d2b553482b085d9134703",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ea85b751981063a28e3598a2cc42b75d4f968125717a7736e422f699d6bdc517",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "331af679b11c74762eb5cd9986ffa276ea1100315a50c8adb143012e1ea14ea7",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "baeef4b025895d40181a48c94ab4e7d557eb9f54f17f4735e97c0ba03b9e6c6e",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a0614cfcd6cf0c4076e598e9a9e473e7f323861f2f7b411fcf32aec29fe3ff3a",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+              "proofFor": "Original",
+              "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+              "proofFor": "Compact",
+              "proofSHA256": "b75fa89d50e57eeb0f4eb9b11d0672db54c6dd9806e627355fb99944ec20ac2c"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "b67a6f1b406c5a961cc8171466bd48edb9015f031e3796cfe38ff6487743f84a",
+              "proofFor": "Reordered",
+              "proofSHA256": "3762f8e9161b912fcba73afcf6e13d758b0796494ff8f90a74d4630eb2f66fe7"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "a1fe0a9f818f41a136f20b9f19aee67701a046ee81bcf40288eb91a3550509a8",
+              "proofFor": "Original",
+              "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "a1fe0a9f818f41a136f20b9f19aee67701a046ee81bcf40288eb91a3550509a8",
+              "proofFor": "Compact",
+              "proofSHA256": "b75fa89d50e57eeb0f4eb9b11d0672db54c6dd9806e627355fb99944ec20ac2c"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "a1fe0a9f818f41a136f20b9f19aee67701a046ee81bcf40288eb91a3550509a8",
+              "proofFor": "Reordered",
+              "proofSHA256": "3762f8e9161b912fcba73afcf6e13d758b0796494ff8f90a74d4630eb2f66fe7"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "f71b2a5fe2f39b41e3bdb9b3b1e8b0dbc5250d722fa61493146f4687663adb10",
+              "proofFor": "Original",
+              "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "f71b2a5fe2f39b41e3bdb9b3b1e8b0dbc5250d722fa61493146f4687663adb10",
+              "proofFor": "Compact",
+              "proofSHA256": "b75fa89d50e57eeb0f4eb9b11d0672db54c6dd9806e627355fb99944ec20ac2c"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "f71b2a5fe2f39b41e3bdb9b3b1e8b0dbc5250d722fa61493146f4687663adb10",
+              "proofFor": "Reordered",
+              "proofSHA256": "3762f8e9161b912fcba73afcf6e13d758b0796494ff8f90a74d4630eb2f66fe7"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -2710,14 +3627,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify_custody.py examples/custody-late-fill.evm.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify_custody.py examples/custody-late-fill.evm.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "ConcreteVault.Custody.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "206da6fef7b38c2d08ed44080f272a662f29697d1749c396f0a75f184bf168c0",
-          "theorems": 21
+          "sha256": "6f10700f6dd46c9b078bcc46b8a28c124e0e6b7118740302e56289a91aa3cc42",
+          "theorems": 33
         },
         "dependency": {
           "file": "Vault/Custody/History.lean",
@@ -2729,6 +3648,135 @@
           "ruleType": "\u2200 {r : Vault.Custody.Record},\n  Vault.Custody.check r = true \u2192 \u2200 (n : Nat), Vault.Custody.Balanced (Vault.Custody.journal r n)",
           "witness": "ConcreteVault.Custody.checked",
           "witnessType": "Vault.Custody.check ConcreteVault.Custody.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "32f508c48d05e942805358f302ff81afd45e0546d23e961e56cff4de2ab40c52",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4539824a2cab3894099f0521cb28ea8281afc26534f56054a92d2aaba6f389a1",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "1ed5a8e7001a13f35cd266ed4df629801b865f3f45e7ae65d3b07f709ca499ec",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "794b3b1a8b105511b8a0c77f102fc51025064d84441f58e8dd4c9c996cafa992",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "00d4bfbe26fbc315c5f3897836c6b82ce503268f0cc02084c900d137f9ba952d",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4bb99f12943c6f041092910e9307b15a1512101a5fd8f02bcec43887cd9ae82e",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "23d390dc244fee00fc575bc49c2dca33581363bb130b1c34dcb5c4ad9dd09179",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+              "proofFor": "Original",
+              "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+              "proofFor": "Compact",
+              "proofSHA256": "dced802569189f549a637b2c2969c9b177502c66f1dd6f8a8ea9ef0554121ec4"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "276d0194c8c9273a39812e2c4de382f53502e32275273a9b4b47b17e98589549",
+              "proofFor": "Reordered",
+              "proofSHA256": "614b4358208bb9f30eaefe00cda2940a5750f17c1dc18d3ea140a8a8b0fed7b9"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "9608b80e6a56c6dfb421facf9760828aeb698599949c9c20befb41dbf3bcdd85",
+              "proofFor": "Original",
+              "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "9608b80e6a56c6dfb421facf9760828aeb698599949c9c20befb41dbf3bcdd85",
+              "proofFor": "Compact",
+              "proofSHA256": "dced802569189f549a637b2c2969c9b177502c66f1dd6f8a8ea9ef0554121ec4"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "9608b80e6a56c6dfb421facf9760828aeb698599949c9c20befb41dbf3bcdd85",
+              "proofFor": "Reordered",
+              "proofSHA256": "614b4358208bb9f30eaefe00cda2940a5750f17c1dc18d3ea140a8a8b0fed7b9"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a71ef9dd4bba9d44e1f0becb14bd252f8385e03ba5077acafe3a7f953f6d4139",
+              "proofFor": "Original",
+              "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a71ef9dd4bba9d44e1f0becb14bd252f8385e03ba5077acafe3a7f953f6d4139",
+              "proofFor": "Compact",
+              "proofSHA256": "dced802569189f549a637b2c2969c9b177502c66f1dd6f8a8ea9ef0554121ec4"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "a71ef9dd4bba9d44e1f0becb14bd252f8385e03ba5077acafe3a7f953f6d4139",
+              "proofFor": "Reordered",
+              "proofSHA256": "614b4358208bb9f30eaefe00cda2940a5750f17c1dc18d3ea140a8a8b0fed7b9"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -2979,14 +4027,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/overlap.py examples/overlap-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/overlap.py examples/overlap-alt.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "OverlapReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "2d41d6ec3970be631280d9786f1c879d2f42b2f940c08f6a85127648628a5700",
-          "theorems": 48
+          "sha256": "e6f7b6a0a9f80dae810da0b8fdf0b86cd1c01e83e465528de5fc9cada01b64a1",
+          "theorems": 76
         },
         "dependency": {
           "file": "Overlap.lean",
@@ -2998,6 +4048,135 @@
           "ruleType": "\u2200 {s : Collectives.Overlap.Recording}, Collectives.Overlap.check s = true \u2192 Collectives.Overlap.Result s",
           "witness": "OverlapReplay.checked",
           "witnessType": "Collectives.Overlap.check OverlapReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "bfacb37cb2045afa5a2e6207b6321ddeb1e03bd4d46bd750762230299b4ee0f8",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d7756e5be82011f773cab74dd4732ebe356fd655924b80afe7db30f7bb117880",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5dd63b4efcf72ec91680a12c80e9b69f83cbf24549e219ce679624a2673f0a5e",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b602ed236ed38a9e364e3406d72842c610890f111b55288428a87aedb367d605",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "273d6af46cf4c3b8b6600afdc8b075fcc348e9f9706b6f28ad425f32454a0f61",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "796f9b1061caf3c7d1aa9c5dea1f3857368d4008a2b78cbb20708a3e0f6ea655",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "56c071bd887d12056aa41b723bada6a5b334422a79bef21180514e4ba0727513",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+              "proofFor": "Original",
+              "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+              "proofFor": "Compact",
+              "proofSHA256": "8b95b3038bbbf9d6f9d88686949b6e14bfc8d89766b67930dad61d4cda5381c6"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "9f11fc5e63b95fe6f389c4c57601161e0099c2c6b42e899aa3f1eefc178d02c3",
+              "proofFor": "Reordered",
+              "proofSHA256": "845f2c0fafe30badef7da6d39aeddcc52bf1350cd9e54a452c69c626efd2f7a9"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "a8aa26293408c3a820fb76c804bb4397c673958d9142e3183cbdef0c038c26d1",
+              "proofFor": "Original",
+              "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "a8aa26293408c3a820fb76c804bb4397c673958d9142e3183cbdef0c038c26d1",
+              "proofFor": "Compact",
+              "proofSHA256": "8b95b3038bbbf9d6f9d88686949b6e14bfc8d89766b67930dad61d4cda5381c6"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "a8aa26293408c3a820fb76c804bb4397c673958d9142e3183cbdef0c038c26d1",
+              "proofFor": "Reordered",
+              "proofSHA256": "845f2c0fafe30badef7da6d39aeddcc52bf1350cd9e54a452c69c626efd2f7a9"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a6ecfae42236f466db632570eae4bc11d954ae80e222338dc1efd528d9cf8463",
+              "proofFor": "Original",
+              "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a6ecfae42236f466db632570eae4bc11d954ae80e222338dc1efd528d9cf8463",
+              "proofFor": "Compact",
+              "proofSHA256": "8b95b3038bbbf9d6f9d88686949b6e14bfc8d89766b67930dad61d4cda5381c6"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "a6ecfae42236f466db632570eae4bc11d954ae80e222338dc1efd528d9cf8463",
+              "proofFor": "Reordered",
+              "proofSHA256": "845f2c0fafe30badef7da6d39aeddcc52bf1350cd9e54a452c69c626efd2f7a9"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -3322,14 +4501,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/kv.py examples/kv/compact.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/kv.py examples/kv/compact.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "KVReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "ec8e6edba42255106395053811464f24490ddbc00f305300db3a04601fb9d4c3",
-          "theorems": 40
+          "sha256": "354aafcfdbd577832e9fa556ceaf0b354783e6e06db5a6b176ed6d49a2ec60f1",
+          "theorems": 62
         },
         "dependency": {
           "file": "Packing/KV.lean",
@@ -3341,6 +4522,135 @@
           "ruleType": "\u2200 {t : Packing.KV.Trace},\n  Packing.KV.check t = true \u2192\n    \u2200 (i : Nat) (s : Packing.KV.Source),\n      t.requests[i]? = some s \u2192 Packing.KV.stream t i = Packing.KV.independent t.layers s",
           "witness": "KVReplay.checked",
           "witnessType": "Packing.KV.check KVReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3f0a1cd8c2e51884b7d45bb936d04852f2063011e1a6b534043f92422ceff7f3",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "69c6fb391d52d6b61f9003204fef4be907015e0cbc5e47d3af5abde9e57d23fe",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "6355c18a37b67abf3869b50abc5844e9adad4968235eb5be15b9a2f6d2ea4044",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e7fc0fc84857211d5e6004c7cafa338394c835c9bdeef2c94ad9c53f578a50fa",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "820c97b5066e7764995d7a3ebaaf38b5bd23ec02dd4c80b5ee2f5fc89350af00",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "931bff89ad3024d30f70fccc56ddd76455cbe16501398ba7143db04fb5a3da37",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "eb91c7532bca752e2f5a721d2045ecce6a485d0147d4257166a5f1bbc65a509f",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "8b32c594171c5c235320b67fcad9868dcdb8c5d9cd8953deec58fbf4c5ffcb4f",
+              "proofFor": "Original",
+              "proofSHA256": "fde4cfa9b924eb4ae735dcb019851b3188dffd159554cc0a9a62058fad5aa99c"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "8b32c594171c5c235320b67fcad9868dcdb8c5d9cd8953deec58fbf4c5ffcb4f",
+              "proofFor": "Compact",
+              "proofSHA256": "a5e103ffb2ab6a930ec92f1606e82cc6208788991f5489aa82c05587488b2e43"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "8b32c594171c5c235320b67fcad9868dcdb8c5d9cd8953deec58fbf4c5ffcb4f",
+              "proofFor": "Reordered",
+              "proofSHA256": "510ab1504f0a065637cec7eee42ce0d8f78a89e32ce7fbe266315c46d07ae1e9"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "29a7af1b7a8126383e36c77a708aaff761396ad9b21eb2980e5925df731d1aec",
+              "proofFor": "Original",
+              "proofSHA256": "fde4cfa9b924eb4ae735dcb019851b3188dffd159554cc0a9a62058fad5aa99c"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "29a7af1b7a8126383e36c77a708aaff761396ad9b21eb2980e5925df731d1aec",
+              "proofFor": "Compact",
+              "proofSHA256": "a5e103ffb2ab6a930ec92f1606e82cc6208788991f5489aa82c05587488b2e43"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "29a7af1b7a8126383e36c77a708aaff761396ad9b21eb2980e5925df731d1aec",
+              "proofFor": "Reordered",
+              "proofSHA256": "510ab1504f0a065637cec7eee42ce0d8f78a89e32ce7fbe266315c46d07ae1e9"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b018120ede2d3e7c3912a6e5fc2de3e06728bddd9c7c50c004c3c74b24ebe6d7",
+              "proofFor": "Original",
+              "proofSHA256": "fde4cfa9b924eb4ae735dcb019851b3188dffd159554cc0a9a62058fad5aa99c"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "b018120ede2d3e7c3912a6e5fc2de3e06728bddd9c7c50c004c3c74b24ebe6d7",
+              "proofFor": "Compact",
+              "proofSHA256": "a5e103ffb2ab6a930ec92f1606e82cc6208788991f5489aa82c05587488b2e43"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "b018120ede2d3e7c3912a6e5fc2de3e06728bddd9c7c50c004c3c74b24ebe6d7",
+              "proofFor": "Reordered",
+              "proofSHA256": "510ab1504f0a065637cec7eee42ce0d8f78a89e32ce7fbe266315c46d07ae1e9"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -3562,14 +4872,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S tools/check_window.py examples/window/saturated.json --write \"$out\"/Proof.lean &&\npython3 -S tools/check_window.py examples/window/saturated.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "WindowReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "2b1de7bac072ff6f390f6eef5d509505b55e90c0f3604ec529e8aee05ff05628",
-          "theorems": 25
+          "sha256": "09af86de15d17cf7d96a1088c3453d44827cab6d64127a2e2079ccdf90d6ebce",
+          "theorems": 33
         },
         "dependency": {
           "file": "StableHLO/Window.lean",
@@ -3581,6 +4893,135 @@
           "ruleType": "\u2200 {r : StableHLO.Window.Record}, StableHLO.Window.check r = true \u2192 StableHLO.Window.Correct r",
           "witness": "WindowReplay.checked",
           "witnessType": "StableHLO.Window.check WindowReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "63b268bccbfa77b0f57ec01d5bba7942a7c132335cab2b1a1d42775980fe7b34",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "dc195c0961079793fe7b6821acdd7711cb74f9c8a66ba1ec31e1c81b31957715",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d3cb3722328bad3724febf380f73e45e9e1a89266b27d16254018cc7f96ce954",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "0cc994625af876c702168d43f36d2691777e44db860687b7881859f2b6d14e33",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ef7d7ab5ffc7d77b920a0383b92088fc7dcbb32e418e818ba992e3f68e34af09",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "347745312e30d9bc7adb011c3dc3b8c7503b4384652a6c60f48ace4b70edf2d4",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ccbb0a2a17f360500b6b47b0694440175055085ec6475f82b4a954c7c1ed6009",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+              "proofFor": "Original",
+              "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+              "proofFor": "Compact",
+              "proofSHA256": "bb35ab35a311bfe93a24686217e4e652027f692ee924c6ba6a22c64b2c6c4551"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "6da1e9260a44b38727a7149368c1f0f2d282e13f5cefef6086e8d5b66adf2a59",
+              "proofFor": "Reordered",
+              "proofSHA256": "c1b520183557531bde2c7f4e938311f4a998aa403bdec378d4b75c37b6893edb"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "c522e3de0051b21cc2dd3a400db59afd22c48b475cac353a27ec92249993f043",
+              "proofFor": "Original",
+              "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "c522e3de0051b21cc2dd3a400db59afd22c48b475cac353a27ec92249993f043",
+              "proofFor": "Compact",
+              "proofSHA256": "bb35ab35a311bfe93a24686217e4e652027f692ee924c6ba6a22c64b2c6c4551"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "c522e3de0051b21cc2dd3a400db59afd22c48b475cac353a27ec92249993f043",
+              "proofFor": "Reordered",
+              "proofSHA256": "c1b520183557531bde2c7f4e938311f4a998aa403bdec378d4b75c37b6893edb"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "1c178fa87c0c5a9d4230b31cba6e5ff3bea3113ab14a4a8d930656ce9e249c68",
+              "proofFor": "Original",
+              "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "1c178fa87c0c5a9d4230b31cba6e5ff3bea3113ab14a4a8d930656ce9e249c68",
+              "proofFor": "Compact",
+              "proofSHA256": "bb35ab35a311bfe93a24686217e4e652027f692ee924c6ba6a22c64b2c6c4551"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "1c178fa87c0c5a9d4230b31cba6e5ff3bea3113ab14a4a8d930656ce9e249c68",
+              "proofFor": "Reordered",
+              "proofSHA256": "c1b520183557531bde2c7f4e938311f4a998aa403bdec378d4b75c37b6893edb"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -3854,14 +5295,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/nested.py examples/nested-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/nested.py examples/nested-alt.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "NestedReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "6998282563213d076fe612f1ea24984fbc6a5988cfa7f76d6886d226ac7cc250",
-          "theorems": 31
+          "sha256": "9291e2bc082fc0d97d8518072a5a34834c03725cd68ca954830082f114f4cb02",
+          "theorems": 49
         },
         "dependency": {
           "file": "Arrow/Nested.lean",
@@ -3873,6 +5316,135 @@
           "ruleType": "\u2200 {t : Arrow.Nested.Trace}, t.check = true \u2192 Arrow.Nested.Writeback t",
           "witness": "NestedReplay.checked",
           "witnessType": "NestedReplay.sample.check = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "34a94a7e068337944e9ca343bd1c1d29c8af66fdc5b18508dd65fe16f0e6bdd7",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "0943b3a720fce8c30e71fcbda7ef94e51f4240d2098397d906fc78bd77353ce8",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3fc3aa49c72d52512cede4b9d6145fb689afda9b33593e5feb684ad61fd6fb8a",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5be59da99eb1370b8f90214161c6f9920d8ff82271ec4b5427206109233d5d54",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d56c3f58f3b86a6b3fd89efccc573b5e727766b9a61c1b4ac435c264c422b0a2",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "26e176e958a3d3976efb41b4bee1b40b33fd94ea0b96f9fc7b5fce8e48825e63",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "478d3c4515e23e387983641cc4b9072155f1dc4c8a08f444ee6154ee33df2f38",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+              "proofFor": "Original",
+              "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+              "proofFor": "Compact",
+              "proofSHA256": "25439b77409f5702bf0825f86e297f1968b5b92f3ae4f093c0424af3d024626a"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "59e053e27cbde9273ae9da403818351ace17ca4e08deb81169600728406e090f",
+              "proofFor": "Reordered",
+              "proofSHA256": "50a0836384af127000c1e8bff5e8d8ba4b6380494c248d45460988ea6c46ff6d"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "8879b0890ff37dd0cf28c1cfc0345547d4e505ec492fc0cbc1485409c432a10a",
+              "proofFor": "Original",
+              "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "8879b0890ff37dd0cf28c1cfc0345547d4e505ec492fc0cbc1485409c432a10a",
+              "proofFor": "Compact",
+              "proofSHA256": "25439b77409f5702bf0825f86e297f1968b5b92f3ae4f093c0424af3d024626a"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "8879b0890ff37dd0cf28c1cfc0345547d4e505ec492fc0cbc1485409c432a10a",
+              "proofFor": "Reordered",
+              "proofSHA256": "50a0836384af127000c1e8bff5e8d8ba4b6380494c248d45460988ea6c46ff6d"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a1c33028cbf513ade601cc36958a36c130f9c2442ade28843048824087b76806",
+              "proofFor": "Original",
+              "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a1c33028cbf513ade601cc36958a36c130f9c2442ade28843048824087b76806",
+              "proofFor": "Compact",
+              "proofSHA256": "25439b77409f5702bf0825f86e297f1968b5b92f3ae4f093c0424af3d024626a"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "a1c33028cbf513ade601cc36958a36c130f9c2442ade28843048824087b76806",
+              "proofFor": "Reordered",
+              "proofSHA256": "50a0836384af127000c1e8bff5e8d8ba4b6380494c248d45460988ea6c46ff6d"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -4140,14 +5712,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/delivery.py examples/delivery/repriced.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/delivery.py examples/delivery/repriced.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "DeliveryReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "48db0d86c6365fc87c13842645435e907733dcb7d55d345f5175d2165237861c",
-          "theorems": 23
+          "sha256": "291c26554d4ca502f4571cabb976711fde5309481721f94a1124aaaed980e37a",
+          "theorems": 35
         },
         "dependency": {
           "file": "Wallet/DeliveryProof.lean",
@@ -4159,6 +5733,135 @@
           "ruleType": "\u2200 {x : Wallet.Delivery.Trace}, Wallet.Delivery.check x = true \u2192 Wallet.Delivery.Recovered x",
           "witness": "DeliveryReplay.checked",
           "witnessType": "Wallet.Delivery.check DeliveryReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "5a9f640788e1111f6b7511b07a809bab5db7a1bea29a8c83eaff47f6f454ca30",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "c2cf5fcb795fb9afd2a974767b752420f640fc58a1e569c229fe797ca1df3746",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "8d45c97e037a0f4b41e49ce956694c244abd2e8fbeabbb68b9443061fab29cda",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3a520f131382964d30c55b947ee9b12d596f5a30f6204f581e682b730f7fd2e9",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ce6879568e0abca6345a7c8507dca62c4731ec41a10190a4ee6e7c9298ecad13",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b438739db044439b526b621b432a08c53e38182391870afe7a0a595726782efe",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "bf76484760f91f8c92f7428aea50a1001bedf3c75112d76cfd5cea846af0d8b9",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+              "proofFor": "Original",
+              "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+              "proofFor": "Compact",
+              "proofSHA256": "ee3f4afe1bb5128e6f441623d187aa2d2ee2a1d44849fc146ee952e6ca719d0d"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "9761865ec3ce869726a916e0f542c92709b8b2a7094a3c175a28e96b0f7c622b",
+              "proofFor": "Reordered",
+              "proofSHA256": "8ec9e84a5b9ec37e7a740142b980ac1a0d5840490820ee3f586d5f3dfd0cc417"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "f710df6886ba558b00eba89e407e6e93e333720c2aa9dd0388bac678b58c4a66",
+              "proofFor": "Original",
+              "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "f710df6886ba558b00eba89e407e6e93e333720c2aa9dd0388bac678b58c4a66",
+              "proofFor": "Compact",
+              "proofSHA256": "ee3f4afe1bb5128e6f441623d187aa2d2ee2a1d44849fc146ee952e6ca719d0d"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "f710df6886ba558b00eba89e407e6e93e333720c2aa9dd0388bac678b58c4a66",
+              "proofFor": "Reordered",
+              "proofSHA256": "8ec9e84a5b9ec37e7a740142b980ac1a0d5840490820ee3f586d5f3dfd0cc417"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "3c077cdd4d22cfe4495771d187176050aebbe3152ac796be4b0dab68b35707ee",
+              "proofFor": "Original",
+              "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "3c077cdd4d22cfe4495771d187176050aebbe3152ac796be4b0dab68b35707ee",
+              "proofFor": "Compact",
+              "proofSHA256": "ee3f4afe1bb5128e6f441623d187aa2d2ee2a1d44849fc146ee952e6ca719d0d"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "3c077cdd4d22cfe4495771d187176050aebbe3152ac796be4b0dab68b35707ee",
+              "proofFor": "Reordered",
+              "proofSHA256": "8ec9e84a5b9ec37e7a740142b980ac1a0d5840490820ee3f586d5f3dfd0cc417"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -4405,14 +6108,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/fork.py examples/fork-withdrawal.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/fork.py examples/fork-withdrawal.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "ForkReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "90e376dcfb0b513038491fc4742de024c84abe902f7c6d90688c79c52c98cbe3",
-          "theorems": 19
+          "sha256": "39fa105e0518b441ae34f8b597ab37c08742b00c5332258f774f90f09e2990be",
+          "theorems": 27
         },
         "dependency": {
           "file": "Prague/Fork.lean",
@@ -4424,6 +6129,135 @@
           "ruleType": "\u2200 {t : Prague.Electra.Fork.Trace}, Prague.Electra.Fork.scan t = none \u2192 Prague.Electra.Fork.Recovered t",
           "witness": "ForkReplay.checked",
           "witnessType": "Prague.Electra.Fork.scan ForkReplay.sample = none"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b28a472466d5c0036aa558b798033d4cb3e17d47e2433c85a0f68b26a34657e6",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "002eb19ed3a7dc51e87535cc26241b7596f3cee189c5be87bd740523ab4477cd",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "6976acc482ab6462f8fd9dd9cbbf0e0885690f8229a9faa7c7b0bd1618bccbe2",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f91491b83412ff581f17f100866e0b1e53d8689ef4d4295ca0b718557087346",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f1018291887356ea4114150e3e721063b779d4f48be509a0b0ef263331cf060b",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b0b9a8e715fb751a694d7891124336200bf6168e0a412a08697b99c4aad43640",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "633654e59be5efc949569b29b4aa369ae03e45b837d4a6c00f622c89a57ab831",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+              "proofFor": "Original",
+              "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+              "proofFor": "Compact",
+              "proofSHA256": "06ade7d2aae73e14547cf72a1f2bd4965bb10bebf56e4764837587cf86de997f"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "3845024b3655033b7b9934d5d0e4e62e0ff16039ce878b17ba01d62e997e3e6b",
+              "proofFor": "Reordered",
+              "proofSHA256": "cd28317ea3ef0c5e78498434e42be9b4c08b777babd1cb67b248ec87fcbcfb1a"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "2bf28433ef420bc6cd1ff5228377404b0eb660167c64cbb8e78564938a9956e0",
+              "proofFor": "Original",
+              "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "2bf28433ef420bc6cd1ff5228377404b0eb660167c64cbb8e78564938a9956e0",
+              "proofFor": "Compact",
+              "proofSHA256": "06ade7d2aae73e14547cf72a1f2bd4965bb10bebf56e4764837587cf86de997f"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "2bf28433ef420bc6cd1ff5228377404b0eb660167c64cbb8e78564938a9956e0",
+              "proofFor": "Reordered",
+              "proofSHA256": "cd28317ea3ef0c5e78498434e42be9b4c08b777babd1cb67b248ec87fcbcfb1a"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "aec62f1fe4db1915b0d9147f87b633f38199968eda835e9ce1f07c3d60e0a213",
+              "proofFor": "Original",
+              "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "aec62f1fe4db1915b0d9147f87b633f38199968eda835e9ce1f07c3d60e0a213",
+              "proofFor": "Compact",
+              "proofSHA256": "06ade7d2aae73e14547cf72a1f2bd4965bb10bebf56e4764837587cf86de997f"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "aec62f1fe4db1915b0d9147f87b633f38199968eda835e9ce1f07c3d60e0a213",
+              "proofFor": "Reordered",
+              "proofSHA256": "cd28317ea3ef0c5e78498434e42be9b4c08b777babd1cb67b248ec87fcbcfb1a"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -4638,14 +6472,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/check_batch.py examples/batch/alternate.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/check_batch.py examples/batch/alternate.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "BatchReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "715d77fc2b62de5c6c4873a2e8fe344b320aa812164f01ebf6be8c132ae3075b",
-          "theorems": 33
+          "sha256": "73baabacec099f2871de91c2bc0e6057b1c58014441ebc96cef83f4a1df87ebc",
+          "theorems": 49
         },
         "dependency": {
           "file": "Intents/Batch.lean",
@@ -4657,6 +6493,135 @@
           "ruleType": "\u2200 {t : Intents.Batch.Trace}, Intents.Batch.judge t = Intents.Batch.Verdict.accepted \u2192 Intents.Batch.Settlement t",
           "witness": "BatchReplay.checked",
           "witnessType": "Intents.Batch.judge BatchReplay.sample = Intents.Batch.Verdict.accepted"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "57e945106390351efba84067e9382e420cc6ed6e9d1bba0a00a177a5a111ffe8",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "eb8e76f114068464472a9dac523f5a493b07bf1f62bed19e8e12c238313f445f",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "136b4db424b026e6089543b3f4a6294dee6802ece9fc8a2b018ce3b9290f8b5d",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d55bbd1dc761b9798ee82b0f2b4d8cb25d750daa9a22be81bfc7e74190442989",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a4648d58b11fe3e12e1bd2d554794d2100dfb9469122aaa3f5fe6889a1c1108b",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "7f76572f90305af1a63ca319b82eda229fefe2e5f98274212e31ebfcfabeb020",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "09a7f26cbbd5b3b7c64b454ef7d23ac730b54e66d9968134a2d8219f5a4253e1",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+              "proofFor": "Original",
+              "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+              "proofFor": "Compact",
+              "proofSHA256": "91dce590293ba35497e45238fbb558cdbc69fe27e6e396fbe2ffaa384521d23b"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "851029588a126a708efa354b95f39d94d068b4e1128406bf8defe02ebc5792ba",
+              "proofFor": "Reordered",
+              "proofSHA256": "7173e129157de10b9a82d77cfdbc1a6cfaa2d2304d78168e759233922abc1604"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "d4efc0cc8611676970c8c8b068b7abb219d3070fd616ab8319843afd991b2ec5",
+              "proofFor": "Original",
+              "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "d4efc0cc8611676970c8c8b068b7abb219d3070fd616ab8319843afd991b2ec5",
+              "proofFor": "Compact",
+              "proofSHA256": "91dce590293ba35497e45238fbb558cdbc69fe27e6e396fbe2ffaa384521d23b"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "d4efc0cc8611676970c8c8b068b7abb219d3070fd616ab8319843afd991b2ec5",
+              "proofFor": "Reordered",
+              "proofSHA256": "7173e129157de10b9a82d77cfdbc1a6cfaa2d2304d78168e759233922abc1604"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "d8d834094168ca20277f1ecd8eb33c44a1239bcc48452b490221937ca2c0af53",
+              "proofFor": "Original",
+              "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "d8d834094168ca20277f1ecd8eb33c44a1239bcc48452b490221937ca2c0af53",
+              "proofFor": "Compact",
+              "proofSHA256": "91dce590293ba35497e45238fbb558cdbc69fe27e6e396fbe2ffaa384521d23b"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "d8d834094168ca20277f1ecd8eb33c44a1239bcc48452b490221937ca2c0af53",
+              "proofFor": "Reordered",
+              "proofSHA256": "7173e129157de10b9a82d77cfdbc1a6cfaa2d2304d78168e759233922abc1604"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -4882,14 +6847,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/ties.py examples/ties/view.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/ties.py examples/ties/view.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "TiedReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "774927ca542eee5a54fdd83957227b098c3009430f9c5c1f781df1afdb5ae2bf",
-          "theorems": 37
+          "sha256": "5e1400d4a97914c61ddf4892ff3b6e928e2897c51c8ef3e70ed807c645551742",
+          "theorems": 53
         },
         "dependency": {
           "file": "SafeTensors/Ties.lean",
@@ -4901,6 +6868,135 @@
           "ruleType": "\u2200 {r : SafeTensors.Ties.Record}, r.check = true \u2192 r.Preserved",
           "witness": "TiedReplay.checked",
           "witnessType": "TiedReplay.sample.check = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "9bfe7c35471827955cfcd293f1778540f07e49dcf5b6755c4d21e8926ce3dc7c",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "bea013571d5fb74d94307df117f546b8ed6a1c3b544565c3bc41469d4236e27a",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "2d9dead258059750f1e54683fda26da40191bffe0d34d43e7c94585a1c811037",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "9183985365a69e7a261fc8ee90493b05a38b429360df78110a3560e46bb47342",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "7c4dc5612f8b1f0d49d8c7d7cdc5c88f0b3a92d3a38c5774e7f8bb4a12032822",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "1de2c0bb4ac0ac7ca0032e3580760a7c1d74d04c05249518841ef162bcc523f3",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4c93e9c929a6054705371d5a575bffb3d3098e9036f39e452c59a3acd1ee5f38",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+              "proofFor": "Original",
+              "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+              "proofFor": "Compact",
+              "proofSHA256": "7048513df74f4bd499dbaa63eda5f5dfd5b0f87df38d7a2a4ffaa08d7ba280e2"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "8493ac2cabd426d5d549c257710b8208d2bf149795c3984a9027a50a10aa8867",
+              "proofFor": "Reordered",
+              "proofSHA256": "2974ab2eed479ee31224362e7ae542a3e6b6676a5206f5a958eaedcb1e2ade2f"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "6a43a91a01e721b1f2d1ddd1d4962a10615731e4056d8f6b254fb347acbc6785",
+              "proofFor": "Original",
+              "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "6a43a91a01e721b1f2d1ddd1d4962a10615731e4056d8f6b254fb347acbc6785",
+              "proofFor": "Compact",
+              "proofSHA256": "7048513df74f4bd499dbaa63eda5f5dfd5b0f87df38d7a2a4ffaa08d7ba280e2"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "6a43a91a01e721b1f2d1ddd1d4962a10615731e4056d8f6b254fb347acbc6785",
+              "proofFor": "Reordered",
+              "proofSHA256": "2974ab2eed479ee31224362e7ae542a3e6b6676a5206f5a958eaedcb1e2ade2f"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a51291eafdac905973e0e1ad42aca9a0efc0c662c3067810cb19e1d8da6cfd42",
+              "proofFor": "Original",
+              "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "a51291eafdac905973e0e1ad42aca9a0efc0c662c3067810cb19e1d8da6cfd42",
+              "proofFor": "Compact",
+              "proofSHA256": "7048513df74f4bd499dbaa63eda5f5dfd5b0f87df38d7a2a4ffaa08d7ba280e2"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "a51291eafdac905973e0e1ad42aca9a0efc0c662c3067810cb19e1d8da6cfd42",
+              "proofFor": "Reordered",
+              "proofSHA256": "2974ab2eed479ee31224362e7ae542a3e6b6676a5206f5a958eaedcb1e2ade2f"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -5123,14 +7219,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/qdq_axis.py examples/axis/nhwc.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/qdq_axis.py examples/axis/nhwc.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "AxisReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "d868755ddffc0dad222f86cf32e505a814891a33d3335467bcf03ce608bdc6a9",
-          "theorems": 37
+          "sha256": "d28bc7219c205e8dc48c531f2fb481cf671ac0a6a4524606f337ac88961d2cac",
+          "theorems": 53
         },
         "dependency": {
           "file": "Quantization/QAxis.lean",
@@ -5142,6 +7240,135 @@
           "ruleType": "\u2200 {t : Quantization.QAxis.Trace}, t.check = true \u2192 t.Preserves",
           "witness": "AxisReplay.checked",
           "witnessType": "AxisReplay.sample.check = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4c07b4a2a3b69ac3b6ed9168d04f210e1f39ff912cd07f4acb41d2b4c551312a",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3f3ead3751f2640c575517e16aa16472fe1c4da6f4fa84188bbdf3eed37db67a",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "908999539c631343b1140512225048ce82648ecce8d9f68873af6f4e72240db6",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "7151b44721230025c514f5974b6551a5bae4f51bf51a14b596c67b1687f62e61",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f62244bf0c87c5606bd73e2aa549803b525d1d323449e2e1c7dabef480f4eeeb",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ee0cc19dd0da55c68f3e0c2adeac9f10e4db24342fa294eeaa1b78da4d19fa6d",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f7f38807430f1692f952c68069ce7452bb3ec32d21af97061b29498218af2001",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "52b8c9320d634c489a0dbce9dbee373490d1985f44f63fc40aec5d9aee4b2e17",
+              "proofFor": "Original",
+              "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "52b8c9320d634c489a0dbce9dbee373490d1985f44f63fc40aec5d9aee4b2e17",
+              "proofFor": "Compact",
+              "proofSHA256": "cac517178433f8f110afe8cac6f0417a79a8cda0b9140e30e2ebcf18ac2fdeb2"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "52b8c9320d634c489a0dbce9dbee373490d1985f44f63fc40aec5d9aee4b2e17",
+              "proofFor": "Reordered",
+              "proofSHA256": "274a0a3a618c83f0e90959d9e0826f3e43e08808f35155a3d9b7362c5c809007"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "162546f3de87291535c8198461fb18036daf309a1cce42c221429613786c1b08",
+              "proofFor": "Original",
+              "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "162546f3de87291535c8198461fb18036daf309a1cce42c221429613786c1b08",
+              "proofFor": "Compact",
+              "proofSHA256": "cac517178433f8f110afe8cac6f0417a79a8cda0b9140e30e2ebcf18ac2fdeb2"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "162546f3de87291535c8198461fb18036daf309a1cce42c221429613786c1b08",
+              "proofFor": "Reordered",
+              "proofSHA256": "274a0a3a618c83f0e90959d9e0826f3e43e08808f35155a3d9b7362c5c809007"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "e0a20b00a3e72d981093342e817b7232dad8997c321214fb0a0899422b7e75e3",
+              "proofFor": "Original",
+              "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "e0a20b00a3e72d981093342e817b7232dad8997c321214fb0a0899422b7e75e3",
+              "proofFor": "Compact",
+              "proofSHA256": "cac517178433f8f110afe8cac6f0417a79a8cda0b9140e30e2ebcf18ac2fdeb2"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "e0a20b00a3e72d981093342e817b7232dad8997c321214fb0a0899422b7e75e3",
+              "proofFor": "Reordered",
+              "proofSHA256": "274a0a3a618c83f0e90959d9e0826f3e43e08808f35155a3d9b7362c5c809007"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -5357,14 +7584,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/vnni.py examples/vnni-alt.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/vnni.py examples/vnni-alt.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "VNNIReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "5b8b1fd42596f2a8c5058d7c50b64d71b3ec19bfc1c649dd157b0c273ce0f773",
-          "theorems": 23
+          "sha256": "28380a75ed7d5061629885471a5a36e953ff6e2a273d87b42ac0d991476da793",
+          "theorems": 31
         },
         "dependency": {
           "file": "DeploymentAudit/VNNI.lean",
@@ -5376,6 +7605,135 @@
           "ruleType": "\u2200 {t : DeploymentAudit.VNNI.Trace}, t.check = true \u2192 DeploymentAudit.VNNI.Agreement t",
           "witness": "VNNIReplay.checked",
           "witnessType": "VNNIReplay.sample.check = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "459207fcbbecee4711a6361f19cbbefb1ef31c70dd0c8c9220102980d94e30e0",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "14f3375180b38dc1f22ac03f14fa734d71261cda8e04310b3f1f9c53d9d24fc4",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "676f74400fbffebcb2ac168121db06f73c2ec10082c953aa82096cb9c0e13165",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d2d4cc23969bbd3ac625034f4963761f429a231cf2085649fa0d4bdf1247eb16",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d8893ed0f0e6150b73fd1fb404e26c27b3fdf5ee0a25d74a6db309e1f4f65aa4",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3ae9dcc8e6d4f03c75cb3cb3a8681dabd01981b8b0d3a86d36eecb61b491b06e",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "03272dabfc8e8de7e6f053ef6beb1af41b4f07b4770630a9b28e70ef78f5e44b",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "69fb7cec8ff89f595d386005ff695eff56e49994d1df9939afa0305eeef3596f",
+              "proofFor": "Original",
+              "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "69fb7cec8ff89f595d386005ff695eff56e49994d1df9939afa0305eeef3596f",
+              "proofFor": "Compact",
+              "proofSHA256": "876c08b64e7058e8dca149a01a2a4d0bda74a87e9a07c058df95ed7c3d8f0836"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "69fb7cec8ff89f595d386005ff695eff56e49994d1df9939afa0305eeef3596f",
+              "proofFor": "Reordered",
+              "proofSHA256": "241f783c572f1d0654d1fe8c513932e1d119e2809c62c5f0393acd0741cbb1d3"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "8832f7943f7db3e3972059d047580558a4c02ccea63eaf064edab9fd7463e00f",
+              "proofFor": "Original",
+              "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "8832f7943f7db3e3972059d047580558a4c02ccea63eaf064edab9fd7463e00f",
+              "proofFor": "Compact",
+              "proofSHA256": "876c08b64e7058e8dca149a01a2a4d0bda74a87e9a07c058df95ed7c3d8f0836"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "8832f7943f7db3e3972059d047580558a4c02ccea63eaf064edab9fd7463e00f",
+              "proofFor": "Reordered",
+              "proofSHA256": "241f783c572f1d0654d1fe8c513932e1d119e2809c62c5f0393acd0741cbb1d3"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "1e9f6088de290e2c3a3113e42ebaadc77c46316d7e1da005fbeefe39dfba043c",
+              "proofFor": "Original",
+              "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "1e9f6088de290e2c3a3113e42ebaadc77c46316d7e1da005fbeefe39dfba043c",
+              "proofFor": "Compact",
+              "proofSHA256": "876c08b64e7058e8dca149a01a2a4d0bda74a87e9a07c058df95ed7c3d8f0836"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "1e9f6088de290e2c3a3113e42ebaadc77c46316d7e1da005fbeefe39dfba043c",
+              "proofFor": "Reordered",
+              "proofSHA256": "241f783c572f1d0654d1fe8c513932e1d119e2809c62c5f0393acd0741cbb1d3"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -5586,14 +7944,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "BatchReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "12dd0a763eef0a79d32a48185d56329c219c711b5f63ef1b4890069b28e6bb37",
-          "theorems": 17
+          "sha256": "241971cc1df1d0164ff5741946d259f63ecbd023e407ca8f0690e35ddd274b17",
+          "theorems": 25
         },
         "dependency": {
           "file": "MiniAutodiff/BatchNorm.lean",
@@ -5605,6 +7965,135 @@
           "ruleType": "\u2200 {r : MiniAutodiff.BatchNorm.Record}, MiniAutodiff.BatchNorm.Matches r \u2192 MiniAutodiff.BatchNorm.Result r",
           "witness": "BatchReplay.checked",
           "witnessType": "MiniAutodiff.BatchNorm.Matches BatchReplay.sample"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "258758b95d4d98697f563c38684ed07e51a07edb38abd1ba78f0dabb9a58e0c2",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ea5aa954fdf55b3f5f5cafb3e3bd5ebce9a13165e55df4b9e2a05229119d25cc",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3c372ea9acdd039e88cd454a9e0c26f5610040e1f7ca0fb3d4a5d10a1fc8fe4e",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "23aae112c5824c6aff6604da8e2c16d038d43106d0f0714a2f1960c8ff75c0bc",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "cc200730e6b5c88558859fdfd90abdcda6266448a357cd0bb4a174739964416d",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "519ff002447dfc1d8347d126b5fce894c3f62f850a9968bb53d36ffd30ca8d19",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "dccbe54a8b4862b3b55e435c40a5f2e33538d221b0662ba6c18c29f692ec2181",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "4a934d1e5e72086d72c6e8c588af2f1df6bb47baaf79f240b01e39c836e4a9f0",
+              "proofFor": "Original",
+              "proofSHA256": "c3e2b401fd6745a37a62642c894042bb13b85ddf1fc9712e7a95fcdf0b72a588"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "4a934d1e5e72086d72c6e8c588af2f1df6bb47baaf79f240b01e39c836e4a9f0",
+              "proofFor": "Compact",
+              "proofSHA256": "cf7cdbdd694d0cef4b77cf28600416c8f4bbff0a8263e36eaffe3c2dd85d093a"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "4a934d1e5e72086d72c6e8c588af2f1df6bb47baaf79f240b01e39c836e4a9f0",
+              "proofFor": "Reordered",
+              "proofSHA256": "ff4125a5141f7b8ca1d2ab4403ec63a5f15e478ce5e734444fd2e0857927d4ef"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "6506bccad5d9468dee8197ea83369290a8d17ac800f8e6c31b05862a91e38f3d",
+              "proofFor": "Original",
+              "proofSHA256": "c3e2b401fd6745a37a62642c894042bb13b85ddf1fc9712e7a95fcdf0b72a588"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "6506bccad5d9468dee8197ea83369290a8d17ac800f8e6c31b05862a91e38f3d",
+              "proofFor": "Compact",
+              "proofSHA256": "cf7cdbdd694d0cef4b77cf28600416c8f4bbff0a8263e36eaffe3c2dd85d093a"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "6506bccad5d9468dee8197ea83369290a8d17ac800f8e6c31b05862a91e38f3d",
+              "proofFor": "Reordered",
+              "proofSHA256": "ff4125a5141f7b8ca1d2ab4403ec63a5f15e478ce5e734444fd2e0857927d4ef"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "9d6c3773ba4ae36ac169f9637e2190f2514c92c55c3089624ede31d194ed0e8e",
+              "proofFor": "Original",
+              "proofSHA256": "c3e2b401fd6745a37a62642c894042bb13b85ddf1fc9712e7a95fcdf0b72a588"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "9d6c3773ba4ae36ac169f9637e2190f2514c92c55c3089624ede31d194ed0e8e",
+              "proofFor": "Compact",
+              "proofSHA256": "cf7cdbdd694d0cef4b77cf28600416c8f4bbff0a8263e36eaffe3c2dd85d093a"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "9d6c3773ba4ae36ac169f9637e2190f2514c92c55c3089624ede31d194ed0e8e",
+              "proofFor": "Reordered",
+              "proofSHA256": "ff4125a5141f7b8ca1d2ab4403ec63a5f15e478ce5e734444fd2e0857927d4ef"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -5814,14 +8303,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/pixels.py examples/pixels/bottom.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/pixels.py examples/pixels/bottom.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "PixelReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "c665792e555fed828139eeb2b3b50aa3cd33e739e570dacc06f8b687d41fe1e8",
-          "theorems": 27
+          "sha256": "1959b1c5e6a5e81986eed1f65a917c8f8c4e1232a92df46d6645d5ed92f049aa",
+          "theorems": 39
         },
         "dependency": {
           "file": "CryptoAutomation/Pixels.lean",
@@ -5833,6 +8324,135 @@
           "ruleType": "\u2200 (s : CryptoAutomation.Pixels.Trace), CryptoAutomation.Pixels.check s = true \u2192 CryptoAutomation.Pixels.Correct s",
           "witness": "PixelReplay.checked",
           "witnessType": "CryptoAutomation.Pixels.check PixelReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "dea4c3f74c7d6d573e622f93e89006dfca350982ba83944554a00a7f15fefe8a",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "9ab470a7371fefec4288a74195f1049980f93884b6ebb8577376f4f63c011755",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "9f41f0c01f35cdd5a8d109cf07d0207b54fbaa31fff7c25ecd1718379fcbb170",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "001e99a9c8fb57ffffb6d9c3082c99ff1444872578574f5e1fdc40e9e000a4b4",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "ddfe18cf202aff7b1ef3c5d60f42ae08dfd9fd02a463354e9a1e9ca704a35650",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "525b191817309e383e07c0af11885d367d347b84503a8f4dff26a85681d80fa3",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "9cf2ceab36d7d7823d56cd64c17302c60ed2f019cbd71fbcf5ea4f3a8c300308",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "14c88ee6e783cfc08af5da223580862d328d18c41a115cca4354e4d0809ad1c6",
+              "proofFor": "Original",
+              "proofSHA256": "be5855c71c30e5f6c529541756c4989f5af199c4e24e7f17770de2977230400b"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "14c88ee6e783cfc08af5da223580862d328d18c41a115cca4354e4d0809ad1c6",
+              "proofFor": "Compact",
+              "proofSHA256": "d19b8b587dcc1982eec9d801b6fad8040504fa27f5f1c69c4fa1dfb8ee2b8548"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "14c88ee6e783cfc08af5da223580862d328d18c41a115cca4354e4d0809ad1c6",
+              "proofFor": "Reordered",
+              "proofSHA256": "d4805e3313a9308ff9fc5945da5fcfdd7f58df3850c9cfbde7145f6400acccc8"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "0d1500b646f8eb6c2113594da8b829c78225aaabf1fb545307b96c016d206765",
+              "proofFor": "Original",
+              "proofSHA256": "be5855c71c30e5f6c529541756c4989f5af199c4e24e7f17770de2977230400b"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "0d1500b646f8eb6c2113594da8b829c78225aaabf1fb545307b96c016d206765",
+              "proofFor": "Compact",
+              "proofSHA256": "d19b8b587dcc1982eec9d801b6fad8040504fa27f5f1c69c4fa1dfb8ee2b8548"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "0d1500b646f8eb6c2113594da8b829c78225aaabf1fb545307b96c016d206765",
+              "proofFor": "Reordered",
+              "proofSHA256": "d4805e3313a9308ff9fc5945da5fcfdd7f58df3850c9cfbde7145f6400acccc8"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "dcddfba4167da363f628ad91ecb2ee0d6890f2d23d6d1dacbb6839308e793556",
+              "proofFor": "Original",
+              "proofSHA256": "be5855c71c30e5f6c529541756c4989f5af199c4e24e7f17770de2977230400b"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "dcddfba4167da363f628ad91ecb2ee0d6890f2d23d6d1dacbb6839308e793556",
+              "proofFor": "Compact",
+              "proofSHA256": "d19b8b587dcc1982eec9d801b6fad8040504fa27f5f1c69c4fa1dfb8ee2b8548"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "dcddfba4167da363f628ad91ecb2ee0d6890f2d23d6d1dacbb6839308e793556",
+              "proofFor": "Reordered",
+              "proofSHA256": "d4805e3313a9308ff9fc5945da5fcfdd7f58df3850c9cfbde7145f6400acccc8"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -6048,14 +8668,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/narrow.py examples/narrow-tie.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/narrow.py examples/narrow-tie.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "NarrowReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "a40271aa3b84657a2188272b9e2d7f2acfb91aa89119e3762468b53a18456e09",
-          "theorems": 39
+          "sha256": "b633caf926b97fa97dc4bb6445c90da03994e5c5185f91be5309c8863478170d",
+          "theorems": 55
         },
         "dependency": {
           "file": "Microscaling/Narrow/Dot.lean",
@@ -6067,6 +8689,135 @@
           "ruleType": "\u2200 {r : MX.Narrow.Record}, r.verdict = MX.Narrow.Verdict.accepted \u2192 r.Correct",
           "witness": "NarrowReplay.checked",
           "witnessType": "NarrowReplay.sample.verdict = MX.Narrow.Verdict.accepted"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "394d98bc3f2b912d84356e46ecfac42e4ecfe06f5ba702d858f897658872a4e2",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "008004ef90f87b8ed95c79a72d6f5d67f59cc0416b861a1ee268b82dc9e363de",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "27253eed3da184175429c76fc23ef3fa9dd02a189291dc5833cd7fc891f3f7f7",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "2ba06b6fd98dacf493a1d8d2063e8917f3a6720bbd3beec58a2437c4c7ed7aa0",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "0c95651fd2ebe9af671af5ab45350f4b0fba09621d094285e29decfe2ec32ba0",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "b94c7040e87ccfd5ecaedd910e3522d65e428ec6e4a6fbd111548d24a3384177",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e090ea50c81e0fd8164bc51725fe3ccbff3b99b06cb82f95238fff19584dae65",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "f4f7a99338241ed3254751f211e309de527d70e77573085efe5c8cb9ad2aa862",
+              "proofFor": "Original",
+              "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "f4f7a99338241ed3254751f211e309de527d70e77573085efe5c8cb9ad2aa862",
+              "proofFor": "Compact",
+              "proofSHA256": "96be4cda68442839cb71beeb6c5d85bf060a239c4a249b8471cbc62fb746fa96"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "f4f7a99338241ed3254751f211e309de527d70e77573085efe5c8cb9ad2aa862",
+              "proofFor": "Reordered",
+              "proofSHA256": "59ef24cb93344dabcd714f8533c45a49c3eb7cb1470f467f1c1d7c43824291b7"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "36b5a512d7a63a5d87883adc74fa154130fba4c06630c8ae3acd7015508c84a5",
+              "proofFor": "Original",
+              "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "36b5a512d7a63a5d87883adc74fa154130fba4c06630c8ae3acd7015508c84a5",
+              "proofFor": "Compact",
+              "proofSHA256": "96be4cda68442839cb71beeb6c5d85bf060a239c4a249b8471cbc62fb746fa96"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "36b5a512d7a63a5d87883adc74fa154130fba4c06630c8ae3acd7015508c84a5",
+              "proofFor": "Reordered",
+              "proofSHA256": "59ef24cb93344dabcd714f8533c45a49c3eb7cb1470f467f1c1d7c43824291b7"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "f9054c06026d4f4eabd75d237c03fe99e491a1ca9906418083901cfec81f6cf3",
+              "proofFor": "Original",
+              "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "f9054c06026d4f4eabd75d237c03fe99e491a1ca9906418083901cfec81f6cf3",
+              "proofFor": "Compact",
+              "proofSHA256": "96be4cda68442839cb71beeb6c5d85bf060a239c4a249b8471cbc62fb746fa96"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "f9054c06026d4f4eabd75d237c03fe99e491a1ca9906418083901cfec81f6cf3",
+              "proofFor": "Reordered",
+              "proofSHA256": "59ef24cb93344dabcd714f8533c45a49c3eb7cb1470f467f1c1d7c43824291b7"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -6279,14 +9030,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/transfer.py examples/transfer/alternate.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/transfer.py examples/transfer/alternate.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "TransferReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "5cda690e6d5e14021a5c875d662e1e31a42c9a75dbba45250df0a7020fbdfefc",
-          "theorems": 59
+          "sha256": "e7b642d7274efe1250844b5517068c0889d4e419d135a84d84236f8c2291d445",
+          "theorems": 71
         },
         "dependency": {
           "file": "MlDsa/Transfer.lean",
@@ -6298,6 +9051,135 @@
           "ruleType": "\u2200 {t : MlDsa.Transfer.Batch}, MlDsa.Transfer.inspect t = none \u2192 MlDsa.Transfer.Lossless t",
           "witness": "TransferReplay.checked",
           "witnessType": "MlDsa.Transfer.inspect TransferReplay.sample = none"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d1ce3423e97e91d751eea54d0b33845502efa2939f542556401b125070c64887",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "69d1ec4a02a337d2bfbb0a09c170ca6789b8e7147b8989c6465a737de04ecb4a",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a53be65ffaaa20cae601db23cb1a07179ca73257ef6fd8e1f7bdef8ac3b1d1c7",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "9a7fc432a825ca55023bde9266e2a4af7fea2cb304592703efb5716c3fa2b0e6",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "d5c44610d06f6601f3ba2b1dbec240793c106d39aa0807b6be1a99d9d3d7f0f7",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "fe23e51896b59dc104a73ea5fde93c0e8926e0dff9e18922177e9b2daf03afdc",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e92e5c51ca22aad9db60307df09b4e1417825d3e12c4ef845de144e841f5e6f0",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "6fca75e4f563ab05782fd8b43167af2580798403696c56cce0434823d523d522",
+              "proofFor": "Original",
+              "proofSHA256": "dbad538f5ce4b97897e6b2b786b2aea8deb13f9c3135b7b28bcc991b16c03bf9"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "6fca75e4f563ab05782fd8b43167af2580798403696c56cce0434823d523d522",
+              "proofFor": "Compact",
+              "proofSHA256": "9dfdcbf23e3a221c9c921da6573646721dce195d1ec428bb0416e680419a7b50"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "6fca75e4f563ab05782fd8b43167af2580798403696c56cce0434823d523d522",
+              "proofFor": "Reordered",
+              "proofSHA256": "a12834a93578affa1c5d23686cc25489093b1e28ba15ec652ed0b8b812f80dee"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "fd62c7d3f378db89b02ba5511103aff4a576cf2ec5370e78dc49d9452d288d66",
+              "proofFor": "Original",
+              "proofSHA256": "dbad538f5ce4b97897e6b2b786b2aea8deb13f9c3135b7b28bcc991b16c03bf9"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "fd62c7d3f378db89b02ba5511103aff4a576cf2ec5370e78dc49d9452d288d66",
+              "proofFor": "Compact",
+              "proofSHA256": "9dfdcbf23e3a221c9c921da6573646721dce195d1ec428bb0416e680419a7b50"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "fd62c7d3f378db89b02ba5511103aff4a576cf2ec5370e78dc49d9452d288d66",
+              "proofFor": "Reordered",
+              "proofSHA256": "a12834a93578affa1c5d23686cc25489093b1e28ba15ec652ed0b8b812f80dee"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "5b7381d2fcdd9a3370979063bc33749d2c5d063bf041207f1d7d738dfbf2eea3",
+              "proofFor": "Original",
+              "proofSHA256": "dbad538f5ce4b97897e6b2b786b2aea8deb13f9c3135b7b28bcc991b16c03bf9"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "5b7381d2fcdd9a3370979063bc33749d2c5d063bf041207f1d7d738dfbf2eea3",
+              "proofFor": "Compact",
+              "proofSHA256": "9dfdcbf23e3a221c9c921da6573646721dce195d1ec428bb0416e680419a7b50"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "5b7381d2fcdd9a3370979063bc33749d2c5d063bf041207f1d7d738dfbf2eea3",
+              "proofFor": "Reordered",
+              "proofSHA256": "a12834a93578affa1c5d23686cc25489093b1e28ba15ec652ed0b8b812f80dee"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -6502,14 +9384,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/check_shards.py examples/shards/alternate.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/check_shards.py examples/shards/alternate.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "ShardReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "e0fad4b75bdf8be2d8ec31aa22e3f4ee19fb18e9adc496e5b512cf3ec064caef",
-          "theorems": 43
+          "sha256": "8e4d748e70c6d19c13f13cf225f86b207f4f5c577edbf6ab01b343d947e575a0",
+          "theorems": 69
         },
         "dependency": {
           "file": "ModelConversion/Deploy.lean",
@@ -6521,6 +9405,135 @@
           "ruleType": "\u2200 {t : ModelConversion.Deploy.Trace},\n  ModelConversion.Deploy.check t = true \u2192\n    \u2200 (r : t.shape.SrcBias) (unit : Int) (x : Nat \u2192 Int),\n      ModelConversion.Deploy.combined t r unit x = ModelConversion.Deploy.reference t r unit x",
           "witness": "ShardReplay.checked",
           "witnessType": "ModelConversion.Deploy.check ShardReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "def14aca46fc040c2ec837c697052a77f8b4b5080fac8bb28c22c6f56f7aa6bd",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "425c0477d869ede8172fb9ed976ecc012b51dc5a0a5aa429dc7da12544f04d5c",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "62f02b017462319f01de1622ea2ffb995a680c07ffafcc18945f1dfbd7eac9f7",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f86791144367408f43958b9e5b7dafb65ea9412875439a85cc4a04fa229969ab",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3fc3c6f1ae015821bec5eb5f0db4d5b26a8f805cc85c38ab4472b7615349c8f4",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "2c66bd46a1879e4d76b381959546a9749983df96093b42e64bcbe1759be144d0",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "39d956d943faa838d169b297110ec04f27032c5135591790e67f3c534074e050",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "cda080a54abf23f800b484d2ad70dc3b1e0bd6f6f69af6650c162df288b743f1",
+              "proofFor": "Original",
+              "proofSHA256": "b4eafd0a102238f8a4a6341582df699cb3aadfb12a18379cf8d7668cf3cba870"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "cda080a54abf23f800b484d2ad70dc3b1e0bd6f6f69af6650c162df288b743f1",
+              "proofFor": "Compact",
+              "proofSHA256": "842cf488882532358f1ae2168661514e3f748e825a9917322cde25ce3f10887d"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "cda080a54abf23f800b484d2ad70dc3b1e0bd6f6f69af6650c162df288b743f1",
+              "proofFor": "Reordered",
+              "proofSHA256": "b6cf6f162836c0348811531ff41deaef45ecb850b3b3edc18d851adfc3e9eae6"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "35b5ba47a2372160cd9839ebd1c227c206260b121494c54abc82c547eca2f708",
+              "proofFor": "Original",
+              "proofSHA256": "b4eafd0a102238f8a4a6341582df699cb3aadfb12a18379cf8d7668cf3cba870"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "35b5ba47a2372160cd9839ebd1c227c206260b121494c54abc82c547eca2f708",
+              "proofFor": "Compact",
+              "proofSHA256": "842cf488882532358f1ae2168661514e3f748e825a9917322cde25ce3f10887d"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "35b5ba47a2372160cd9839ebd1c227c206260b121494c54abc82c547eca2f708",
+              "proofFor": "Reordered",
+              "proofSHA256": "b6cf6f162836c0348811531ff41deaef45ecb850b3b3edc18d851adfc3e9eae6"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "74c4d8c685467a608a5aca1b75bda2a401d6a6a7548a0c056e9c98cce240698b",
+              "proofFor": "Original",
+              "proofSHA256": "b4eafd0a102238f8a4a6341582df699cb3aadfb12a18379cf8d7668cf3cba870"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "74c4d8c685467a608a5aca1b75bda2a401d6a6a7548a0c056e9c98cce240698b",
+              "proofFor": "Compact",
+              "proofSHA256": "842cf488882532358f1ae2168661514e3f748e825a9917322cde25ce3f10887d"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "74c4d8c685467a608a5aca1b75bda2a401d6a6a7548a0c056e9c98cce240698b",
+              "proofFor": "Reordered",
+              "proofSHA256": "b6cf6f162836c0348811531ff41deaef45ecb850b3b3edc18d851adfc3e9eae6"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,
@@ -6747,14 +9760,16 @@
         "appendedSource": 2,
         "commands": "out=$(mktemp -d) &&\npython3 -S scripts/vectored.py examples/vectored/header.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/vectored.py examples/vectored/header.json --verify \"$out\"/Proof.lean",
         "contrast": {
+          "compactValue": true,
           "distinct": true,
           "leanchecker": true,
           "record": "VectoredReplay.sample",
           "rejection": true,
+          "reorderedValue": true,
           "resultRefuted": true,
           "sameValue": true,
-          "sha256": "41cfb7a9c917e34c57fed593782b3b688861f6ca40cc8ecf32d99126c87bca07",
-          "theorems": 28
+          "sha256": "8c3f878a11eccd47b7c3365f25b580e16b3142a9f39238327d133bd9678c4e8d",
+          "theorems": 40
         },
         "dependency": {
           "file": "MlKem/Vectored.lean",
@@ -6766,6 +9781,135 @@
           "ruleType": "\u2200 {t : MlKem.Vectored.Trace}, MlKem.Vectored.check t = true \u2192 MlKem.Vectored.Lossless t",
           "witness": "VectoredReplay.checked",
           "witnessType": "MlKem.Vectored.check VectoredReplay.sample = true"
+        },
+        "encodings": {
+          "malformed": {
+            "array": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "verify": 2
+            },
+            "duplicate": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "a8bcd5480cc9a89a777b17e7a7a49255617188f5718d27a7e62d737c223e7e8f",
+              "verify": 2
+            },
+            "empty": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "verify": 2
+            },
+            "missing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3f91500a73de77e3735fdea7892a651014450f28ccb2a74aa483aa831d6197c9",
+              "verify": 2
+            },
+            "nan": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "497e6e6824c8ed8b7ac7cc470f543dd43f7e6073f2b121a9cabf0217b397e803",
+              "verify": 2
+            },
+            "null": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "verify": 2
+            },
+            "trailing": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "c810b7e89068ab41327e37689adda89540bb4df49d638d5b09b4cbff1661cb32",
+              "verify": 2
+            },
+            "truncated": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "2ae4f80d8e552d76a203f016ccc2b55f4f03c44f63bcc6cc13fdcd54eb8e1e35",
+              "verify": 2
+            },
+            "unknown": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "f001e2771b34cb9493565b3037280491ed6d0ae47a18761cffe8ba037438c5ff",
+              "verify": 2
+            },
+            "utf8": {
+              "emitted": false,
+              "issue": 2,
+              "sha256": "3e9d66c698aa54d9d048753c25711898ecddd37c483a24000edf2383548b1b26",
+              "verify": 2
+            }
+          },
+          "replays": [
+            {
+              "exit": 0,
+              "input": "Original",
+              "inputSHA256": "1ec5d6ad44d6d3a8fa0c3f200a265c257a97f0c9af1eca9b3238c904b16a0bba",
+              "proofFor": "Original",
+              "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "1ec5d6ad44d6d3a8fa0c3f200a265c257a97f0c9af1eca9b3238c904b16a0bba",
+              "proofFor": "Compact",
+              "proofSHA256": "b65ccb20312aef224b78d49210bedb23bf331269b6fb35135db1ff9643037ab2"
+            },
+            {
+              "exit": 2,
+              "input": "Original",
+              "inputSHA256": "1ec5d6ad44d6d3a8fa0c3f200a265c257a97f0c9af1eca9b3238c904b16a0bba",
+              "proofFor": "Reordered",
+              "proofSHA256": "4bae0ac5782bd310d942960186f6ff8ca5317c02b25549aee1c7be216acbc0da"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "35af14439bbea1d9ddf66112d9880475095eace81b05cd141cf77c54740317b8",
+              "proofFor": "Original",
+              "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8"
+            },
+            {
+              "exit": 0,
+              "input": "Compact",
+              "inputSHA256": "35af14439bbea1d9ddf66112d9880475095eace81b05cd141cf77c54740317b8",
+              "proofFor": "Compact",
+              "proofSHA256": "b65ccb20312aef224b78d49210bedb23bf331269b6fb35135db1ff9643037ab2"
+            },
+            {
+              "exit": 2,
+              "input": "Compact",
+              "inputSHA256": "35af14439bbea1d9ddf66112d9880475095eace81b05cd141cf77c54740317b8",
+              "proofFor": "Reordered",
+              "proofSHA256": "4bae0ac5782bd310d942960186f6ff8ca5317c02b25549aee1c7be216acbc0da"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "9a509cc21eda5d90dea20dc8c217e9a0c651b4553543762b9d05e27cc9087fee",
+              "proofFor": "Original",
+              "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8"
+            },
+            {
+              "exit": 2,
+              "input": "Reordered",
+              "inputSHA256": "9a509cc21eda5d90dea20dc8c217e9a0c651b4553543762b9d05e27cc9087fee",
+              "proofFor": "Compact",
+              "proofSHA256": "b65ccb20312aef224b78d49210bedb23bf331269b6fb35135db1ff9643037ab2"
+            },
+            {
+              "exit": 0,
+              "input": "Reordered",
+              "inputSHA256": "9a509cc21eda5d90dea20dc8c217e9a0c651b4553543762b9d05e27cc9087fee",
+              "proofFor": "Reordered",
+              "proofSHA256": "4bae0ac5782bd310d942960186f6ff8ca5317c02b25549aee1c7be216acbc0da"
+            }
+          ]
         },
         "fault": {
           "appendedSource": 2,

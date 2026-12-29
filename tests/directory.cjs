@@ -24,6 +24,15 @@ async function layouts(page) {
       assert.equal(await page.locator("html").getAttribute("lang"),lang);
       assert.equal(await page.locator(".project[open]").count(),1);
       assert.equal(await page.locator("#steps button").count(),9);
+      const lines=await page.locator("#steps button").evaluateAll(buttons=>{
+        const rows=new Map();
+        for (const b of buttons) {
+          if (b.scrollWidth>b.clientWidth+1)throw new Error("overflow "+b.textContent);
+          rows.set(b.offsetTop,(rows.get(b.offsetTop)||0)+1);
+        }
+        return Array.from(rows.values()).join("+");
+      });
+      assert.ok(["9","5+4"].includes(lines),[width,lang,lines].join(", "));
       for (let tab=0;tab<9;tab++) {
         await page.locator("#steps button").nth(tab).click();
         const overflow = await page.evaluate(() =>

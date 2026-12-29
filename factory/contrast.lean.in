@@ -1,5 +1,6 @@
-/- Inspect the two comparisons in the compiled module. Require both peers
-   to prove the same propositions with their own data, under the same rule. -/
+/- Inspect comparisons in the compiled module. Require the peer and all
+   alternate encodings to prove the same propositions for their own data
+   using the original rule. -/
 open Lean in
 run_cmd do
   let env ← getEnv
@@ -13,7 +14,9 @@ run_cmd do
   let .thmInfo first ← getConstInfo `WITNESS_NAME | throwError "missing witness"
   let .thmInfo claim ← getConstInfo `RESULT_NAME | throwError "missing claim"
   for (ns, cmp, rel) in [(`FactorySecond, ``FactoryContrast.distinct, ``Ne),
-                          (`FactoryFormat, ``FactoryContrast.sameValue, ``Eq)] do
+                          (`FactoryFormat, ``FactoryContrast.sameValue, ``Eq),
+                          (`FactoryCompact, ``FactoryContrast.compactValue, ``Eq),
+                          (`FactoryReordered, ``FactoryContrast.reorderedValue, ``Eq)] do
     let record := ns ++ original
     let checked := ns ++ `WITNESS_NAME
     let result := ns ++ `RESULT_NAME
@@ -41,4 +44,4 @@ run_cmd do
       unless (replayUses env `RULE_NAME checked body).linked do
         throwError "Claim {result} does not connect {checked} to the library rule"
   -- CHECK_REFUSAL
-  logInfo "LEANFACTORY_CONTRAST 2"
+  logInfo "LEANFACTORY_CONTRAST 4"

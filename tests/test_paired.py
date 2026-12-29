@@ -6,11 +6,13 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from factory.anchors import link
+from factory.certificates import sha
+from factory.json_forms import FORMS, INVALID, encodings, malformed
 from factory.pair_cases import PAIRS
 from factory.paired import contrast_audit, contrast_source, expect_values
-from factory.projects import HERE, Failure, command, read_json
+from factory.projects import HERE, Failure, command, equal_json, parse_json, read_json
 from factory.scopes import PAIR_LIMITS
-from factory.scorecard import additional, evaluate_profiles, reports, validate_pair
+from factory.scorecard import additional, check_json_sources, evaluate_profiles, reports, validate_pair
 
 
 class Paired(unittest.TestCase):
@@ -35,9 +37,51 @@ class Paired(unittest.TestCase):
             self.assertTrue(more[label]["pair"]["contrast"]["rejection"])
             self.assertTrue(more[label]["pair"]["contrast"]["resultRefuted"])
             self.assertEqual(more[label]["pair"]["fault"]["exit"], 1)
+            record = more[label]["pair"]["encodings"]
+            self.assertEqual([r["exit"] for r in record["replays"]], [0, 2, 2, 2, 0, 2, 2, 2, 0])
+            self.assertEqual(set(record["malformed"]), set(INVALID))
             self.assertEqual(set(spec.files) - live[spec.project]["compared"].keys(), set())
         self.assertEqual(len(origins), len(PAIRS))
         self.assertEqual(origins, set(live))
+
+    def test_json_transformations(self):
+        raw = b'{"n": 4, "items": [{"a":1,"b":false},2],"json":"{}"}'
+        forms = encodings(raw)
+        self.assertEqual(tuple(forms), FORMS)
+        self.assertEqual(forms["Reordered"], b'{"json":"{}","items":[{"b":false,"a":1},2],"n":4}')
+        for data in forms.values():
+            self.assertTrue(equal_json(parse_json(data, "input"), parse_json(raw, "base")))
+        bad = malformed(raw)
+        self.assertEqual(set(bad), set(INVALID))
+        self.assertEqual(len(set(bad.values())), len(INVALID))
+        with self.assertRaisesRegex(Failure, "duplicate"):
+            parse_json(bad["duplicate"], "duplicate")
+        with self.assertRaisesRegex(Failure, "non-finite"):
+            parse_json(bad["nan"], "nan")
+        with self.assertRaises(UnicodeError):
+            parse_json(bad["utf8"], "truncated bytes")
+        with self.assertRaisesRegex(Failure, "multi-field"):
+            encodings(b"[]")
+
+    def test_recompute_encoding_digests_from_git_input(self):
+        raw = b'{"a": 2, "b": 3, "nested": [{"x": 4, "y": 5}]}'
+        forms = encodings(raw)
+        rows = [{} for _ in range(9)]
+        for key, i in zip(FORMS, (4, 8), strict=True):
+            rows[i]["inputSHA256"] = sha(forms[key])
+        bad = {k: {"sha256": sha(v)} for k, v in malformed(raw).items()}
+        pair = {"encodings": {"replays": rows, "malformed": bad}}
+        self.assertEqual(check_json_sources(pair, raw), forms)
+        # A coherent grid for a different source must not authenticate this one.
+        with self.assertRaisesRegex(Failure, "derived JSON Compact"):
+            check_json_sources(pair, raw.replace(b"5", b"6"))
+        rows[8]["inputSHA256"] = sha(forms["Compact"])
+        with self.assertRaisesRegex(Failure, "derived JSON Reordered"):
+            check_json_sources(pair, raw)
+        rows[8]["inputSHA256"] = sha(forms["Reordered"])
+        bad["duplicate"]["sha256"] = bad["missing"]["sha256"]
+        with self.assertRaisesRegex(Failure, "invalid JSON duplicate"):
+            check_json_sources(pair, raw)
 
     def test_exact_fields(self):
         for x, y in [([True], [1]), ({"a": False}, {"a": 0}), (None, False),
@@ -57,6 +101,17 @@ class Paired(unittest.TestCase):
         validate_pair(label, primary, live[name])
         for edit in [
             lambda r, p, l: p.update(originalOnPeer=0),
+            lambda r, p, l: p["contrast"].update(compactValue=1),
+            lambda r, p, l: p["contrast"].update(reorderedValue=False),
+            lambda r, p, l: p["encodings"]["replays"][1].update(exit=0),
+            lambda r, p, l: p["encodings"]["replays"][4].update(exit=False),
+            lambda r, p, l: p["encodings"]["replays"][8].update(proofSHA256=p["proofSHA256"]),
+            lambda r, p, l: p["encodings"]["replays"][2].update(inputSHA256=p["fault"]["sha256"]),
+            lambda r, p, l: p["encodings"]["replays"].pop(),
+            lambda r, p, l: p["encodings"]["malformed"].pop("duplicate"),
+            lambda r, p, l: p["encodings"]["malformed"]["utf8"].update(emitted=0),
+            lambda r, p, l: p["encodings"]["malformed"]["nan"].update(verify=1),
+            lambda r, p, l: p["encodings"]["malformed"]["empty"].update(sha256=r["inputs"][0]["sha256"]),
             lambda r, p, l: p["replays"].pop(),
             lambda r, p, l: p["replays"][0].update(exit=False),
             lambda r, p, l: p["replays"][1].update(exit=0),
@@ -113,7 +168,12 @@ class Paired(unittest.TestCase):
             compile_module("Rule", b"theorem rule (n : Nat) (h : n < 2) : n \xe2\x89\xa4 2 := Nat.le_of_lt h\n")
             compile_module("FactoryReplay", good(0))
             fault = b"import Rule\ndef sample : Nat := 3\n"
-            source = contrast_source(spec, good(1), good(0), fault)
+            variants = dict(Compact=good(0), Reordered=good(0))
+
+            def make(peer, lf, bad):
+                return contrast_source(spec, peer, lf, bad, variants)
+
+            source = make(good(1), good(0), fault)
             audit = contrast_audit(spec).encode()
 
             def inspect(text):
@@ -123,10 +183,12 @@ class Paired(unittest.TestCase):
             self.assertIn("LEANFACTORY_REFUSAL 2", inspect(source))
             # A failed check need not falsify the result. At 2, < 2 fails but ≤ 2 holds.
             with self.assertRaises(Failure):
-                inspect(contrast_source(spec, good(1), good(0), fault.replace(b":= 3", b":= 2")))
+                inspect(make(good(1), good(0), fault.replace(b":= 3", b":= 2")))
             for old, new, why in [
                 ("sample ≠ FactorySecond.sample", "(0 : Nat) ≠ 1", "wrong contrast"),
                 ("sample = FactoryFormat.sample", "sample = sample", "wrong contrast"),
+                ("sample = FactoryCompact.sample", "sample = FactoryFormat.sample", "wrong contrast"),
+                ("sample = FactoryReordered.sample", "sample = FactoryCompact.sample", "wrong contrast"),
                 ("¬recordedAcceptance", "¬(FactoryFault.sample < 1)", "different predicate"),
                 ("¬recordedResult", "¬recordedAcceptance", "different predicate"),
                 ("¬recordedResult", "¬(FactoryFault.sample ≤ 1)", "different predicate"),
@@ -139,8 +201,8 @@ class Paired(unittest.TestCase):
                     inspect(source.replace(old, new))
             # Byte-different sources could still be the same typed value.
             with self.assertRaises(Failure):
-                inspect(contrast_source(spec, good(0) + b"-- new sha\n", good(0), fault))
+                inspect(make(good(0) + b"-- new sha\n", good(0), fault))
             with self.assertRaises(Failure):
-                inspect(contrast_source(spec, good(1), good(1), fault))
+                inspect(make(good(1), good(1), fault))
             with self.assertRaises(Failure):
-                inspect(contrast_source(spec, good(1), good(0), good(1)))
+                inspect(make(good(1), good(0), good(1)))

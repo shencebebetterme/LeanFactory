@@ -6,7 +6,7 @@
 
 LeanFactory 汇集了 **24 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。
 
-本仓库锁定各库的版本，提供统一命令，支持在本地[复验 64 组证明](evidence/README.md)。每个项目都有两份通过记录和一份失败记录可供对照。打开对应定理，检查输入改变后结论是否仍然成立。
+本仓库锁定各库的版本，提供统一命令，支持在本地[复验 64 组证明](evidence/README.md)。每个项目都有两份通过记录和一份失败记录可供对照。还可以用同一份记录的不同 JSON 编码，检查证书能否识别字节变化。
 
 [运行手册](PROJECTS.md) · [正反例对照](evidence/COMPARISONS.md) · [从框架重新采集](evidence/SOURCES.md) · [下载离线黄页](https://github.com/shencebebetterme/LeanFactory/archive/refs/heads/main.zip)，解压后打开 [directory.html](directory.html)
 
