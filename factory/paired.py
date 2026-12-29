@@ -279,7 +279,10 @@ def replay_grid(folder: Path, work: Path, rows: list, proofs: tuple[bytes, ...])
             certificate.write_bytes(code)
             status = case.verify_status if i == j else case.mismatch
             signal = "" if i == j else case.reason
-            output = invoke(folder, case.argv(case.verify, [sample], certificate), status, signal)
+            try:
+                output = invoke(folder, case.argv(case.verify, [sample], certificate), status, signal)
+            except Failure as err:
+                raise Failure(f"{folder.name} input {src}, proof for {rows[j][0]}: {err}") from err
             if (sample.is_symlink() or certificate.is_symlink() or
                     sample.read_bytes() != raw or certificate.read_bytes() != code):
                 raise Failure(f"{folder.name} verification changed its inputs")
@@ -290,6 +293,28 @@ def replay_grid(folder: Path, work: Path, rows: list, proofs: tuple[bytes, ...])
     return entries
 
 
+def reject_malformed(folder, root, case, proof, variants, *, signal=""):
+    """An invalid record must neither issue a proof nor verify an existing one."""
+    source = root / "record.json"
+    rejected = {}
+    target = root / "Proof.lean"
+    for name, data in variants.items():
+        source.write_bytes(data)
+        invoke(folder, case.argv(case.emit, [source], target), 2, signal)
+        if target.exists() or target.is_symlink():
+            raise Failure(f"{folder.name} issued a proof for invalid input {name}")
+        if source.is_symlink() or source.read_bytes() != data:
+            raise Failure(f"{folder.name} changed invalid input {name}")
+        target.write_bytes(proof)
+        invoke(folder, case.argv(case.verify, [source], target), 2, signal)
+        if (source.is_symlink() or source.read_bytes() != data or target.is_symlink()
+                or target.read_bytes() != proof):
+            raise Failure(f"{folder.name} changed files while verifying {name}")
+        target.unlink()
+        rejected[name] = dict(sha256=sha(data), issue=2, verify=2, emitted=False)
+    return rejected
+
+
 def check_encodings(folder: Path, spec: Pair, scratch: Path, raw: bytes, proof: bytes):
     """Same typed data, different file bytes, plus malformed variants that must never issue a proof."""
     root = scratch / "json"
@@ -297,7 +322,7 @@ def check_encodings(folder: Path, spec: Pair, scratch: Path, raw: bytes, proof: 
     case = spec.case
     source = root / "record.json"
     records = [("Original", raw, case, spec.expect)]
-    generated, rejected = {}, {}
+    generated = {}
     for style, data in encodings(raw).items():
         source.write_bytes(data)
         fresh = issue(folder, case, [source], root / style).read_bytes()
@@ -307,21 +332,7 @@ def check_encodings(folder: Path, spec: Pair, scratch: Path, raw: bytes, proof: 
         (scratch / (style + ".lean")).write_bytes(fresh)
         records.append((style, data, case, spec.expect))
     grid = replay_grid(folder, root / "grid", records, (proof, *generated.values()))
-    target = root / "Proof.lean"
-    for name, data in malformed(raw).items():
-        source.write_bytes(data)
-        invoke(folder, case.argv(case.emit, [source], target), 2)
-        if target.exists() or target.is_symlink():
-            raise Failure(f"{folder.name} issued a proof for invalid input {name}")
-        if source.is_symlink() or source.read_bytes() != data:
-            raise Failure(f"{folder.name} changed invalid input {name}")
-        target.write_bytes(proof)
-        invoke(folder, case.argv(case.verify, [source], target), 2)
-        if (source.is_symlink() or source.read_bytes() != data or target.is_symlink()
-                or target.read_bytes() != proof):
-            raise Failure(f"{folder.name} changed files while verifying {name}")
-        target.unlink()
-        rejected[name] = dict(sha256=sha(data), issue=2, verify=2, emitted=False)
+    rejected = reject_malformed(folder, root, case, proof, malformed(raw))
     return dict(replays=grid, malformed=rejected), generated
 
 

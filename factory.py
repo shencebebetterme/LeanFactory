@@ -8,6 +8,7 @@ import sys
 from subprocess import TimeoutExpired
 
 from factory.certify import Selection, select_profile
+from factory.crosscheck import Crosscheck
 from factory.profiles import PROFILES
 from factory.guide import ROUTES, TOPICS, select
 from factory.tour import demo, format_demo, suite
@@ -25,6 +26,7 @@ def main() -> int:
         ("check", "build and audit every tracked library module"),
         ("demo", "locate representative proofs and run the directory examples"),
         ("certify", "reissue and challenge the selected input-bound certificates"),
+        ("crosscheck", "try all input and certificate pairings for each comparison command"),
         ("suite", "run the selected projects' local test suites"),
     ]:
         sub = subs.add_parser(cmd, help=description)
@@ -40,7 +42,7 @@ def main() -> int:
             sub.add_argument("--profile", choices=["all", "primary", *PROFILES], default="all",
                              help="primary only, one named replay, or all paths of the selected projects")
             sub.add_argument("--artifacts", type=Path, help="new directory for checked Lean sources")
-        if cmd in ("check", "demo", "certify"):
+        if cmd in ("check", "demo", "certify", "crosscheck"):
             sub.add_argument("--report", type=Path, help="save a new JSON report, including any failures")
     opts = parser.parse_args()
     if opts.jobs < 1:
@@ -59,13 +61,15 @@ def main() -> int:
         if opts.artifacts is not None and output_file is not None and opts.artifacts.resolve() == output_file.resolve():
             parser.error("use different report and artifact paths")
         selection = Selection(root, opts.profile, opts.artifacts)
+    if opts.cmd == "crosscheck":
+        selection = Crosscheck(root)
     if opts.cmd == "suite":
         opts.logs.mkdir()
 
     def run(p):
         if opts.cmd == "clone":
             return checkout(root, p, opts.https)
-        if opts.cmd == "certify":
+        if opts.cmd in ("certify", "crosscheck"):
             return selection.run(p)
         if opts.cmd == "demo":
             return demo(root / p.name, p)
@@ -94,6 +98,10 @@ def main() -> int:
             elif opts.cmd == "certify":
                 detail = ", ".join(f"{r['label']} (issue {r['issued']}, verify {r['verified']})"
                                    for r in result["paths"])
+            elif opts.cmd == "crosscheck":
+                size = len(result["order"])
+                detail = (f"{result['label']} {size}x{size} pairs, {size * (size - 1)} mismatches rejected, "
+                          f"{len(result['fresh'])} extra kernel replays")
             passed[name] = result
             print(f"OK    {name:34} {detail}", flush=True)
     print(f"{len(passed)}/{len(selected)} passed")

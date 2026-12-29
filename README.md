@@ -107,6 +107,8 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 Open `../checked-ring/MiniCollectives/FactoryControl.lean` to inspect the fault. Use fresh output paths. Omit `--profile` to check every listed path in the selection or use `--profile primary` for one per project. [Exit codes and evidence](evidence/README.md) explain how a verified refusal is reported.
 
+To test whether any two recordings of a command can trade certificates, run `python3 factory.py --root ../one-checkout crosscheck lean-ai-labs --report ../pairs.json`. This runs the project's [BatchNorm comparison](evidence/COMPARISONS.md) with all 81 pairings, including equivalent JSON and two versions of a refusal. [Reading the matrix](evidence/README.md) explains the exit codes.
+
 ## Reproduce the portfolio
 
 ```sh

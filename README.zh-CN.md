@@ -107,6 +107,8 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 打开 `../checked-ring/MiniCollectives/FactoryControl.lean` 可读反证。请指定新的输出路径。省略 `--profile` 会复核所选项目的全部已列路径，使用 `--profile primary` 则只复核每个项目的主路径。[退出码与实测记录](evidence/README.md)说明如何区分业务拒绝与验证失败。
 
+要检查同一命令下的两份输入能否误用对方的证书，可以运行 `python3 factory.py --root ../one-checkout crosscheck lean-ai-labs --report ../pairs.json`。这会核对该项目 [BatchNorm 对照](evidence/COMPARISONS.md)的全部 81 种配对，覆盖等价的 JSON 写法和同一拒绝记录的两种版本。[验证记录](evidence/README.md)说明如何读退出码矩阵。
+
 ## 复现全部项目
 
 ```sh

@@ -98,9 +98,39 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 [单项复验命令](../factory/certify.py)在执行前后核对锁定版本，重新签发证书并比较整条审计记录。报告中的命令和源码不会被执行。输出报告列出提交、发证和核验退出码，以及原证书和反证源码的摘要。可选[单项目复采](SOURCES.md)从 CPU 重新采集。输出目录会保存两份 Lean 源文件、两份审计模块，七组 CPU 实验另存实测拒绝证书。[对照路径](COMPARISONS.md)另存第二份正例和拒绝证书、换行、紧凑、反转键序三种变体、联合证明及其审计。其中八条路径还会输出配套记录的独立证书和联合核验模块。报告将验收结果与原命题真假 `resultHolds` 分列。
 
-Use a repository, route or topic before the options. Omit `--profile` for every path in that selection or use `--profile primary` for one per project. A named profile selects only its owner and fails if the selection excludes it. Run `python3 factory.py certify --help` for all names. Exit 0 means the full expectation matched, including expected refusals. Exit 1 indicates a failed replay or invalid workspace. Argument errors return 2.
+Use a repository, route or topic before the options. Omit `--profile` for every path in that selection or use `--profile primary` for one per project. A named profile selects only its owner and fails if the selection excludes it. Run `python3 factory.py certify --help` for all names. Exit 0 means the full expectation matched, including expected refusals. A failed replay, invalid workspace or unknown project selector returns 1. Command-line syntax errors and existing report files return 2.
 
-仓库、路线或主题写在选项之前。省略 `--profile` 时复验所选范围内的全部路径，`--profile primary` 仅复验各项目的主路径。指定名称后只核对所属项目，若所选范围不含该项目则报错。运行 `python3 factory.py certify --help` 可查看所有名称。总退出码 0 表示全部结果都符合预期，包含正确拒绝。复验失败或工作目录不符合要求返回 1，参数错误返回 2。
+仓库、路线或主题写在选项之前。省略 `--profile` 时复验所选范围内的全部路径，`--profile primary` 仅复验各项目的主路径。指定名称后只核对所属项目，若所选范围不含该项目则报错。运行 `python3 factory.py certify --help` 可查看所有名称。总退出码 0 表示全部结果都符合预期，包含正确拒绝。复验失败、工作目录不符合要求或项目选择器未知时返回 1，命令行语法错误或报告文件已存在时返回 2。
+
+### Cross-check every pairing · 逐项交叉复验
+
+Run this optional [matrix check](../factory/crosscheck.py) with a fresh report name after cloning the projects. The first command covers one project. The second covers all 24 checkouts from `reproduce.sh`.
+
+完成克隆后，可选运行[配对检查](../factory/crosscheck.py)，报告请使用新文件名。第一条命令只用上面的单个项目。第二条使用 `reproduce.sh` 下载的全部 24 个项目。
+
+```sh
+python3 factory.py --root ../one-checkout crosscheck lean-ai-labs --report ../pairs.json
+python3 factory.py --root ../proof-run/work --jobs 2 crosscheck --report ../all-pairs.json
+```
+
+For each of the 24 [comparison commands](COMPARISONS.md), the checker reissues proofs from the tracked captures and checks their digests against the live and offline manifests. Each of the 96 original recordings gets a second spelling with an escaped key, tabs and CRLF. Only the input digest may change anywhere in the Lean source. The second proof runs in isolation with `lean --trust=0` and `leanchecker`. With the 72 existing variants of the first successes this makes 264 inputs. For each of the 96 originals the checker also repeats one key under another spelling, with the same value. Both issue and verify must diagnose a duplicate and exit 2. No certificate may be issued. For verification the checker adjusts only the input digest on a copy of the original proof so that a stale digest cannot mask a parser error. This probe is never compiled.
+
+针对 24 条[对照命令](COMPARISONS.md)，检查器从锁定文件重新签发证书，对比复采和离线清单的摘要。96 份记录各增加一种写法，使用转义键名、制表符和 CRLF 换行。Lean 源文件只允许输入摘要改变。每份新证书均由 `lean --trust=0` 和 `leanchecker` 单独复验。加上各命令第一份正例已有的 72 个变体，共 264 个输入版本。另对 96 份原件分别以两种写法重复同一键名，保留相同值。签发和复验都必须明确报告重复键并返回 2，且不得签发证书。复验时在原证书副本中仅调整输入摘要，避免因摘要过期提前退出。这份测试副本不会交给 Lean 编译。
+
+Read `exitsByInputAndProof` using `order` for both axes. Row *i* supplies the input, column *j* supplies the proof. On the diagonal 0 means accepted, 1 means a verified refusal. Every off-diagonal pair must return 2 with a mismatch diagnostic, even when both originals were refusals. The outer command returns 0 only if all outcomes match, 1 for failed checks, checkout errors or unknown selectors, and 2 for command-line syntax errors or existing report files. This optional run repeats pairs from the standard checks. Count each cell once per command.
+
+报告中 `exitsByInputAndProof` 的行列共用 `order` 顺序。第 *i* 行提供输入，第 *j* 列提供证书。对角线的 0 表示接受，1 表示拒绝证书已核实。即使原记录均被拒绝，错配也必须返回 2 并说明证书不匹配。总命令全部符合预期时返回 0，检查失败、仓库错误或选择器未知时返回 1，命令行语法错误或报告文件已存在时返回 2。这次可选检查包含常规检查中的配对，按各命令的矩阵格数统计即可。
+
+The separate `bodyChecks` controls use the 96 original recordings. For each ordered pair of different originals of a command, the checker keeps the correct input digest and supplies the other recording's proof body. The verifier must still report a certificate mismatch and exit 2. The report records the digest of each of these 364 probes, which are never submitted to Lean. The table counts only the regular input and certificate pairings.
+
+另有一项 `bodyChecks` 测试使用 96 份实采原件。在同一命令的两份不同记录之间保留正确输入摘要，换入另一份证明正文。核验器仍须明确报告证书不匹配并返回 2。报告记录这 364 次测试的副本摘要，测试副本不会交给 Lean。下表只统计常规输入与证书的配对。
+
+| All 24 commands · 24 条命令 | Pairs · 配对数 |
+|---|---:|
+| Accepted · 接受 | 174 |
+| Verified refusal · 已核验的拒绝 | 90 |
+| Certificate mismatch · 证书错配 | 2,944 |
+| Total · 总计 | 3,208 |
 
 ### Upgrading older records · 升级旧记录
 
