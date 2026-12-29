@@ -14,7 +14,7 @@ Run from the hub with a fresh output path. This clones the locked commits, build
 
 | Record · 报告 | Rechecked locally · 验证范围 |
 |---|---|
-| [coverage.json](coverage.json) | 513 tracked library modules and 16,755 theorem declarations, including private and generated lemmas. 全部定理的传递公理依赖检查，计数包含私有和自动生成的引理。 |
+| [coverage.json](coverage.json) | 519 tracked library modules and 16,840 theorem declarations, including private and generated lemmas. 全部定理的传递公理依赖检查，计数包含私有和自动生成的引理。 |
 | [examples.json](examples.json) | 24 commands and eleven additional counterexamples. The runner checks exit status and any specified output fragment. 核对源码行、命令、退出码和指定输出片段。 |
 | [gallery.json](gallery.json) | The [training proof](../examples/training.md) and its concrete case, two modules with 58 theorem declarations. The UI also displays recorded attention, rounding and wallet examples. [训练联合证明](../examples/training.zh-CN.md)及四张交互结果表。 |
 | [settlement.json](settlement.json) | The [paid delivery proof](../examples/settlement.md), one module with 27 theorem declarations. The checker replayed 17 pairs and rejected 132 byte changes while both individual checks still passed. [钱包与订单](../examples/settlement.zh-CN.md)对账及交易归属。 |

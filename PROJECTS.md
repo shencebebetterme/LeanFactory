@@ -2,7 +2,7 @@
 
 [Validation](README.md) · [复现说明](README.zh-CN.md) · [Examples](evidence/examples.json) · [Library audit](evidence/coverage.json)
 
-**24 repositories · 513 modules · 16,755 theorem declarations**
+**24 repositories · 519 modules · 16,840 theorem declarations**
 
 Run `lake build` in the linked revision before each command. A Lean file may pass silently. The examples below were checked locally. You can also run `python3 factory.py demo start` from the hub after cloning that route.
 
@@ -110,12 +110,12 @@ Expected exit 1 · 预期退出码 1 · `"witness_input":["0","0","1"]`
 
 ### lean-resharding
 
-[`4a023730a`](https://github.com/shencebebetterme/lean-resharding/tree/4a023730af6e1b55d9889109fb61f85e150da2be) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/4a023730af6e1b55d9889109fb61f85e150da2be/README.zh-CN.md) · Extended · 扩展 · 12 modules · 227 declarations
+[`b7c6b19c2`](https://github.com/shencebebetterme/lean-resharding/tree/b7c6b19c23743e6c135f1b636ffd075be9ce1afa) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/README.zh-CN.md) · Extended · 扩展 · 18 modules · 312 declarations
 
 Check AdamW moments, steps and groups by parameter name after resharding. Compare the next update under a shared gradient rule.<br>
 重分片后按参数名核对 AdamW 矩、步数和参数组。在相同梯度规则下验证下一步更新。
 
-[`next_step`](https://github.com/shencebebetterme/lean-resharding/blob/4a023730af6e1b55d9889109fb61f85e150da2be/Reshard/Optimizer.lean#L189) · [`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/4a023730af6e1b55d9889109fb61f85e150da2be/examples/optimizer/adam.json)
+[`next_step`](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/Reshard/Optimizer.lean#L189) · [`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/examples/optimizer/adam.json)
 
 ```sh
 .lake/build/bin/resume check examples/optimizer/adam.json
@@ -123,7 +123,7 @@ Check AdamW moments, steps and groups by parameter name after resharding. Compar
 
 Exit 0 · 退出码 0 · `"valid":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/4a023730af6e1b55d9889109fb61f85e150da2be/examples/optimizer/positional.json) · Positional loading swaps the states of equal-shaped parameters.<br>按位置加载时，同形参数的优化器状态被互换。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/b7c6b19c23743e6c135f1b636ffd075be9ce1afa/examples/optimizer/positional.json) · Positional loading swaps the states of equal-shaped parameters.<br>按位置加载时，同形参数的优化器状态被互换。
 
 ```sh
 .lake/build/bin/resume check examples/optimizer/positional.json
