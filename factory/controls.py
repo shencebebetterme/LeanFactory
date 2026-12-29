@@ -1,8 +1,9 @@
-"""One typed intervention per certificate, after parsing and before the CLI verdict."""
+"""Typed changes to the inputs of the compiled witnesses and conclusions."""
 from dataclasses import dataclass
 
 from .anchors import ANCHORS
 from .projects import HERE
+from .peft import one_bit_source
 from .refutations import RESULT_PROOFS
 
 
@@ -14,6 +15,18 @@ class Control:
     target: str = ""
     tactic: str = "decide +kernel"
     extra: str = ""
+    audit: str = ""
+
+
+def wallet_extra(kind):
+    experiment = (HERE / f"factory/wallet_{kind}.lean.in").read_text()
+    return (HERE / "factory/wallet_control.lean.in").read_text().replace("WALLET_EXPERIMENT", experiment)
+
+
+def wallet_audit(*, policy=False):
+    extra = (",\n    (`FactoryControl.policyFlip, `FactoryControl.flipExecuted, "
+             "`FactoryControl.flipFails, false)") if policy else ""
+    return (HERE / "factory/wallet_check.lean.in").read_text().replace("POLICY_CASE", extra)
 
 
 CONTROLS = {
@@ -56,15 +69,30 @@ theorem sameRestored :
         "{ @ with width := { @.width with step := 1 } }",
         tactic="rw [changed.iff_probes]\n  decide +kernel"),
     "lean-lora": Control(
-        "Flip one stored bit in the merged projection.", "翻转合并后实存权重的一位。",
-        "{ @ with candidate := @.candidate.modify 0 (fun w => w.modify 0 (· ^^^ 1)) }"),
+        "Flip one weight bit at a zero input coordinate. Rebind the decoded weight and show that "
+        "the sampled outputs still agree but a basis vector exposes the error.",
+        "在输入为零的坐标上翻转一个权重位。同步解码后，实测输出仍一致，基向量却能暴露偏差。",
+        "{ @ with candidate := @.candidate.modify 4 (fun w => w.modify 0 (· ^^^ 1)) }",
+        extra=(HERE / "factory/peft_control.lean.in").read_text().replace("PEFT_REISSUE", one_bit_source()),
+        audit=(HERE / "factory/peft_check.lean.in").read_text()),
     "lean-wallet-calls": Control(
-        "Set gas use on the first mined receipt to zero.", "将首份已打包交易收据的耗气量改为零。",
-        "{ @ with transactions := @.transactions.modify 0 (fun tx => { tx with receipt := { tx.receipt with gasUsed := 0 } }) }"),
+        "Move a log to the next frame with all receipts fixed. Recheck its position and owner.",
+        "保留全部收据，把一条日志移到下一帧，复核日志位置与所属调用。",
+        """{ @ with transactions := @.transactions.modify 0 fun tx =>
+  let logs := (tx.children.take 1).flatMap (fun a : Wallet.Evm.Action => a.frame.logs)
+  let xs := tx.children.modify 0 fun a => { a with frame := { a.frame with logs := [] } }
+  { tx with children := xs.modify 1 fun a =>
+    { a with frame := { a.frame with logs := logs ++ a.frame.logs } } } }""",
+        tactic="""intro h
+  exact absurd (Wallet.Evm.Capture.valid_iff.mp h).2.2.2.2.2.2.1 (by decide +kernel)""",
+        extra=wallet_extra("native"), audit=wallet_audit()),
     "lean-erc7683": Control(
         "Duplicate the final refund event.", "重复最后的退款事件。",
         "{ @ with events := @.events ++ @.events.drop 3 }",
-        extra="""def swapped := { ConcreteIntent.observed with
+        extra="""theorem duplicateStops : Intents.run changed.order .funded changed.events = none :=
+  by decide +kernel
+
+def swapped := { ConcreteIntent.observed with
   response := { ConcreteIntent.observed.response with value := ConcreteIntent.observed.response.value ^^^ 1 } }
 
 theorem changedResponse : Intents.checkWith Intents.ABI.pack swapped ≠ Intents.Verdict.accepted :=
@@ -135,7 +163,8 @@ def template(step, anchor, proof):
 
 
 def intervention_check(step, anchor):
-    return ((HERE / "factory/intervention.lean.in").read_text()
+    checks = (HERE / "factory/intervention.lean.in").read_text() + step.audit
+    return (checks
             .replace("EDIT_TARGET", step.target or anchor.record)
             .replace("RESULT_NAME", anchor.result)
             .replace("WITNESS_NAME", anchor.witness))

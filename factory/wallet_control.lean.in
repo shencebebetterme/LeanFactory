@@ -1,0 +1,11 @@
+/- Substitute a second typed input in the same compiled conclusion.
+   The audit rebuilds each proposition directly from FactoryReplay. -/
+open Lean in
+elab "walletResult" record:ident : term => do
+  let dst := `FactoryControl ++ record.getId
+  let .defnInfo _ ← getConstInfo dst | throwError "missing wallet control {dst}"
+  let ty ← replaceInput `certified
+  return ty.replace fun e =>
+    if e.isConstOf ``changed then some (mkConst dst) else none
+
+WALLET_EXPERIMENT

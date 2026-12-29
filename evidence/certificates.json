@@ -407,11 +407,33 @@
       "commands": "out=$(mktemp -d) &&\npython3 scripts/verify_peft.py --emit-lean examples/conv1d > \"$out\"/Proof.lean &&\npython3 scripts/verify_peft.py --certificate \"$out\"/Proof.lean examples/conv1d",
       "control": {
         "leanchecker": true,
+        "oneBit": {
+          "basis": [
+            "0",
+            "0",
+            "1"
+          ],
+          "byteOffset": 160,
+          "editOnOriginal": 1,
+          "editedSHA256": "989ea4cbc2e9c0e56343099a46bb216845336822824fd209d46b3dbdce84406e",
+          "issue": 0,
+          "normalExit": 1,
+          "originalOnEdit": 1,
+          "originalSHA256": "d299ba2f600a8b02b75f5a687bf819c761b6ef122fcb57dd6a5180ece1637dd7",
+          "path": "examples/conv1d/peft_merged.safetensors",
+          "proofSHA256": "ce29f7fd30a1e3d95e47a515d9bf5c442ada35f62df515fedae6e6ed81aa4e2c",
+          "split": [
+            "-11/2",
+            "29/2"
+          ],
+          "verify": 0,
+          "xor": 1
+        },
         "refuted": "linked",
         "resultRefuted": "capturedMerge",
-        "sha256": "c5c83825b4849fd25b45de3503eef6529f83aef1b4ec33c14a8f2f78c7cd4f68",
+        "sha256": "df053c806abe8a2034691e8f41c1d07d76c0113f5e411222783a4893d942b614",
         "target": "captured",
-        "theorems": 5
+        "theorems": 53
       },
       "dependency": {
         "file": "Lora/Peft.lean",
@@ -502,9 +524,9 @@
         "leanchecker": true,
         "refuted": "accepted",
         "resultRefuted": "certified",
-        "sha256": "1b54ef96f4fb15989e7b13f02ecd12378291f6b6ac13f5d86d215858cf13c3e6",
+        "sha256": "94f346efafb1df63d54d202067d00c07a16d38719af2277b255deb64e09f3384",
         "target": "sample",
-        "theorems": 5
+        "theorems": 18
       },
       "dependency": {
         "file": "Wallet/Evidence.lean",
@@ -550,9 +572,9 @@
         "leanchecker": true,
         "refuted": "ConcreteIntent.accepted",
         "resultRefuted": "ConcreteIntent.every_prefix",
-        "sha256": "795fb914efa9a385b4f28916feb6b7a0917ca9d183972c781590a92f82e876ca",
+        "sha256": "870e99d686530d903bff382964e1e75c148b5be3fb99a3a1fa32cc22c7813448",
         "target": "ConcreteIntent.observed",
-        "theorems": 8
+        "theorems": 10
       },
       "dependency": {
         "file": "Intents/Evidence.lean",

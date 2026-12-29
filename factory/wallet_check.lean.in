@@ -1,0 +1,21 @@
+/- Replay both the invalid baseline and the valid counterfactuals. An
+   accepted input must retain the exact positive witness while refuting
+   the old result, including on the policy-blocked viem path. -/
+open Lean in
+run_cmd do
+  let target := `EDIT_TARGET
+  let cases := [
+    (`FactoryControl.baseline, `FactoryControl.baselineRefuted, `FactoryControl.baselineFails, true),
+    (`FactoryControl.alternate, `FactoryControl.alternateWitness, `FactoryControl.alternateFails, false)POLICY_CASE]
+  for (record, proof, denied, invalid) in cases do
+    let .defnInfo _ ← getConstInfo record | throwError "missing wallet control {record}"
+    for (src, dst, negative) in [(`WITNESS_NAME, proof, invalid), (`RESULT_NAME, denied, true)] do
+      let .thmInfo orig ← getConstInfo src | throwError "missing original {src}"
+      let .thmInfo result ← getConstInfo dst | throwError "missing control {dst}"
+      unless orig.type.getUsedConstants.contains target do
+        throwError "missing {target} in {src}"
+      let typ := orig.type.replace fun e =>
+        if e.isConstOf target then some (mkConst record) else none
+      let expected := if negative then mkApp (mkConst ``Not) typ else typ
+      unless result.type == expected do
+        throwError "{dst} has the wrong polarity or wallet input for {src}"

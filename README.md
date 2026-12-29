@@ -109,6 +109,8 @@ Open `../checked-ring/MiniCollectives/FactoryControl.lean` to inspect the fault.
 
 To test whether any two recordings of a command can trade certificates, run `python3 factory.py --root ../one-checkout crosscheck lean-ai-labs --report ../pairs.json`. This runs the project's [BatchNorm comparison](evidence/COMPARISONS.md) with all 81 pairings, including equivalent JSON and two versions of a refusal. [Reading the matrix](evidence/README.md) explains the exit codes.
 
+Two further [counterexamples](evidence/CONTROL_CASES.md) change what a single observation can establish. One stored PEFT weight bit leaves the sampled output unchanged and alters 56 of 125 CPU probes. Two wallet records with identical receipts assign the same log to different calls.
+
 ## Reproduce the portfolio
 
 ```sh

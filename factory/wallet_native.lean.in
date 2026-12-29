@@ -1,0 +1,67 @@
+open Wallet Wallet.Evm
+
+/-- A zero gas receipt fails independently of the call and event attribution. -/
+def baseline := { sample with transactions := sample.transactions.modify 0 fun tx =>
+  { tx with receipt := { tx.receipt with gasUsed := 0 } } }
+
+theorem baselineRefuted : ¬(baseline.valid = true) := by
+  intro h
+  exact absurd (Capture.gas_floor h (tx := baseline.transactions[0]) (List.getElem_mem _))
+    (by decide +kernel)
+
+theorem baselineFails : ¬walletResult baseline := by
+  intro h
+  have floor := h.1.2.2.2.2.2.2 baseline.transactions[0] (List.getElem_mem _)
+  exact absurd floor (by decide +kernel)
+
+theorem baselineAttribution :
+    baseline.attempted = sample.attempted ∧ baseline.committed = sample.committed ∧
+    baseline.skipped = sample.skipped ∧ baseline.logOwners = sample.logOwners ∧
+    baseline.trace.transactionByCall = sample.trace.transactionByCall ∧
+    baseline.confirmed = false ∧ sample.confirmed = true := by
+  have invalid : baseline.valid = false := Bool.eq_false_iff.mpr baselineRefuted
+  refine ⟨rfl, rfl, rfl, rfl, rfl, ?_, certified.2.2.2.2.2.1⟩
+  simp [Capture.confirmed, invalid]
+
+theorem heldFixed :
+    changed.trace = sample.trace ∧ changed.journal = sample.journal ∧
+    changed.observed = sample.observed ∧ changed.committed = sample.committed ∧
+    changed.transactions.map Transaction.receipt = sample.transactions.map Transaction.receipt ∧
+    changed.trace.valid = true ∧ changed.blockOrder = true ∧ changed.steps = true ∧
+    changed.logProjection = false ∧ changed.logOwners = [0, 1, 1, 1] :=
+  ⟨rfl, rfl, rfl, rfl, rfl, Capture.trace_valid (x := sample) accepted,
+    (Capture.valid_iff.mp accepted).2.2.1, (Capture.valid_iff.mp accepted).2.2.2.2.2.1,
+    by decide +kernel, rfl⟩
+
+/-- A different tracer attribution can be internally consistent with all the same receipts. -/
+def alternate := { changed with transactions := changed.transactions.modify 0 fun tx =>
+  { tx with children := tx.children.modify 1 fun a =>
+    { a with frame := { a.frame with logs := a.frame.logs.modify 0 fun l =>
+      { l with position := 0 } } } } }
+
+theorem alternateWitness : alternate.valid = true := by
+  apply Capture.valid_iff.mpr
+  obtain ⟨t, p, b, _, e, s, _, _⟩ := Capture.valid_iff.mp accepted
+  refine ⟨t, p, b, ?_, e, s, by decide +kernel, rfl⟩
+  apply List.all_eq_true.mpr
+  intro tx mem
+  have hx := List.mem_singleton.mp
+    (show tx ∈ [alternate.transactions[0]'(by decide +kernel)] from mem)
+  subst tx
+  unfold Transaction.bound
+  apply decide_eq_true
+  repeat' first | rfl | apply And.intro | decide +kernel
+
+theorem alternateEvidence :
+    alternate.Evidence ∧ alternate.trace = sample.trace ∧
+    alternate.transactions.map Transaction.receipt = sample.transactions.map Transaction.receipt ∧
+    alternate.committed = sample.committed ∧ alternate.confirmed = true ∧
+    alternate.logOwners = [0, 1, 1, 1] :=
+  ⟨Capture.evidence alternateWitness, rfl, rfl, rfl,
+    by
+      rw [Capture.confirmed, alternateWitness]
+      exact Capture.trace_confirmed (x := sample) certified.2.2.2.2.2.1, rfl⟩
+
+theorem alternateFails : ¬walletResult alternate := by
+  intro h
+  exact absurd h.2.2.2.2.1 (by decide +kernel)

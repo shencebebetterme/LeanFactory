@@ -137,7 +137,7 @@ cmp evidence/recapture.json ../all-sources.json
 
 | Project · 项目 | Procedure · 核对方式 |
 |---|---|
-| [PEFT](../PROJECTS.md#lean-lora) | Regenerate a complete six-file Conv1D bundle and the half-precision run. 逐字节对照完整投影和半精度反例。 |
+| [PEFT](../PROJECTS.md#lean-lora) | Regenerate six Conv1D files and the half-precision run. [Probe one edited bit](CONTROL_CASES.md) with 125 CPU inputs. 在 125 个输入上对照一位权重变化。 逐字节对照完整投影和半精度反例。 |
 | [Wallet](../PROJECTS.md#lean-wallet-calls) | Run 37 native batches and 28 Viem fallback batches on local Anvil. Recreate [three wallet traces and six receipt windows](../examples/branch.md). 重放两种 RPC 错误下的重试，并逐区块核对[新旧分支](../examples/branch.zh-CN.md)的收据和日志。 |
 | [Resolver](../PROJECTS.md#lean-erc7683) | Run seven histories on two local EVMs and compare three outcomes. Also recapture five interleavings and five pool cases, including a cross-chain address match. 对照履约、中止、过期、收据复用、同链池隔离和异链同地址。 |
 | [Checkout](../PROJECTS.md#lean-agent-payments) | Replay 68 AP2 and x402 SDK traces and two observed reports. SDK 与本地模拟网络，无真实资金。 |

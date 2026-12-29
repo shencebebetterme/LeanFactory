@@ -1,0 +1,75 @@
+open Wallet Wallet.Evm
+
+/-- A bare status substitution leaves the underlying outcomes untouched. -/
+def baseline := { sample with final := { sample.final with code := 200 } }
+
+theorem baselineRefuted : ¬(baseline.executionMatches = true) := by
+  intro h
+  exact absurd (FallbackRun.sdk_binding h).2.2.2.2 (by decide +kernel)
+
+theorem baselineFails : ¬walletResult baseline := by
+  intro h
+  exact absurd (congrArg FallbackRun.Decision.sdkStatus h.2) (by decide +kernel)
+
+theorem baselineOutcomes :
+    baseline.transactions = sample.transactions ∧ baseline.final.receipts = sample.final.receipts ∧
+    baseline.decision.observedCommitted = sample.decision.observedCommitted ∧
+    baseline.expectedReport.code = 600 ∧ baseline.decision.sdkStatus = 200 ∧
+    baseline.decision.valid = false := by
+  have bad : baseline.executionMatches = false := Bool.eq_false_iff.mpr baselineRefuted
+  refine ⟨rfl, rfl, rfl, rfl, rfl, ?_⟩
+  simp [FallbackRun.decision, FallbackRun.valid, bad]
+
+theorem heldFixed :
+    changed.final = sample.final ∧ changed.hashes = sample.hashes ∧ changed.trace = sample.trace ∧
+    changed.expectedReport.code = 600 ∧ changed.view.blockOrder = true ∧
+    changed.view.binding = true ∧ changed.view.envelope = true ∧ changed.view.steps = true ∧
+    changed.view.logProjection = true ∧ changed.view.committed = [0] :=
+  ⟨rfl, rfl, rfl, rfl, by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel, rfl⟩
+
+/-- Repair just the final SDK receipt. Mixed status stays at 600. -/
+def alternate :=
+  let receipts := changed.final.receipts.modify 2 fun r => (r.1, false)
+  { changed with final := { changed.final with receipts := receipts } }
+
+theorem alternateWitness : alternate.executionMatches = true := by decide +kernel
+
+theorem alternateEvidence :
+    alternate.Evidence ∧ alternate.trace = sample.trace ∧ alternate.hashes = sample.hashes ∧
+    alternate.final.code = 600 ∧ alternate.valid = sample.valid ∧
+    alternate.decision.observedCommitted = [0] := by
+  refine ⟨FallbackRun.evidence alternateWitness, rfl, rfl, rfl, ?_, rfl⟩
+  simp only [FallbackRun.valid, alternateWitness, executed]
+  rfl
+
+theorem alternateFails : ¬walletResult alternate := by
+  intro h
+  exact absurd (congrArg FallbackRun.Decision.observedCommitted h.2) (by decide +kernel)
+
+/-- Switch between the two admitted RPC errors, with their paired messages.
+    Only the policy changes. The original mined and SDK observations still match. -/
+def policyFlip :=
+  if sample.code = -32601 then
+    { sample with code := -32602, message := "data did not match any variant of untagged enum EthRpcCall" }
+  else
+    { sample with code := -32601, message := "Method not found" }
+
+theorem flipExecuted : policyFlip.executionMatches = true := by decide +kernel
+
+theorem flipValid : policyFlip.valid = !sample.valid := by
+  rw [policy, Bool.eq_iff_iff, FallbackRun.policy_iff flipExecuted]
+  decide +kernel
+
+theorem flipEvidence :
+    policyFlip.Evidence ∧ policyFlip.transactions = sample.transactions ∧
+    policyFlip.final = sample.final ∧ policyFlip.hashes = sample.hashes ∧
+    policyFlip.decision.observedCommitted = sample.decision.observedCommitted ∧
+    policyFlip.decision.valid ≠ sample.decision.valid ∧
+    policyFlip.decision.fallback ≠ sample.decision.fallback := by
+  refine ⟨FallbackRun.evidence flipExecuted, rfl, rfl, rfl, rfl, ?_⟩
+  simp [FallbackRun.decision, flipValid, policy]
+
+theorem flipFails : ¬walletResult policyFlip := by
+  intro h
+  exact flipEvidence.2.2.2.2.2.1 (congrArg FallbackRun.Decision.valid (h.2.trans certified.2.symm))

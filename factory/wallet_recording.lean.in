@@ -1,0 +1,49 @@
+open Wallet
+
+/-- Dropping the journal changes the receipt count despite identical polls. -/
+def baseline := { sample with trace := { sample.trace with journal := [] } }
+
+theorem baselineRefuted : ¬(baseline.valid = true) := by decide +kernel
+
+theorem baselineFails : ¬walletResult baseline := by
+  intro h
+  exact absurd (congrArg Trace.Decision.receipts h.2) (by decide +kernel)
+
+theorem baselineCounts :
+    baseline.trace.reports = sample.trace.reports ∧
+    baseline.trace.decision.receipts = 0 ∧ sample.trace.decision.receipts = 1 ∧
+    baseline.trace.decision.confirmed = false ∧ baseline.trace.decision.transactionByCall = [] :=
+  ⟨rfl, rfl, rfl, by decide +kernel, by decide +kernel⟩
+
+theorem heldFixed :
+    changed.trace.reports = sample.trace.reports ∧
+    changed.trace.journal.receipts = sample.trace.journal.receipts ∧
+    changed.trace.journal.ordered changed.trace.batch.calls.length = true ∧
+    changed.trace.decision.reason = some "status_or_receipts" ∧
+    changed.trace.decision.confirmed = false ∧ changed.trace.decision.transactionByCall = [] :=
+  ⟨rfl, rfl, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- A consistent revert keeps the request, inclusion position, hashes and counts. -/
+def alternate :=
+  let j : Journal := sample.trace.journal.map fun row =>
+    { row with receipt := { row.receipt with ok := false, logs := [] } }
+  let polls := sample.trace.reports.modify 1 fun r =>
+    { r with stage := .reverted, receipts := j.receipts }
+  { sample with trace := { sample.trace with journal := j, reports := polls } }
+
+theorem alternateWitness : alternate.valid = true := by decide +kernel
+
+theorem alternateEvidence :
+    alternate.Evidence ∧ alternate.trace.batch = sample.trace.batch ∧
+    alternate.trace.journal.calls = sample.trace.journal.calls ∧
+    alternate.trace.journal.receipts.map Receipt.txHash = sample.trace.journal.receipts.map Receipt.txHash ∧
+    alternate.trace.decision.polls = sample.trace.decision.polls ∧
+    alternate.trace.decision.receipts = sample.trace.decision.receipts ∧
+    alternate.trace.decision.phase = "reverted" ∧ alternate.trace.decision.confirmed = false ∧
+    alternate.trace.decision.transactionByCall = [] :=
+  ⟨Recording.evidence alternateWitness, rfl, rfl, rfl, rfl, rfl, by decide +kernel,
+    by decide +kernel, by decide +kernel⟩
+
+theorem alternateFails : ¬walletResult alternate := by
+  intro h
+  exact absurd (congrArg Trace.Decision.confirmed h.2) (by decide +kernel)

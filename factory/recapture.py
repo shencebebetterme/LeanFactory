@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
+from . import peft
 from .certificates import CASES, invoke, issue, kernel_audit, sha
 from .comparisons import EXTRA, compare
 from .pair_cases import PAIRS
@@ -85,8 +86,12 @@ def recapture(root, venvs, project):
         work = Path(tmp)
         case = CASES[name]
         proof = None
+        extra = {}
         if name in EXTRA:
             compare(folder, venvs, work, match)
+            if name == "lean-lora":
+                grid = invoke(HERE, [python, "-m", "factory.peft_torch", str(work / "peft/conv1d")])
+                extra["peftGrid"] = peft.compare_grid(grid)
         elif name == "lean-collectives":
             for label, flags in [("gloo", []), ("subgroup", ["--ranks", "4", "--subgroup", "--repeat", "2"])]:
                 target = work / f"{label}.json"
@@ -185,7 +190,7 @@ def recapture(root, venvs, project):
     print(name, "recaptured", file=sys.stderr)
     return dict(name=name, revision=project.revision, compared=compared,
                 proofSHA256=sha(source), theorems=count, dependency=dependency,
-                **({"pairs": pairs} if pairs else {}))
+                **extra, **({"pairs": pairs} if pairs else {}))
 
 
 def main():

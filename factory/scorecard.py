@@ -3,6 +3,7 @@ from dataclasses import asdict, replace
 from pathlib import Path
 import re
 
+from . import peft
 from .anchors import ANCHORS
 from .certificates import CASES, alternate, declaration, sha
 from .controls import CONTROLS, RESULT_PROOFS, control_source, template
@@ -91,6 +92,10 @@ def evaluate(certs, live):
         require(positive(proof["theorems"]) and positive(proof["bytes"]) and
                 proof["leanchecker"] is True and digest(proof["sha256"]), name)
         validate_pairs(name, case, proof["sha256"], items)
+        if name == "lean-lora":
+            files = {Path(i["path"]).name: i["sha256"] for i in items}
+            require(status(control, oneBit=peft.describe(files)), name + "/oneBit")
+            require(status(captures[name], peftGrid=peft.reference()[0]), name + "/peftGrid")
         cap = captures[name]
         require(cap["revision"] == project.revision and cap["dependency"] == dep and
                 positive(cap["theorems"]) and digest(cap["proofSHA256"]) and

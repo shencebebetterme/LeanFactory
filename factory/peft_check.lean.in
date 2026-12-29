@@ -1,0 +1,31 @@
+
+/- Check the second PEFT experiment against the original compiled types.
+   Both the captured bytes and their decoded model must be substituted. -/
+open Lean in
+run_cmd do
+  let payload := mkConst `FactoryControl.changed
+  let model := mkConst `FactoryControl.adjusted
+  let .thmInfo reading ← getConstInfo `FactoryControl.recordedAgain
+    | throwError "missing PEFT reading"
+  unless reading.type == mkApp2 (mkConst `Lora.Peft.Recorded) model payload do
+    throwError "PEFT observation omits the adjusted model or bytes"
+  for (src, dst) in [(`WITNESS_NAME, `FactoryControl.witnessReboundFails),
+                     (`RESULT_NAME, `FactoryControl.resultReboundFails)] do
+    let .thmInfo orig ← getConstInfo src | throwError "missing original {src}"
+    let .thmInfo neg ← getConstInfo dst | throwError "missing control {dst}"
+    unless orig.type.getUsedConstants.contains `record do
+      throwError "missing decoded model in {src}"
+    let adjusted := orig.type.replace fun e =>
+      if e.isConstOf `EDIT_TARGET then some payload
+      else if e.isConstOf `record then some model
+      else none
+    unless neg.type == mkApp (mkConst ``Not) adjusted do
+      throwError "{dst} does not negate the adjusted {src}"
+  Lean.Elab.Command.liftTermElabM do
+    for (name, physical, expected) in [
+        (`FactoryControl.reissuedModel, `FactoryControl.OneBit.record, model),
+        (`FactoryControl.reissuedBytes, `FactoryControl.OneBit.captured, payload)] do
+      let .thmInfo proof ← getConstInfo name | throwError "missing PEFT link {name}"
+      let eq ← Lean.Meta.mkEq (mkConst physical) expected
+      unless proof.type == eq do
+        throwError "{name} does not link the reissued PEFT record"

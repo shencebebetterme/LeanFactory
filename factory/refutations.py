@@ -45,15 +45,12 @@ RESULT_PROOFS = {
   have eq := (h 1 1 1 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)).1
   exact absurd eq (by decide +kernel)""",
     "lean-lora": """intro h
-  exact absurd h.1 (by decide +kernel)""",
+  exact absurd h.1 (show ¬ Lora.Peft.Linked record changed by decide +kernel)""",
     "lean-wallet-calls": """intro h
-  have floor := h.1.2.2.2.2.2.2 changed.transactions[0] (List.getElem_mem _)
-  exact absurd floor (by decide +kernel)""",
+  exact absurd h.2.2.2.2.1 (by decide +kernel)""",
     "lean-erc7683": """intro h
-  obtain ⟨q, accepted, _⟩ := h changed.events [] (List.append_nil _).symm
-  have bad : Intents.run changed.order .funded changed.events = none := by decide +kernel
-  rw [bad] at accepted
-  contradiction""",
+  obtain ⟨_, _, _, _, _, _, refunds⟩ := h changed.events [] (List.append_nil _).symm
+  exact absurd refunds (by decide +kernel)""",
     "lean-ai-labs": """intro h
   exact refuted ((MiniAutodiff.Capture.check_iff _).mpr h)""",
     "lean-apache-arrow": """intro h

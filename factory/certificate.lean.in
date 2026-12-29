@@ -43,19 +43,30 @@ run_cmd do
       if (← Lean.Meta.whnf checked.type).isForall then
         throwError "Witness {witness} has undischarged parameters"
       -- Expose ordinary proposition aliases, even when they are not abbrevs.
-      -- Bound explicit delta steps at each head. Leave data arguments folded.
+      -- Fail closed on unusually deep heads. Leave the arguments folded.
       let expose (p : Expr) : Lean.Meta.MetaM Expr := do
         let mut t ← Lean.Meta.whnf p
-        for _ in [:4] do
-          let .const f us := t.getAppFn | break
-          let some (.defnInfo d) := env.find? f | break
+        for i in [:33] do
+          let .const f us := t.getAppFn | return t
+          let some (.defnInfo d) := env.find? f | return t
+          if i == 32 then throwError "Proposition alias limit reached at {f}"
           let v := d.value.instantiateLevelParams d.levelParams us
           t ← Lean.Meta.whnf (mkAppN v t.getAppArgs).headBeta
         return t
+      -- An assumption padded with reflexivity contributes no new conclusion.
+      -- This check runs at reducible transparency even for closed samples.
+      let obvious (t : Expr) : Lean.Meta.MetaM Bool := do
+        if t.isConstOf ``True then return true
+        unless t.isAppOfArity ``Eq 3 || t.isAppOfArity ``Iff 2 do return false
+        return ← Lean.Meta.isDefEq t.appFn!.appArg! t.appArg!
       let rec parts (p : Expr) : Lean.Meta.MetaM (Array Expr) := do
         let t ← expose p
         if t.isAppOfArity ``And 2 then
           return (← parts t.appFn!.appArg!) ++ (← parts t.appArg!)
+        if let .forallE _ guard body _ := t then
+          if !body.hasLooseBVar 0 && (← Lean.Meta.isProp guard) then
+            if ← (← parts guard).allM obvious then
+              return ← parts body
         return #[t]
       let same (a b : Expr) : Lean.Meta.MetaM Bool := do
         if ← Lean.Meta.isDefEq a b then return true
@@ -74,10 +85,10 @@ run_cmd do
               throwError "Claim {n} has contradictory premises"
         let needed ← parts conclusion
         if ← needed.allM fun q => do
-            if q.isConstOf ``True then return true
+            if ← obvious q then return true
             supplied.anyM (same q) then
           if let #[q] := needed then
-            if q.isAppOfArity ``Eq 3 && !(← supplied.anyM (Lean.Meta.isDefEq q)) then
+            if q.isAppOfArity ``Eq 3 && !(← obvious q) && !(← supplied.anyM (Lean.Meta.isDefEq q)) then
               throwError "Claim {n} assumes its conclusion in reverse"
           throwError "Claim {n} assumes its conclusion"
       compare result #[checked.type] claim.type

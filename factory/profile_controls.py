@@ -1,5 +1,5 @@
 """Typed changes for the supplemental profiles, including actual faulty CPU runs."""
-from .controls import CONTROLS, RESULT_PROOFS, Control
+from .controls import CONTROLS, RESULT_PROOFS, Control, wallet_audit, wallet_extra
 from .projects import Failure
 from .pair_cases import PAIRS
 
@@ -41,11 +41,20 @@ ROW = Control("Flip bit 0 of the first ONNX byte.", "翻转首个 ONNX 字节的
               tactic="""intro h
   have obs := (changed.cell h changed.cells[0] (List.getElem_mem _)).2.2.1
   exact absurd obs (by decide +kernel)""")
-VIEM = Control("Replace the observed SDK status 600 with 200.", "把实测 SDK 状态 600 改为 200。",
-               "{ @ with final := { @.final with code := 200 } }")
+VIEM = Control(
+    "Revert the last transaction at status 600. Check the committed slots and the opposite retry decision.",
+    "保留状态码 600，让末笔交易回滚，复核提交位置和相反的重试决策。",
+    """{ @ with transactions := @.transactions.modify 2 fun tx =>
+  let receipt := { tx.receipt with ok := false, logs := [] }
+  { tx with receipt := receipt, root := { tx.root with ok := false } } }""",
+    extra=wallet_extra("viem"), audit=wallet_audit(policy=True))
 EDITS = {
-    "wallet": Control("Remove the mined receipt journal.", "移除已打包交易的收据日志。",
-                      "{ @ with trace := { @.trace with journal := [] } }"),
+    "wallet": Control(
+        "Omit the last call index with polls and receipts fixed. Recheck confirmation and transaction attribution.",
+        "保留轮询和收据，省略末次调用的编号，复核确认状态与交易归属。",
+        """{ @ with trace := { @.trace with journal := @.trace.journal.modify 0 fun row =>
+  { row with callIndices := row.callIndices.dropLast } } }""",
+        extra=wallet_extra("recording"), audit=wallet_audit()),
     "viem-allowed": VIEM, "viem-blocked": VIEM,
     "encode": Control("Shorten the first encoded request.", "截短第一组编码请求。", "@.modify 0 List.dropLast"),
     "produce": Control("Discard the pending consolidation.", "丢弃等待中的合并请求。",
@@ -58,9 +67,10 @@ EDITS = {
                          tactic=CONTROLS["lean-mxfp4-convert"].tactic.replace("Literal", "Image")),
 }
 
-DECISION = "exact fun h => absurd h.2 (by decide +kernel)"
+DECISION = """intro h
+  exact absurd (congrArg Wallet.Trace.Decision.transactionByCall h.2) (by decide +kernel)"""
 VIEM_DECISION = """intro h
-  exact absurd (congrArg Wallet.Evm.FallbackRun.Decision.sdkStatus h.2) (by decide +kernel)"""
+  exact absurd (congrArg Wallet.Evm.FallbackRun.Decision.observedCommitted h.2) (by decide +kernel)"""
 REFUTE = {
     "wallet": DECISION,
     "viem-allowed": VIEM_DECISION,

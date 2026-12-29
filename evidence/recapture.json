@@ -1299,6 +1299,26 @@
           "second": "04b7d5d8d44ffea539f58e1687f5160b3d6f5b8b0fdd0a25a2e9201372cee472"
         }
       },
+      "peftGrid": {
+        "afterLE": "010000c00000c0bf",
+        "basis": [
+          0,
+          0,
+          1
+        ],
+        "beforeLE": "000000c00000c0bf",
+        "byteOffset": 160,
+        "different": 56,
+        "editedSHA256": "989ea4cbc2e9c0e56343099a46bb216845336822824fd209d46b3dbdce84406e",
+        "grid": 125,
+        "outputSHA256": "9166a2c8155e93349f6111cf8bcf05608a695cf0b82f25f4e3cfe7cd7855d64c",
+        "sample": [
+          2,
+          -1,
+          0
+        ],
+        "sampleLE": "0000b0c000006841"
+      },
       "proofSHA256": "937b7dc4290a7fd79f15a59aa3774f76ec0fd1e1bfb441616de6703f52667540",
       "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
       "theorems": 23

@@ -14,6 +14,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from . import peft
 from .anchors import ANCHORS, Anchor
 from .controls import CONTROLS, RESULT_PROOFS, Control, control_source, intervention_check
 from .projects import AUDIT, HERE, TOOLCHAIN, Failure, Project, check_revision, command, modules, read_lock
@@ -376,8 +377,11 @@ def check_one(root: Path, project: Project, artifacts: Path | None = None) -> di
         proof = issue(folder, case, originals, scratch / "original")
         source = proof.read_bytes()
         count, dependency = kernel_audit(folder, scratch, source)
+        physical = peft.replay(folder, scratch, originals, blobs, proof, invoke) if project.name == "lean-lora" else None
         control = control_audit(folder, scratch, CONTROLS[project.name], ANCHORS[project.name],
                                 control_source(project.name))
+        if physical is not None:
+            control["oneBit"] = physical
         reject_case(folder, case, originals, scratch)
 
         inputs, _ = file_checks(folder, case, originals, blobs, scratch, proof)

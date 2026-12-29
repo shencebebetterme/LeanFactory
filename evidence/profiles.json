@@ -581,9 +581,9 @@
         "leanchecker": true,
         "refuted": "accepted",
         "resultRefuted": "certified",
-        "sha256": "ec2b56b74b9962e33355b62c86d9516916bc2b7fce41b038fc4f825c8b974ede",
+        "sha256": "c9a6ce4a4545037cf021a10d508957434fbaa3096edfc59934a6b3ad56c670aa",
         "target": "sample",
-        "theorems": 5
+        "theorems": 25
       },
       "dependency": {
         "file": "Wallet/Recording.lean",
@@ -631,9 +631,9 @@
         "leanchecker": true,
         "refuted": "executed",
         "resultRefuted": "certified",
-        "sha256": "0c18708383894cafefaaff1c5a08f523d61c495b1fac5c915b72648aebb82518",
+        "sha256": "c36e833ba621b3687a307147d46d6763d52b56261fff3afbb799e3aa2dbe5ce9",
         "target": "sample",
-        "theorems": 5
+        "theorems": 27
       },
       "dependency": {
         "file": "Wallet/Retry.lean",
@@ -684,9 +684,9 @@
         "leanchecker": true,
         "refuted": "executed",
         "resultRefuted": "certified",
-        "sha256": "0c18708383894cafefaaff1c5a08f523d61c495b1fac5c915b72648aebb82518",
+        "sha256": "c36e833ba621b3687a307147d46d6763d52b56261fff3afbb799e3aa2dbe5ce9",
         "target": "sample",
-        "theorems": 5
+        "theorems": 27
       },
       "dependency": {
         "file": "Wallet/Retry.lean",

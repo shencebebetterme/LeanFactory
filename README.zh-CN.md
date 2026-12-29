@@ -109,6 +109,8 @@ python3 factory.py --root ../one-checkout certify lean-ai-labs --profile MiniCol
 
 要检查同一命令下的两份输入能否误用对方的证书，可以运行 `python3 factory.py --root ../one-checkout crosscheck lean-ai-labs --report ../pairs.json`。这会核对该项目 [BatchNorm 对照](evidence/COMPARISONS.md)的全部 81 种配对，覆盖等价的 JSON 写法和同一拒绝记录的两种版本。[验证记录](evidence/README.md)说明如何读退出码矩阵。
 
+另有两组[实测与反例](evidence/CONTROL_CASES.md#相同的观测能否支持不同的结论)。翻转 PEFT 权重的一位，原样本输出不变，125 个 CPU 测试输入中却有 56 个输出改变。两份钱包记录的收据完全相同，同一条日志却归属不同的调用。
+
 ## 复现全部项目
 
 ```sh

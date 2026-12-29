@@ -1,47 +1,75 @@
 /- Normalize obvious unused arguments, local proofs and projections on
    explicit constructors. The input is a compiled expression. -/
 open Lean in
+private def replayProjection? (env : Environment) (e : Expr) : Option Expr := do
+  if let .proj n i base := e then
+    let data := base.consumeMData
+    let .const name _ := data.getAppFn | none
+    let some (.ctorInfo c) := env.find? name | none
+    guard (c.induct == n)
+    return ← data.getAppArgs[c.numParams + i]?
+  let .const f _ := e.getAppFn | none
+  let proj ← env.getProjectionFnInfo? f
+  let args := e.getAppArgs
+  let base ← args[proj.numParams]?
+  let data := base.consumeMData
+  guard (data.isAppOf proj.ctorName)
+  let field ← data.getAppArgs[proj.numParams + proj.i]?
+  return (mkAppN field (args.extract (proj.numParams + 1) args.size)).headBeta
+
+open Lean in
 private def cleanReplayTerm (e : Expr) : Lean.Meta.MetaM Expr := do
   let env ← getEnv
   let t ← Lean.Core.betaReduce (← Lean.Meta.zetaReduce e)
   Lean.Meta.transform t (post := fun a => do
+    if let some v := replayProjection? env a then return .done v
     if a.isProj then return .done (← Lean.Meta.whnfR a)
-    let .const f _ := a.getAppFn | return .done a
-    let some proj := env.getProjectionFnInfo? f | return .done a
-    let args := a.getAppArgs
-    let some base := args[proj.numParams]? | return .done a
-    let data := base.consumeMData
-    if !data.isAppOf proj.ctorName then return .done a
-    let some field := data.getAppArgs[proj.numParams + proj.i]? | return .done a
-    return .done (mkAppN field (args.extract (proj.numParams + 1) args.size)).headBeta)
+    return .done a)
 
-/- Two names in unrelated conjuncts do not demonstrate that a checked
-   fact supports an application of a rule. Inspect the value arguments.
-   Binder annotations alone cannot supply evidence. -/
+/- Inspect a formal parameter in its own declaration. Never substitute
+   the concrete record or proof into a checker. -/
 open Lean in
-private def replayArgUsed (env : Environment) (fn : Expr) (i : Nat) : Bool := Id.run do
-  let .const n _ := fn | return true
-  let some decl := env.find? n | return true
-  let some value := decl.value? true | return true
-  let mut t := value
+private def replayParamBody? (env : Environment) (fn : Expr) (i : Nat) : Option Expr := do
+  let .const n _ := fn | none
+  let decl ← env.find? n
+  let mut t ← decl.value? true
   for _ in [:i] do
-    let .lam _ _ b _ := t.consumeMData | return true
+    let .lam _ _ b _ := t.consumeMData | none
     t := b
-  let .lam _ _ b _ := t.consumeMData | return true
-  return b.hasLooseBVar 0
+  let .lam _ _ b _ := t.consumeMData | none
+  return b
 
-/- In an existential elimination the argument to the rule is a bound
-    proof. Mark that binder in the closed expression, so an unrelated
-    application in the same branch cannot supply the link. -/
+/- Follow an occurrence through thin wrappers, dropping dead lets, ignored
+   parameters and unselected fields. A large or opaque body is treated
+   conservatively as a possible use. This is a bounded syntactic check. -/
 open Lean in
-private def usesCaseProof (env : Environment) (rule : Name) (k : Expr) : Bool := Id.run do
-  let .lam _ _ rest _ := k.consumeMData | return false
-  let .lam _ _ body _ := rest.consumeMData | return false
-  let proof : FVarId := ⟨`replayCaseProof⟩
-  let marked := body.instantiate1 (mkFVar proof)
-  return (marked.find? fun e =>
-    e.isApp && e.isAppOf rule && e.appArg!.containsFVar proof &&
-      replayArgUsed env e.getAppFn (e.getAppNumArgs - 1)).isSome
+private def replayFlows (env : Environment) (e : Expr) (idx : Nat) : Nat → Bool
+  | 0 => e.hasLooseBVar idx
+  | fuel + 1 => Id.run do
+    unless e.hasLooseBVar idx do return false
+    if e.approxDepth > 32 then return true
+    let t := e.consumeMData
+    if let some v := replayProjection? env t then return replayFlows env v idx fuel
+    match t with
+    | .letE _ _ v b _ => return replayFlows env (b.instantiate1 v) idx fuel
+    | .lam _ _ b _ => return replayFlows env b (idx + 1) fuel
+    | .app .. =>
+      let fn := t.getAppFn
+      if fn.isLambda then return replayFlows env t.headBeta idx fuel
+      if replayFlows env fn idx fuel then return true
+      let args := t.getAppArgs
+      for h : i in [:args.size] do
+        if replayFlows env args[i] idx fuel then
+          let some b := replayParamBody? env fn i | return true
+          if replayFlows env b 0 fuel then return true
+      return false
+    | _ => return true
+
+open Lean in
+private def replayArgUsed (env : Environment) (fn : Expr) (i : Nat) : Bool :=
+  match replayParamBody? env fn i with
+  | none => true
+  | some b => replayFlows env b 0 10
 
 private structure ReplayUse where
   rule : Bool := false
@@ -68,10 +96,11 @@ private partial def replayUses (env : Environment) (rule witness : Name) (e : Ex
     let args := e.getAppArgs
     let mut parts : Array ReplayUse := #[]
     for h : i in [:args.size] do
-      if replayArgUsed env fn i then
-        parts := parts.push (replayUses env rule witness args[i] statement)
-      else
+      let part := replayUses env rule witness args[i] statement
+      if (part.rule || part.witness || part.linked) && !replayArgUsed env fn i then
         parts := parts.push {}
+      else
+        parts := parts.push part
     let hasWitness := parts.any (·.witness)
     -- Direct application, application of a proved equivalence,
     -- transport along an observed equality, or existential elimination.
@@ -82,7 +111,15 @@ private partial def replayUses (env : Environment) (rule witness : Name) (e : Ex
       ((fn.isConstOf ``Eq.mp || fn.isConstOf ``Eq.mpr) &&
          parts[2]?.any (·.witness) && parts[3]?.any (·.rule)) ||
       (fn.isConstOf ``Exists.casesOn && parts[3]?.any (·.witness) && parts[4]?.any (·.rule) &&
-        args[4]?.any (usesCaseProof env rule))
+        args[4]?.any fun k => Id.run do
+          -- Mark the eliminated proof with a fresh syntactic name. Reuse the
+          -- argument check so an ignored proof in this branch cannot count.
+          let .lam _ _ rest _ := k.consumeMData | return false
+          let .lam _ _ body _ := rest.consumeMData | return false
+          let marker := witness ++ `replayCaseProof
+          if body.getUsedConstants.contains marker then return false
+          let marked := body.instantiate1 (mkConst marker)
+          return (replayUses env rule marker marked).linked)
     return { rule := head.rule || parts.any (·.rule), witness := head.witness || hasWitness,
              linked := connected || head.linked || parts.any (·.linked) }
   | _ => {}

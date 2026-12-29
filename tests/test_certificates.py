@@ -28,7 +28,7 @@ class Scorecard(unittest.TestCase):
         self.assertEqual(sum(c["theorems"] for c in data.values()), 224)
         self.assertEqual(sum(len(c["compared"]) for c in captures.values()), 98 + sum(len(p.files) for p in PAIRS.values()))
         self.assertEqual(sum(c["theorems"] for c in captures.values()), 328)
-        self.assertEqual(sum(p["control"]["theorems"] for p in proofs.values()), 147)
+        self.assertEqual(sum(p["control"]["theorems"] for p in proofs.values()), 210)
         for name, card in data.items():
             self.assertEqual(card["commands"], CASES[name].commands())
             self.assertIn(card["record"], card["witnessType"])
@@ -48,6 +48,10 @@ class Scorecard(unittest.TestCase):
             lambda c, l: c[0]["control"].update(target="different.input"),
             lambda c, l: c[0]["control"].update(resultRefuted=c[0]["dependency"]["witness"]),
             lambda c, l: c[0]["control"].update(sha256="a" * 64),
+            lambda c, l: next(r for r in c if r["name"] == "lean-lora")["control"]["oneBit"].update(verify=False),
+            lambda c, l: next(r for r in c if r["name"] == "lean-lora")["control"].pop("oneBit"),
+            lambda c, l: next(r for r in l if r["name"] == "lean-lora")["peftGrid"].update(different=100),
+            lambda c, l: next(r for r in l if r["name"] == "lean-lora").pop("peftGrid"),
             lambda c, l: c[0].update(commands="echo success"),
             lambda c, l: c[0].update(diagnostic=""),
             lambda c, l: c[0]["proof"].update(leanchecker=False),
@@ -76,7 +80,7 @@ class Scorecard(unittest.TestCase):
         self.assertEqual(len(rows), 16 + len(PAIRS))
         self.assertEqual(sum(len(r["inputs"]) for r in rows.values()), 19 + len(PAIRS))
         self.assertEqual(sum(r["theorems"] for k, r in rows.items() if k not in PAIRS), 117)
-        self.assertEqual(sum(r["control"]["theorems"] for k, r in rows.items() if k not in PAIRS), 129)
+        self.assertEqual(sum(r["control"]["theorems"] for k, r in rows.items() if k not in PAIRS), 193)
         self.assertEqual(len({(r["project"], i["path"]) for r in rows.values() for i in r["inputs"]}), 19 + len(PAIRS))
         self.assertEqual(sum(r["rejection"] is not None for r in rows.values()), 7)
         self.assertFalse(rows["viem-blocked"]["observation"]["valid"])
@@ -144,9 +148,15 @@ class Scorecard(unittest.TestCase):
                 lean("FactoryReplay", "import Rule\ndef sample : Nat := 7\n"
                      "abbrev Alias (n : Nat) := 7 = n\n"
                      "def Mask (n : Nat) : Prop := 7 = n\n"
+                     "def Hide (p : Prop) : Prop := p\n"
                      "def Fixed (_ : Nat) : Nat := 7\n"
                      "def ignoreFact (_ : Nat.succ sample = 8) : Nat.succ sample = 8 := rfl\n"
                      "theorem ignoreBoth (_ : 7 = sample) : 7 = sample := rfl\n"
+                     "theorem forwardDrop (h : 7 = sample) : 7 = sample := ignoreBoth h\n"
+                     "theorem keep (h : 7 = sample) : 7 = sample := h\n"
+                     "theorem letDrop (h : 7 = sample) : 7 = sample := by have _unused := h; rfl\n"
+                     "def skipProjection (h : Nat.succ sample = 8) : Nat.succ sample = 8 :=\n"
+                     "  (And.intro (show Nat.succ sample = 8 from rfl) h).left\n"
                      "def HiddenFalse (n : Nat) : Prop := False ∧ n = n\n"
                      f"theorem accepted {accepted}\n"
                      f"theorem claim {claim}\n-- sound sample accepted\n")
@@ -196,11 +206,32 @@ class Scorecard(unittest.TestCase):
                 with self.subTest(name=name), self.assertRaisesRegex(Failure, reason):
                     probe(claim=claim)
 
+            # Neither a tautological conjunct nor an alias turns a supplied fact
+            # into a new result. All these examples compile in the kernel.
+            for claim in [
+                "(_h : 7 = sample) : 7 = sample ∧ sample = sample := ⟨sound sample accepted, rfl⟩",
+                "(_h : 7 = sample) : (Mask sample ↔ Mask sample) ∧ 7 = sample := ⟨Iff.rfl, sound sample accepted⟩",
+                ": Nat.succ sample = 8 ∧ sample = sample := ⟨congrArg Nat.succ (sound sample accepted).symm, rfl⟩",
+                ": sample = sample := (sound sample accepted).symm.trans (sound sample accepted)",
+                "(_h : True → Mask sample) : 7 = sample := sound sample accepted",
+                "(_h : (True ∧ sample = sample) → Mask sample) : 7 = sample := sound sample accepted",
+                "(_h : " + "Hide (" * 7 + "Mask sample" + ")" * 7 + ") : 7 = sample := sound sample accepted",
+            ]:
+                with self.subTest(claim=claim), self.assertRaisesRegex(Failure, "assumes its conclusion"):
+                    probe(claim=claim)
+            with self.assertRaisesRegex(Failure, "alias limit"):
+                probe(claim="(_h : " + "Hide (" * 33 + "Mask sample" + ")" * 33 +
+                      ") : 7 = sample := sound sample accepted")
+            self.assertIn("LEANFACTORY_DEPENDENCY Rule", probe(claim=": 7 = sample := keep (sound sample accepted)"))
+
             # A proof can mention both dependencies without applying the rule to that witness.
             for term in [
                 ": 7 = sample ∧ Nat.succ sample = 8 := ⟨sound sample rfl, accepted⟩",
                 ": 7 = sample := ignoreBoth (sound sample accepted)",
                 ": 7 = sample := sound sample (ignoreFact accepted)",
+                ": 7 = sample := forwardDrop (sound sample accepted)",
+                ": 7 = sample := letDrop (sound sample accepted)",
+                ": 7 = sample := sound sample (skipProjection accepted)",
                 ": (accepted = accepted) → 7 = sample := fun _ => sound sample rfl",
             ]:
                 with self.subTest(term=term), self.assertRaisesRegex(Failure, "does not connect"):
@@ -213,13 +244,19 @@ class Scorecard(unittest.TestCase):
             exists = ": ∃ k, Nat.succ sample = 8 ∧ k = sample := ⟨sample, rfl, rfl⟩"
             eliminate = ": 7 = sample := by\n  obtain ⟨_, hx⟩ := accepted\n  exact sound sample "
             self.assertIn("LEANFACTORY_DEPENDENCY Rule", probe(exists, eliminate + "hx.1"))
+            for arg in ["rfl", "(ignoreFact hx.1)", "(skipProjection hx.1)"]:
+                with self.subTest(arg=arg), self.assertRaisesRegex(Failure, "does not connect|omits"):
+                    probe(exists, eliminate + arg)
             with self.assertRaisesRegex(Failure, "does not connect|omits"):
-                probe(exists, eliminate + "rfl")
+                probe(exists, ": 7 = sample ∧ 7 = sample := by\n  obtain ⟨_, hx⟩ := accepted\n"
+                      "  exact ⟨sound sample rfl, forwardDrop (sound sample hx.1)⟩")
 
             # Closed proofs can instantiate misleading general library rules.
             for ty, body in [
                 ("(h : Nat.succ n = 8) : Nat.succ n = 8 := h",
                  "congrArg Nat.pred (sound sample accepted)"),
+                ("(h : Nat.succ n = 8) : Nat.succ n = 8 ∧ n = n := ⟨h, rfl⟩",
+                 "congrArg Nat.pred (sound sample accepted).1"),
                 (": Nat.succ n = 8 ↔ Nat.succ n = 8 := Iff.rfl",
                  "congrArg Nat.pred ((sound sample).mp accepted)"),
                 ("(h : True ∧ Nat.succ n = 8) : 8 = Nat.succ n := h.2.symm",

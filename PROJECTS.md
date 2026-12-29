@@ -665,7 +665,7 @@ python3 scripts/verify_peft.py --certificate "$out"/Proof.lean examples/conv1d
 
 Exit 0 · 退出码 0
 
-**Kernel control · 内核反例** Flip one stored bit in the merged projection.<br>翻转合并后实存权重的一位。
+**Kernel control · 内核反例** Flip one weight bit at a zero input coordinate. Rebind the decoded weight and show that the sampled outputs still agree but a basis vector exposes the error.<br>在输入为零的坐标上翻转一个权重位。同步解码后，实测输出仍一致，基向量却能暴露偏差。
 
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
@@ -680,7 +680,7 @@ capturedMerge : Lora.Peft.Spec record captured
 This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
-def changed := { captured with candidate := captured.candidate.modify 0 (fun w => w.modify 0 (· ^^^ 1)) }
+def changed := { captured with candidate := captured.candidate.modify 4 (fun w => w.modify 0 (· ^^^ 1)) }
 ```
 
 </details>
@@ -2450,7 +2450,7 @@ python3 scripts/verify.py examples/evm/atomic.json "$out"/Proof.lean
 
 Exit 0 · 退出码 0
 
-**Kernel control · 内核反例** Set gas use on the first mined receipt to zero.<br>将首份已打包交易收据的耗气量改为零。
+**Kernel control · 内核反例** Move a log to the next frame with all receipts fixed. Recheck its position and owner.<br>保留全部收据，把一条日志移到下一帧，复核日志位置与所属调用。
 
 <details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
 
@@ -2474,7 +2474,11 @@ certified : sample.Evidence ∧
 This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
 
 ```lean
-def changed := { sample with transactions := sample.transactions.modify 0 (fun tx => { tx with receipt := { tx.receipt with gasUsed := 0 } }) }
+def changed := { sample with transactions := sample.transactions.modify 0 fun tx =>
+  let logs := (tx.children.take 1).flatMap (fun a : Wallet.Evm.Action => a.frame.logs)
+  let xs := tx.children.modify 0 fun a => { a with frame := { a.frame with logs := [] } }
+  { tx with children := xs.modify 1 fun a =>
+    { a with frame := { a.frame with logs := logs ++ a.frame.logs } } } }
 ```
 
 </details>
@@ -2496,7 +2500,7 @@ python3 scripts/verify.py --wallet examples/sdk/atomic.json "$out"/Proof.lean
 
 Issue · 发证 0 · Verify · 核验 0
 
-**Kernel control · 内核反例** Remove the mined receipt journal.<br>移除已打包交易的收据日志。
+**Kernel control · 内核反例** Omit the last call index with polls and receipts fixed. Recheck confirmation and transaction attribution.<br>保留轮询和收据，省略末次调用的编号，复核确认状态与交易归属。
 
 ```lean
 Wallet.Recording.evidence : ∀ {x : Wallet.Recording}, x.valid = true → x.Evidence
@@ -2533,7 +2537,7 @@ python3 scripts/verify.py --viem examples/viem/method-not-found.json "$out"/Proo
 
 Issue · 发证 0 · Verify · 核验 0
 
-**Kernel control · 内核反例** Replace the observed SDK status 600 with 200.<br>把实测 SDK 状态 600 改为 200。
+**Kernel control · 内核反例** Revert the last transaction at status 600. Check the committed slots and the opposite retry decision.<br>保留状态码 600，让末笔交易回滚，复核提交位置和相反的重试决策。
 
 ```lean
 Wallet.Evm.FallbackRun.evidence : ∀ {x : Wallet.Evm.FallbackRun}, x.executionMatches = true → x.Evidence
@@ -2569,7 +2573,7 @@ python3 scripts/verify.py --viem examples/viem/anvil.json "$out"/Proof.lean
 
 Issue · 发证 1 · Verify · 核验 0
 
-**Kernel control · 内核反例** Replace the observed SDK status 600 with 200.<br>把实测 SDK 状态 600 改为 200。
+**Kernel control · 内核反例** Revert the last transaction at status 600. Check the committed slots and the opposite retry decision.<br>保留状态码 600，让末笔交易回滚，复核提交位置和相反的重试决策。
 
 ```lean
 Wallet.Evm.FallbackRun.evidence : ∀ {x : Wallet.Evm.FallbackRun}, x.executionMatches = true → x.Evidence

@@ -1,0 +1,71 @@
+/- The PEFT fixture stores a transposed 3 × 2 FP32 matrix. Word 4 is
+   the coefficient for input 2 and output 0. Flipping its low bit changes
+   -5/2 by -2⁻²². Recheck this decoding against the bytes independently. -/
+def adjusted : Lora.Case := { record with
+  candidate := fun i j => record.candidate i j -
+    (if i.val = 2 ∧ j.val = 0 then mkRat 1 4194304 else 0) }
+
+def column : Fin adjusted.i := ⟨2, by decide⟩
+def row : Fin adjusted.o := ⟨0, by decide⟩
+
+theorem heldFixed :
+    changed.input = captured.input ∧ changed.split = captured.split ∧
+    changed.merged = captured.merged ∧ changed.split = changed.merged ∧
+    adjusted.input column = 0 ∧
+    List.ofFn (Lora.forward adjusted.candidate adjusted.bias adjusted.input) =
+      List.ofFn (Lora.forward record.candidate record.bias record.input) := by
+  decide +kernel
+
+theorem recordedAgain : Lora.Peft.Recorded adjusted changed := by decide +kernel
+
+theorem basisFails : Lora.forward adjusted.candidate adjusted.bias (Lora.basis column) row ≠
+    Lora.separate adjusted.base adjusted.adapter adjusted.bias (Lora.basis column) row := by
+  decide +kernel
+
+theorem resultReboundFails : ¬ Lora.Peft.Spec adjusted changed :=
+  fun h => basisFails (congrFun (h.2.1 (Lora.basis column)) row)
+
+theorem witnessReboundFails : ¬ (Lora.Peft.check adjusted changed = true) :=
+  fun h => resultReboundFails (Lora.Peft.certified h)
+
+/- This exact source is reissued with --counterexample from a temporary copy
+   of the six PEFT files. Its payload and decoded model must agree with the
+   edit above, including all coefficients that the recorded input hides. -/
+namespace OneBit
+PEFT_REISSUE
+end OneBit
+
+theorem reissuedBytes : OneBit.captured = changed := by rfl
+
+theorem reissuedModel : OneBit.record = adjusted := by
+  have entries : ∀ i : Fin 3, ∀ j : Fin 2,
+      OneBit.record.candidate i j = adjusted.candidate i j := by
+    simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
+    decide +kernel
+  have h : OneBit.record.candidate = adjusted.candidate := funext fun i => funext (entries i)
+  exact congrArg (fun c => { record with candidate := c }) h
+
+/-- For this edited layer, the exact error on output 0 depends on input 2
+    alone. A CPU run may round that error away. -/
+theorem exactError (x : Lora.Vec 3) :
+    Lora.forward adjusted.candidate adjusted.bias x row =
+    Lora.forward record.candidate record.bias x row - mkRat 1 4194304 * x column := by
+  have first : ∀ i : Fin 2, adjusted.candidate i.castSucc row = record.candidate i.castSucc row := by
+    simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
+    decide +kernel
+  have last : adjusted.candidate (Fin.last 2) row =
+      record.candidate (Fin.last 2) row - mkRat 1 4194304 := by decide +kernel
+  change Lora.total (fun i : Fin 3 => adjusted.candidate i row * x i) + record.bias row =
+    Lora.total (fun i : Fin 3 => record.candidate i row * x i) + record.bias row -
+      mkRat 1 4194304 * x (Fin.last 2)
+  conv => lhs; rw [Lora.total]
+  conv => rhs; rw [Lora.total]
+  simp only [first, last]
+  grind
+
+theorem exactAgreement (x : Lora.Vec 3) :
+    Lora.forward adjusted.candidate adjusted.bias x row =
+    Lora.forward record.candidate record.bias x row ↔ x column = 0 := by
+  rw [exactError]
+  have step : mkRat 1 4194304 ≠ 0 := by decide +kernel
+  grind
