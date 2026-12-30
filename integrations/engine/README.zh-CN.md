@@ -1,6 +1,6 @@
 # 核验 vLLM CPU 的完整生成与跨版本缓存命中
 
-[English](README.md) · [Lean 定理](Engine.lean) · [小型实采样例](sample) · [30 层实测摘要](recordings/smollm2.json) · [V1 前缀缓存规则](../vllm/README.zh-CN.md) · [批量验收与 JUnit](../ACCEPTANCE.zh-CN.md)
+[English](README.md) · [Lean 定理](Engine.lean) · [小型实采样例](sample) · [30 层实测摘要](recordings/smollm2.json) · [V1 前缀缓存规则](../vllm/README.zh-CN.md) · [批量验收与 JUnit](../ACCEPTANCE.zh-CN.md) · [跨后端逐层核对](../replicas/README.zh-CN.md)
 
 本目录验证两种会漏过单项检查的发布故障。调度器可能复用含有旧数据的物理块，worker 也可能在确认收到新权重后回滚。实验直接调用原版 vLLM 的 `LLM.generate`、V1 调度器、CPU 模型执行器和 `reload_weights`。每种场景都由同一个驱动进程和**同一个常驻 CPU worker** 完成两版模型的全部请求。另起两个独立引擎，各自直接加载对应版本并禁用前缀缓存，作为冷启动对照。
 

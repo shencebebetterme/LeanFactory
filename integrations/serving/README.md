@@ -1,6 +1,6 @@
 # Check the weight handoff, vLLM dispatch and physical KV access together
 
-[中文](README.zh-CN.md) · [Acceptance guide](../ACCEPTANCE.md) · [Physical monitor](../fleet/README.md) · [vLLM V1](../vllm/README.md) · [Joint theorem](Serving.lean) · [Full vLLM generation](../engine/README.md)
+[中文](README.zh-CN.md) · [Acceptance guide](../ACCEPTANCE.md) · [Physical monitor](../fleet/README.md) · [vLLM V1](../vllm/README.md) · [Joint theorem](Serving.lean) · [Full vLLM generation](../engine/README.md) · [Cross-backend coverage](../replicas/README.md)
 
 **After a weight update, which request produced each reused prefix, and under which parameters?** Compare trainer tensors and every TP rank with the mounted and live projections, physical page history and an independent vLLM scheduling replay of the release. Allocator IDs may differ. Each hit must trace back to the same original writer, position, full prefix and version. The physical writer and reader must share the same page and allocation generation.
 

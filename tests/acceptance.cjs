@@ -51,6 +51,19 @@ async function check(browser, input, width) {
         if (hash) assert.ok(visible.includes(hash))
       }
     }
+    if (details.replicas) {
+      assert.match(visible, /Backend reviews/)
+      for (const hit of details.conflicts) {
+        assert.ok(visible.includes(hit.first.value.slice(0, 16)))
+        assert.ok(visible.includes(hit.again.value.slice(0, 16)))
+      }
+    }
+    if (details.local?.merchant?.journal) {
+      const diff = details.local.merchant.journal
+      for (const item of [diff.extra, diff.missing].filter(Boolean)) {
+        for (const k of ["orderId", "blockHash", "txHash", "delta"]) assert.ok(visible.includes(String(item[k])))
+      }
+    }
     if (row.direction === "iceberg") {
       if (details.evolution?.nameReuse) {
         assert.ok(visible.includes(details.evolution.nameReuse.path))

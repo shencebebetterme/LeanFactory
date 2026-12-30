@@ -103,6 +103,30 @@ def runtime(folder, refuted):
              and len(credit["entries"]) == 2, "incomplete runtime control")
 
 
+def cutover(folder, refuted):
+    model, table, credit = [read(folder / "cases" / name / "result.json")["details"] for name in DIRECTIONS]
+    backends = model["replicas"]
+    need([b["id"] for b in backends] == ["native", "tp2"] and
+         all(b["status"] == "accepted" and b["words"] == 65536 and b["claims"] == 4 for b in backends),
+         "incomplete native or TP capture")
+    orders, ledger = table["checks"]
+    need([c["binding"]["snapshotId"] for c in (orders, ledger)] == [202, 303] and
+         all(c["baseline"]["engine"] == "flink-iceberg-bounded" and c["baseline"]["accepted"]
+             for c in (orders, ledger)), "missing Flink snapshot")
+    if refuted:
+        need(sorted(r["key"][1:] for r in model["conflicts"]) == [[0, 42], [1, 42]],
+             "missing version-42 conflict")
+        need(orders["changes"]["added"] == 1 and ledger["changes"]["removed"] == 6,
+             "missing Flink comparison discrepancies")
+        w = credit["local"]["merchant"]["journal"]
+        need(w["sameTransferDifferentOrder"] and w["extra"]["orderId"] == 4101
+             and w["missing"]["orderId"] == 4102 and w["extra"]["delta"] == 1000000,
+             "missing Anvil journal witness")
+    else:
+        need(model["jointStatus"] == "accepted" and len(credit["entries"]) == 2
+             and credit["local"]["merchant"]["coverage"]["kernelReceipts"] == 5, "incomplete cutover")
+
+
 def reproduce(stage, options, code, local):
     owner, locked, plan = stage / "intent.json", stage / "sealed.json", stage / "plan.json"
     intent = run(CLI, "intent", plan, "--out", owner)
@@ -114,6 +138,8 @@ def reproduce(stage, options, code, local):
     summary = checks(out, code, local, status)
     if stage.name in {"runtime", "divergence"}:
         runtime(out, stage.name == "divergence")
+    if stage.name in {"cutover", "mismatch"}:
+        cutover(out, stage.name == "mismatch")
     need(run(CLI, *args, "--verify", out, code=code)["replayed"], "review did not replay")
     return summary
 
@@ -181,7 +207,8 @@ def main():
         run(CLI, "setup", *options)
     result = {"schema": 1, "scenarios": {}}
     for label, code in (("sample", 0), ("physical", 0), ("reject", 1),
-                        ("runtime", 0), ("divergence", 1), ("waiting", 3), ("overlap", 1), ("alternate", 0)):
+                        ("runtime", 0), ("divergence", 1), ("cutover", 0), ("mismatch", 1),
+                        ("waiting", 3), ("overlap", 1), ("alternate", 0)):
         workspace = out / label
         run(CLI, "init", "--scenario", label, "--root", root, "--out", workspace)
         local = "accepted" if label == "overlap" else VERDICTS[code]

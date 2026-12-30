@@ -39,6 +39,8 @@ def alternative(kind: str, dest: Path):
 
 
 EXERCISES = {
+    "cutover": {"rollout": "matched", "iceberg": "flink", "credit": "anvil"},
+    "mismatch": {"rollout": "collision", "iceberg": "legacy", "credit": "amount-only"},
     "runtime": {"rollout": "generate", "iceberg": "ids", "credit": "agree"},
     "divergence": {"rollout": "stale", "iceberg": "names", "credit": "fork"},
     "physical": {"rollout": "reset", "iceberg": "equality", "credit": "iris"},
@@ -48,7 +50,21 @@ EXERCISES = {
 
 
 def exercise(root, kind, case, dest):
-    if kind == "rollout" and case in ("generate", "stale"):
+    if kind == "rollout" and case in ("matched", "collision"):
+        from integrations.replicas.demo import stage
+        stage(case, dest)
+    elif kind == "iceberg" and case in ("flink", "legacy"):
+        from integrations.iceberg.pack import package
+        source = INTEGRATIONS / "iceberg/flink/sample"
+        candidate = "legacy.json" if case == "legacy" else "duckdb.json"
+        folders = [source / name for name in ("orders", "ledger")]
+        package(dest, [(p.name, p / "snapshot.json", p / "flink.json", p / candidate) for p in folders])
+    elif kind == "credit" and case in ("anvil", "amount-only"):
+        src = INTEGRATIONS / "anvil/fixture"
+        shutil.copytree(src / "credit", dest)
+        if case == "amount-only":
+            shutil.copyfile(src / "amount-only.csv", dest / "merchant/journal.csv")
+    elif kind == "rollout" and case in ("generate", "stale"):
         from integrations.engine.demo import stage
         stage("reset" if case == "generate" else "stale", dest)
     elif kind == "iceberg" and case in ("ids", "names"):

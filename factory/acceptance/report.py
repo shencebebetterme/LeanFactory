@@ -118,6 +118,24 @@ def engine_checks(details):
                   "Decision / 结果"], rows) + "".join(findings)
 
 
+def payment_faults(details):
+    local = details.get("local") or {}
+    faults = [[name, STATUS[item["status"]], item.get("reason") or ", ".join(item.get("failed", ())) or "—"]
+              for name, item in local.items() if item["status"] != "accepted"]
+    text = table(["Check / 检查", "Result / 结论", "Reason / 原因"], faults)
+    gap = local.get("merchant", {}).get("journal")
+    if gap:
+        for k, title in (("extra", "Excess posting / 多记流水"), ("missing", "Missing posting / 漏记流水")):
+            item = gap[k]
+            if not item:
+                continue
+            text += finding(title, [
+                ("View / 观察序号", gap["frame"]), ("Order / 订单", item["orderId"]),
+                ("Delta / 最小单位", item["delta"]), ("Chain / 链", item["chainId"]), ("Token / 代币", item["token"]),
+                ("Block / 区块", item["blockHash"]), ("Tx / 交易", item["txHash"]), ("Log / 日志序号", item["logIndex"])])
+    return text
+
+
 def payments(details):
     rows = details.get("entries", [])
     info = table(["Order / 订单", "Gross / 销毁", "Fee / 费用", "Net / 铸币", "Posted¹ / 入账",
@@ -126,6 +144,7 @@ def payments(details):
                                        "depth", "eligible")] for c in rows])
     if rows:
         info += '<small>¹ Net for the order and transfer in base units · 同单同日志的净入账，按最小单位计</small>'
+    info += payment_faults(details)
     for row in rows:
         if row.get("orderId") in details.get("unmatchedOrders", []):
             info += finding(f'Unmatched order / 未匹配订单 {row["orderId"]}', [
@@ -136,6 +155,10 @@ def payments(details):
         info += table(["Observer / 观察方", "Local review / 单项核验"],
                       [[details["observers"][role], STATUS[details["checks"][role]["status"]]]
                        for role in ("primary", "peer")])
+        for role in details.get("failedObservers", []):
+            report = details["checks"][role]
+            info += finding(details["observers"][role], [("Result / 结论", report["summary"])])
+            info += payment_faults(report["details"])
         issue = details.get("first")
         if issue:
             header = issue.get("header") or {}
@@ -157,6 +180,16 @@ def pool(trace):
 
 def serving(details):
     info = ""
+    if details.get("replicas"):
+        info += table(["Model / 模型", "Versions / 版本", "Required layers / 应有层数"],
+                      [[details["model"], details["versions"], details["layers"]]])
+        info += table(["Backend / 后端", "Profile / 路径", "Words / 元素", "Identities / 逐层标识",
+                       "Local review / 单项", "Issue / 差异"],
+                      [[c["id"], c["scope"], c["words"], c["claims"], STATUS[c["status"]],
+                        (c["first"] or {}).get("kind")] for c in details["replicas"]])
+        info += table(["Version / 版本", "Layer / 层", "Backend / 后端", "SHA-256", "Backend / 后端", "SHA-256"],
+                      [[c["key"][2], c["key"][1], c["first"]["id"], c["first"]["value"][:16] + "…",
+                        c["again"]["id"], c["again"]["value"][:16] + "…"] for c in details["conflicts"]])
     if "delivery" in details and "monitor" in details:
         delivery, trace = details["delivery"], details["monitor"]
         if "freshTokens" in trace:
@@ -217,6 +250,8 @@ def case(dest: Path, row):
     rel = f"cases/{label}/"
     proofs = "".join(f'<a href="{rel}{escape(p)}">{escape(p)}</a>' for p in row["proofs"])
     data = read_document(dest / rel / "result.json")
+    if "backends/report.html" in row["artifacts"]:
+        proofs = f'<a href="{rel}backends/report.html">Backend reviews · 各后端报告</a>' + proofs
     proofs += "".join(f'<a href="{rel}{escape(p)}">{escape(p)}</a>'
                       for p in row["artifacts"] if p.startswith("diffs/") and p.endswith(".json"))
     preview = json.dumps(data["details"], sort_keys=True, ensure_ascii=False, indent=2)

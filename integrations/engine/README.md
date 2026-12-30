@@ -1,6 +1,6 @@
 # Complete a vLLM CPU rollout and verify its cache hits
 
-[中文](README.zh-CN.md) · [Lean contract](Engine.lean) · [Small CPU recording](sample) · [30-layer measurements](recordings/smollm2.json) · [V1 prefix policy](../vllm/README.md) · [Acceptance and JUnit](../ACCEPTANCE.md)
+[中文](README.zh-CN.md) · [Lean contract](Engine.lean) · [Small CPU recording](sample) · [30-layer measurements](recordings/smollm2.json) · [V1 prefix policy](../vllm/README.md) · [Acceptance and JUnit](../ACCEPTANCE.md) · [Cross-backend coverage](../replicas/README.md)
 
 A scheduler can reuse the right block address with the wrong bytes. A worker can acknowledge the right weights and roll them back before its next forward. This check exercises both failures with stock vLLM `LLM.generate`, the V1 scheduler, CPU model runner and `reload_weights`. Each experiment keeps one driver and the **same persistent worker process** across both versions. Two separate engines load the corresponding checkpoints directly with prefix caching disabled, one process per version.
 

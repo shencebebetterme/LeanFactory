@@ -1,0 +1,293 @@
+{
+  "forwards": [
+    {
+      "layers": [
+        {
+          "digest": "bd47af67924d12ec88a6f751264a80fc634f30f7a598f1969b675077a6642fb2",
+          "dtype": "BF16",
+          "gateSha256": "3ed160607bb2686b0af9a5aea40a3649c8e417b9ea47b1bf455e4e140f2aae5d",
+          "intermediate": 128,
+          "layer": 0,
+          "shards": [
+            {
+              "gateSha256": "9c3582004110693ca796ab1daa6670995d0fc550fe1cef42aadb651bf02c0901",
+              "rank": 0,
+              "upSha256": "f1667ae97a70f4b85a0955bf050b832722963ce57e2845b179e6c3bfb9d65007"
+            },
+            {
+              "gateSha256": "2046b3236c1242ee9dccbc577648814308e7f48cffa5591e1241421099258c20",
+              "rank": 1,
+              "upSha256": "50e0f888516112aa7fead3ee08065d3ee2a137240e067da967f72f0ec9b52ddf"
+            }
+          ],
+          "upSha256": "a88fe0273d3fe510dd801d0301235d0e97dd4df2c4a4176e142a318c04511b94",
+          "width": 64
+        },
+        {
+          "digest": "b492e92a85cd26373abc764abade2c2d2c700ad3f8b5f78eb83c81258d9a9c7a",
+          "dtype": "BF16",
+          "gateSha256": "2f02b5d84790843a978cbc923ce2aa7015dd73f025aa2799d3b19ce29234a2ff",
+          "intermediate": 128,
+          "layer": 1,
+          "shards": [
+            {
+              "gateSha256": "ffa582205fbd71cf1c1ed7dc0b3dc99923d033af5c44d72e75703aa37f728531",
+              "rank": 0,
+              "upSha256": "b62059bbdd4e4e05b4a625bdde4fd8c2a507d6a17e2abdacc8233e60f006bb5c"
+            },
+            {
+              "gateSha256": "2674ff57523b08ec5c1d5c48b5d4a85c95174d9ef1a3100e4909bbb337efd02e",
+              "rank": 1,
+              "upSha256": "7418805d0d82e535a85294a9cfb026383dab1aabb69475afbb2d0caed707e85b"
+            }
+          ],
+          "upSha256": "ade5e16897273294ff2c8cb91685a6e4fee34548c95f5b4bfa9e8352271cb40f",
+          "width": 64
+        }
+      ],
+      "request": 101,
+      "version": 41
+    },
+    {
+      "layers": [
+        {
+          "digest": "bd47af67924d12ec88a6f751264a80fc634f30f7a598f1969b675077a6642fb2",
+          "dtype": "BF16",
+          "gateSha256": "3ed160607bb2686b0af9a5aea40a3649c8e417b9ea47b1bf455e4e140f2aae5d",
+          "intermediate": 128,
+          "layer": 0,
+          "shards": [
+            {
+              "gateSha256": "9c3582004110693ca796ab1daa6670995d0fc550fe1cef42aadb651bf02c0901",
+              "rank": 0,
+              "upSha256": "f1667ae97a70f4b85a0955bf050b832722963ce57e2845b179e6c3bfb9d65007"
+            },
+            {
+              "gateSha256": "2046b3236c1242ee9dccbc577648814308e7f48cffa5591e1241421099258c20",
+              "rank": 1,
+              "upSha256": "50e0f888516112aa7fead3ee08065d3ee2a137240e067da967f72f0ec9b52ddf"
+            }
+          ],
+          "upSha256": "a88fe0273d3fe510dd801d0301235d0e97dd4df2c4a4176e142a318c04511b94",
+          "width": 64
+        },
+        {
+          "digest": "b492e92a85cd26373abc764abade2c2d2c700ad3f8b5f78eb83c81258d9a9c7a",
+          "dtype": "BF16",
+          "gateSha256": "2f02b5d84790843a978cbc923ce2aa7015dd73f025aa2799d3b19ce29234a2ff",
+          "intermediate": 128,
+          "layer": 1,
+          "shards": [
+            {
+              "gateSha256": "ffa582205fbd71cf1c1ed7dc0b3dc99923d033af5c44d72e75703aa37f728531",
+              "rank": 0,
+              "upSha256": "b62059bbdd4e4e05b4a625bdde4fd8c2a507d6a17e2abdacc8233e60f006bb5c"
+            },
+            {
+              "gateSha256": "2674ff57523b08ec5c1d5c48b5d4a85c95174d9ef1a3100e4909bbb337efd02e",
+              "rank": 1,
+              "upSha256": "7418805d0d82e535a85294a9cfb026383dab1aabb69475afbb2d0caed707e85b"
+            }
+          ],
+          "upSha256": "ade5e16897273294ff2c8cb91685a6e4fee34548c95f5b4bfa9e8352271cb40f",
+          "width": 64
+        }
+      ],
+      "request": 102,
+      "version": 41
+    },
+    {
+      "layers": [
+        {
+          "digest": "e375bec8cd5fbe5f611f24d25a1be4696bf8b975dc7ab095884afadf15660283",
+          "dtype": "BF16",
+          "gateSha256": "a94dc4cc70a2d54d92b18632549202ee1127a66a3d651c45e4b1389e0ffae5d7",
+          "intermediate": 128,
+          "layer": 0,
+          "shards": [
+            {
+              "gateSha256": "2d23aaba1a7a216c8998c7ad332d0394b42a96355e2472fcfc3d0df4dd362b98",
+              "rank": 0,
+              "upSha256": "d65ae384765df9f78b8e35f150a709c7606c94c4e217afcdc1bb6f9664ac6874"
+            },
+            {
+              "gateSha256": "1b2a24b8be067672b7a683e16dc8cf9ee3d9f3ef4caa83c41ef60222ede175bc",
+              "rank": 1,
+              "upSha256": "77608eebeaa0d25f6e1f7889c3ced64917b5d29a03d64a8e888306870ae53cf1"
+            }
+          ],
+          "upSha256": "fdcec41b68a395c4f137738d57438b53bac7855f994a9dbd64cea01eb484d252",
+          "width": 64
+        },
+        {
+          "digest": "b492e92a85cd26373abc764abade2c2d2c700ad3f8b5f78eb83c81258d9a9c7a",
+          "dtype": "BF16",
+          "gateSha256": "2f02b5d84790843a978cbc923ce2aa7015dd73f025aa2799d3b19ce29234a2ff",
+          "intermediate": 128,
+          "layer": 1,
+          "shards": [
+            {
+              "gateSha256": "ffa582205fbd71cf1c1ed7dc0b3dc99923d033af5c44d72e75703aa37f728531",
+              "rank": 0,
+              "upSha256": "b62059bbdd4e4e05b4a625bdde4fd8c2a507d6a17e2abdacc8233e60f006bb5c"
+            },
+            {
+              "gateSha256": "2674ff57523b08ec5c1d5c48b5d4a85c95174d9ef1a3100e4909bbb337efd02e",
+              "rank": 1,
+              "upSha256": "7418805d0d82e535a85294a9cfb026383dab1aabb69475afbb2d0caed707e85b"
+            }
+          ],
+          "upSha256": "ade5e16897273294ff2c8cb91685a6e4fee34548c95f5b4bfa9e8352271cb40f",
+          "width": 64
+        }
+      ],
+      "request": 103,
+      "version": 42
+    },
+    {
+      "layers": [
+        {
+          "digest": "e375bec8cd5fbe5f611f24d25a1be4696bf8b975dc7ab095884afadf15660283",
+          "dtype": "BF16",
+          "gateSha256": "a94dc4cc70a2d54d92b18632549202ee1127a66a3d651c45e4b1389e0ffae5d7",
+          "intermediate": 128,
+          "layer": 0,
+          "shards": [
+            {
+              "gateSha256": "2d23aaba1a7a216c8998c7ad332d0394b42a96355e2472fcfc3d0df4dd362b98",
+              "rank": 0,
+              "upSha256": "d65ae384765df9f78b8e35f150a709c7606c94c4e217afcdc1bb6f9664ac6874"
+            },
+            {
+              "gateSha256": "1b2a24b8be067672b7a683e16dc8cf9ee3d9f3ef4caa83c41ef60222ede175bc",
+              "rank": 1,
+              "upSha256": "77608eebeaa0d25f6e1f7889c3ced64917b5d29a03d64a8e888306870ae53cf1"
+            }
+          ],
+          "upSha256": "fdcec41b68a395c4f137738d57438b53bac7855f994a9dbd64cea01eb484d252",
+          "width": 64
+        },
+        {
+          "digest": "b492e92a85cd26373abc764abade2c2d2c700ad3f8b5f78eb83c81258d9a9c7a",
+          "dtype": "BF16",
+          "gateSha256": "2f02b5d84790843a978cbc923ce2aa7015dd73f025aa2799d3b19ce29234a2ff",
+          "intermediate": 128,
+          "layer": 1,
+          "shards": [
+            {
+              "gateSha256": "ffa582205fbd71cf1c1ed7dc0b3dc99923d033af5c44d72e75703aa37f728531",
+              "rank": 0,
+              "upSha256": "b62059bbdd4e4e05b4a625bdde4fd8c2a507d6a17e2abdacc8233e60f006bb5c"
+            },
+            {
+              "gateSha256": "2674ff57523b08ec5c1d5c48b5d4a85c95174d9ef1a3100e4909bbb337efd02e",
+              "rank": 1,
+              "upSha256": "7418805d0d82e535a85294a9cfb026383dab1aabb69475afbb2d0caed707e85b"
+            }
+          ],
+          "upSha256": "ade5e16897273294ff2c8cb91685a6e4fee34548c95f5b4bfa9e8352271cb40f",
+          "width": 64
+        }
+      ],
+      "request": 104,
+      "version": 42
+    }
+  ],
+  "mounts": [
+    {
+      "layers": [
+        {
+          "digest": "bd47af67924d12ec88a6f751264a80fc634f30f7a598f1969b675077a6642fb2",
+          "dtype": "BF16",
+          "gateSha256": "3ed160607bb2686b0af9a5aea40a3649c8e417b9ea47b1bf455e4e140f2aae5d",
+          "intermediate": 128,
+          "layer": 0,
+          "shards": [
+            {
+              "gateSha256": "9c3582004110693ca796ab1daa6670995d0fc550fe1cef42aadb651bf02c0901",
+              "rank": 0,
+              "upSha256": "f1667ae97a70f4b85a0955bf050b832722963ce57e2845b179e6c3bfb9d65007"
+            },
+            {
+              "gateSha256": "2046b3236c1242ee9dccbc577648814308e7f48cffa5591e1241421099258c20",
+              "rank": 1,
+              "upSha256": "50e0f888516112aa7fead3ee08065d3ee2a137240e067da967f72f0ec9b52ddf"
+            }
+          ],
+          "upSha256": "a88fe0273d3fe510dd801d0301235d0e97dd4df2c4a4176e142a318c04511b94",
+          "width": 64
+        },
+        {
+          "digest": "b492e92a85cd26373abc764abade2c2d2c700ad3f8b5f78eb83c81258d9a9c7a",
+          "dtype": "BF16",
+          "gateSha256": "2f02b5d84790843a978cbc923ce2aa7015dd73f025aa2799d3b19ce29234a2ff",
+          "intermediate": 128,
+          "layer": 1,
+          "shards": [
+            {
+              "gateSha256": "ffa582205fbd71cf1c1ed7dc0b3dc99923d033af5c44d72e75703aa37f728531",
+              "rank": 0,
+              "upSha256": "b62059bbdd4e4e05b4a625bdde4fd8c2a507d6a17e2abdacc8233e60f006bb5c"
+            },
+            {
+              "gateSha256": "2674ff57523b08ec5c1d5c48b5d4a85c95174d9ef1a3100e4909bbb337efd02e",
+              "rank": 1,
+              "upSha256": "7418805d0d82e535a85294a9cfb026383dab1aabb69475afbb2d0caed707e85b"
+            }
+          ],
+          "upSha256": "ade5e16897273294ff2c8cb91685a6e4fee34548c95f5b4bfa9e8352271cb40f",
+          "width": 64
+        }
+      ],
+      "version": 41
+    },
+    {
+      "layers": [
+        {
+          "digest": "e375bec8cd5fbe5f611f24d25a1be4696bf8b975dc7ab095884afadf15660283",
+          "dtype": "BF16",
+          "gateSha256": "a94dc4cc70a2d54d92b18632549202ee1127a66a3d651c45e4b1389e0ffae5d7",
+          "intermediate": 128,
+          "layer": 0,
+          "shards": [
+            {
+              "gateSha256": "2d23aaba1a7a216c8998c7ad332d0394b42a96355e2472fcfc3d0df4dd362b98",
+              "rank": 0,
+              "upSha256": "d65ae384765df9f78b8e35f150a709c7606c94c4e217afcdc1bb6f9664ac6874"
+            },
+            {
+              "gateSha256": "1b2a24b8be067672b7a683e16dc8cf9ee3d9f3ef4caa83c41ef60222ede175bc",
+              "rank": 1,
+              "upSha256": "77608eebeaa0d25f6e1f7889c3ced64917b5d29a03d64a8e888306870ae53cf1"
+            }
+          ],
+          "upSha256": "fdcec41b68a395c4f137738d57438b53bac7855f994a9dbd64cea01eb484d252",
+          "width": 64
+        },
+        {
+          "digest": "b492e92a85cd26373abc764abade2c2d2c700ad3f8b5f78eb83c81258d9a9c7a",
+          "dtype": "BF16",
+          "gateSha256": "2f02b5d84790843a978cbc923ce2aa7015dd73f025aa2799d3b19ce29234a2ff",
+          "intermediate": 128,
+          "layer": 1,
+          "shards": [
+            {
+              "gateSha256": "ffa582205fbd71cf1c1ed7dc0b3dc99923d033af5c44d72e75703aa37f728531",
+              "rank": 0,
+              "upSha256": "b62059bbdd4e4e05b4a625bdde4fd8c2a507d6a17e2abdacc8233e60f006bb5c"
+            },
+            {
+              "gateSha256": "2674ff57523b08ec5c1d5c48b5d4a85c95174d9ef1a3100e4909bbb337efd02e",
+              "rank": 1,
+              "upSha256": "7418805d0d82e535a85294a9cfb026383dab1aabb69475afbb2d0caed707e85b"
+            }
+          ],
+          "upSha256": "ade5e16897273294ff2c8cb91685a6e4fee34548c95f5b4bfa9e8352271cb40f",
+          "width": 64
+        }
+      ],
+      "version": 42
+    }
+  ],
+  "schema": "hf-mount-v1"
+}

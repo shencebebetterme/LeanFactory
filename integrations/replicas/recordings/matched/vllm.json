@@ -1,0 +1,57 @@
+{
+  "blockSize": 4,
+  "manifestSHA256": "84c4736ca24afb2dbb78b13c20ae3aef06648693dcd353f9cc5592860c356454",
+  "model": "local/llama-64-bf16",
+  "numBlocks": 6,
+  "requests": [
+    {
+      "past": 0,
+      "request": 101,
+      "tokens": [
+        3,
+        4,
+        5,
+        6,
+        80
+      ],
+      "version": 41
+    },
+    {
+      "past": 4,
+      "request": 102,
+      "tokens": [
+        3,
+        4,
+        5,
+        6,
+        81
+      ],
+      "version": 41
+    },
+    {
+      "past": 0,
+      "request": 103,
+      "tokens": [
+        3,
+        4,
+        5,
+        6,
+        80
+      ],
+      "version": 42
+    },
+    {
+      "past": 4,
+      "request": 104,
+      "tokens": [
+        3,
+        4,
+        5,
+        6,
+        81
+      ],
+      "version": 42
+    }
+  ],
+  "schema": "vllm-prefix-order-v1"
+}

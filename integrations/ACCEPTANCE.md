@@ -43,6 +43,16 @@ Repeat the procedure with `runtime` and `divergence` in place of `physical` and 
 | Iceberg | Three readers return the correct nine rows by field ID. | A deliberate name-only Parquet union returns nine rows too. Two values of 1250 and one of 2100 appear in the wrong fields. |
 | Bridge credits | Two matching observations count each of two credits once. | Both local reviews pass with identical releases. Confirmation headers disagree at height 15. |
 
+Use `cutover` and `mismatch` to rehearse a backend switch, a Flink upgrade review and local contract receipts in one batch.
+
+| Area | `cutover` passes | `mismatch` fails |
+|---|---|---|
+| Weight coverage | [Native vLLM and two TP ranks](replicas/README.md) deliver the same four layer/version identities. | Each passes independently, but both layers disagree at version 42. |
+| Two tables | [Flink](iceberg/flink/README.md) reads historical snapshot 202 and mixed-delete snapshot 303. Both agree with DuckDB. | Older PyIceberg reads an extra row and older DuckDB misses six. |
+| Settlement | Two payments in reverse order on [two local Anvil chains](anvil/README.md) reach the correct orders. | The amount-only allocation posts a transfer for 4102 to 4101. |
+
+**Flink limitation**　Our Flink 1.20.6 and Iceberg 1.10.2 job could not assign splits for the sample with data in partition spec 0 and global equality deletes in unpartitioned spec 1. Retain the verified 17-row DuckDB baseline [as pending](iceberg/flink/README.md) until a complete result is available.
+
 Use `init --scenario waiting` for missing evidence. `sample` is a small starter. `alternate` passes separately. Combining both in `overlap` passes six local checks and generates six conflicts, one model version, one snapshot query, two nonces and two transfers. Scope `init` with `--only rollout`, `--only iceberg` or `--only credit`. Install a single direction with e.g. `setup rollout --root "$root"`.
 
 ## Replace the examples
@@ -54,6 +64,7 @@ Replace a whole case under `team/inputs/` to avoid leftover sample files. Each d
 | `rollout` | Start with [combined serving](serving/README.md) and [your own Llama checkpoint or the 30-layer SmolLM2 example](pretrained/README.md). Also supports [physical monitoring](fleet/README.md), [scheduling alone](vllm/README.md) and a [compact word-level example](rollout/README.md). | Both `fleet.json` and `vllm.json` for combined review, the corresponding single order for each separate profile, or `release.json` for the compact case. |
 | `iceberg` | Freeze a [table and query](iceberg/README.md). Use the [REST or SQLite catalog](iceberg/CATALOG.md), [S3](iceberg/s3/README.md) or [your engine's export](iceberg/export/README.md). | `batch.json` with table UUID, snapshot, manifest and query digests and both engine versions. |
 | `credit` | Combine [read-only RPC](rpc/README.md) with [PostgreSQL](postgres/README.md) or [merchant exports and reversals](credit/README.md). For plain burns you can include [Iris](iris/README.md). | `merchant/policy.json` with `bridge/deployment.json`. For Iris-derived links use the merchant policy with `iris/registration.json` and `iris/orders.json`. |
+| `rollout` backends | [Full layer coverage across native and TP backends](replicas/README.md) with checks for missing versions and digest conflicts. | `replicas.json` binds model, versions, layers, backends and each order digest. |
 | `rollout` generation | [Native vLLM CPU](engine/README.md) exercises prefill, decode, weight reloads and independent cold references. | `scheduler/vllm.json`. For an independently retained reference, also check `cold.json` via the standalone verifier’s `--expect-cold`. The full seal covers it. |
 | `iceberg` field IDs | [Schema evolution and warehouse exports](iceberg/COLUMNS.md) checks renames and reused names. | `evolution.json` with layout, reader set, frozen query and optional control. |
 | `credit` two providers | [Independently observed confirmations](corroborate/README.md). See the [Anvil reorg exercise](anvil/README.md). | `nodes.json` plus the original single-provider approvals under `primary/`. Both cases use identical books. |
@@ -89,7 +100,7 @@ python3 -BS -m factory.acceptance batch "$p/sealed.json" --root "$root" \
 | 2 · `invalid` | The input, digest, toolchain or verification failed. Check stderr and the exit code. |
 | 3 · `pending` | An observation or condition is outstanding. Recheck with the completed evidence under a fresh output path. |
 
-Gate on the exit code. Save `junit.xml` and `report.json` with the raw inputs. Both pending and refuted reviews produce JUnit failures. A successful replay of a refutation still exits 1 and a replay of pending evidence exits 3, with `replayed=true`. Exercise all eight scenarios, four invalid-input controls, history and retry handling with `python3 -BS scripts/reproduce_acceptance.py "$work/all" --root "$root"`. Replace the root option with `--https` for fresh checkouts.
+Gate on the exit code. Save `junit.xml` and `report.json` with the raw inputs. Both pending and refuted reviews produce JUnit failures. A successful replay of a refutation still exits 1 and a replay of pending evidence exits 3, with `replayed=true`. Exercise all ten scenarios, four invalid-input controls, history and retry handling with `python3 -BS scripts/reproduce_acceptance.py "$work/all" --root "$root"`. Replace the root option with `--https` for fresh checkouts.
 
 Per-case proofs are under `cases/ID/`. See `gate/Decision.lean` for the batch and [Gate.lean](../factory/acceptance/Gate.lean) for its rules. Generated Lean sources undergo kernel replay and declaration checks. [Python](../factory/acceptance/runner.py) extracts batch claims from the per-case observations. Each review covers the given window, decoding rules and measured objects. Authenticity, consensus, business completeness and applicability to another environment require independent evidence. This tool does not deploy a model, switch engines or make a payment. Protect reports containing financial data, tokens or addresses.
 

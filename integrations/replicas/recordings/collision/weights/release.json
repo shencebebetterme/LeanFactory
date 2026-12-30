@@ -1,0 +1,108 @@
+{
+  "format": "weight-sync-release-v1",
+  "layers": [
+    {
+      "dtype": "BF16",
+      "id": 0,
+      "intermediate": 128,
+      "width": 64
+    },
+    {
+      "dtype": "BF16",
+      "id": 1,
+      "intermediate": 128,
+      "width": 64
+    }
+  ],
+  "numTokens": 12,
+  "probes": null,
+  "releases": [
+    {
+      "label": 41,
+      "start": 0,
+      "stop": 6,
+      "trainer": {
+        "files": [
+          {
+            "path": "trainer-v41.safetensors",
+            "sha256": "8566e2f9b52b9fd1204553ed773590b5a1423345f586d18d37fdb5a2ed6ba60e"
+          }
+        ],
+        "layout": "split"
+      },
+      "version": 41,
+      "workers": [
+        {
+          "ack": 41,
+          "rank": 0,
+          "weights": {
+            "files": [
+              {
+                "path": "rank-0-v41-000.safetensors",
+                "sha256": "f4cb5b5f8f74650634a92e70bb4c477b5f25767bec8ac5979fbe1d5021dca28a"
+              }
+            ],
+            "layout": "gate_up"
+          }
+        },
+        {
+          "ack": 41,
+          "rank": 1,
+          "weights": {
+            "files": [
+              {
+                "path": "rank-1-v41-000.safetensors",
+                "sha256": "6896169f61314cc4f7d75cc866591e68e3ecfe668ec8aad4ad9ff1bc4824ffa7"
+              }
+            ],
+            "layout": "gate_up"
+          }
+        }
+      ]
+    },
+    {
+      "label": 42,
+      "start": 6,
+      "stop": 12,
+      "trainer": {
+        "files": [
+          {
+            "path": "trainer-v42.safetensors",
+            "sha256": "f9bc1948f602ec89701408337ac0ecb2327c913ad71fb7156caebf37f38fa815"
+          }
+        ],
+        "layout": "split"
+      },
+      "version": 42,
+      "workers": [
+        {
+          "ack": 42,
+          "rank": 0,
+          "weights": {
+            "files": [
+              {
+                "path": "rank-0-v42-000.safetensors",
+                "sha256": "189aa71cd405266b77183be4fc06a0230658e0264e6e306e9c5b216b18eb12dd"
+              }
+            ],
+            "layout": "gate_up"
+          }
+        },
+        {
+          "ack": 42,
+          "rank": 1,
+          "weights": {
+            "files": [
+              {
+                "path": "rank-1-v42-000.safetensors",
+                "sha256": "80ca2ec17c1d92d96d0d474f1daf3f67ef54d3b444aff59f06c0e88aaeb0afc4"
+              }
+            ],
+            "layout": "gate_up"
+          }
+        }
+      ]
+    }
+  ],
+  "world": 2
+}

@@ -85,9 +85,10 @@ def intent(frozen):
     cases = []
     for req, files in frozen:
         if req.family == "rollout":
-            names = [n for n in ("fleet.json", "vllm.json", "release.json", "scheduler/vllm.json") if n in files]
+            candidates = ("fleet.json", "vllm.json", "release.json", "scheduler/vllm.json", "replicas.json")
+            names = [n for n in candidates if n in files]
             require(len(names) == 1 or names == ["fleet.json", "vllm.json"],
-                    "select a release, a fleet and/or V1 order, or a completed engine order")
+                    "select a release, a fleet and/or V1 order, a completed engine or a replica order")
         elif req.family == "iceberg":
             names = [n for n in ("batch.json", "evolution.json") if n in files]
             require(len(names) == 1, "select either batch.json or evolution.json")

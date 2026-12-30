@@ -22,6 +22,8 @@ ASSETS = BASE / "portable"
 EXAMPLES = {
     "runtime": ("运行时复核", "Full vLLM generation, field IDs and two RPC providers", "accepted"),
     "divergence": ("隐蔽差异", "Stale KV, reused column name and competing blocks", "refuted"),
+    "cutover": ("切换前验收", "Native and TP weight parity, Flink scans and Anvil receipts", "accepted"),
+    "mismatch": ("错误切换", "Conflicting weights, two reader regressions and crossed orders", "refuted"),
     "physical": ("联合验收", "Serving, mixed deletes, Iris and merchant books", "accepted"),
     "reject": ("三处反例", "One discrepancy in each direction", "refuted"),
     "waiting": ("待补证据", "Incomplete observations", "pending"),

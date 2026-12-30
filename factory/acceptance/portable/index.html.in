@@ -43,7 +43,7 @@ nav{justify-content:flex-start;gap:14px}
 <p>两个节点分别核验都通过，两笔入账也相同。但在高度 15，双方看到不同的确认块。</p>
 <a href="examples/divergence/review/report.html#case-credit">比对两个区块哈希</a></article>
 </div>
-<h2>八套演练 · Eight reviews</h2>
+<h2>十套演练 · Ten reviews</h2>
 <p class="lead">拒绝和待补是特意保留的测试结果。Refusals and pending cases are expected controls.</p>
 @@SCENARIOS@@
 <h2>本地复核 · Offline replay</h2>

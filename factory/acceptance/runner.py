@@ -46,6 +46,8 @@ def module_for(req, folder):
     if req.family == "credit" and (folder / "nodes.json").is_file():
         return "integrations.corroborate.run"
     if req.family == "rollout":
+        if (folder / "replicas.json").is_file():
+            return "integrations.replicas.run"
         if (folder / "scheduler/vllm.json").is_file():
             return "integrations.engine.run"
         if (folder / "fleet.json").is_file():
@@ -64,6 +66,7 @@ OFFLINE = {
     "vllm": ("check.py", "policy.py", "Prefix.lean"),
     "serving": ("check.py", "Serving.lean"),
     "engine": ("check.py", "policy.py", "Engine.lean"),
+    "replicas": ("policy.py", "proof.py", "Replicas.lean"),
     "corroborate": ("proof.py", "Agreement.lean"),
     "iceberg": ("formats.py",),
     "credit": ("runtime.py", "proof.py", "report.py", "receipts.py", "Binding.lean", "Contract.lean",
@@ -77,6 +80,8 @@ def implementation(modules):
     sources.extend(BASE / part for part in ("__init__.py", "__main__.py", "protocol.py", "runner.py",
                                            "proof.py", "plan.py", "report.py", "trees.py", "report.css", "Gate.lean"))
     folders = {m.split(".")[1] for m in modules}
+    if "replicas" in folders:
+        folders.update({"serving", "engine"})
     if "serving" in folders:
         folders.update({"fleet", "vllm"})
     if "engine" in folders:
