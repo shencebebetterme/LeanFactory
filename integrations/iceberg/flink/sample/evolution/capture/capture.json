@@ -1,0 +1,31 @@
+{
+  "assets": {
+    "by-name": "8d0fdff1d3fd4f03c3681a20643669d8a90c84026153c204c46e7eeafbf86423",
+    "duckdb": "0b8a32ba526fda8ea6b222e738b86fb64967c66abce7f4197c372da2807b5711",
+    "layout": "6411c5a2679c913f51f69725bcff5f088a063f0b6813d314e1920df13b068bb2",
+    "pyiceberg": "5889f6eaf397e3466d2a461e2c833d7fa64e0f267814b187bdf8881e144b87e4",
+    "snapshot": "4a53d7819a11eaa7d707eb8d2acc8339bba46074327d41a976a585435c360570"
+  },
+  "binding": {
+    "inventorySha256": "df4496c026b7947b62e877d2392eb69a0d94d5369a96a010517ccff4fce9a62a",
+    "metadataSha256": "d53719e60e8d2c066b6e74305cca9174ec1a5f6c6705c6a1c85889580ca940f6",
+    "querySha256": "d314f7a3d44ff0dbc93c1ea3c430ac396c59fffccd206d2c2639c55141efb378",
+    "snapshotId": 2852852675910732934,
+    "tableUuid": "fa0f403f-ce2b-4fdd-92d1-a5fe5b3e743b"
+  },
+  "format": "iceberg-column-capture-v1",
+  "readers": {
+    "by-name": {
+      "engine": "duckdb-parquet-union-by-name",
+      "version": "2.0.0"
+    },
+    "duckdb": {
+      "engine": "duckdb",
+      "version": "2.0.0+iceberg.4c0c0874c4"
+    },
+    "pyiceberg": {
+      "engine": "pyiceberg",
+      "version": "0.12.0+arrow.27.0.0"
+    }
+  }
+}

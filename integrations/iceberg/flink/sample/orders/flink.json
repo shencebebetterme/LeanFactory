@@ -1,0 +1,64 @@
+{
+  "binding": {
+    "inventorySha256": "a03fadb5eb1c6309225dceb9163b72623e2de088719bdf709a12e8797865eeeb",
+    "metadataSha256": "2a145dee37e990929b81d8afcda0d1cf2e096cb3512fa00f0aa9c1907aaacbe8",
+    "querySha256": "66ed8fd493459569b91e6914c4f0cfb011df5e3deb91f6e681d9ff9fc18e0709",
+    "snapshotId": 202,
+    "tableUuid": "00000000-0000-0000-0000-00000000125d"
+  },
+  "columns": [
+    "sku",
+    "quantity",
+    "shipped"
+  ],
+  "engine": "flink-iceberg-bounded",
+  "format": "iceberg-result-v1",
+  "rows": [
+    [
+      "cocoa",
+      9,
+      false
+    ],
+    [
+      "cocoa",
+      9,
+      false
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "茶",
+      12,
+      true
+    ],
+    [
+      "茶",
+      12,
+      true
+    ],
+    [
+      null,
+      7,
+      true
+    ],
+    [
+      null,
+      7,
+      true
+    ]
+  ],
+  "version": "1.20.6+1.10.2"
+}

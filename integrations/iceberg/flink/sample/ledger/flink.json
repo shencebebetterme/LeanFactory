@@ -1,0 +1,90 @@
+{
+  "binding": {
+    "inventorySha256": "a01409c32447c196a93524a7881c64f9ac87d96d4aa2ba955732cd16579845eb",
+    "metadataSha256": "6879d809bbfdab53f769cd8d13f679eba2665b0c062daf48aff561da02ddec5e",
+    "querySha256": "c753be54e635e4e955ac13e2691859acf03af845a0c1eb8a0c481d8adad044ae",
+    "snapshotId": 303,
+    "tableUuid": "00000000-0000-0000-0000-0000000012c2"
+  },
+  "columns": [
+    "region",
+    "net"
+  ],
+  "engine": "flink-iceberg-bounded",
+  "format": "iceberg-result-v1",
+  "rows": [
+    [
+      "east",
+      100
+    ],
+    [
+      "east",
+      100
+    ],
+    [
+      "east",
+      110
+    ],
+    [
+      "east",
+      120
+    ],
+    [
+      "east",
+      130
+    ],
+    [
+      "east",
+      140
+    ],
+    [
+      "east",
+      150
+    ],
+    [
+      "east",
+      160
+    ],
+    [
+      "west",
+      110
+    ],
+    [
+      "west",
+      120
+    ],
+    [
+      "west",
+      150
+    ],
+    [
+      "west",
+      25
+    ],
+    [
+      "west",
+      26
+    ],
+    [
+      "west",
+      28
+    ],
+    [
+      "west",
+      300
+    ],
+    [
+      "west",
+      35
+    ],
+    [
+      "west",
+      36
+    ],
+    [
+      "west",
+      38
+    ]
+  ],
+  "version": "1.20.6+1.10.2"
+}

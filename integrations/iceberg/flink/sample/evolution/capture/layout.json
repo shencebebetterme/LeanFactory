@@ -1,0 +1,190 @@
+{
+  "binding": {
+    "inventorySha256": "df4496c026b7947b62e877d2392eb69a0d94d5369a96a010517ccff4fce9a62a",
+    "metadataSha256": "d53719e60e8d2c066b6e74305cca9174ec1a5f6c6705c6a1c85889580ca940f6",
+    "querySha256": "d314f7a3d44ff0dbc93c1ea3c430ac396c59fffccd206d2c2639c55141efb378",
+    "snapshotId": 2852852675910732934,
+    "tableUuid": "fa0f403f-ce2b-4fdd-92d1-a5fe5b3e743b"
+  },
+  "commits": [
+    {
+      "schemaId": 0,
+      "sequence": 1,
+      "snapshotId": 6843023679386626931
+    },
+    {
+      "schemaId": 1,
+      "sequence": 2,
+      "snapshotId": 5472130546471074176
+    },
+    {
+      "schemaId": 2,
+      "sequence": 3,
+      "snapshotId": 2852852675910732934
+    }
+  ],
+  "files": [
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "path": "data/00000-0-00a1c0a9-5f31-4009-9207-53c66e4cb1ea.parquet",
+      "rows": [
+        [
+          9007199254740994,
+          1250,
+          "east"
+        ],
+        [
+          9007199254740995,
+          1250,
+          "east"
+        ],
+        [
+          9007199254740996,
+          null,
+          "west"
+        ],
+        [
+          9007199254740997,
+          2100,
+          "华北"
+        ],
+        [
+          9007199254740992,
+          9000,
+          "excluded"
+        ]
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "path": "data/00000-0-42c19782-de15-406c-89b1-75ab01456bec.parquet",
+      "rows": [
+        [
+          9007199254740998,
+          1050,
+          "east"
+        ],
+        [
+          9007199254740999,
+          1530,
+          "west"
+        ]
+      ]
+    },
+    {
+      "order": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "path": "data/00000-0-d36662d8-8445-42c7-baab-24010e2a1e9e.parquet",
+      "rows": [
+        [
+          9007199254741000,
+          2200,
+          2000,
+          "east"
+        ],
+        [
+          9007199254741001,
+          1780,
+          1234,
+          "east"
+        ],
+        [
+          9007199254741002,
+          null,
+          200,
+          "west"
+        ]
+      ]
+    }
+  ],
+  "format": "iceberg-evolution-v1",
+  "schemas": [
+    {
+      "columns": [
+        {
+          "id": 1,
+          "name": "order_id",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 2,
+          "name": "amount",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 3,
+          "name": "region",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "id": 0
+    },
+    {
+      "columns": [
+        {
+          "id": 1,
+          "name": "order_id",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 2,
+          "name": "net_cents",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 3,
+          "name": "region",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "columns": [
+        {
+          "id": 1,
+          "name": "order_id",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 4,
+          "name": "amount",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 2,
+          "name": "net_cents",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 3,
+          "name": "region",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "id": 2
+    }
+  ]
+}

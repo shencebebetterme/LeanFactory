@@ -1,6 +1,6 @@
 # 用字段 ID 验收外部引擎发布
 
-[English](COLUMNS.md) · [采集模式演进](evolution/README.zh-CN.md) · [Arrow IPC 与 Parquet 导入](export/README.zh-CN.md) · [审批与 JUnit](../ACCEPTANCE.zh-CN.md)
+[English](COLUMNS.md) · [采集模式演进](evolution/README.zh-CN.md) · [Arrow IPC 与 Parquet 导入](export/README.zh-CN.md) · [审批与 JUnit](../ACCEPTANCE.zh-CN.md) · [Flink 有界读取](flink/README.zh-CN.md)
 
 在同一快照上检验物理字段 ID、逻辑列、查询结果及每行的出现次数。可以同时纳入 PyIceberg、DuckDB、Spark 和一个外部仓库版本。用按列名读取 Parquet 的对照来判断样本是否真的能暴露列重命名错误。正式放行时去掉该对照。
 

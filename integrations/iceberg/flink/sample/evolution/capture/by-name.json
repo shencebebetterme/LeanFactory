@@ -1,0 +1,64 @@
+{
+  "binding": {
+    "inventorySha256": "df4496c026b7947b62e877d2392eb69a0d94d5369a96a010517ccff4fce9a62a",
+    "metadataSha256": "d53719e60e8d2c066b6e74305cca9174ec1a5f6c6705c6a1c85889580ca940f6",
+    "querySha256": "d314f7a3d44ff0dbc93c1ea3c430ac396c59fffccd206d2c2639c55141efb378",
+    "snapshotId": 2852852675910732934,
+    "tableUuid": "fa0f403f-ce2b-4fdd-92d1-a5fe5b3e743b"
+  },
+  "columns": [
+    "region",
+    "net_cents",
+    "amount"
+  ],
+  "engine": "duckdb-parquet-union-by-name",
+  "format": "iceberg-result-v1",
+  "rows": [
+    [
+      "east",
+      null,
+      1250
+    ],
+    [
+      "east",
+      null,
+      1250
+    ],
+    [
+      "west",
+      null,
+      null
+    ],
+    [
+      "华北",
+      null,
+      2100
+    ],
+    [
+      "east",
+      1050,
+      null
+    ],
+    [
+      "west",
+      1530,
+      null
+    ],
+    [
+      "east",
+      2000,
+      2200
+    ],
+    [
+      "east",
+      1234,
+      1780
+    ],
+    [
+      "west",
+      200,
+      null
+    ]
+  ],
+  "version": "2.0.0"
+}

@@ -1,6 +1,6 @@
 # Check an external reader against physical field IDs
 
-[中文](COLUMNS.zh-CN.md) · [Evolution captures](evolution/README.md) · [Arrow IPC and Parquet imports](export/README.md) · [Approval and JUnit](../ACCEPTANCE.md)
+[中文](COLUMNS.zh-CN.md) · [Evolution captures](evolution/README.md) · [Arrow IPC and Parquet imports](export/README.md) · [Approval and JUnit](../ACCEPTANCE.md) · [Flink bounded reads](flink/README.md)
 
 Verify physical IDs, logical projections and result multiplicities together. Include PyIceberg, DuckDB, Spark and an extra warehouse export. An optional Parquet name-only union tests whether the query can distinguish renamed fields. Omit this control for a release.
 
