@@ -41,9 +41,13 @@ def prepare(root, selected, jobs, *, clone=False):
 
 
 def module_for(req, folder):
+    if req.family == "iceberg" and (folder / "evolution.json").is_file():
+        return "integrations.iceberg.columns"
     if req.family == "credit" and (folder / "nodes.json").is_file():
         return "integrations.corroborate.run"
     if req.family == "rollout":
+        if (folder / "scheduler/vllm.json").is_file():
+            return "integrations.engine.run"
         if (folder / "fleet.json").is_file():
             if (folder / "vllm.json").is_file():
                 return "integrations.serving.run"
@@ -59,6 +63,7 @@ OFFLINE = {
     "fleet": ("check.py", "policy.py", "Fleet.lean"),
     "vllm": ("check.py", "policy.py", "Prefix.lean"),
     "serving": ("check.py", "Serving.lean"),
+    "engine": ("check.py", "policy.py", "Engine.lean"),
     "corroborate": ("proof.py", "Agreement.lean"),
     "iceberg": ("formats.py",),
     "credit": ("runtime.py", "proof.py", "report.py", "receipts.py", "Binding.lean", "Contract.lean",
@@ -67,12 +72,20 @@ OFFLINE = {
 
 
 def implementation(modules):
+    modules = set(modules)
     sources = [HERE / "lean-toolchain", HERE / "factory/projects.py", HERE / "factory/audit.lean.in"]
     sources.extend(BASE / part for part in ("__init__.py", "__main__.py", "protocol.py", "runner.py",
                                            "proof.py", "plan.py", "report.py", "trees.py", "report.css", "Gate.lean"))
     folders = {m.split(".")[1] for m in modules}
     if "serving" in folders:
         folders.update({"fleet", "vllm"})
+    if "engine" in folders:
+        folders.add("vllm")
+    if "integrations.iceberg.columns" in modules:
+        base = INTEGRATIONS / "iceberg"
+        sources.extend(base / part for part in ("columns.py", "pack.py"))
+        sources.extend(base / "evolution" / part for part in
+                       ("__init__.py", "archive.py", "layout.py", "proof.py", "Mapping.lean", "run.py"))
     if "corroborate" in folders:
         folders.add("credit")
     for folder in sorted(folders):

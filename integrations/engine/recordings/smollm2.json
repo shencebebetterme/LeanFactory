@@ -1,0 +1,521 @@
+{
+  "cases": {
+    "drift": {
+      "cacheHits": 2,
+      "calls": [
+        {
+          "cached": 0,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 0,
+          "scheduled": [
+            42,
+            1
+          ],
+          "table": [
+            1,
+            2
+          ],
+          "version": 41
+        },
+        {
+          "cached": 32,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 1,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            1,
+            3
+          ],
+          "version": 41
+        },
+        {
+          "cached": 0,
+          "changedLayers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "changedLogits": [
+            20474,
+            19749
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 2,
+          "scheduled": [
+            42,
+            1
+          ],
+          "table": [
+            4,
+            5
+          ],
+          "version": 42
+        },
+        {
+          "cached": 32,
+          "changedLayers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "changedLogits": [
+            36130,
+            21789
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 3,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            4,
+            6
+          ],
+          "version": 42
+        }
+      ],
+      "comparedWords": 106168320,
+      "first": {
+        "field": "live.prefill.shards",
+        "kind": "generation",
+        "request": 2,
+        "version": 42
+      },
+      "freshTokens": 104,
+      "live": {
+        "completed": 4,
+        "invocations": 8,
+        "logitWords": 393216,
+        "processedTokens": 108,
+        "projectionPairs": 240
+      },
+      "liveSHA256": "04302d143e05c15b38bbd4e585615feb6201960c2480c2a2300d756e34a61765",
+      "reusedTokens": 64,
+      "scheduleSHA256": "c25bf3f8e11944732ff4ccc5aef5eb05da3e7e1cedc9fd42e0e335cf35bf69e8",
+      "status": "refuted"
+    },
+    "reset": {
+      "cacheHits": 2,
+      "calls": [
+        {
+          "cached": 0,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 0,
+          "scheduled": [
+            42,
+            1
+          ],
+          "table": [
+            1,
+            2
+          ],
+          "version": 41
+        },
+        {
+          "cached": 32,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 1,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            1,
+            3
+          ],
+          "version": 41
+        },
+        {
+          "cached": 0,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 2,
+          "scheduled": [
+            42,
+            1
+          ],
+          "table": [
+            4,
+            5
+          ],
+          "version": 42
+        },
+        {
+          "cached": 32,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 3,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            4,
+            6
+          ],
+          "version": 42
+        }
+      ],
+      "comparedWords": 106168320,
+      "first": null,
+      "freshTokens": 104,
+      "live": {
+        "completed": 4,
+        "invocations": 8,
+        "logitWords": 393216,
+        "processedTokens": 108,
+        "projectionPairs": 240
+      },
+      "liveSHA256": "84fee54ca1f30f4d553aa0e82b43cb8bd623dcf44ec5dbb8ce089e3c9d28a450",
+      "reusedTokens": 64,
+      "scheduleSHA256": "c25bf3f8e11944732ff4ccc5aef5eb05da3e7e1cedc9fd42e0e335cf35bf69e8",
+      "status": "accepted"
+    },
+    "stale": {
+      "cacheHits": 3,
+      "calls": [
+        {
+          "cached": 0,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 0,
+          "scheduled": [
+            42,
+            1
+          ],
+          "table": [
+            1,
+            2
+          ],
+          "version": 41
+        },
+        {
+          "cached": 32,
+          "changedLayers": [],
+          "changedLogits": [
+            0,
+            0
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 1,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            1,
+            3
+          ],
+          "version": 41
+        },
+        {
+          "cached": 32,
+          "changedLayers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "changedLogits": [
+            47919,
+            17201
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 2,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            1,
+            4
+          ],
+          "version": 42
+        },
+        {
+          "cached": 32,
+          "changedLayers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "changedLogits": [
+            48835,
+            24199
+          ],
+          "output": [
+            198,
+            198
+          ],
+          "reference": [
+            198,
+            198
+          ],
+          "request": 3,
+          "scheduled": [
+            10,
+            1
+          ],
+          "table": [
+            1,
+            5
+          ],
+          "version": 42
+        }
+      ],
+      "comparedWords": 106168320,
+      "first": {
+        "block": 1,
+        "call": 2,
+        "index": 0,
+        "kind": "staleHit",
+        "prefixTokens": 32,
+        "request": 2,
+        "version": 42,
+        "writer": 0,
+        "writerVersion": 41
+      },
+      "freshTokens": 72,
+      "live": {
+        "completed": 4,
+        "invocations": 8,
+        "logitWords": 393216,
+        "processedTokens": 76,
+        "projectionPairs": 240
+      },
+      "liveSHA256": "ea17e8417957ace70bebb43efc66720ea652f9c4f9c84065642ed3b05fc5e832",
+      "reusedTokens": 96,
+      "scheduleSHA256": "04f9a85a86de0b50910a354aa03ec95fbbf4ab497f4e95cc24d9cff22f41eebf",
+      "status": "refuted"
+    }
+  },
+  "cold": {
+    "completed": 4,
+    "invocations": 8,
+    "logitWords": 393216,
+    "processedTokens": 172,
+    "projectionPairs": 240
+  },
+  "coldSHA256": "b0709ed51d5bbc855ffacd014e5b94d96d90574ec08af517ce628db7ca30ff81",
+  "model": "HF/SmolLM2-135M",
+  "orderSHA256": "2b8acbc499587a98497c5c3ebdd088b3201e8f7b92a3b26a7b95c0aa4c2f8442",
+  "releaseIdentities": 60,
+  "releasesSHA256": "d1b7bebc9c525b967cbb35648c017f000046c0ff1bfc4b677d36a4e5f493d26d",
+  "vocabulary": 49152
+}

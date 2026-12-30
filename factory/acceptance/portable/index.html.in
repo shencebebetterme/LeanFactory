@@ -34,23 +34,23 @@ nav{justify-content:flex-start;gap:14px}
 <p class="lead">先查看实测结果，再用随包的代码和输入离线复核。<br lang="en">Inspect the observations and replay each decision locally.</p>
 <div class="areas">
 <article><small>01　MODEL SERVING</small><h3>权重交接与 KV 复用</h3>
-<p>从调度命中追到写入请求、物理页及其代次。同长度请求也可能只差一个词元。</p>
-<a href="examples/reject/review/report.html#case-rollout">定位第 4 次调用</a></article>
+<p>更新权重后误用旧 KV，vLLM 第二个输出词元由 89 变为 25。另一请求的输出没变，内部得分却已不同。</p>
+<a href="examples/divergence/review/report.html#case-rollout">对照冷启动输出</a></article>
 <article><small>02　ICEBERG</small><h3>引擎升级</h3>
-<p>同一个快照，期望 18 行，候选只返回了 12 行。两份相同的有效行都被遗漏。</p>
-<a href="examples/reject/review/report.html#case-iceberg">查看缺失位置</a></article>
+<p>旧列名被新列复用。按列名拼表和按字段 ID 读取都返回 9 行，却把两笔 1250 放进了错误的列。</p>
+<a href="examples/divergence/review/report.html#case-iceberg">查看字段与源文件</a></article>
 <article><small>03　CCTP V2</small><h3>稳定币跨链到账</h3>
-<p>两笔入账金额相同，收款人对调后总数仍正确。核对每单对应的实际转账。</p>
-<a href="examples/reject/review/report.html#case-credit">查看订单差异</a></article>
+<p>两个节点分别核验都通过，两笔入账也相同。但在高度 15，双方看到不同的确认块。</p>
+<a href="examples/divergence/review/report.html#case-credit">比对两个区块哈希</a></article>
 </div>
-<h2>六套演练 · Six reviews</h2>
+<h2>八套演练 · Eight reviews</h2>
 <p class="lead">拒绝和待补是特意保留的测试结果。Refusals and pending cases are expected controls.</p>
 @@SCENARIOS@@
 <h2>本地复核 · Offline replay</h2>
 <p>使用 Linux、Bash、Git、Python 3.11+、C 编译器和已安装的 Lean 4.35.0 工具链。先核实 ZIP 来源和外部摘要，在本页所在目录执行。</p>
 <p lang="en">Verify the archive against its external digest. From this directory, restore the pinned sources to a new workspace and replay the example. The commands require the tools above.</p>
 <pre>bash restore.sh ./projects
-bash replay.sh ./projects physical
+bash replay.sh ./projects runtime
 bash replay.sh ./projects all</pre>
 <p>在恢复后的 <code>projects/LeanFactory/integrations/ACCEPTANCE.zh-CN.md</code> 中查看接入方法。英文手册为同目录的 <code>ACCEPTANCE.md</code>。</p>
 <p>演练使用本地 CPU、合成业务数据和已归档的隔离系统观测。验收不会联网、部署或支付。复核覆盖本次输入，原始观测是否完整可信需由采集方保证。</p>

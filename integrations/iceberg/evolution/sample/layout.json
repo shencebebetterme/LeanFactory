@@ -1,0 +1,190 @@
+{
+  "binding": {
+    "inventorySha256": "ff8d762664ca3d3fd051e31d40354344c6a34d8e75704547ebe19246b7864234",
+    "metadataSha256": "430609e986f2c3e7d226bd5e702d1e4c5e769b38686033287687dc51c40dab49",
+    "querySha256": "5efea8acaf4b1a58ff978d9f341e7df34ba766a43a9d88336e5b0fbc8f67e88e",
+    "snapshotId": 2659181901123461991,
+    "tableUuid": "807e4b50-87c5-45d2-a6af-6e2fca05d328"
+  },
+  "commits": [
+    {
+      "schemaId": 0,
+      "sequence": 1,
+      "snapshotId": 4040598201202704396
+    },
+    {
+      "schemaId": 1,
+      "sequence": 2,
+      "snapshotId": 7740541780416559546
+    },
+    {
+      "schemaId": 2,
+      "sequence": 3,
+      "snapshotId": 2659181901123461991
+    }
+  ],
+  "files": [
+    {
+      "order": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "path": "data/00000-0-2bb0a24e-b16f-4a79-910f-0482c80c07c5.parquet",
+      "rows": [
+        [
+          9007199254741000,
+          2200,
+          2000,
+          "east"
+        ],
+        [
+          9007199254741001,
+          1780,
+          1234,
+          "east"
+        ],
+        [
+          9007199254741002,
+          null,
+          200,
+          "west"
+        ]
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "path": "data/00000-0-3a0b85ef-5138-4b9a-8858-c0095d7f724b.parquet",
+      "rows": [
+        [
+          9007199254740994,
+          1250,
+          "east"
+        ],
+        [
+          9007199254740995,
+          1250,
+          "east"
+        ],
+        [
+          9007199254740996,
+          null,
+          "west"
+        ],
+        [
+          9007199254740997,
+          2100,
+          "华北"
+        ],
+        [
+          9007199254740992,
+          9000,
+          "excluded"
+        ]
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "path": "data/00000-0-bcdbffc8-a041-4d45-8c94-a0323db5550d.parquet",
+      "rows": [
+        [
+          9007199254740998,
+          1050,
+          "east"
+        ],
+        [
+          9007199254740999,
+          1530,
+          "west"
+        ]
+      ]
+    }
+  ],
+  "format": "iceberg-evolution-v1",
+  "schemas": [
+    {
+      "columns": [
+        {
+          "id": 1,
+          "name": "order_id",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 2,
+          "name": "amount",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 3,
+          "name": "region",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "id": 0
+    },
+    {
+      "columns": [
+        {
+          "id": 1,
+          "name": "order_id",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 2,
+          "name": "net_cents",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 3,
+          "name": "region",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "columns": [
+        {
+          "id": 1,
+          "name": "order_id",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 4,
+          "name": "amount",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 2,
+          "name": "net_cents",
+          "required": false,
+          "type": "long"
+        },
+        {
+          "id": 3,
+          "name": "region",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "id": 2
+    }
+  ]
+}

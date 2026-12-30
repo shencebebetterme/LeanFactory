@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if (( $# < 1 || $# > 2 )); then
-    echo 'Usage: bash replay.sh WORKSPACE [physical|reject|waiting|sample|alternate|overlap|all]' >&2
+    echo 'Usage: bash replay.sh WORKSPACE [runtime|divergence|physical|reject|waiting|sample|alternate|overlap|all]' >&2
     exit 2
 fi
 kit=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -12,11 +12,11 @@ cd -- "$root/LeanFactory"
 [[ -z $(git status --porcelain) ]]
 scenario=${2:-physical}
 cases=("$scenario")
-if [[ $scenario == all ]]; then cases=(physical reject waiting sample alternate overlap); fi
+if [[ $scenario == all ]]; then cases=(runtime divergence physical reject waiting sample alternate overlap); fi
 for name in "${cases[@]}"; do
     case $name in
-      physical|sample|alternate) expected=0 ;;
-      reject|overlap) expected=1 ;;
+      runtime|physical|sample|alternate) expected=0 ;;
+      divergence|reject|overlap) expected=1 ;;
       waiting) expected=3 ;;
       *) echo "Unknown example: $name" >&2; exit 2 ;;
     esac

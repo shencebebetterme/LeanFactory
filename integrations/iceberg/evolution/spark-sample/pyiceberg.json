@@ -1,0 +1,49 @@
+{
+  "binding": {
+    "inventorySha256": "eb227f3a793fa23122e82d10af3b36c3df2d2a05da14350f4e502289b8311e55",
+    "metadataSha256": "3520c9dd96c15f0f2feec811a82e44c9172f9daee9efc4e0b07c4cd7c0a1ab51",
+    "querySha256": "68cda3d53905b22ecb872ce3778f2e111aed1d73e0d3be0829db1a8618461ee6",
+    "snapshotId": 9075078302069312655,
+    "tableUuid": "1a85c1a7-fd51-400a-8307-826cb7c0e338"
+  },
+  "columns": [
+    "desk",
+    "net_amount",
+    "amount"
+  ],
+  "engine": "pyiceberg",
+  "format": "iceberg-result-v1",
+  "rows": [
+    [
+      "west",
+      "1.23",
+      null
+    ],
+    [
+      "east",
+      "11.20",
+      null
+    ],
+    [
+      "west",
+      "15.14",
+      null
+    ],
+    [
+      "east",
+      "9007199254740993.25",
+      null
+    ],
+    [
+      "east",
+      "9007199254740993.25",
+      null
+    ],
+    [
+      "west",
+      null,
+      null
+    ]
+  ],
+  "version": "0.12.0+arrow.27.0.0"
+}

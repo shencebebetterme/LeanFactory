@@ -1,0 +1,64 @@
+{
+  "binding": {
+    "inventorySha256": "ff8d762664ca3d3fd051e31d40354344c6a34d8e75704547ebe19246b7864234",
+    "metadataSha256": "430609e986f2c3e7d226bd5e702d1e4c5e769b38686033287687dc51c40dab49",
+    "querySha256": "5efea8acaf4b1a58ff978d9f341e7df34ba766a43a9d88336e5b0fbc8f67e88e",
+    "snapshotId": 2659181901123461991,
+    "tableUuid": "807e4b50-87c5-45d2-a6af-6e2fca05d328"
+  },
+  "columns": [
+    "region",
+    "net_cents",
+    "amount"
+  ],
+  "engine": "duckdb",
+  "format": "iceberg-result-v1",
+  "rows": [
+    [
+      "east",
+      2000,
+      2200
+    ],
+    [
+      "east",
+      1234,
+      1780
+    ],
+    [
+      "west",
+      200,
+      null
+    ],
+    [
+      "east",
+      1050,
+      null
+    ],
+    [
+      "west",
+      1530,
+      null
+    ],
+    [
+      "east",
+      1250,
+      null
+    ],
+    [
+      "east",
+      1250,
+      null
+    ],
+    [
+      "west",
+      null,
+      null
+    ],
+    [
+      "华北",
+      2100,
+      null
+    ]
+  ],
+  "version": "2.0.0+iceberg.4c0c0874c4"
+}

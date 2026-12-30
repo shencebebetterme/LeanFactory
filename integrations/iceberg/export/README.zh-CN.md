@@ -1,6 +1,6 @@
 # 导入 Arrow IPC 和 Parquet 查询结果
 
-[English](README.md) · [实测结果](sample/measurement.json) · [Iceberg 验收入口](../README.zh-CN.md)
+[English](README.md) · [实测结果](sample/measurement.json) · [Iceberg 验收入口](../README.zh-CN.md) · [重命名与引擎升级](../COLUMNS.zh-CN.md)
 
 基线和候选都可直接使用查询引擎写出的列式文件。导出端另行记录一份精简的作业信息，说明这些文件对应哪次执行、哪条查询和哪个快照。导入工具负责逐行转换、打包和调用现有 Lean 验证器。引擎侧无需把查询结果逐行转成 JSON。
 

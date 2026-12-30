@@ -79,6 +79,30 @@ def checks(folder, code, local, summary):
                 planSHA256=d["planSHA256"], intentSHA256=d["intentSHA256"], reviewSHA256=digest(folder / "report.json"))
 
 
+def runtime(folder, refuted):
+    """Ensure the decision still exercises the actual false positives we intend to catch."""
+    model, table, credit = [read(folder / "cases" / name / "result.json")["details"] for name in DIRECTIONS]
+    third, fourth = model["comparisons"][2:]
+    need(model["delivery"]["accepted"] and table["evolution"]["nameReuse"]["keptID"] == 2
+         and table["evolution"]["nameReuse"]["newID"] == 4 and credit["claimListsEqual"]
+         and all(row["status"] == "accepted" for row in credit["checks"].values()), "incomplete observations")
+    if refuted:
+        w = table["checks"][-1]
+        need(model["first"]["kind"] == "staleHit" and third["output"] == [18, 25]
+             and third["reference"] == [18, 89] and fourth["output"] == fourth["reference"]
+             and fourth["changedLogits"] == [126, 127], "missing generation discrepancy")
+        need(w["id"] == "by-name" and w["baseline"]["observedRows"] == w["candidate"]["observedRows"] == 9
+             and w["changes"]["removed"] == w["changes"]["added"] == 3, "missing equal-count discrepancy")
+        where = credit["first"]["header"]
+        a, b = where["primary"], where["peer"]
+        need(a["parent"] == b["parent"] and a["height"] == b["height"] == 15 and a["hash"] != b["hash"],
+             "missing conflicting confirmation")
+    else:
+        need(all(not c["changedLayers"] and c["changedLogits"] == [0, 0] for c in model["comparisons"])
+             and table["fieldReaders"] == ["pyiceberg", "duckdb", "spark"]
+             and len(credit["entries"]) == 2, "incomplete runtime control")
+
+
 def reproduce(stage, options, code, local):
     owner, locked, plan = stage / "intent.json", stage / "sealed.json", stage / "plan.json"
     intent = run(CLI, "intent", plan, "--out", owner)
@@ -88,6 +112,8 @@ def reproduce(stage, options, code, local):
     out = stage / "review"
     status = run(CLI, *args, "--out", out, code=code)
     summary = checks(out, code, local, status)
+    if stage.name in {"runtime", "divergence"}:
+        runtime(out, stage.name == "divergence")
     need(run(CLI, *args, "--verify", out, code=code)["replayed"], "review did not replay")
     return summary
 
@@ -155,7 +181,7 @@ def main():
         run(CLI, "setup", *options)
     result = {"schema": 1, "scenarios": {}}
     for label, code in (("sample", 0), ("physical", 0), ("reject", 1),
-                        ("waiting", 3), ("overlap", 1), ("alternate", 0)):
+                        ("runtime", 0), ("divergence", 1), ("waiting", 3), ("overlap", 1), ("alternate", 0)):
         workspace = out / label
         run(CLI, "init", "--scenario", label, "--root", root, "--out", workspace)
         local = "accepted" if label == "overlap" else VERDICTS[code]

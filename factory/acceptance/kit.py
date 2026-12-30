@@ -1,4 +1,4 @@
-"""Package six fresh exercises with the five locked libraries and this hub as offline Git bundles."""
+"""Package fresh exercises with the five locked libraries and this hub as offline Git bundles."""
 from __future__ import annotations
 
 import argparse
@@ -20,6 +20,8 @@ from .trees import inventory, read_document
 
 ASSETS = BASE / "portable"
 EXAMPLES = {
+    "runtime": ("运行时复核", "Full vLLM generation, field IDs and two RPC providers", "accepted"),
+    "divergence": ("隐蔽差异", "Stale KV, reused column name and competing blocks", "refuted"),
     "physical": ("联合验收", "Serving, mixed deletes, Iris and merchant books", "accepted"),
     "reject": ("三处反例", "One discrepancy in each direction", "refuted"),
     "waiting": ("待补证据", "Incomplete observations", "pending"),

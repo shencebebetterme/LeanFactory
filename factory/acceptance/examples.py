@@ -39,6 +39,8 @@ def alternative(kind: str, dest: Path):
 
 
 EXERCISES = {
+    "runtime": {"rollout": "generate", "iceberg": "ids", "credit": "agree"},
+    "divergence": {"rollout": "stale", "iceberg": "names", "credit": "fork"},
     "physical": {"rollout": "reset", "iceberg": "equality", "credit": "iris"},
     "reject": {"rollout": "disagree", "iceberg": "equality-regression", "credit": "reassigned"},
     "waiting": {"rollout": "pending", "iceberg": "equality-pending", "credit": "partial"},
@@ -46,7 +48,20 @@ EXERCISES = {
 
 
 def exercise(root, kind, case, dest):
-    if kind == "rollout":
+    if kind == "rollout" and case in ("generate", "stale"):
+        from integrations.engine.demo import stage
+        stage("reset" if case == "generate" else "stale", dest)
+    elif kind == "iceberg" and case in ("ids", "names"):
+        from .runner import projects
+        from integrations.iceberg.columns import pack
+        for repo in projects(["iceberg"]):
+            check_revision(root / repo.name, repo)
+        pack(root, INTEGRATIONS / "iceberg/evolution/sample", dest, control=case == "names")
+    elif kind == "credit" and case in ("agree", "fork"):
+        from integrations.corroborate.demo import stage
+        dest.mkdir()
+        stage(dest, case)
+    elif kind == "rollout":
         from integrations.serving.demo import stage
         dest.mkdir()
         stage(root, case, dest)

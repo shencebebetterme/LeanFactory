@@ -37,7 +37,25 @@ async function check(browser, input, width) {
       if (details.matchedHits.length) assert.match(visible, /Generation/)
     }
     if (details.first && details.first.kind) assert.ok(visible.includes(details.first.kind))
+    if (details.comparisons) {
+      assert.match(visible, /Logit Δ/)
+      for (const comparison of details.comparisons) {
+        for (const k of ["output", "reference", "changedLogits"]) {
+          assert.ok(visible.includes("[" + comparison[k].join(", ") + "]"))
+        }
+      }
+    }
+    if (details.first?.header && details.observers) {
+      for (const k of ["primary", "peer"]) {
+        const hash = details.first.header[k]?.hash
+        if (hash) assert.ok(visible.includes(hash))
+      }
+    }
     if (row.direction === "iceberg") {
+      if (details.evolution?.nameReuse) {
+        assert.ok(visible.includes(details.evolution.nameReuse.path))
+        assert.ok(visible.includes(details.evolution.nameReuse.keptName))
+      }
       for (const check of details.checks) {
         for (const engine of [check.baseline, check.candidate].filter(Boolean)) {
           if (engine.version) assert.ok(visible.includes(engine.version))

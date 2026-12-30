@@ -85,6 +85,18 @@ def engine_checks(details):
     def label(item):
         return " ".join(str(item.get(k) or "") for k in ("engine", "version")).strip()
     rows, findings = [], []
+    layout = details.get("evolution")
+    if layout:
+        reuse = layout["nameReuse"]
+        if reuse:
+            findings.append(finding("Reused column name / 旧列名被复用", [
+                ("File / 文件", f'{reuse["path"]} [#{reuse["offset"]}]'),
+                ("Renamed / 保留原 ID", f'{reuse["originalName"]} → {reuse["keptName"]} (#{reuse["keptID"]})'),
+                ("New field / 新列", f'{reuse["originalName"]} (#{reuse["newID"]})'),
+                ("By field ID / 按 ID", reuse["byID"]), ("By name / 按列名", reuse["byName"])]))
+        findings.append(table(["File / 文件", "Schema ID", "Physical rows / 物理行", "Field IDs / 变化列"],
+                              [[f["path"], f["schemaId"], f["records"],
+                                ", ".join(str(c["id"]) for c in f["changes"]) or "—"] for f in layout["files"]]))
     for check in checks:
         rows.append([check["id"], check["binding"]["snapshotId"], check["expectedRows"],
                      observed(check, "baseline"), observed(check, "candidate"), check["decision"]])
@@ -155,6 +167,12 @@ def serving(details):
                            "Rows read / 读行", "Rows written / 写行"],
                           [[delivery["world"], len(delivery["layers"]), delivery["comparedWords"],
                             stats["prefixPages"], stats["physicalReads"], stats["physicalWrites"]]])
+    if details.get("comparisons"):
+        info += table(["Request / 请求", "Version / 版本", "Hit / 复用", "Scheduled / 调度", "Blocks / 块",
+                       "Output / 输出", "Cold / 冷启动", "KV Δ / 差异层", "Logit Δ / 预填、解码"],
+                      [[c["request"], c["version"], c["cached"], c["scheduled"], c["table"],
+                        c["output"], c["reference"], c["changedLayers"] or "—", c["changedLogits"]]
+                       for c in details["comparisons"]])
     if details.get("scheduler"):
         info += pool(details["scheduler"])
         info += table(["Version / 版本", "Writer / 写请求", "Reader / 读请求", "Prefix / 前缀长度",
@@ -191,7 +209,7 @@ def profile(kind, details):
         return details.get("scope") or ("Transformers · TP" if "delivery" in details else "WeightSync · KVCache")
     if kind == "credit":
         return "CCTP V2 · ERC-20" + (" · Two providers" if "observers" in details else "")
-    return "Iceberg v2"
+    return "Iceberg v2" + (" · Field IDs" if details.get("evolution") else "")
 
 
 def case(dest: Path, row):

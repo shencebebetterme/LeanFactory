@@ -1,6 +1,6 @@
 # Import Arrow IPC and Parquet query results
 
-[中文](README.zh-CN.md) · [Measured cases](sample/measurement.json) · [Existing Iceberg gate](../README.md)
+[中文](README.zh-CN.md) · [Measured cases](sample/measurement.json) · [Existing Iceberg gate](../README.md) · [Reader upgrades across renames](../COLUMNS.md)
 
 Use a completed query export as the baseline, candidate or both. The engine writes native columnar files. A small independent job record ties the file set to the executed query and snapshot. The importer handles the row conversion, packages a portable batch and runs the existing Lean verifier.
 

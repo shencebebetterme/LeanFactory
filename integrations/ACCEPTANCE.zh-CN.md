@@ -35,6 +35,14 @@ cat "$work/stop/cases/iceberg/diffs/returns.json"
 | Iceberg | 位置删除与等值删除并存，DuckDB 2.0.0 与 Spark 读取的 18 行均符合参考答案。 | DuckDB 1.5.2 在这一快照上返回 12 行。其中两份 `["east", 100]` 均缺失。 |
 | 到账对账 | CCTP V2 消息、目标链铸币、确认数与两笔实际入账一一对应。 | 两单各收一枚，商户登记的收款人对调，余额和总额仍完全一致。 |
 
+使用相同的流程，将上文的 `physical` 和 `reject` 分别换成 `runtime` 和 `divergence`，即可复验另外三项实测。后者的差异文件是 `cases/iceberg/diffs/by-name.json`。
+
+| 方向 | `runtime` 通过 | `divergence` 拒绝 |
+|---|---|---|
+| vLLM CPU | 完整生成四次，八次得分向量和 KV 前缀与冷启动一致。 | 版本 42 用了 41 写的块。请求 2 的第二个输出词元从 89 变成 25，请求 3 的输出相同但得分改变。 |
+| Iceberg | 三个连接器按字段 ID 正确读取九行。 | 刻意绕过 Iceberg 按列名合并 Parquet，仍是九行，两笔 1250 和一笔 2100 却进了错误的列。 |
+| 跨链到账 | 两侧观测一致，两笔入账各计一次。 | 两侧独立核验都通过，入账清单也相同，但高度 15 时确认块哈希不同。 |
+
 `init --scenario waiting` 测缺证据。`sample` 为基础演练。`alternate` 是单独可通过的另一批，`overlap` 把它与 `sample` 合并，六个单项都通过，联合验收会指出同版本不同权重、同一查询不同结果、两个重复 nonce 和两笔重复转账。可用 `--only rollout`、`--only iceberg` 或 `--only credit` 限定方向。只安装某个方向时用 `setup rollout --root "$root"` 等。
 
 ## 把样例换成真实输入
@@ -46,6 +54,9 @@ cat "$work/stop/cases/iceberg/diffs/returns.json"
 | `rollout` | 首选[联合验证](serving/README.zh-CN.md)。可从[自己的 Llama 检查点或 30 层 SmolLM2](pretrained/README.zh-CN.md)实采。也支持[物理监测](fleet/README.zh-CN.md)、[单独调度](vllm/README.zh-CN.md)或[小型逐字案例](rollout/README.zh-CN.md)。 | 联合使用 `fleet.json` 和 `vllm.json`，单独使用对应计划，小型格式用 `release.json`。 |
 | `iceberg` | 冻结[表和查询](iceberg/README.zh-CN.md)，支持 [REST 或 SQLite 目录](iceberg/CATALOG.zh-CN.md)、[S3](iceberg/s3/README.zh-CN.md)及[自有引擎导出](iceberg/export/README.zh-CN.md)。 | `batch.json` 指定表 UUID、快照、清单与查询摘要、两侧引擎版本。 |
 | `credit` | [两端只读 RPC](rpc/README.zh-CN.md) 配合 [PostgreSQL](postgres/README.zh-CN.md) 或[商户导出与历史冲正](credit/README.zh-CN.md)。普通销毁可接入 [Iris](iris/README.zh-CN.md)。 | `merchant/policy.json` 与 `bridge/deployment.json`。由 Iris 派生绑定时改用商户策略加 `iris/registration.json` 和 `iris/orders.json`。 |
+| `rollout` 完整生成 | [原生 vLLM CPU](engine/README.zh-CN.md) 可复查预填、解码、真实换权重与独立冷启动。 | `scheduler/vllm.json`。单独保管基线时再用独立验证器的 `--expect-cold` 检查 `cold.json`，全量摘要包含该文件。 |
+| `iceberg` 列名复用 | [模式演进及外部查询结果](iceberg/COLUMNS.zh-CN.md) 适合比较字段重命名和旧列名被复用的快照。 | `evolution.json` 指定布局、读取器、查询与可选对照。 |
+| `credit` 两份证据 | [两个独立节点的确认窗口](corroborate/README.zh-CN.md)。另有 [Anvil 双链重组演练](anvil/README.zh-CN.md)。 | `nodes.json` 以及第一份 `primary/` 下的单节点审批文件。两份账务必须一致。 |
 
 单个目录可直接运行 `python3 -BS -m factory.acceptance rollout "$work/team/inputs/rollout" --root "$root" --out "$work/model"`。其他两个方向替换子命令、目录和输出路径即可。统一入口只使用导出的本地文件，不需要数据库连接、私钥、链上交易权限或引擎运行环境。
 
@@ -78,7 +89,7 @@ python3 -BS -m factory.acceptance batch "$p/sealed.json" --root "$root" \
 | 2 · `invalid` | 输入、摘要、工具链或重放异常，不能据此放行。检查标准错误和程序退出码。 |
 | 3 · `pending` | 缺少观测或条件未满足。补证后用新路径再验。 |
 
-将命令退出码作为放行条件，保存 `junit.xml`、`report.json` 与原始输入。待补和拒绝均产生失败的 JUnit 记录。成功重放反例仍返回 1，成功重放待补仍返回 3，另有 `replayed=true`。用 `python3 -BS scripts/reproduce_acceptance.py "$work/all" --root "$root"` 可一次复验六套样例、四项错误输入控制、历史登记与幂等重试。若需从全新 Git 目录演练，改用 `--https`。
+将命令退出码作为放行条件，保存 `junit.xml`、`report.json` 与原始输入。待补和拒绝均产生失败的 JUnit 记录。成功重放反例仍返回 1，成功重放待补仍返回 3，另有 `replayed=true`。用 `python3 -BS scripts/reproduce_acceptance.py "$work/all" --root "$root"` 可一次复验八套样例、四项错误输入控制、历史登记与幂等重试。若需从全新 Git 目录演练，改用 `--https`。
 
 单项证明见各 `cases/ID/`，批次证明在 `gate/Decision.lean`，规则见 [Gate.lean](../factory/acceptance/Gate.lean)。生成的 Lean 代码经内核重放和声明检查。各项观察到批次声明的提取由 [Python](../factory/acceptance/runner.py) 完成。验收限于给定窗口、解码规则和被观测对象。采集真实性、节点共识、完整业务范围、生产环境与样例的一致性均需外部保证。程序不部署、切换引擎或付款。脱机报告可能含财务记录、词元和地址，按内部数据保管。
 
@@ -97,4 +108,4 @@ bash restore.sh ./projects
 bash replay.sh ./projects all
 ```
 
-复核脚本按各样例的预期退出码检查结果，六组全部符合预期才返回 0。验收自己的数据时直接使用上面的单项或批次命令，并保留其实际退出码。
+复核脚本按各样例的预期退出码检查结果，八组全部符合预期才返回 0。验收自己的数据时直接使用上面的单项或批次命令，并保留其实际退出码。

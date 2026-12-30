@@ -34,7 +34,8 @@ def parser():
             p.add_argument("--out", type=Path, required=True, help="new workspace")
             p.add_argument("--only", choices=PROJECTS, nargs="+", help="limit to selected directions")
             p.add_argument("--root", type=Path, default=HERE.parent, help="parent of the project checkouts")
-            p.add_argument("--scenario", choices=("sample", "physical", "reject", "waiting", "alternate", "overlap"),
+            p.add_argument("--scenario", choices=("sample", "physical", "runtime", "divergence",
+                                                   "reject", "waiting", "alternate", "overlap"),
                            default="sample")
             continue
         if name not in ("seal", "intent"):

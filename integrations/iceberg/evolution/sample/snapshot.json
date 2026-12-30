@@ -1,0 +1,211 @@
+{
+  "binding": {
+    "inventorySha256": "ff8d762664ca3d3fd051e31d40354344c6a34d8e75704547ebe19246b7864234",
+    "metadataSha256": "430609e986f2c3e7d226bd5e702d1e4c5e769b38686033287687dc51c40dab49",
+    "querySha256": "5efea8acaf4b1a58ff978d9f341e7df34ba766a43a9d88336e5b0fbc8f67e88e",
+    "snapshotId": 2659181901123461991,
+    "tableUuid": "807e4b50-87c5-45d2-a6af-6e2fca05d328"
+  },
+  "format": "iceberg-snapshot-v1",
+  "inventory": {
+    "artifacts": [
+      {
+        "path": "data/00000-0-2bb0a24e-b16f-4a79-910f-0482c80c07c5.parquet",
+        "sha256": "fe8d08137d533d8ff065c429e3b63a07f25f26b0c96393ddcc9f8e86682e636f",
+        "size": 1742
+      },
+      {
+        "path": "data/00000-0-3a0b85ef-5138-4b9a-8858-c0095d7f724b.parquet",
+        "sha256": "867595513420f6074a05aa70ce3daa06156a4b270137d075ad7c04511cbc3936",
+        "size": 1379
+      },
+      {
+        "path": "data/00000-0-bcdbffc8-a041-4d45-8c94-a0323db5550d.parquet",
+        "sha256": "235895bb29a6e965236c3ca5eac48f489a41eaf9c9518f90efb03a789f08a69a",
+        "size": 1350
+      },
+      {
+        "path": "metadata/00005-e025cbd5-c5f9-4aeb-9f41-d1142dc2e609.metadata.json",
+        "sha256": "430609e986f2c3e7d226bd5e702d1e4c5e769b38686033287687dc51c40dab49",
+        "size": 4743
+      },
+      {
+        "path": "metadata/2bb0a24e-b16f-4a79-910f-0482c80c07c5-m0.avro",
+        "sha256": "6bca0ce47af1d02c4150fce02d7eafaca5bb41009ef7e6ae9e29d7baef77e208",
+        "size": 4508
+      },
+      {
+        "path": "metadata/3a0b85ef-5138-4b9a-8858-c0095d7f724b-m0.avro",
+        "sha256": "17c129c92442d66fc02999e5dcc77326f37679eda3ffb28bbbfa6211eef5bb1c",
+        "size": 4440
+      },
+      {
+        "path": "metadata/bcdbffc8-a041-4d45-8c94-a0323db5550d-m0.avro",
+        "sha256": "8a650d48766780f6cf6900c02e7f4c9f8a6005705f052ef7af1a44c141387efb",
+        "size": 4433
+      },
+      {
+        "path": "metadata/snap-2659181901123461991-0-2bb0a24e-b16f-4a79-910f-0482c80c07c5.avro",
+        "sha256": "9eafd04d365ff29a30f54a8404f801c23b9e4569f59f66dcc91fff3a0a39562e",
+        "size": 1976
+      }
+    ],
+    "columns": [
+      {
+        "id": 1,
+        "name": "order_id",
+        "required": false,
+        "type": "long"
+      },
+      {
+        "id": 4,
+        "name": "amount",
+        "required": false,
+        "type": "long"
+      },
+      {
+        "id": 2,
+        "name": "net_cents",
+        "required": false,
+        "type": "long"
+      },
+      {
+        "id": 3,
+        "name": "region",
+        "required": false,
+        "type": "string"
+      }
+    ],
+    "deletes": [],
+    "files": [
+      {
+        "manifest": 0,
+        "partition": [],
+        "path": "data/00000-0-2bb0a24e-b16f-4a79-910f-0482c80c07c5.parquet",
+        "rows": [
+          [
+            9007199254741000,
+            2200,
+            2000,
+            "east"
+          ],
+          [
+            9007199254741001,
+            1780,
+            1234,
+            "east"
+          ],
+          [
+            9007199254741002,
+            null,
+            200,
+            "west"
+          ]
+        ],
+        "seq": 3
+      },
+      {
+        "manifest": 2,
+        "partition": [],
+        "path": "data/00000-0-3a0b85ef-5138-4b9a-8858-c0095d7f724b.parquet",
+        "rows": [
+          [
+            9007199254740994,
+            null,
+            1250,
+            "east"
+          ],
+          [
+            9007199254740995,
+            null,
+            1250,
+            "east"
+          ],
+          [
+            9007199254740996,
+            null,
+            null,
+            "west"
+          ],
+          [
+            9007199254740997,
+            null,
+            2100,
+            "华北"
+          ],
+          [
+            9007199254740992,
+            null,
+            9000,
+            "excluded"
+          ]
+        ],
+        "seq": 1
+      },
+      {
+        "manifest": 1,
+        "partition": [],
+        "path": "data/00000-0-bcdbffc8-a041-4d45-8c94-a0323db5550d.parquet",
+        "rows": [
+          [
+            9007199254740998,
+            null,
+            1050,
+            "east"
+          ],
+          [
+            9007199254740999,
+            null,
+            1530,
+            "west"
+          ]
+        ],
+        "seq": 2
+      }
+    ],
+    "manifestList": "metadata/snap-2659181901123461991-0-2bb0a24e-b16f-4a79-910f-0482c80c07c5.avro",
+    "manifests": [
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/2bb0a24e-b16f-4a79-910f-0482c80c07c5-m0.avro",
+        "removed": 0,
+        "seq": 3
+      },
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/bcdbffc8-a041-4d45-8c94-a0323db5550d-m0.avro",
+        "removed": 0,
+        "seq": 2
+      },
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/3a0b85ef-5138-4b9a-8858-c0095d7f724b-m0.avro",
+        "removed": 0,
+        "seq": 1
+      }
+    ],
+    "metadata": "metadata/00005-e025cbd5-c5f9-4aeb-9f41-d1142dc2e609.metadata.json",
+    "partitionBy": [],
+    "schemaId": 2,
+    "sequence": 3,
+    "specId": 0
+  },
+  "query": {
+    "columns": [
+      "region",
+      "net_cents",
+      "amount"
+    ],
+    "predicates": [
+      {
+        "column": "order_id",
+        "op": "ge",
+        "value": 9007199254740993
+      }
+    ],
+    "snapshotId": 2659181901123461991
+  }
+}

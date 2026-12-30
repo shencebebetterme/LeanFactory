@@ -85,11 +85,12 @@ def intent(frozen):
     cases = []
     for req, files in frozen:
         if req.family == "rollout":
-            names = [n for n in ("fleet.json", "vllm.json", "release.json") if n in files]
+            names = [n for n in ("fleet.json", "vllm.json", "release.json", "scheduler/vllm.json") if n in files]
             require(len(names) == 1 or names == ["fleet.json", "vllm.json"],
-                    "select release.json or the appropriate fleet.json and/or vllm.json orders")
+                    "select a release, a fleet and/or V1 order, or a completed engine order")
         elif req.family == "iceberg":
-            names = ["batch.json"]
+            names = [n for n in ("batch.json", "evolution.json") if n in files]
+            require(len(names) == 1, "select either batch.json or evolution.json")
         else:
             # The peer must share the primary's exact owner, journal and archive files.
             paired = "nodes.json" in files

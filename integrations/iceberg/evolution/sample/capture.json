@@ -1,0 +1,36 @@
+{
+  "assets": {
+    "by-name": "0e4267d43d69511e8a6b538d8399b042129af7b29dcc29ab1f3a6a20b785fb87",
+    "duckdb": "c9bcb20a03ac0bca2590bfed31053e9cb36c744bd7644594a433d1cd4729a28c",
+    "layout": "8e3b9a0b0c7c3c189cdc72072d629dce24bb0cdaa2c7d8608971919020533eed",
+    "pyiceberg": "0ed49641f076114818c7bbceabb786e64c6ecd4e606457659da4d5978fefa460",
+    "snapshot": "e932da9f36a6c4396a35fc8216431a2da0c98da6fe1446d953a8a78d33ab7452",
+    "spark": "6be8f473f1f1e42fa5051e16df68b6dd49f83810b144f55a4681be4519d3f015"
+  },
+  "binding": {
+    "inventorySha256": "ff8d762664ca3d3fd051e31d40354344c6a34d8e75704547ebe19246b7864234",
+    "metadataSha256": "430609e986f2c3e7d226bd5e702d1e4c5e769b38686033287687dc51c40dab49",
+    "querySha256": "5efea8acaf4b1a58ff978d9f341e7df34ba766a43a9d88336e5b0fbc8f67e88e",
+    "snapshotId": 2659181901123461991,
+    "tableUuid": "807e4b50-87c5-45d2-a6af-6e2fca05d328"
+  },
+  "format": "iceberg-column-capture-v1",
+  "readers": {
+    "by-name": {
+      "engine": "duckdb-parquet-union-by-name",
+      "version": "2.0.0"
+    },
+    "duckdb": {
+      "engine": "duckdb",
+      "version": "2.0.0+iceberg.4c0c0874c4"
+    },
+    "pyiceberg": {
+      "engine": "pyiceberg",
+      "version": "0.12.0+arrow.27.0.0"
+    },
+    "spark": {
+      "engine": "spark-iceberg-row",
+      "version": "3.5.8+1.10.2"
+    }
+  }
+}

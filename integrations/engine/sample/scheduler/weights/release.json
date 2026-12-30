@@ -1,0 +1,82 @@
+{
+  "format": "weight-sync-release-v1",
+  "layers": [
+    {
+      "dtype": "BF16",
+      "id": 0,
+      "intermediate": 128,
+      "width": 64
+    },
+    {
+      "dtype": "BF16",
+      "id": 1,
+      "intermediate": 128,
+      "width": 64
+    }
+  ],
+  "numTokens": 80,
+  "probes": null,
+  "releases": [
+    {
+      "label": 41,
+      "start": 0,
+      "stop": 40,
+      "trainer": {
+        "files": [
+          {
+            "path": "trainer-41.safetensors",
+            "sha256": "a331c3f04d457ac5e25009a4de8f582f97fbe40b06f517ee7499a18fb190c294"
+          }
+        ],
+        "layout": "split"
+      },
+      "version": 41,
+      "workers": [
+        {
+          "ack": 41,
+          "rank": 0,
+          "weights": {
+            "files": [
+              {
+                "path": "tp0-41.safetensors",
+                "sha256": "0d8375833475dd0065447998b3caeb841ed43901819f380a102f189cd35f93fd"
+              }
+            ],
+            "layout": "gate_up"
+          }
+        }
+      ]
+    },
+    {
+      "label": 42,
+      "start": 40,
+      "stop": 80,
+      "trainer": {
+        "files": [
+          {
+            "path": "trainer-42.safetensors",
+            "sha256": "a2fbdc3f7a9f3972d62df3582879a2708b73232315964785513c971232c38c4f"
+          }
+        ],
+        "layout": "split"
+      },
+      "version": 42,
+      "workers": [
+        {
+          "ack": 42,
+          "rank": 0,
+          "weights": {
+            "files": [
+              {
+                "path": "tp0-42.safetensors",
+                "sha256": "24189a70a8d8477a38e0d4474dc461747ae9119778e12ce9e21b9fb172da320d"
+              }
+            ],
+            "layout": "gate_up"
+          }
+        }
+      ]
+    }
+  ],
+  "world": 1
+}

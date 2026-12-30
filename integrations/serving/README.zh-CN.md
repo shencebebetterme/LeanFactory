@@ -1,6 +1,6 @@
 # 用一套发布计划验收权重、vLLM 调度与真实 KV 读写
 
-[English](README.md) · [集成验收](../ACCEPTANCE.zh-CN.md) · [物理监测](../fleet/README.zh-CN.md) · [vLLM V1](../vllm/README.zh-CN.md) · [Lean 联合定理](Serving.lean)
+[English](README.md) · [集成验收](../ACCEPTANCE.zh-CN.md) · [物理监测](../fleet/README.zh-CN.md) · [vLLM V1](../vllm/README.zh-CN.md) · [Lean 联合定理](Serving.lean) · [vLLM 完整生成](../engine/README.zh-CN.md)
 
 **换权重后，命中的前缀来自谁，用的是哪版参数？** 此入口把一个发布窗口的训练端矩阵、所有 TP rank 的实际交付、挂载与前向所用的矩阵、每一页的写入和复用记录，与 vLLM 调度器的独立回放放在一起核对。两个分配器的块号可以不同。对每次命中，必须能找回相同的原始写请求、位置、完整前缀和版本，且物理写、读持有同一页及其分配代次。
 
