@@ -68,7 +68,7 @@ OFFLINE = {
     "engine": ("check.py", "policy.py", "Engine.lean"),
     "replicas": ("policy.py", "proof.py", "Replicas.lean"),
     "corroborate": ("proof.py", "Agreement.lean"),
-    "iceberg": ("formats.py",),
+    "iceberg": ("formats.py", "approval.py", "Batch.lean"),
     "credit": ("runtime.py", "proof.py", "report.py", "receipts.py", "Binding.lean", "Contract.lean",
                "Projection.lean", "Receipts.lean", "Iris.lean"),
 }

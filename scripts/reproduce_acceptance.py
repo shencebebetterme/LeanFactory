@@ -67,6 +67,13 @@ def checks(folder, code, local, summary):
         raw = read(case / "result.json")
         need(raw["status"] == row["status"] == local, "wrong local verdict")
         need(bool(row["facts"]) == (local == "accepted"), "unexpected reusable facts")
+        if row["direction"] == "iceberg":
+            details = raw["details"]
+            law = (case / details["batchProof"]).read_text()
+            theorem = {"accepted": "everyReader", "pending": "missingReader", "refuted": "mismatch"}
+            need(details["batchAudit"]["leanchecker"] and
+                 f'theorem {theorem[details["readerStatus"]]} ' in law and
+                 f'-- batch-sha256 {details["manifestSHA256"]}' in law, "missing required reader proof")
         for name in row["proofs"]:
             need(digest(case / name) == row["artifacts"][name]["sha256"], "changed child proof")
     suite = ET.parse(folder / "junit.xml").getroot()

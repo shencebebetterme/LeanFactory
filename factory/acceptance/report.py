@@ -85,6 +85,13 @@ def engine_checks(details):
     def label(item):
         return " ".join(str(item.get(k) or "") for k in ("engine", "version")).strip()
     rows, findings = [], []
+    audit = details.get("batchAudit")
+    if audit:
+        findings.append(finding("Reader coverage / 指定读取器覆盖情况", [
+            ("Reader decision / 读数判定", STATUS[details["readerStatus"]]),
+            ("Complete pairs / 两端读数齐全", sum(c["candidate"]["accepted"] is not None for c in checks)),
+            ("Missing readers / 待补读取器", [c["id"] for c in checks if c["candidate"]["accepted"] is None]),
+            ("Audited theorems / 审计定理", audit["theorems"])]))
     layout = details.get("evolution")
     if layout:
         reuse = layout["nameReuse"]
@@ -250,6 +257,8 @@ def case(dest: Path, row):
     rel = f"cases/{label}/"
     proofs = "".join(f'<a href="{rel}{escape(p)}">{escape(p)}</a>' for p in row["proofs"])
     data = read_document(dest / rel / "result.json")
+    if "proofs/batch/Decision.lean" in row["artifacts"]:
+        proofs = (f'<a href="{rel}proofs/batch/Batch.lean">Reader policy · 读取器判据</a>' + proofs)
     if "backends/report.html" in row["artifacts"]:
         proofs = f'<a href="{rel}backends/report.html">Backend reviews · 各后端报告</a>' + proofs
     proofs += "".join(f'<a href="{rel}{escape(p)}">{escape(p)}</a>'

@@ -1,8 +1,11 @@
 """Exercise the offline gate, optional fresh captures and the hub's evidence protocol."""
 
 import argparse
+from copy import deepcopy
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -10,9 +13,12 @@ from tempfile import TemporaryDirectory
 
 from factory.acceptance.protocol import Requirement, observe
 from factory.acceptance.trees import inventory
+from factory.projects import Failure
+from . import approval
 from .demo import EXITS, HERE, build
 from .formats import canonical, decode, digest, read, require, rows_digest, write
 from .pack import package
+from .run import freeze
 
 HUB = HERE.parents[1]
 
@@ -46,6 +52,16 @@ def verify(root, folder, out, status, signal=None):
     req = Requirement("reader", "iceberg", digest(canonical(inventory(folder))))
     actual = observe(req, result, status, inventory(out))
     require(bool(actual.facts) == (status == 0), "unusable or unexpected release facts")
+    details = result["details"]
+    proof = read(out / details["batchProof"])
+    audit = details["batchAudit"]
+    require(audit["leanchecker"] and audit["theorems"] >= 15
+            and details["readerStatus"] == result["status"]
+            and details["batchProof"] in result["proofs"]
+            and {0: b"theorem everyReader ", 1: b"theorem mismatch ", 3: b"theorem missingReader "}[status] in proof,
+            "missing audited reader decision")
+    for name, pin in audit["sha256"].items():
+        require(digest(read(out / "proofs/batch" / name)) == pin, "wrong reader module")
     for case in result["details"]["checks"]:
         proof = read(out / case["proof"])
         require(digest(proof) == case["proofSHA256"], "wrong certificate hash")
@@ -61,9 +77,42 @@ def verify(root, folder, out, status, signal=None):
     return result
 
 
+def changed_decisions(root, inputs, fresh, report, work):
+    """Hold the row proofs fixed and challenge the joins inside the kernel."""
+    checks, _ = freeze(inputs, work / "copy")
+    manifest = read(work / "copy/batch.json")
+    review = work / "relinked"
+    (review / "proofs").mkdir(parents=True)
+    for check in checks:
+        name = check.name + ".lean"
+        shutil.copyfile(fresh / "proofs" / name, review / "proofs" / name)
+
+    def reject(tasks, observations, state):
+        doc = deepcopy(report)
+        doc["details"]["manifestSHA256"] = digest(tasks)
+        doc["status"] = state
+        try:
+            approval.verify(root / "lean-iceberg", review, tasks, observations, doc)
+        except Failure as exc:
+            require(re.search(r"Decision\.lean:\d+:\d+: error\b", str(exc)), "unexpected proof failure")
+        else:
+            raise AssertionError("kernel accepted a changed plan, measurement or decision")
+        require(not (review / "proofs/batch").exists(), "published incomplete batch proof")
+
+    changed = decode(manifest)
+    changed["checks"].reverse()
+    reject(canonical(changed), checks, "accepted")
+    first, *rest = checks
+    swapped = dict(first.candidate, version="other")
+    reject(manifest, [replace(first, candidate=swapped), *rest], "accepted")
+    reject(manifest, [replace(first, candidate=None), *rest], "accepted")
+    reject(manifest, checks, "pending")
+
+
 def semantics(root, data, work, catalog):
     inputs = data / "sample"
     observed = verify(root, inputs, work / "accepted", 0)
+    changed_decisions(root, inputs, work / "accepted", observed, work)
     cases = observed["details"]["checks"]
     require([c["expectedRows"] for c in cases] == [9, 3], "wrong expected query counts")
     orders, settlements = [load(inputs / name / "candidate.json") for name in ("orders", "settlements")]

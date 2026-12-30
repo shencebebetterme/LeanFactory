@@ -80,7 +80,12 @@ def replay(output: Path, modules: dict[str, bytes], libraries=()):
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600,
                                   errors="replace")
             if proc.returncode:
-                raise Failure(f"batch proof verification failed\n{proc.stdout[-1200:]}")
+                # The first line locates the declaration. A long rendered goal can
+                # otherwise displace this line from the bounded CLI diagnostic.
+                note = proc.stdout
+                if len(note) > 1200:
+                    note = note[:840] + "\n...\n" + note[-350:]
+                raise Failure(f"batch proof verification failed\n{note}")
             return proc.stdout
 
         lean = ["lean", "--trust=0", "-s64000", "-DwarningAsError=true", f"--root={work}"]

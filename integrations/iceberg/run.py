@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from factory.acceptance.trees import inventory
 from factory.projects import Failure
 
+from . import approval
 from .formats import (MAX_BATCH_BYTES, canonical, check_batch, check_result,
                       check_snapshot, decode, digest, identical, label, new_directory, read, require,
                       rows_digest, write)
@@ -220,7 +221,12 @@ def process(source, out, root):
         (stage / "proofs").mkdir()
         (stage / "diffs").mkdir()
         findings = [evaluate(check, repository, stage) for check in checks]
-        report = result(findings, digest((work / "batch.json").read_bytes()))
+        manifest = read(work / "batch.json")
+        report = result(findings, digest(manifest))
+        audit = approval.verify(repository, stage, manifest, checks, report)
+        combined = "proofs/batch/Decision.lean"
+        report["proofs"].append(combined)
+        report["details"].update(batchProof=combined, batchAudit=audit, readerStatus=report["status"])
         require(inventory(source) == tree, "input tree changed during verification")
         write(stage / "result.json", report, limit=16 << 20)
     return report

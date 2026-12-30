@@ -108,6 +108,16 @@ Repeat `--case ID SNAPSHOT BASELINE CANDIDATE` for each comparison. Use `--waiti
 
 ## Read and verify a decision
 
+Open `proofs/batch/Decision.lean` for the proof covering the entire reader plan. The [batch policy](Batch.lean) requires a nonempty plan and unique query labels. It matches plan order, table UUID, snapshot, metadata, inventory and query digests, and both reader names and versions. The [generator](approval.py) imports this run's fresh `proofs/ID.lean` declarations under separate namespaces and refers to the actual snapshots, row lists and per-reader proofs. Each `RowsN.lean` retains the original input digests. See `details.batchProof` and `details.batchAudit` in `result.json` for the entry point and module digests.
+
+| Generated theorem | Meaning |
+|---|---|
+| `everyReader` | Every requested pair is present. Each reader satisfies the physical reference and both output lists are permutations of one another. |
+| `missingReader` and `blocked` | A candidate is absent, none of the supplied reads has a counterexample, and the batch cannot pass. |
+| `mismatch` and `blocked` | At least one supplied read contradicts the reference. This still blocks approval when another read is missing. |
+
+The command runs the Lean kernel, a theorem dependency audit and `leanchecker`. Save an [independent intent digest](../ACCEPTANCE.md) before collecting observations to detect removal of a requirement together with its export. The proof covers the supplied plan and decoded observations. Reader provenance, file authenticity and conversion fidelity still require operational controls. `details.readerStatus` describes only the reader comparison. The [field evolution control](COLUMNS.md) can additionally hold a release if the negative control fails to distinguish the two approaches.
+
 `result.json` includes `details.tables` and `details.checks`. Each check lists the reader versions and verdicts, row counts, binding, candidate-minus-baseline changes and certificate SHA-256. `diffs/ID.json` gives every changed projected row with both multiplicities. `maskedLocations` resolves the certificate's first eight matching suppressed positions to file names. For an equality-delete snapshot, `survivingLocations` also identifies up to eight qualifying physical rows that remained visible. Positions and file indexes start at zero.
 
 * **Accepted (0)** requires both readers to match the independent reference on every check. The batch publishes `snapshots` only in this case.

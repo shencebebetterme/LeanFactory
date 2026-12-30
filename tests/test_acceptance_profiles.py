@@ -81,7 +81,8 @@ class Profiles(unittest.TestCase):
         with self.assertRaises(Failure):
             self.identify(self.root, "iceberg")
         ids = implementation(iter([mod]))
-        for name in ("run.py", "formats.py", "columns.py", "pack.py", "evolution/Mapping.lean", "evolution/proof.py"):
+        for name in ("run.py", "formats.py", "columns.py", "pack.py", "Batch.lean", "approval.py",
+                     "evolution/Mapping.lean", "evolution/proof.py"):
             self.assertIn("integrations/iceberg/" + name, ids)
         self.assertNotIn("integrations/iceberg/evolution/source.py", ids)
 

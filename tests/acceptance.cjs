@@ -65,6 +65,15 @@ async function check(browser, input, width) {
       }
     }
     if (row.direction === "iceberg") {
+      if (details.batchAudit) {
+        assert.equal(details.batchAudit.leanchecker, true)
+        assert.match(visible, /Reader coverage/)
+        assert.ok(visible.includes(String(details.batchAudit.theorems)))
+        const proof = fs.readFileSync(path.join(input, "cases", row.id, details.batchProof), "utf8")
+        const statement = { accepted: "everyReader", pending: "missingReader", refuted: "mismatch" }
+        assert.ok(proof.includes("theorem " + statement[details.readerStatus] + " "))
+        assert.ok(proof.includes("-- batch-sha256 " + details.manifestSHA256))
+      }
       if (details.evolution?.nameReuse) {
         assert.ok(visible.includes(details.evolution.nameReuse.path))
         assert.ok(visible.includes(details.evolution.nameReuse.keptName))

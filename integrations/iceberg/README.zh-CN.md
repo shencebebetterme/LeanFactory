@@ -108,6 +108,16 @@ python3 -BS -m integrations.iceberg.run --root "$root" --input "$work/review" --
 
 ## 阅读及复核结果
 
+打开 `proofs/batch/Decision.lean` 查看整个读取计划的证明。[批次规则](Batch.lean)要求非空计划和唯一的查询编号，并逐项匹配计划顺序、表 UUID、快照、元数据、清单与查询摘要，以及两个读取器的名称和版本。[生成器](approval.py)将本次新生成的 `proofs/ID.lean` 放入分开的命名空间，引用各自的快照、观测行与行级证明。每个 `RowsN.lean` 保留原始输入摘要。也可以从 `result.json` 的 `details.batchProof`、`details.batchAudit` 查看入口和模块摘要。
+
+| 生成的定理 | 审核含义 |
+|---|---|
+| `everyReader` | 计划中的每一项都找得到。指定的基线和候选分别符合物理参考结果，二者只允许行顺序不同。 |
+| `missingReader` 与 `blocked` | 至少一项缺候选，已提交的基线和候选均无行级反例，整批无法通过。 |
+| `mismatch` 与 `blocked` | 至少一份已提交的读数不符合参考结果。即使另外还有缺项，仍有反证。 |
+
+命令会运行 Lean 内核、定理依赖审计和 `leanchecker`。请在审批阶段独立保存 [`intent` 摘要](../ACCEPTANCE.zh-CN.md)，以免采集方同时删掉某个读取要求和对应的导出。证明针对所给计划及解码后的观测。外部任务是否真的使用指定引擎、原始文件和转换是否可信，需要另行确认。`details.readerStatus` 只指读取器核验。[字段演进对照](COLUMNS.zh-CN.md)未区分两种读取方式时，外层验收仍可能暂缓。
+
 `result.json` 的 `details.tables` 按表汇总，`details.checks` 列出各次查询的引擎版本、判定、行数、绑定、候选相对基线的变化和证书摘要。`diffs/ID.json` 提供所有变化行及两侧的出现次数。`maskedLocations` 把证书中最多 8 个匹配的已删除位置映射到文件名。若快照含等值删除，`survivingLocations` 还可定位最多 8 个仍符合查询条件的物理位置。文件编号和位置从 0 开始。
 
 * **通过（0）** 要求两侧在所有查询上分别符合独立参考结果。只有这时才输出顶层 `snapshots`。
