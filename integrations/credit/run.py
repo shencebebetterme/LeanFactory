@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from . import proof
 from .receipts import full_receipts
-from .report import describe
+from .report import describe, journal_gap
 from .runtime import (BRIDGE, CODES, IRIS, command, decode, digest, kernel, locations,
                       materialize, projects, publish, require, snapshot)
 
@@ -53,6 +53,8 @@ def child(project, args):
         full = counts["receipts"] == counts["kernelReceipts"] and counts["logs"] == counts["kernelLogs"]
         require(doc["allReceipts"] is full, "inconsistent receipt coverage")
         info["coverage"] = dict(allReceipts=full, **counts)
+        if code == 1 and info.get("reason") == "journal":
+            info["journal"] = journal_gap(doc["ledger"])
     elif doc.get("format") == "cctp-iris-v1":
         info.update(origin=doc["origin"], completedResponses=doc["completedResponses"],
                     destinationTransactions=doc["destinationTransactions"], matched=doc["matched"])
@@ -122,7 +124,11 @@ def decide(work, repos, data):
         status = "refuted"
         details["failed"] = failures
         message = "A proof rules out joint release for the supplied " + " and ".join(failures) + " evidence."
-        source = proof.rejection(prefix, failures)
+        gap = merchant.get("journal")
+        if gap and gap["sameTransferDifferentOrder"]:
+            message = (f'The same transfer was posted to order {gap["extra"]["orderId"]} '
+                       f'instead of order {gap["missing"]["orderId"]}.')
+        source = proof.rejection(prefix, failures, gap)
     elif not all(item["verified"] for item in children.values()):
         status = "pending"
         message = "The supplied evidence is incomplete or lacks CCTP confirmations. No release was proved."

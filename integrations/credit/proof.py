@@ -159,9 +159,38 @@ def base(work, hashes, bridge, merchant, iris):
     return "\n".join(parts)
 
 
-def rejection(prefix, failures):
+def journal(gap):
+    """Bind the displayed frame, occurrence, signed amount and order to the child multiplicity proof."""
+    if gap is None:
+        return ""
+    statements = ""
+    for side, op in (("extra", ">"), ("missing", "<")):
+        row = gap[side]
+        if row is None:
+            continue
+        fields = [row["chainId"], int(row["token"], 16), int(row["blockHash"], 16),
+                  int(row["txHash"], 16), row["logIndex"]]
+        key = "⟨" + ", ".join(map(literal, fields)) + "⟩"
+        statements += f"""
+def {side}Reported : StablecoinLedger.Posting := ⟨{key}, {literal(row["orderId"])}, {literal(row["delta"])}⟩
+theorem {side}Witness :
+    (StablecoinLedger.copies Merchant.Replay.sample {literal(gap["frame"])} {side}Reported).1 {op}
+    (StablecoinLedger.copies Merchant.Replay.sample {literal(gap["frame"])} {side}Reported).2 :=
+  Merchant.Replay.{side}Copies
+"""
+    if gap["sameTransferDifferentOrder"]:
+        statements += """
+theorem wrongOrder :
+    extraReported.key = missingReported.key ∧ extraReported.delta = missingReported.delta ∧
+    extraReported.orderId ≠ missingReported.orderId := by decide +kernel
+"""
+    return statements
+
+
+def rejection(prefix, failures, gap=None):
     return (prefix + (BRIDGE_FAULT if "bridge" in failures else "") +
             (MERCHANT_FAULT if "merchant" in failures else "") +
+            journal(gap) +
             (IRIS_FAULT if "iris" in failures else "") +
             (IRIS_MISMATCH if "registration" in failures else "") + CLOSE).encode()
 

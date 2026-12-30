@@ -4,6 +4,8 @@
 
 [Read-only EVM collectors](../rpc/README.md) · [PostgreSQL ledger](../postgres/README.md) · [History and retry](../REGISTRY.md)
 
+For a posting failure, `details.local.merchant.journal` retains an excess or missing row in the first failing view. Compare chain, token, block, transaction and log index before signed base units and order ID. For an order-only discrepancy the theorem `wrongOrder` checks that witness. This is one diagnostic pair. Use the original books for a full review. See the [reordered equal payments exercise](../anvil/README.md).
+
 **Can the checkout release both orders?** Order 4101 burns 1,000,027 base units, pays a fee of 27 under a cap of 40 and receives 1,000,000. Order 4102 burns 1,000,000 with no fee and arrives first. Both 32-byte nonces end in the same 64 bits. Swapping the merchant's address assignments preserves the deposits, per-order balances and total. The bridge and merchant each approve their own records. This check refuses the pair and identifies the affected orders.
 
 The supported flow is one direct CCTP V2 mint per order to a dedicated, initially empty EVM address. All records belong to one reviewed route and one six-decimal token. The checker reads local files, never signs or broadcasts transactions, and never writes to a live book.
