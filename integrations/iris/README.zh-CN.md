@@ -1,6 +1,6 @@
 # 为普通 CCTP 销毁订单留存 Circle 查询响应
 
-[English](README.md) · [联合入账核验](../credit/README.zh-CN.md) · [跨链证明](https://github.com/shencebebetterme/lean-cctp/blob/main/docs/iris.zh-CN.md)
+[English](README.md) · [联合入账核验](../credit/README.zh-CN.md) · [跨链证明](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/docs/iris.zh-CN.md)
 
 采集器保留商户订单与源链销毁交易的对应关系，以及一次或多次 [Circle 消息查询](https://developers.circle.com/api-reference/cctp/all/get-messages-v2)，生成联合入账案例的 `iris/` 输入。它不执行签名、铸币、重签或支付。**采集完整不能单独作为入账依据。** 跨链验证器还需把同一次响应的消息和证明字节与目标链实际交易输入逐字节对齐，并核验两端回执。
 
@@ -64,7 +64,7 @@ python3 -BS -m integrations.iris registration.json orders.json CASE/iris --live 
 
 ## 交接与验证
 
-把采集目录放到 `CASE/iris`，与独立导出的 `bridge/`、`merchant/` 并列，然后按[联合入账说明](../credit/README.zh-CN.md)核验。如需生成 `bridge/deployment.json`，调用相邻仓的[离线验证器](https://github.com/shencebebetterme/lean-cctp/blob/main/docs/iris.zh-CN.md)，依次提供两份商户输入、源链和目的链导出、桥侧入账记录以及 `CASE/iris/responses`。只使用退出码为 0 时生成的部署文件。证明目录单独留存。
+把采集目录放到 `CASE/iris`，与独立导出的 `bridge/`、`merchant/` 并列，然后按[联合入账说明](../credit/README.zh-CN.md)核验。如需生成 `bridge/deployment.json`，调用相邻仓的[离线验证器](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/docs/iris.zh-CN.md)，依次提供两份商户输入、源链和目的链导出、桥侧入账记录以及 `CASE/iris/responses`。只使用退出码为 0 时生成的部署文件。证明目录单独留存。
 
 ```sh
 python3 -BS -m unittest -v integrations.iris.test_capture

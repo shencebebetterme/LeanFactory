@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [Projects](#browse-by-topic) · [Joint experiments](#joint-experiments) · [Run guide](PROJECTS.md) · [Research (中文)](DIRECTIONS.zh-CN.md) · [Apache-2.0](LICENSE) · [13 industrial cases](examples/industrial.md)
 
+**[Run an acceptance review on your own data](integrations/ACCEPTANCE.md)** · [Weights and KV reuse](integrations/serving/README.md) · [Iceberg upgrades](integrations/iceberg/README.md) · [CCTP settlement](integrations/rpc/README.md)
+
 <!-- begin generated directory -->
 
 **37 Lean 4 libraries** for AI infrastructure, data pipelines, Ethereum and cryptographic implementations. [Replay 90 checks locally](evidence/README.md).

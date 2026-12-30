@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Review workflow](../ACCEPTANCE.md) · [SmolLM2 capture](../pretrained/README.md) · [Joint theorems](Fleet.lean)
 
+[Add a vLLM V1 schedule to this physical replay](../serving/README.md)
+
 The trainer supplies original projections and version intervals. Each tensor-parallel worker reads back its resident parameters after synchronization. The serving process records each mount, forward and physical cache operation. The release owner separately approves a stable model name, the exact delivery manifest and a request schedule.
 
 ## Reproduce a failure

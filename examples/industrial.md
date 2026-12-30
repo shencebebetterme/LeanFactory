@@ -2,6 +2,8 @@
 
 [中文](industrial.zh-CN.md) · [Project commands](../PROJECTS.md) · [Live producers](../evidence/SOURCES.md) · [Assumptions](../evidence/PREMISES.md) · [Independent calculations](../evidence/RECOMPUTE.md)
 
+Run the [three acceptance reviews](../integrations/ACCEPTANCE.md) with your own captures. The [model](../integrations/serving/README.md), [Iceberg](../integrations/iceberg/README.md) and [merchant](../integrations/credit/README.md) adapters share an offline report, JUnit and cross-batch checks.
+
 **Start with a weight rollout, a lakehouse upgrade or merchant reconciliation.** The first isolates a single stale parameter. The second compares two readers on the same snapshot. The third explains how all balances can match despite an incorrect order assignment. The numbers below refer to the [locked revisions](../projects.json) and their fixtures.
 
 ## Choose a regression

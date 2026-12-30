@@ -1,0 +1,61 @@
+{
+  "execution": {
+    "complete": true,
+    "engine": "pyiceberg",
+    "format": "iceberg-execution-v1",
+    "inventorySha256": "324f491bdfe86a0393914a79ced8cbd99b5ff480561f7cbaffd65e0e8f149e9b",
+    "metadataSha256": "222e1e0db666707cd480ded3b0f15dc599629b1b901ed2ea92038b1fcc19777d",
+    "partCount": 2,
+    "query": {
+      "columns": [
+        "sku",
+        "quantity",
+        "shipped"
+      ],
+      "predicates": [
+        {
+          "column": "region",
+          "op": "eq",
+          "value": "west"
+        },
+        {
+          "column": "store_id",
+          "op": "ge",
+          "value": 20
+        },
+        {
+          "column": "quantity",
+          "op": "ge",
+          "value": 2
+        },
+        {
+          "column": "shipped",
+          "op": "notNull",
+          "value": null
+        }
+      ],
+      "snapshotId": 202
+    },
+    "rowCount": 10,
+    "snapshotId": 202,
+    "tableUuid": "00000000-0000-0000-0000-00000000125d",
+    "version": "0.10.0+arrow.27.0.0"
+  },
+  "format": "iceberg-export-v1",
+  "parts": [
+    {
+      "bytes": 880,
+      "encoding": "ipc-stream",
+      "name": "part-0000.arrows",
+      "rows": 4,
+      "sha256": "33c25dcce223dcad6219ccf5caba5960b931381fb577a358786c5a54163b0a6c"
+    },
+    {
+      "bytes": 912,
+      "encoding": "ipc-stream",
+      "name": "part-0001.arrows",
+      "rows": 6,
+      "sha256": "3edc1113fc1762e3e44b8440c8a6071dbe19ec3f0f4e03555b232bce8e346597"
+    }
+  ]
+}

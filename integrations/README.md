@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [Project directory](../README.md) · [Machine-readable results](../evidence/implementation.json)
 
+**[Review a deployment](ACCEPTANCE.md)** using the [model serving](serving/README.md), [Iceberg](iceberg/README.md) or [CCTP and merchant](rpc/README.md) adapters. See [review history](REGISTRY.md) to prevent conflicts across batches. The two earlier training and wallet studies follow.
+
 Two independent records can each pass a checker and still disagree about the same operation. These experiments use small synthetic inputs with real implementations. Both include an executable rejection and a theorem about the check that rejected it.
 
 ## Replay the saved evidence

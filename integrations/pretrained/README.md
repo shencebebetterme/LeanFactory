@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [Measured results](measured.json) · [Fleet theorem](../fleet/Fleet.lean) · [Small word-by-word case](../rollout/README.md)
 
+[Add a vLLM V1 schedule to this physical replay](../serving/README.md)
+
 The same model can pass both local checks yet load a different projection in serving. This capture runs the [public SmolLM2-135M checkpoint](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2) on CPU. It covers all 30 layers, two releases and three actual Gloo processes with vLLM MLP tensor parallelism. It hands their **resident fused parameters** to an independent Transformers process running full-model paged inference.
 
 | Captured packet | TP delivery | Serving monitor | Joint outcome |

@@ -2,6 +2,8 @@
 
 [English](README.md) · [项目黄页](../README.zh-CN.md) · [逐项结果](../evidence/implementation.json)
 
+**[接入自有系统](ACCEPTANCE.zh-CN.md)** 可从[模型服务](serving/README.zh-CN.md)、[Iceberg](iceberg/README.zh-CN.md) 或[跨链入账](rpc/README.zh-CN.md)中选一项，跨批防重见[历史登记](REGISTRY.zh-CN.md)。下文保留早期训练和钱包联合实验。
+
 两份记录可以各自通过检查，放在一起却互相矛盾。这里用小规模合成输入运行真实框架，保留可执行反例，并在 Lean 中证明拒绝这些反例的依据。
 
 ## 离线复查

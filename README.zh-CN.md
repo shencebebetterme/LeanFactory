@@ -2,6 +2,8 @@
 
 [English](README.md) · [找项目](#按主题找项目) · [联合实验](#联合实验) · [运行手册](PROJECTS.md) · [研究方向](DIRECTIONS.zh-CN.md) · [Apache-2.0](LICENSE) · [13 个工业案例](examples/industrial.zh-CN.md)
 
+**[接入自己的系统做上线验收](integrations/ACCEPTANCE.zh-CN.md)** · [权重与 KV 复用](integrations/serving/README.zh-CN.md) · [Iceberg 升级](integrations/iceberg/README.zh-CN.md) · [跨链到账](integrations/rpc/README.zh-CN.md)
+
 <!-- begin generated directory -->
 
 用 **37 个 Lean 4 验证库** 检查模型训练、数据处理、以太坊交易和密码学实现。[本地复验 90 项检查](evidence/README.md)。

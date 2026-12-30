@@ -2,6 +2,8 @@
 
 [English](industrial.md) · [项目和命令](../PROJECTS.md) · [重新采集](../evidence/SOURCES.md) · [按记录查看前提](../evidence/PREMISES.zh-CN.md) · [独立复算](../evidence/RECOMPUTE.zh-CN.md)
 
+可在[统一验收入口](../integrations/ACCEPTANCE.zh-CN.md)替换自己的采集记录。[模型服务](../integrations/serving/README.zh-CN.md)、[Iceberg](../integrations/iceberg/README.zh-CN.md) 和[商户账本](../integrations/credit/README.zh-CN.md)共用离线报告、JUnit 和跨批次防重。
+
 **优先从权重交接、湖仓升级、稳定币对账中选一个试用。** 第一个能定位到具体的权重字，第二个能用同一张表对比两代读取器，第三个能解释余额对上时订单为什么仍然错。下表的数字都来自各仓所列版本与输入。[版本锁](../projects.json)给出完整 Git 提交。
 
 ## 按使用场景选择

@@ -1,0 +1,41 @@
+{
+  "execution": {
+    "complete": true,
+    "engine": "duckdb",
+    "format": "iceberg-execution-v1",
+    "inventorySha256": "0130f6e11b55c6913a0619356bea236c8fa83149e23cebfa9756c0e109f1f704",
+    "metadataSha256": "8bf5b35ae4130bc851332a2bf1aa669c9c02acf4f335328e9fae612f776d46a8",
+    "partCount": 1,
+    "query": {
+      "columns": [
+        "batch_id",
+        "trade_date",
+        "net",
+        "units",
+        "approved"
+      ],
+      "predicates": [
+        {
+          "column": "desk",
+          "op": "eq",
+          "value": "nobody"
+        }
+      ],
+      "snapshotId": 6076304843429903971
+    },
+    "rowCount": 0,
+    "snapshotId": 6076304843429903971,
+    "tableUuid": "3e226430-f684-4918-bb96-df4f5a64e0dd",
+    "version": "2.0.0+iceberg.4c0c0874c4"
+  },
+  "format": "iceberg-export-v1",
+  "parts": [
+    {
+      "bytes": 191,
+      "encoding": "parquet",
+      "name": "part-0000.parquet",
+      "rows": 0,
+      "sha256": "1cbd44bb8674ceb9931a93dc533e25a7f492ae62094989b06082c76bdaf20353"
+    }
+  ]
+}

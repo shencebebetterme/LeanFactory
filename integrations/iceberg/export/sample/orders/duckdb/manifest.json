@@ -1,0 +1,54 @@
+{
+  "execution": {
+    "complete": true,
+    "engine": "duckdb",
+    "format": "iceberg-execution-v1",
+    "inventorySha256": "324f491bdfe86a0393914a79ced8cbd99b5ff480561f7cbaffd65e0e8f149e9b",
+    "metadataSha256": "222e1e0db666707cd480ded3b0f15dc599629b1b901ed2ea92038b1fcc19777d",
+    "partCount": 1,
+    "query": {
+      "columns": [
+        "sku",
+        "quantity",
+        "shipped"
+      ],
+      "predicates": [
+        {
+          "column": "region",
+          "op": "eq",
+          "value": "west"
+        },
+        {
+          "column": "store_id",
+          "op": "ge",
+          "value": 20
+        },
+        {
+          "column": "quantity",
+          "op": "ge",
+          "value": 2
+        },
+        {
+          "column": "shipped",
+          "op": "notNull",
+          "value": null
+        }
+      ],
+      "snapshotId": 202
+    },
+    "rowCount": 9,
+    "snapshotId": 202,
+    "tableUuid": "00000000-0000-0000-0000-00000000125d",
+    "version": "2.0.0+iceberg.4c0c0874c4"
+  },
+  "format": "iceberg-export-v1",
+  "parts": [
+    {
+      "bytes": 541,
+      "encoding": "parquet",
+      "name": "part-0000.parquet",
+      "rows": 9,
+      "sha256": "72a9599bb5f803c7afd5c23bb5ee5a44a2d8a4dd9b2a0f365668f7dc3ec1e8c6"
+    }
+  ]
+}

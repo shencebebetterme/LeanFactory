@@ -2,6 +2,8 @@
 
 [项目索引](PROJECTS.md) · [跨项目实验](examples/README.zh-CN.md)
 
+**三个优先方向已有[可接入自有数据的验收工具](integrations/ACCEPTANCE.zh-CN.md)。** [权重与 KV](integrations/serving/README.zh-CN.md)可按命中追溯写请求和发布版本，[Iceberg](integrations/iceberg/README.zh-CN.md)可按文件位置核对删除语义，[跨链对账](integrations/postgres/README.zh-CN.md)可读取 PostgreSQL 快照并与独立的双链 RPC 观测比对。
+
 **已落地的工业案例**见[13 个项目与两项联合证明](examples/industrial.zh-CN.md)。这里保留选题时的研究背景与后续验证条件。新案例可从锁定输入离线复验，也可在独立的本地环境重新采集。
 
 本次排序看三个问题。使用者能否交出真实文件或执行记录？失败时能否指出具体字节、坐标、配对或事件？最接近的公开工作是否已经证明相同输入、相同边界和相同结论？

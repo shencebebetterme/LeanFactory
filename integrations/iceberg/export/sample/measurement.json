@@ -1,0 +1,28 @@
+{
+  "crossSnapshot": "invalid",
+  "empty": {
+    "expected": 0,
+    "rowsSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "status": "accepted"
+  },
+  "later": {
+    "expected": 4,
+    "rowsSHA256": "12e4b579fc97d8adb750aabf9013de0f292ffe78af1e5dfdb38047e9c14dadcf",
+    "status": "accepted"
+  },
+  "legacy": {
+    "decision": "regression",
+    "observed": 10,
+    "status": "refuted"
+  },
+  "orders": {
+    "expected": 9,
+    "rowsSHA256": "8a4445b526a99da467a6be26cdcf0d905ed056d90a3a5f9f7d39024bc68bb808",
+    "status": "accepted"
+  },
+  "settlements": {
+    "expected": 4,
+    "rowsSHA256": "12e4b579fc97d8adb750aabf9013de0f292ffe78af1e5dfdb38047e9c14dadcf",
+    "status": "accepted"
+  }
+}

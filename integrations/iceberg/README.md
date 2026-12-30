@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [REST and SQLite catalogs](CATALOG.md) · [Example batch](sample/batch.json) · [Proof library](https://github.com/shencebebetterme/lean-iceberg) · [LeanFactory](../../README.md)
 
+[Read from S3](s3/README.md) · [Import Arrow IPC or Parquet query results](export/README.md) · [Batch review and JUnit](../ACCEPTANCE.md)
+
 **A deleted order reappears as a fourth copy of an existing row.** Spark and PyIceberg 0.10.0 return the same distinct rows on the orders query. Counting copies reveals 9 versus 10 rows. The certificate identifies a suppressed physical occurrence of `["tea", 5, true]` at position 2 of `data/region-west/orders-2.parquet`. Since several orders have identical projections, this identifies a matching deletion without attributing the reader's extra copy to a specific physical record.
 
 Use this gate to compare two actual reader exports against a third, independent computation from the frozen inventory. A batch can cover several tables, snapshots or queries. Every completed comparison includes a new Lean certificate, a decision per query and a machine-readable row diff.

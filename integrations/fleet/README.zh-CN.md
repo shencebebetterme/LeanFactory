@@ -2,6 +2,8 @@
 
 [English](README.md) · [总体验收](../ACCEPTANCE.zh-CN.md) · [SmolLM2 完整实测](../pretrained/README.zh-CN.md) · [联合定理](Fleet.lean)
 
+[将本次实物前向与 vLLM V1 调度放在一起验收](../serving/README.zh-CN.md)
+
 发布负责人需要核对三份独立来源。训练进程给出原始投影和版本窗口，各 TP rank 在同步后导出实际参数，推理进程记录每次挂载、前向和物理缓存事件。控制器另行保存模型身份、认可的交接清单摘要和请求计划。只要某次调用跨越发布边界，或复用的前缀来自其他版本，就应暂停发布。
 
 ## 先跑一次

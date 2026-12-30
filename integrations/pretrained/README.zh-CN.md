@@ -2,6 +2,8 @@
 
 [English](README.md) · [实测摘要](measured.json) · [联合验收定理](../fleet/Fleet.lean) · [小型逐字核验](../rollout/README.zh-CN.md)
 
+[将本次实物前向与 vLLM V1 调度放在一起验收](../serving/README.zh-CN.md)
+
 训练端与推理端的本地检查都通过，推理进程仍可能装入另一份权重。本例在 CPU 上运行[公开的 SmolLM2-135M 检查点](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2)，覆盖全部 30 层、两个发布版本和三个 Gloo 进程。vLLM 对每层 MLP 做张量并行，独立的 Transformers 进程读取各 rank **实际驻留的融合参数**，执行完整模型的分页推理。
 
 | 输入目录 | TP 交接 | 推理端监测 | 联合判定 |

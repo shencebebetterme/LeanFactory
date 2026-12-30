@@ -1,6 +1,6 @@
 # Archive Circle GET responses for direct CCTP burns
 
-[中文](README.zh-CN.md) · [Joint credit check](../credit/README.md) · [Bridge proof](https://github.com/shencebebetterme/lean-cctp/blob/main/docs/iris.md)
+[中文](README.zh-CN.md) · [Joint credit check](../credit/README.md) · [Bridge proof](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/docs/iris.md)
 
 Preserve the merchant's order-to-burn mapping and one or more [Circle message queries](https://developers.circle.com/api-reference/cctp/all/get-messages-v2). This collector produces the `iris/` input of a merchant credit case. It performs no signing, minting, re-attestation or payment. **A complete capture alone does not authorize a credit.** The bridge verifier compares each message and its own attestation with the actual destination calldata and checks the receipts.
 
@@ -64,7 +64,7 @@ The transport constructs one direct HTTPS GET per order on port 443 with certifi
 
 ## Handoff and tests
 
-Place the captured tree at `CASE/iris` alongside the independently exported `bridge/` and `merchant/`. Follow the [credit workflow](../credit/README.md). To derive `bridge/deployment.json`, call the sibling's [offline verifier](https://github.com/shencebebetterme/lean-cctp/blob/main/docs/iris.md) with both merchant input files, the original native source, destination and journal files, then `CASE/iris/responses`. Use only the deployment emitted after exit 0. Keep verifier outputs separate.
+Place the captured tree at `CASE/iris` alongside the independently exported `bridge/` and `merchant/`. Follow the [credit workflow](../credit/README.md). To derive `bridge/deployment.json`, call the sibling's [offline verifier](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/docs/iris.md) with both merchant input files, the original native source, destination and journal files, then `CASE/iris/responses`. Use only the deployment emitted after exit 0. Keep verifier outputs separate.
 
 ```sh
 python3 -BS -m unittest -v integrations.iris.test_capture

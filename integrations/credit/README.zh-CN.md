@@ -2,6 +2,8 @@
 
 [English](README.md) · [七文件样例](sample) · [联合证明](Binding.lean) · [账务守恒](Contract.lean) · [回执取数](Projection.lean)
 
+[两条链只读取证](../rpc/README.zh-CN.md) · [PostgreSQL 账簿](../postgres/README.zh-CN.md) · [历史防重与重试](../REGISTRY.zh-CN.md)
+
 **这两张订单能一起放行吗？** 订单 4101 在源链销毁 1,000,027 个最小单位，手续费上限 40，实收手续费 27，净到账 1,000,000。订单 4102 销毁 1,000,000，免手续费，先到账。两个 32 字节 nonce 的低 64 位相同。把商户登记的两个收款地址对调，存款、每单余额和总额完全相同。桥侧和商户各自都能验过，联合检查会拒绝，并标出无法匹配的订单。
 
 适用范围为同一路由、同一种六位小数代币，每单通过一次 CCTP V2 铸币直接汇入专属 EVM 地址，地址期初余额为零。核验入口只读本地材料，不签名、不广播交易，也不写入线上账本。
@@ -52,13 +54,13 @@ iris/                 可选目录
     001.json          每次查询的 JSON 响应
 ```
 
-1. 按[桥侧导出说明](https://github.com/shencebebetterme/lean-cctp/blob/main/docs/rpc.zh-CN.md)准备。[部署配置](sample/bridge/deployment.json)指定 Circle 域、EVM 链 ID、合约地址和后继区块要求。`depositForBurnWithHook` 使用八字节订单号。普通 `depositForBurn` 需要独立的 `links`，逐笔保留订单号、源交易哈希和完整目标 nonce。[桥侧记录](sample/bridge/journal.json)中保留受益人 Transfer 的区块哈希、高度、交易哈希、交易在区块中的位置和**区块内全局日志序号**。手续费转账有自己的独立位置。
+1. 按[桥侧导出说明](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/docs/rpc.zh-CN.md)准备。[部署配置](sample/bridge/deployment.json)指定 Circle 域、EVM 链 ID、合约地址和后继区块要求。`depositForBurnWithHook` 使用八字节订单号。普通 `depositForBurn` 需要独立的 `links`，逐笔保留订单号、源交易哈希和完整目标 nonce。[桥侧记录](sample/bridge/journal.json)中保留受益人 Transfer 的区块哈希、高度、交易哈希、交易在区块中的位置和**区块内全局日志序号**。手续费转账有自己的独立位置。
 2. 导出[源链](sample/bridge/source.json)与[目标链](sample/bridge/destination.json)的 RPC 结果。保留锚点、含空块和全部交易哈希的连续区块头、选定的直接调用及 calldata、完整交易回执、锚点的 `decimals()`，以及目标链从锚点到观察末端每个区块的 `balanceOf`。源链 `balances` 为空。地址用 20 字节，哈希和 ABI 字用 32 字节，RPC 数量使用规范十六进制。
-3. 按[商户导出说明](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/main/docs/rpc.zh-CN.md)准备。[订单策略](sample/merchant/policy.json)要求 `kind = "mint"`，订单号为唯一正整数，每单使用不同的收款地址，付款人为零地址，净应收额用十进制文本，退款上限为零。每个案例最多八单、八次有序观察。每次保留共同商户锚点之后的全部区块，最多 32 个区块，每个区块的**所有回执**以及每个地址的期初、期末余额。提供 `transactions` 时要包含全部交易。所有观察合计最多 2,048 份回执和 8,192 条日志。
+3. 按[商户导出说明](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/docs/rpc.zh-CN.md)准备。[订单策略](sample/merchant/policy.json)要求 `kind = "mint"`，订单号为唯一正整数，每单使用不同的收款地址，付款人为零地址，净应收额用十进制文本，退款上限为零。每个案例最多八单、八次有序观察。每次保留共同商户锚点之后的全部区块，最多 32 个区块，每个区块的**所有回执**以及每个地址的期初、期末余额。提供 `transactions` 时要包含全部交易。所有观察合计最多 2,048 份回执和 8,192 条日志。
 4. 当 `bridge/destination.json` 已经覆盖商户窗口内全部交易时，省略 `merchant/views.json` 即可共用相同字节。繁忙区块含有无关交易时，桥侧文件仅列所选直接调用，在 `merchant/views.json` 另给完整分支。多次刷新按事务提交顺序提供 `{"views":[…]}`。重组后从共同锚点导出替换分支，同时保留旧视图和冲正记录。
 5. [journal.csv](sample/merchant/journal.csv) 的表头为 `view,chain_id,token,block_hash,tx_hash,log_index,order_id,delta`。每次只列新提交的有符号增量，冲正使用旧事件标识。[balances.csv](sample/merchant/balances.csv) 的表头为 `view,order_id,balance`，每次列出每单实际存储的余额。`view` 从零开始。编号用无符号十进制整数，金额用普通十进制文本，最多六位小数。最小单位金额应在有符号 64 位范围内，避免浮点数。
 
-采用[参考 SQLite 表结构](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/main/scripts/export_sqlite.py)时，可按提交顺序导出隔离的只读备份。以下命令向新目录写入四个商户文件，同时核对后一次备份是否保留此前的完整账务前缀。
+采用[参考 SQLite 表结构](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/scripts/export_sqlite.py)时，可按提交顺序导出隔离的只读备份。以下命令向新目录写入四个商户文件，同时核对后一次备份是否保留此前的完整账务前缀。
 
 ```sh
 python3 -BS ../lean-stablecoin-ledger/scripts/export_sqlite.py \
@@ -88,7 +90,7 @@ python3 -BS -m integrations.iris "$example/iris/registration.json" "$example/iri
 python3 -BS -m integrations.credit.run --root .. --input "$work/collected" --out "$work/checked"
 ```
 
-采用 [CCTP Iris 格式](https://github.com/shencebebetterme/lean-cctp/blob/main/docs/iris.zh-CN.md)。`registration.json` 固定路由和区块深度，不带 `links`。`orders.json` 独立记录订单、源交易哈希、存款人、手续费上限、受益人、净应收额、链 ID 和代币。`responses/manifest.json` 按顺序列出每次 GET 的来源域路径、交易哈希、HTTP 状态和响应文件名。另附各次原始 JSON 响应，最多 64 次查询，含清单合计不超过 4 MiB。文件名使用字母或数字开头的简单 ASCII 名称，以 `.json` 结尾。请勿放入鉴权材料。
+采用 [CCTP Iris 格式](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/docs/iris.zh-CN.md)。`registration.json` 固定路由和区块深度，不带 `links`。`orders.json` 独立记录订单、源交易哈希、存款人、手续费上限、受益人、净应收额、链 ID 和代币。`responses/manifest.json` 按顺序列出每次 GET 的来源域路径、交易哈希、HTTP 状态和响应文件名。另附各次原始 JSON 响应，最多 64 次查询，含清单合计不超过 4 MiB。文件名使用字母或数字开头的简单 ASCII 名称，以 `.json` 结尾。请勿放入鉴权材料。
 
 入口在同一份源链、目标链和桥侧账本字节上重新运行 `lean-cctp/scripts/iris.py`，核对每个归档文件的摘要。归档生成的部署配置必须与桥侧配置一致，包括有序的订单关联表。JSON 排版和地址大小写不影响核验。[IrisRelease](Iris.lean) 还要求整个类型化 RPC 窗口相等。`CreditBatch.everyIrisOrder` 证明同一笔源订单、目标调用实际使用的完整消息及证明字节、铸币和商户入账相互对应。`details.local.iris.matched` 的行列分别对应 `completedResponses` 和 `destinationTransactions`。重复的已完成查询不会增加入账笔数。
 

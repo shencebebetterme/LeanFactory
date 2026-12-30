@@ -2,6 +2,8 @@
 
 [English](README.md) · [REST 与 SQLite 目录](CATALOG.zh-CN.md) · [批量样例](sample/batch.json) · [Lean 证明库](https://github.com/shencebebetterme/lean-iceberg) · [LeanFactory](../../README.zh-CN.md)
 
+[读取 S3 对象](s3/README.zh-CN.md) · [导入 Arrow IPC 或 Parquet 查询结果](export/README.zh-CN.md) · [批次验收与 JUnit](../ACCEPTANCE.zh-CN.md)
+
 **一笔已删除的订单又出现了，表现为相同行从 3 份变成 4 份。** Spark 和 PyIceberg 0.10.0 对同一订单查询返回的去重结果完全一致。保留重复次数后，前者有 9 行，后者有 10 行。证书还定位到 `data/region-west/orders-2.parquet` 的位置 2，该位置被删除，投影值恰好为 `["tea", 5, true]`。多笔订单的投影相同，因此无法仅据此断定多出的那一份一定来自该物理行。
 
 把升级前后读取引擎的实际输出分别与冻结快照独立计算出的结果比较。一次可以验收多张表、多个快照或多条查询。每项已完成的比较都有新生成的 Lean 证书、单项决策和机器可读的逐行差异。
