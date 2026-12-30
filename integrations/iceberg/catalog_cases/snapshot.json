@@ -1,0 +1,462 @@
+{
+  "binding": {
+    "inventorySha256": "f7015b5ae6c7212489a300c6fd34d6a8c4fbee2f9f9126f83f518763e7c46a18",
+    "metadataSha256": "b2ef5bd00403e4792d265572abc4361d78b4701733886946c384a9261b0b9c81",
+    "querySha256": "c753be54e635e4e955ac13e2691859acf03af845a0c1eb8a0c481d8adad044ae",
+    "snapshotId": 303,
+    "tableUuid": "00000000-0000-0000-0000-0000000012c2"
+  },
+  "format": "iceberg-snapshot-v2",
+  "inventory": {
+    "artifacts": [
+      {
+        "path": "data/a-west.parquet",
+        "sha256": "74a70b4a787c28cc439f8bf0afced574ea456bc9ced13725bb7dbfa1262e9b20",
+        "size": 3555
+      },
+      {
+        "path": "data/b-east.parquet",
+        "sha256": "60eabb7134037c4a2dc29ab03f6b1c8f1e2e718b3d0c0673a54dbe5484f33697",
+        "size": 3555
+      },
+      {
+        "path": "data/c-same.parquet",
+        "sha256": "e6aacfc40520094f2003f758b295175c02c2b815e568284ba09f462a21d96584",
+        "size": 2734
+      },
+      {
+        "path": "data/d-after.parquet",
+        "sha256": "ec2dd4bb709d535703ca7dfe040686d6cfc4db8fd081d8ac4d6745575cd22fcf",
+        "size": 1915
+      },
+      {
+        "path": "data/e-rewrite.parquet",
+        "sha256": "fefc80ffd86b9d7b9ca93ae09d1a538f2b286c0399ea7fbd4328ddb70ac7c1f4",
+        "size": 1858
+      },
+      {
+        "path": "data/pair.parquet",
+        "sha256": "0d58f3ca68bb7345bd147aaa5f47506bd2599aeb08b9a7b5f9c71731bfa1d91a",
+        "size": 1266
+      },
+      {
+        "path": "data/positions.parquet",
+        "sha256": "06d35f49b34a33d8129b17859d80107248f35e6fa57ad291f88d6dc6b96bf507",
+        "size": 1209
+      },
+      {
+        "path": "data/store.parquet",
+        "sha256": "12806b5ae19ab9846998388e283989276f30213e65501eb70e4399bb514296d1",
+        "size": 563
+      },
+      {
+        "path": "metadata/manifest-1-0.avro",
+        "sha256": "5db5bf7314f049bb0db56d8c78a90f471a2bce6943625534468a22dd12cc80ac",
+        "size": 4762
+      },
+      {
+        "path": "metadata/manifest-2-0.avro",
+        "sha256": "d26f9e53858462ad17cf5ec29239f6bbba2c52f51a78a0c89bf1b1b3bdf402a6",
+        "size": 4532
+      },
+      {
+        "path": "metadata/manifest-2-1.avro",
+        "sha256": "4867ac3acd5ca8c7ddbfe071b70e4212cd774b4bfc3a3982ba75105c856fce7f",
+        "size": 4522
+      },
+      {
+        "path": "metadata/manifest-2-2.avro",
+        "sha256": "3d560e7f39824d10d003c1e183fd13984c0ae58e3f76b894fa8a0c8dce3b451f",
+        "size": 4415
+      },
+      {
+        "path": "metadata/manifest-3-0.avro",
+        "sha256": "f443548a68d3df778b31483d3d9c2be8bc4f8d0e9ea1ef0ef49228d82b54420e",
+        "size": 4962
+      },
+      {
+        "path": "metadata/snap-303.avro",
+        "sha256": "79b9a54448955a0f1005ede7096d90d8e6b11708df7d7e809cd808f2677c3b83",
+        "size": 2100
+      },
+      {
+        "path": "metadata/v1.metadata.json",
+        "sha256": "b2ef5bd00403e4792d265572abc4361d78b4701733886946c384a9261b0b9c81",
+        "size": 1760
+      }
+    ],
+    "columns": [
+      {
+        "id": 1,
+        "name": "region",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "id": 3,
+        "name": "store",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "id": 4,
+        "name": "coupon",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "id": 5,
+        "name": "net",
+        "required": true,
+        "type": "long"
+      }
+    ],
+    "deletes": [
+      {
+        "manifest": 2,
+        "partition": [
+          "west"
+        ],
+        "path": "data/positions.parquet",
+        "seq": 2,
+        "targets": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    ],
+    "equalityDeletes": [
+      {
+        "equalityIds": [
+          4,
+          3
+        ],
+        "manifest": 2,
+        "partition": [
+          "west"
+        ],
+        "path": "data/pair.parquet",
+        "rows": [
+          [
+            null,
+            1
+          ],
+          [
+            "tea",
+            2
+          ],
+          [
+            null,
+            1
+          ],
+          [
+            "茶",
+            6
+          ]
+        ],
+        "seq": 2,
+        "specId": 0
+      },
+      {
+        "equalityIds": [
+          3
+        ],
+        "manifest": 3,
+        "partition": [
+          "west"
+        ],
+        "path": "data/store.parquet",
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "seq": 2,
+        "specId": 0
+      }
+    ],
+    "files": [
+      {
+        "manifest": 0,
+        "partition": [
+          "west"
+        ],
+        "path": "data/a-west.parquet",
+        "rows": [
+          [
+            "west",
+            1,
+            null,
+            100
+          ],
+          [
+            "west",
+            1,
+            null,
+            100
+          ],
+          [
+            "west",
+            2,
+            null,
+            110
+          ],
+          [
+            "west",
+            1,
+            "tea",
+            120
+          ],
+          [
+            "west",
+            2,
+            "tea",
+            130
+          ],
+          [
+            "west",
+            4,
+            "sale",
+            140
+          ],
+          [
+            "west",
+            5,
+            "full",
+            150
+          ],
+          [
+            "west",
+            7,
+            "sale",
+            160
+          ],
+          [
+            "west",
+            1,
+            null,
+            -10
+          ]
+        ],
+        "seq": 1
+      },
+      {
+        "manifest": 0,
+        "partition": [
+          "east"
+        ],
+        "path": "data/b-east.parquet",
+        "rows": [
+          [
+            "east",
+            1,
+            null,
+            100
+          ],
+          [
+            "east",
+            1,
+            null,
+            100
+          ],
+          [
+            "east",
+            2,
+            null,
+            110
+          ],
+          [
+            "east",
+            1,
+            "tea",
+            120
+          ],
+          [
+            "east",
+            2,
+            "tea",
+            130
+          ],
+          [
+            "east",
+            4,
+            "sale",
+            140
+          ],
+          [
+            "east",
+            5,
+            "full",
+            150
+          ],
+          [
+            "east",
+            7,
+            "sale",
+            160
+          ],
+          [
+            "east",
+            1,
+            null,
+            -10
+          ]
+        ],
+        "seq": 1
+      },
+      {
+        "manifest": 1,
+        "partition": [
+          "west"
+        ],
+        "path": "data/c-same.parquet",
+        "rows": [
+          [
+            "west",
+            1,
+            null,
+            25
+          ],
+          [
+            "west",
+            2,
+            "tea",
+            26
+          ],
+          [
+            "west",
+            7,
+            "sale",
+            27
+          ],
+          [
+            "west",
+            4,
+            "sale",
+            28
+          ]
+        ],
+        "seq": 2
+      },
+      {
+        "manifest": 4,
+        "partition": [
+          "west"
+        ],
+        "path": "data/d-after.parquet",
+        "rows": [
+          [
+            "west",
+            1,
+            null,
+            35
+          ],
+          [
+            "west",
+            2,
+            "tea",
+            36
+          ],
+          [
+            "west",
+            4,
+            "sale",
+            38
+          ]
+        ],
+        "seq": 3
+      },
+      {
+        "manifest": 4,
+        "partition": [
+          "west"
+        ],
+        "path": "data/e-rewrite.parquet",
+        "rows": [
+          [
+            "west",
+            1,
+            null,
+            100
+          ],
+          [
+            "west",
+            3,
+            null,
+            300
+          ]
+        ],
+        "seq": 1
+      }
+    ],
+    "manifestList": "metadata/snap-303.avro",
+    "manifests": [
+      {
+        "content": "data",
+        "live": 2,
+        "path": "metadata/manifest-1-0.avro",
+        "removed": 0,
+        "seq": 1
+      },
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/manifest-2-0.avro",
+        "removed": 0,
+        "seq": 2
+      },
+      {
+        "content": "deletes",
+        "live": 2,
+        "path": "metadata/manifest-2-1.avro",
+        "removed": 0,
+        "seq": 2
+      },
+      {
+        "content": "deletes",
+        "live": 1,
+        "path": "metadata/manifest-2-2.avro",
+        "removed": 0,
+        "seq": 2
+      },
+      {
+        "content": "data",
+        "live": 2,
+        "path": "metadata/manifest-3-0.avro",
+        "removed": 1,
+        "seq": 3
+      }
+    ],
+    "metadata": "metadata/v1.metadata.json",
+    "partitionBy": [
+      "region"
+    ],
+    "schemaId": 0,
+    "sequence": 3,
+    "specId": 0
+  },
+  "query": {
+    "columns": [
+      "region",
+      "net"
+    ],
+    "predicates": [
+      {
+        "column": "net",
+        "op": "gt",
+        "value": 0
+      }
+    ],
+    "snapshotId": 303
+  }
+}

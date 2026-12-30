@@ -1,0 +1,9 @@
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.json
+!/measured.json
+proofs/
+weights/
+__pycache__/

@@ -1,0 +1,19 @@
+{
+  "artifacts": 15,
+  "binding": {
+    "inventorySha256": "f7015b5ae6c7212489a300c6fd34d6a8c4fbee2f9f9126f83f518763e7c46a18",
+    "metadataSha256": "b2ef5bd00403e4792d265572abc4361d78b4701733886946c384a9261b0b9c81",
+    "querySha256": "c753be54e635e4e955ac13e2691859acf03af845a0c1eb8a0c481d8adad044ae",
+    "snapshotId": 303,
+    "tableUuid": "00000000-0000-0000-0000-0000000012c2"
+  },
+  "currentSnapshot": 303,
+  "dataFiles": 5,
+  "equalityDeleteFiles": 2,
+  "format": "iceberg-catalog-v1",
+  "physicalRows": 27,
+  "pointerReads": 3,
+  "positionDeleteFiles": 1,
+  "source": "rest",
+  "status": "accepted"
+}

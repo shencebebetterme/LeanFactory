@@ -1,0 +1,73 @@
+{
+  "blockSize": 4,
+  "manifestSHA256": "e048b58d21b7d680deef78164361e7ebf49c911046f6646864a12b1ce24e1a16",
+  "model": "demo/llama-cpu",
+  "numBlocks": 5,
+  "requests": [
+    {
+      "past": 0,
+      "request": 100,
+      "tokens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "version": 7
+    },
+    {
+      "past": 8,
+      "request": 101,
+      "tokens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "version": 7
+    },
+    {
+      "past": 0,
+      "request": 102,
+      "tokens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "version": 8
+    },
+    {
+      "past": 8,
+      "request": 103,
+      "tokens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "version": 8
+    }
+  ],
+  "schema": "vllm-prefix-order-v1"
+}

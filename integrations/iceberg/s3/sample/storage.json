@@ -1,0 +1,118 @@
+{
+  "binding": {
+    "inventorySha256": "d1e8dfadb079d85bf277caa091dc4de210d9d2773f5341eec0dae171a3ed9a46",
+    "metadataSha256": "5f9f19ff04a70ab5b867641392159047583690295fc050651551daa4db1ec254",
+    "querySha256": "66ed8fd493459569b91e6914c4f0cfb011df5e3deb91f6e681d9ff9fc18e0709",
+    "snapshotId": 202,
+    "tableUuid": "00000000-0000-0000-0000-000000004665"
+  },
+  "bytes": 31583,
+  "currentSnapshot": 303,
+  "format": "iceberg-s3-v1",
+  "mode": "duckdb-pyiceberg",
+  "objects": [
+    {
+      "identitySHA256": "5f05abc2dcb57b55bf5b98144ec897ec32ccee53bea72ba9823ec2f1ac2c12c4",
+      "path": "data/region=east/orders-1.parquet",
+      "sha256": "8cd27a810a9e8851ff9efd59272acfbe7f2f6de97122b179de0995e4f8fb9ab1",
+      "size": 2701,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "db629a210e33c724c1182df7103b39d298fd8d3ed5cfb724fac4803b2c735145",
+      "path": "data/region=west/orders-0.parquet",
+      "sha256": "cb591924f05b3931a381fad1caeb6a53eab5bf1c81fddc433ca349c31e36bd9d",
+      "size": 2701,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "9d10615d11481599945c0faf4751ec5352e67d70c4876747cbf5ca22973af1c0",
+      "path": "data/region=west/orders-2.parquet",
+      "sha256": "eb45adad3ebb92671775069db5bc9afff7159fd505c241690a5769aeef5e552a",
+      "size": 2701,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "0125d5fcfdf0c21aa726190d9e53964e811631bc6afd465e14b68ba0f56a7216",
+      "path": "data/west-deletes.parquet",
+      "sha256": "8aa703df9a0297bf4600619bfebf5afef513206f3c3787a2f50d2b750ebcc9bf",
+      "size": 1287,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "205a8ecb433594c9e06d16dfe8794d65fab3d37c02e094c2a882be7ff079aa56",
+      "path": "metadata/manifest-1-0.avro",
+      "sha256": "f9a780c90c66eb23e117bbfc90352131f28f9c0bd9a9a7dfa69e75631dbabdc0",
+      "size": 4627,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "7c2f0906b9a9f5241b057b1b729d487c0a6259de8175c4d95e46b05a0bbc93cc",
+      "path": "metadata/manifest-1-1.avro",
+      "sha256": "50acc106da4324c597377bbf03a868a53ff75b47773163e8fbb4fee10a2f5b4e",
+      "size": 4627,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "0d592f4088c59d1e51eee665a330c0e6e0f8b20617211c74e7991bd107d9d003",
+      "path": "metadata/manifest-2-0.avro",
+      "sha256": "8b0cb103819c8a1f4f7098107e3047238252bfd72a5e2f721633980e96e3c8b0",
+      "size": 4627,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "89b72c4a62e45ac64cc83faf1d2a4c9b762ffe2d5df9bf06585aea9c581f06a0",
+      "path": "metadata/manifest-2-1.avro",
+      "sha256": "ddd34f0143a0571dc86ed362a1292782aa0f4f2ceac4d8635a0f0f67827ff352",
+      "size": 4508,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "8b98b0241eeaa6e71c9eeb057f1652334d322f4907bbc80dbf8d1ed5b04b265b",
+      "path": "metadata/snap-202.avro",
+      "sha256": "08de13810f148e23b40a6ac17fa949dcb507ec00a82ee897da6008bb6c97d352",
+      "size": 2024,
+      "versioned": true
+    },
+    {
+      "identitySHA256": "b147f580d3f0006a0c86b48a1c477ba63d7b7638dc7ec859ad34b61d53b50b55",
+      "path": "metadata/v1.metadata.json",
+      "sha256": "5f9f19ff04a70ab5b867641392159047583690295fc050651551daa4db1ec254",
+      "size": 1780,
+      "versioned": true
+    }
+  ],
+  "objectsSHA256": "f88cb5a6df2527fd939b173d0a485c28d902c9c4d3e521cf365542c47ed6cc38",
+  "physicalRows": 48,
+  "readers": {
+    "baseline": {
+      "engine": "duckdb",
+      "fetched": [
+        "data/region=west/orders-2.parquet",
+        "data/west-deletes.parquet",
+        "metadata/manifest-1-0.avro",
+        "metadata/manifest-2-0.avro",
+        "metadata/manifest-2-1.avro",
+        "metadata/snap-202.avro",
+        "metadata/v1.metadata.json"
+      ],
+      "version": "2.0.0+iceberg.4c0c0874c4"
+    },
+    "candidate": {
+      "engine": "pyiceberg",
+      "fetched": [
+        "data/region=west/orders-2.parquet",
+        "data/west-deletes.parquet",
+        "metadata/manifest-1-0.avro",
+        "metadata/manifest-2-0.avro",
+        "metadata/manifest-2-1.avro",
+        "metadata/snap-202.avro",
+        "metadata/v1.metadata.json"
+      ],
+      "version": "0.12.0+arrow.27.0.0"
+    }
+  },
+  "recheckedObjects": 10,
+  "status": "accepted",
+  "versionedObjects": 10
+}

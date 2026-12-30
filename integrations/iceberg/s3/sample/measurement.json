@@ -1,0 +1,57 @@
+{
+  "directGets": {
+    "duckdb": [
+      "data/region=west/orders-2.parquet",
+      "data/west-deletes.parquet",
+      "metadata/manifest-1-0.avro",
+      "metadata/manifest-2-0.avro",
+      "metadata/manifest-2-1.avro",
+      "metadata/snap-202.avro",
+      "metadata/v1.metadata.json"
+    ],
+    "pyiceberg": [
+      "data/region=west/orders-2.parquet",
+      "data/west-deletes.parquet",
+      "metadata/manifest-1-0.avro",
+      "metadata/manifest-2-0.avro",
+      "metadata/manifest-2-1.avro",
+      "metadata/snap-202.avro",
+      "metadata/v1.metadata.json"
+    ]
+  },
+  "expectedRows": 9,
+  "head": 303,
+  "historicalReaderRows": 10,
+  "legacyReader": {
+    "engine": "pyiceberg",
+    "fetched": [
+      "data/region=west/orders-2.parquet",
+      "metadata/manifest-1-0.avro",
+      "metadata/manifest-2-0.avro",
+      "metadata/manifest-2-1.avro",
+      "metadata/snap-202.avro",
+      "metadata/v1.metadata.json"
+    ],
+    "version": "0.10.0+arrow.27.0.0"
+  },
+  "objects": 10,
+  "scenarios": {
+    "corruption": "invalid",
+    "current": "accepted",
+    "duckdb": "accepted",
+    "external": "accepted",
+    "foreign": "invalid",
+    "frozen": "frozen",
+    "historical": "accepted",
+    "legacy": "refuted",
+    "no-version": "invalid",
+    "reader-corruption": "invalid",
+    "redirect": "invalid",
+    "refreshed": "frozen",
+    "replacement": "invalid",
+    "stale-delete": "invalid",
+    "stale-pin": "invalid"
+  },
+  "selected": 202,
+  "service": "moto-s3-5.1.14"
+}

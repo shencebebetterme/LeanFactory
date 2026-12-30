@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "baseline": {
+        "engine": "duckdb",
+        "version": "2.0.0+iceberg.4c0c0874c4"
+      },
+      "binding": {
+        "inventorySha256": "d1e8dfadb079d85bf277caa091dc4de210d9d2773f5341eec0dae171a3ed9a46",
+        "metadataSha256": "5f9f19ff04a70ab5b867641392159047583690295fc050651551daa4db1ec254",
+        "querySha256": "66ed8fd493459569b91e6914c4f0cfb011df5e3deb91f6e681d9ff9fc18e0709",
+        "snapshotId": 202,
+        "tableUuid": "00000000-0000-0000-0000-000000004665"
+      },
+      "candidate": {
+        "engine": "pyiceberg",
+        "version": "0.12.0+arrow.27.0.0"
+      },
+      "id": "table"
+    }
+  ],
+  "format": "iceberg-batch-v1"
+}

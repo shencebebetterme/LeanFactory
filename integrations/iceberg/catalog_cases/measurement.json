@@ -1,0 +1,79 @@
+{
+  "catalogGets": 31,
+  "historicalRowsSHA256": "8a4445b526a99da467a6be26cdcf0d905ed056d90a3a5f9f7d39024bc68bb808",
+  "jdbc": "sqlite-3.50.3.0",
+  "results": {
+    "append-race": {
+      "status": "invalid"
+    },
+    "equality": {
+      "candidate": 18,
+      "decision": "ready",
+      "expected": 18,
+      "reason": null,
+      "status": "accepted"
+    },
+    "equality-legacy": {
+      "candidate": 12,
+      "decision": "regression",
+      "expected": 18,
+      "reason": null,
+      "status": "refuted"
+    },
+    "equality-unavailable": {
+      "candidate": null,
+      "decision": "await-candidate",
+      "expected": 18,
+      "reason": "equality-deletes-unsupported",
+      "status": "pending"
+    },
+    "frozen": {
+      "status": "frozen"
+    },
+    "legacy": {
+      "candidate": 10,
+      "decision": "regression",
+      "expected": 9,
+      "reason": null,
+      "status": "refuted"
+    },
+    "metadata-race": {
+      "status": "invalid"
+    },
+    "refreshed": {
+      "candidate": 9,
+      "decision": "ready",
+      "expected": 9,
+      "reason": null,
+      "status": "accepted"
+    },
+    "spark": {
+      "candidate": 9,
+      "decision": "ready",
+      "expected": 9,
+      "reason": null,
+      "status": "accepted"
+    },
+    "sqlite": {
+      "candidate": 9,
+      "decision": "ready",
+      "expected": 9,
+      "reason": null,
+      "status": "accepted"
+    },
+    "stale-pin": {
+      "status": "invalid"
+    },
+    "stale-results": {
+      "status": "invalid"
+    },
+    "vectorized": {
+      "candidate": null,
+      "decision": "await-candidate",
+      "expected": 9,
+      "reason": "vectorized-boolean-rle",
+      "status": "pending"
+    }
+  },
+  "service": "iceberg-rest-servlet-1.10.2"
+}

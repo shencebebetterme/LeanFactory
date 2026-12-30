@@ -1,0 +1,178 @@
+{
+  "binding": {
+    "inventorySha256": "2af5444228e80e749d1366b21c4ea6293624b895d98c4bdf8e138fd95f33d3b7",
+    "metadataSha256": "c513b2ee5a3113813fc7daa506a31a8212c49f93b8fc617965f40ca17a0289e6",
+    "querySha256": "70bf32ec212ce97028e7e1158587a233897160541b2f600dd2b7626434d345b5",
+    "snapshotId": 6647135300026621200,
+    "tableUuid": "2066d5be-604c-4b4c-8a29-04b01a794e7e"
+  },
+  "format": "iceberg-snapshot-v1",
+  "inventory": {
+    "artifacts": [
+      {
+        "path": "data/desk=eu/00000-1-c8b1eddc-ab5e-4080-9615-498c24ea8218-0-00002.parquet",
+        "sha256": "cdf6d8e97b02f9fc84643885fde762dd1f5a27acaa1b9638b72f816c764d30e4",
+        "size": 1368
+      },
+      {
+        "path": "data/desk=us/00000-1-c8b1eddc-ab5e-4080-9615-498c24ea8218-0-00001.parquet",
+        "sha256": "805b055230b1a344058de9e25178824deaaf3ec7ace13ec46b1175860fbf56f6",
+        "size": 1366
+      },
+      {
+        "path": "metadata/c2865f85-04f0-4ab8-b2d4-7c2b13227d2f-m0.avro",
+        "sha256": "e84396675ba99cedac5af7637c92a62b05e7c673ce064622b4361548019930db",
+        "size": 7454
+      },
+      {
+        "path": "metadata/snap-6647135300026621200-1-c2865f85-04f0-4ab8-b2d4-7c2b13227d2f.avro",
+        "sha256": "22b49091ea3b463e902bcbf48df1867ecf20060c063a9d6d89b6a41bdfc8ce7d",
+        "size": 4471
+      },
+      {
+        "path": "metadata/v2.metadata.json",
+        "sha256": "c513b2ee5a3113813fc7daa506a31a8212c49f93b8fc617965f40ca17a0289e6",
+        "size": 2803
+      }
+    ],
+    "columns": [
+      {
+        "id": 1,
+        "name": "desk",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "id": 2,
+        "name": "batch_id",
+        "required": false,
+        "type": "long"
+      },
+      {
+        "id": 3,
+        "name": "trade_date",
+        "required": false,
+        "type": "date"
+      },
+      {
+        "id": 4,
+        "name": "net",
+        "required": false,
+        "type": "decimal(20, 2)"
+      }
+    ],
+    "deletes": [],
+    "files": [
+      {
+        "manifest": 0,
+        "partition": [
+          "eu"
+        ],
+        "path": "data/desk=eu/00000-1-c8b1eddc-ab5e-4080-9615-498c24ea8218-0-00002.parquet",
+        "rows": [
+          [
+            "eu",
+            9007199254740994,
+            "2025-05-25",
+            "1234567890123456.70"
+          ],
+          [
+            "eu",
+            9007199254740996,
+            "2025-05-25",
+            "1234567890123456.70"
+          ],
+          [
+            "eu",
+            9007199254740998,
+            "2025-05-26",
+            "1234567890123456.70"
+          ],
+          [
+            "eu",
+            9007199254741000,
+            "2025-05-26",
+            "1234567890123456.70"
+          ]
+        ],
+        "seq": 1
+      },
+      {
+        "manifest": 0,
+        "partition": [
+          "us"
+        ],
+        "path": "data/desk=us/00000-1-c8b1eddc-ab5e-4080-9615-498c24ea8218-0-00001.parquet",
+        "rows": [
+          [
+            "us",
+            9007199254740993,
+            "2025-05-25",
+            "1234567890123456.70"
+          ],
+          [
+            "us",
+            9007199254740995,
+            "2025-05-25",
+            "1234567890123456.70"
+          ],
+          [
+            "us",
+            9007199254740997,
+            "2025-05-25",
+            null
+          ],
+          [
+            "us",
+            9007199254740999,
+            "2025-05-26",
+            "1234567890123456.70"
+          ]
+        ],
+        "seq": 1
+      }
+    ],
+    "manifestList": "metadata/snap-6647135300026621200-1-c2865f85-04f0-4ab8-b2d4-7c2b13227d2f.avro",
+    "manifests": [
+      {
+        "content": "data",
+        "live": 2,
+        "path": "metadata/c2865f85-04f0-4ab8-b2d4-7c2b13227d2f-m0.avro",
+        "removed": 0,
+        "seq": 1
+      }
+    ],
+    "metadata": "metadata/v2.metadata.json",
+    "partitionBy": [
+      "desk"
+    ],
+    "schemaId": 0,
+    "sequence": 1,
+    "specId": 0
+  },
+  "query": {
+    "columns": [
+      "batch_id",
+      "trade_date",
+      "net"
+    ],
+    "predicates": [
+      {
+        "column": "desk",
+        "op": "eq",
+        "value": "us"
+      },
+      {
+        "column": "trade_date",
+        "op": "ge",
+        "value": "2025-05-25"
+      },
+      {
+        "column": "net",
+        "op": "ge",
+        "value": "1000000000000000.00"
+      }
+    ],
+    "snapshotId": 6647135300026621200
+  }
+}

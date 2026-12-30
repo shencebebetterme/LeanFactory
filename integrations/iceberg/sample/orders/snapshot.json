@@ -1,0 +1,552 @@
+{
+  "binding": {
+    "inventorySha256": "419df0888b846ad59780e23be2efd8223322665caa4abd746337292a062ad8e4",
+    "metadataSha256": "90e6c171d64a200181e0d798455bccde1153a411b06e7ca726772841235ec532",
+    "querySha256": "66ed8fd493459569b91e6914c4f0cfb011df5e3deb91f6e681d9ff9fc18e0709",
+    "snapshotId": 202,
+    "tableUuid": "00000000-0000-0000-0000-00000000125d"
+  },
+  "format": "iceberg-snapshot-v1",
+  "inventory": {
+    "artifacts": [
+      {
+        "path": "data/region-east/orders-1.parquet",
+        "sha256": "6227da0df6f6ded761f7d462fc057d1d87b40ba402e7bbaf94c5dae009420847",
+        "size": 1888
+      },
+      {
+        "path": "data/region-west/orders-0.parquet",
+        "sha256": "b4bba053bc855672c7cd185e40c0171f8326cae7b44b4b8a8c55257c6b92f4bd",
+        "size": 1888
+      },
+      {
+        "path": "data/region-west/orders-2.parquet",
+        "sha256": "4c3d2d23e7846a23b19b0546c5566f5d6ea997f2d16dd993f992cab37e07d495",
+        "size": 1888
+      },
+      {
+        "path": "data/west-deletes.parquet",
+        "sha256": "e3bae030312e7854dd8302cba8c70991c404e96e82a071da573b0d124555b455",
+        "size": 1292
+      },
+      {
+        "path": "metadata/manifest-1-0.avro",
+        "sha256": "3dc13c1ef2695c810e332e82e85d6920f1037eb41bc1d83ac1928bab8b8d2992",
+        "size": 4625
+      },
+      {
+        "path": "metadata/manifest-1-1.avro",
+        "sha256": "42cb22ca1f88daf78bb0975a1ea87532fa16d94e79b1e5f09f4bad97b7ea8aaa",
+        "size": 4625
+      },
+      {
+        "path": "metadata/manifest-2-0.avro",
+        "sha256": "83f511a31a29664352e447d2c2091413ab58a312484f4d5c5b538d11e0164447",
+        "size": 4625
+      },
+      {
+        "path": "metadata/manifest-2-1.avro",
+        "sha256": "cb827d0e6b6470505fea08b28ff731991ec3aa5aaac522284dced79f58e08d45",
+        "size": 4509
+      },
+      {
+        "path": "metadata/snap-202.avro",
+        "sha256": "7de156c387016824283a9d7498ab120074e10f73ce05240ba2de8d68ae0d94c6",
+        "size": 2028
+      },
+      {
+        "path": "metadata/v1.metadata.json",
+        "sha256": "90e6c171d64a200181e0d798455bccde1153a411b06e7ca726772841235ec532",
+        "size": 1784
+      }
+    ],
+    "columns": [
+      {
+        "id": 1,
+        "name": "region",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "id": 2,
+        "name": "store_id",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "id": 3,
+        "name": "sku",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "id": 4,
+        "name": "quantity",
+        "required": false,
+        "type": "long"
+      },
+      {
+        "id": 5,
+        "name": "shipped",
+        "required": false,
+        "type": "boolean"
+      }
+    ],
+    "deletes": [
+      {
+        "manifest": 3,
+        "partition": [
+          "west"
+        ],
+        "path": "data/west-deletes.parquet",
+        "seq": 2,
+        "targets": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    ],
+    "files": [
+      {
+        "manifest": 1,
+        "partition": [
+          "east"
+        ],
+        "path": "data/region-east/orders-1.parquet",
+        "rows": [
+          [
+            "east",
+            25,
+            "tea",
+            null,
+            true
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            5,
+            null
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "east",
+            25,
+            null,
+            0,
+            false
+          ],
+          [
+            "east",
+            25,
+            "cocoa",
+            9,
+            false
+          ],
+          [
+            "east",
+            25,
+            null,
+            7,
+            true
+          ],
+          [
+            "east",
+            25,
+            "茶",
+            12,
+            true
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            null,
+            true
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            5,
+            null
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "east",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "east",
+            25,
+            null,
+            0,
+            false
+          ],
+          [
+            "east",
+            25,
+            "cocoa",
+            9,
+            false
+          ],
+          [
+            "east",
+            25,
+            null,
+            7,
+            true
+          ],
+          [
+            "east",
+            25,
+            "茶",
+            12,
+            true
+          ]
+        ],
+        "seq": 1
+      },
+      {
+        "manifest": 0,
+        "partition": [
+          "west"
+        ],
+        "path": "data/region-west/orders-0.parquet",
+        "rows": [
+          [
+            "west",
+            10,
+            "tea",
+            null,
+            true
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            5,
+            null
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            10,
+            null,
+            0,
+            false
+          ],
+          [
+            "west",
+            10,
+            "cocoa",
+            9,
+            false
+          ],
+          [
+            "west",
+            10,
+            null,
+            7,
+            true
+          ],
+          [
+            "west",
+            10,
+            "茶",
+            12,
+            true
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            null,
+            true
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            5,
+            null
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            10,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            10,
+            null,
+            0,
+            false
+          ],
+          [
+            "west",
+            10,
+            "cocoa",
+            9,
+            false
+          ],
+          [
+            "west",
+            10,
+            null,
+            7,
+            true
+          ],
+          [
+            "west",
+            10,
+            "茶",
+            12,
+            true
+          ]
+        ],
+        "seq": 1
+      },
+      {
+        "manifest": 2,
+        "partition": [
+          "west"
+        ],
+        "path": "data/region-west/orders-2.parquet",
+        "rows": [
+          [
+            "west",
+            25,
+            "tea",
+            null,
+            true
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            5,
+            null
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            25,
+            null,
+            0,
+            false
+          ],
+          [
+            "west",
+            25,
+            "cocoa",
+            9,
+            false
+          ],
+          [
+            "west",
+            25,
+            null,
+            7,
+            true
+          ],
+          [
+            "west",
+            25,
+            "茶",
+            12,
+            true
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            null,
+            true
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            5,
+            null
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            25,
+            "tea",
+            5,
+            true
+          ],
+          [
+            "west",
+            25,
+            null,
+            0,
+            false
+          ],
+          [
+            "west",
+            25,
+            "cocoa",
+            9,
+            false
+          ],
+          [
+            "west",
+            25,
+            null,
+            7,
+            true
+          ],
+          [
+            "west",
+            25,
+            "茶",
+            12,
+            true
+          ]
+        ],
+        "seq": 2
+      }
+    ],
+    "manifestList": "metadata/snap-202.avro",
+    "manifests": [
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/manifest-1-0.avro",
+        "removed": 0,
+        "seq": 1
+      },
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/manifest-1-1.avro",
+        "removed": 0,
+        "seq": 1
+      },
+      {
+        "content": "data",
+        "live": 1,
+        "path": "metadata/manifest-2-0.avro",
+        "removed": 0,
+        "seq": 2
+      },
+      {
+        "content": "deletes",
+        "live": 1,
+        "path": "metadata/manifest-2-1.avro",
+        "removed": 0,
+        "seq": 2
+      }
+    ],
+    "metadata": "metadata/v1.metadata.json",
+    "partitionBy": [
+      "region"
+    ],
+    "schemaId": 0,
+    "sequence": 2,
+    "specId": 0
+  },
+  "query": {
+    "columns": [
+      "sku",
+      "quantity",
+      "shipped"
+    ],
+    "predicates": [
+      {
+        "column": "region",
+        "op": "eq",
+        "value": "west"
+      },
+      {
+        "column": "store_id",
+        "op": "ge",
+        "value": 20
+      },
+      {
+        "column": "quantity",
+        "op": "ge",
+        "value": 2
+      },
+      {
+        "column": "shipped",
+        "op": "notNull",
+        "value": null
+      }
+    ],
+    "snapshotId": 202
+  }
+}

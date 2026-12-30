@@ -1,0 +1,69 @@
+{
+  "binding": {
+    "inventorySha256": "d1e8dfadb079d85bf277caa091dc4de210d9d2773f5341eec0dae171a3ed9a46",
+    "metadataSha256": "5f9f19ff04a70ab5b867641392159047583690295fc050651551daa4db1ec254",
+    "querySha256": "66ed8fd493459569b91e6914c4f0cfb011df5e3deb91f6e681d9ff9fc18e0709",
+    "snapshotId": 202,
+    "tableUuid": "00000000-0000-0000-0000-000000004665"
+  },
+  "columns": [
+    "sku",
+    "quantity",
+    "shipped"
+  ],
+  "engine": "pyiceberg",
+  "format": "iceberg-result-v1",
+  "rows": [
+    [
+      "cocoa",
+      9,
+      false
+    ],
+    [
+      "cocoa",
+      9,
+      false
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "tea",
+      5,
+      true
+    ],
+    [
+      "茶",
+      12,
+      true
+    ],
+    [
+      "茶",
+      12,
+      true
+    ],
+    [
+      null,
+      7,
+      true
+    ],
+    [
+      null,
+      7,
+      true
+    ]
+  ],
+  "version": "0.10.0+arrow.27.0.0"
+}

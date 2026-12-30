@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "baseline": {
+        "engine": "spark-iceberg-row",
+        "version": "3.5.8+1.9.2"
+      },
+      "binding": {
+        "inventorySha256": "419df0888b846ad59780e23be2efd8223322665caa4abd746337292a062ad8e4",
+        "metadataSha256": "90e6c171d64a200181e0d798455bccde1153a411b06e7ca726772841235ec532",
+        "querySha256": "66ed8fd493459569b91e6914c4f0cfb011df5e3deb91f6e681d9ff9fc18e0709",
+        "snapshotId": 202,
+        "tableUuid": "00000000-0000-0000-0000-00000000125d"
+      },
+      "candidate": {
+        "engine": "spark-iceberg-row",
+        "version": "3.5.8+1.10.2"
+      },
+      "id": "orders"
+    },
+    {
+      "baseline": {
+        "engine": "spark-iceberg-row",
+        "version": "3.5.8+1.9.2"
+      },
+      "binding": {
+        "inventorySha256": "2af5444228e80e749d1366b21c4ea6293624b895d98c4bdf8e138fd95f33d3b7",
+        "metadataSha256": "c513b2ee5a3113813fc7daa506a31a8212c49f93b8fc617965f40ca17a0289e6",
+        "querySha256": "70bf32ec212ce97028e7e1158587a233897160541b2f600dd2b7626434d345b5",
+        "snapshotId": 6647135300026621200,
+        "tableUuid": "2066d5be-604c-4b4c-8a29-04b01a794e7e"
+      },
+      "candidate": {
+        "engine": "spark-iceberg-row",
+        "version": "3.5.8+1.10.2"
+      },
+      "id": "settlements"
+    }
+  ],
+  "format": "iceberg-batch-v1"
+}

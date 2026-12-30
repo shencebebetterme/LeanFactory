@@ -1,0 +1,321 @@
+{
+  "blockSize": 4,
+  "engine": "0.21.0+cpu",
+  "initialFree": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "manifestSHA256": "e048b58d21b7d680deef78164361e7ebf49c911046f6646864a12b1ce24e1a16",
+  "model": "demo/llama-cpu",
+  "numBlocks": 5,
+  "schema": "vllm-prefix-schedule-v1",
+  "windows": [
+    {
+      "calls": [
+        {
+          "allocated": [
+            1,
+            2,
+            3
+          ],
+          "cleared": false,
+          "hit": [],
+          "indexed": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6",
+            null,
+            null
+          ],
+          "keys": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6"
+          ],
+          "parent": null,
+          "past": 0,
+          "releasedFree": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "releasedRefs": [
+            0,
+            0,
+            0
+          ],
+          "removed": [],
+          "request": 100,
+          "reset": false,
+          "runningFree": [
+            4
+          ],
+          "runningRefs": [
+            1,
+            1,
+            1
+          ],
+          "salt": null,
+          "scheduled": 9,
+          "stored": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6"
+          ],
+          "storedTokens": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "table": [
+            1,
+            2,
+            3
+          ],
+          "tokens": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "allocated": [
+            4
+          ],
+          "cleared": false,
+          "hit": [
+            1,
+            2
+          ],
+          "indexed": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6",
+            null,
+            null
+          ],
+          "keys": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6"
+          ],
+          "parent": null,
+          "past": 8,
+          "releasedFree": [
+            3,
+            4,
+            2,
+            1
+          ],
+          "releasedRefs": [
+            0,
+            0,
+            0
+          ],
+          "removed": [],
+          "request": 101,
+          "reset": false,
+          "runningFree": [
+            3
+          ],
+          "runningRefs": [
+            1,
+            1,
+            1
+          ],
+          "salt": null,
+          "scheduled": 1,
+          "stored": [],
+          "storedTokens": [],
+          "table": [
+            1,
+            2,
+            4
+          ],
+          "tokens": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        }
+      ],
+      "shards": [
+        {
+          "gateSha256": "259d39e0228b4695eb6bbeb3117f06ae9f199c804928c8d670162fdede15ad2d",
+          "layer": 0,
+          "rank": 0,
+          "upSha256": "fc1c6aa4808c223ebc73938e39375e86ddeba97afc4f39b489d080dbda7b7f6c"
+        },
+        {
+          "gateSha256": "5aa45495273622e1356cf39307ff414aeab8614dfbc828fd9028bad32f97e05c",
+          "layer": 0,
+          "rank": 1,
+          "upSha256": "5aa96605e3e4878d780fb74fa8479b42adc3aa27eab05640b85b6eb29ca916ee"
+        }
+      ],
+      "version": 7
+    },
+    {
+      "calls": [
+        {
+          "allocated": [
+            3
+          ],
+          "cleared": false,
+          "hit": [
+            1,
+            2
+          ],
+          "indexed": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6",
+            null,
+            null
+          ],
+          "keys": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6"
+          ],
+          "parent": null,
+          "past": 8,
+          "releasedFree": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "releasedRefs": [
+            0,
+            0,
+            0
+          ],
+          "removed": [],
+          "request": 102,
+          "reset": false,
+          "runningFree": [
+            4
+          ],
+          "runningRefs": [
+            1,
+            1,
+            1
+          ],
+          "salt": null,
+          "scheduled": 1,
+          "stored": [],
+          "storedTokens": [],
+          "table": [
+            1,
+            2,
+            3
+          ],
+          "tokens": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "allocated": [
+            4
+          ],
+          "cleared": false,
+          "hit": [
+            1,
+            2
+          ],
+          "indexed": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6",
+            null,
+            null
+          ],
+          "keys": [
+            "c9d58ba695280d69b243e1e0df813136ca9196b286fb1a021e0b2e028ef071cb",
+            "24125b23e68883b5c2141db2959d48433fe6bde2f26bd914efad121d154ab2d6"
+          ],
+          "parent": null,
+          "past": 8,
+          "releasedFree": [
+            3,
+            4,
+            2,
+            1
+          ],
+          "releasedRefs": [
+            0,
+            0,
+            0
+          ],
+          "removed": [],
+          "request": 103,
+          "reset": false,
+          "runningFree": [
+            3
+          ],
+          "runningRefs": [
+            1,
+            1,
+            1
+          ],
+          "salt": null,
+          "scheduled": 1,
+          "stored": [],
+          "storedTokens": [],
+          "table": [
+            1,
+            2,
+            4
+          ],
+          "tokens": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        }
+      ],
+      "shards": [
+        {
+          "gateSha256": "259d39e0228b4695eb6bbeb3117f06ae9f199c804928c8d670162fdede15ad2d",
+          "layer": 0,
+          "rank": 0,
+          "upSha256": "fc1c6aa4808c223ebc73938e39375e86ddeba97afc4f39b489d080dbda7b7f6c"
+        },
+        {
+          "gateSha256": "f08842e2dc67ac1034a5467d555faa57f91209e43bb980920ed9fcc57f0e1b83",
+          "layer": 0,
+          "rank": 1,
+          "upSha256": "67df52c52cdaed7b202a54e0839461c3cc249f34fe96fd2c4433de435cdf1bf2"
+        }
+      ],
+      "version": 8
+    }
+  ]
+}

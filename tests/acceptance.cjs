@@ -1,0 +1,78 @@
+// Run against one or more complete report directories. No HTTP server or external resources.
+const { chromium } = require("playwright-core")
+const assert = require("node:assert/strict")
+const { pathToFileURL } = require("node:url")
+const path = require("node:path")
+const fs = require("node:fs")
+
+const read = (...parts) => JSON.parse(fs.readFileSync(path.resolve(...parts), "utf8"))
+
+async function check(browser, input, width) {
+  const url = pathToFileURL(path.resolve(input, "report.html")).href
+  const report = read(input, "report.json")
+  const page = await browser.newPage({ viewport: { width, height: 840 }, offline: true })
+  const errors = []
+  page.on("pageerror", error => errors.push(error.message))
+  page.on("request", req => { if (req.url() !== url) errors.push(req.url()) })
+  await page.goto(url)
+  assert.equal(await page.locator("article").count(), report.cases.length)
+  assert.equal(await page.locator("li").count(), report.conflicts.length)
+  assert.equal(await page.locator("h1").getAttribute("class"), report.status)
+  assert.equal(await page.locator("script, iframe, form, img, object").count(), 0)
+  for (const link of await page.locator("a").evaluateAll(xs => xs.map(a => a.getAttribute("href")))) {
+    if (link.startsWith("#")) {
+      assert.equal(await page.locator('[id="' + link.slice(1) + '"]').count(), 1)
+    } else {
+      const file = path.resolve(input, link)
+      assert.ok(file.startsWith(path.resolve(input) + path.sep) && fs.statSync(file).isFile(), link)
+    }
+  }
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+  for (const row of report.cases) {
+    const card = page.locator("#case-" + row.id)
+    const details = read(input, "cases", row.id, "result.json").details
+    const visible = await card.innerText()
+    if (details.scheduler) {
+      assert.match(visible, /vLLM V1/)
+      if (details.matchedHits.length) assert.match(visible, /Generation/)
+    }
+    if (details.first && details.first.kind) assert.ok(visible.includes(details.first.kind))
+    if (row.direction === "iceberg") {
+      for (const check of details.checks) {
+        for (const engine of [check.baseline, check.candidate].filter(Boolean)) {
+          if (engine.version) assert.ok(visible.includes(engine.version))
+          if (engine.witness) {
+            for (const group of ["survivingLocations", "maskedLocations"]) {
+              for (const loc of engine.witness[group] || []) assert.ok(visible.includes(loc.path))
+            }
+          }
+        }
+      }
+    }
+    if (row.direction === "credit" && details.entries?.length) assert.match(visible, /Posted/)
+    await card.locator("summary").click()
+    assert.equal(await card.locator("pre").isVisible(), true)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+  }
+  assert.deepEqual(errors, [])
+  await page.close()
+}
+
+async function main() {
+  const dirs = process.argv.slice(2)
+  assert.ok(dirs.length, "pass at least one report directory")
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
+  try {
+    for (const dir of dirs) {
+      for (const width of [360, 1160]) await check(browser, dir, width)
+      console.log(dir, "checked at 360px and 1160px")
+    }
+  } finally {
+    await browser.close()
+  }
+}
+
+main().catch(e => {
+  console.error(e)
+  process.exitCode = 1
+})

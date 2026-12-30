@@ -1,0 +1,191 @@
+{
+  "cases": {
+    "good": {
+      "callsWithChangedLogits": [],
+      "keys": 60,
+      "leanchecker": true,
+      "logitsChangedFromGood": 0,
+      "producer": true,
+      "receiver": true,
+      "status": "accepted",
+      "topTokens": [
+        198,
+        198,
+        198,
+        198
+      ],
+      "uncachedDifferences": 0
+    },
+    "misroute": {
+      "callsWithChangedLogits": [
+        103
+      ],
+      "leanchecker": true,
+      "logitsChangedFromGood": 5169,
+      "producer": true,
+      "reason": {
+        "actual": "2a1a4108902a4b0cf3f9832657ed4ba05d181b9df4ef2aff4f5d9b68f823e7bf",
+        "expected": "ab88c436143bc9f46b5569a8ba07421fe8b59b192d1907669a60d17a6ee57298",
+        "field": "upSha256",
+        "kind": "mountedLayer",
+        "layer": 29,
+        "version": 42
+      },
+      "receiver": true,
+      "status": "refuted",
+      "topTokens": [
+        198,
+        198,
+        198,
+        198
+      ],
+      "uncachedDifferences": 0
+    },
+    "worker": {
+      "callsWithChangedLogits": [
+        103
+      ],
+      "leanchecker": true,
+      "logitsChangedFromGood": 5169,
+      "producer": false,
+      "reason": {
+        "column": 575,
+        "found": 15997,
+        "kind": "handoff",
+        "layer": 29,
+        "part": "up",
+        "rank": 2,
+        "sourceRow": 1535,
+        "version": 42,
+        "wanted": 15996,
+        "workerRow": 1023
+      },
+      "receiver": true,
+      "status": "refuted",
+      "topTokens": [
+        198,
+        198,
+        198,
+        198
+      ],
+      "uncachedDifferences": 0
+    }
+  },
+  "checkedEmbeddingIds": 32,
+  "checkedLinearCalls": 240,
+  "checkpoint": {
+    "config.json": {
+      "bytes": 704,
+      "sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843"
+    },
+    "model.safetensors": {
+      "bytes": 269060552,
+      "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+    }
+  },
+  "coldMatchesTrainer": true,
+  "comparedWords": 106168320,
+  "fleetSchema": "rollout-fleet-v2",
+  "freshTokens": 32,
+  "inputs": {
+    "good": {
+      "audit.json": "4fbcbe52a9bd880d80b3919b6aa110caebf69362138e8a8114ed5859c14555ce",
+      "bindings.json": "61472889cbecf79a2a36d091d5ab4193060d2a4d72281b01fa956481ba95d75b",
+      "fleet.json": "7c5708f6c6a6abc232b783e7c21e6a7ca9998e567e16eeff340647a3e917466e",
+      "weights/release.json": "5b8ae19f18e91b1d0b6252dbde4b716585416e8c8e683e7047823f56405b5c9e"
+    },
+    "misroute": {
+      "audit.json": "4fbcbe52a9bd880d80b3919b6aa110caebf69362138e8a8114ed5859c14555ce",
+      "bindings.json": "ff821db809d5c4c4b14a389579ebd2b95a4d359b3fc7b128c319a4073cb4cc88",
+      "fleet.json": "7c5708f6c6a6abc232b783e7c21e6a7ca9998e567e16eeff340647a3e917466e",
+      "weights/release.json": "5b8ae19f18e91b1d0b6252dbde4b716585416e8c8e683e7047823f56405b5c9e"
+    },
+    "worker": {
+      "audit.json": "4fbcbe52a9bd880d80b3919b6aa110caebf69362138e8a8114ed5859c14555ce",
+      "bindings.json": "ff821db809d5c4c4b14a389579ebd2b95a4d359b3fc7b128c319a4073cb4cc88",
+      "fleet.json": "b2caf288018019350d985b1da3a886d6fab48cf052edc715cf56692f2280479b",
+      "weights/release.json": "d9dce91203604179c77f4499ef3699d6ec43ab63e1e867d73f5c6fea996792a6"
+    }
+  },
+  "intermediate": 1536,
+  "layers": 30,
+  "model": "HF/SmolLM2-135M",
+  "packages": {
+    "consumer": {
+      "safetensors": "0.8.0",
+      "torch": "2.9.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "producer": {
+      "safetensors": "0.8.0",
+      "torch": "2.11.0+cpu",
+      "transformers": "4.57.3",
+      "vllm": "0.21.0+cpu"
+    }
+  },
+  "physicalReads": 2400,
+  "physicalWrites": 1920,
+  "reusedTokens": 8,
+  "sameLengthControls": [
+    {
+      "actual": 1867,
+      "bothLocal": true,
+      "expected": 725,
+      "index": 7,
+      "leanchecker": true,
+      "past": 4,
+      "request": 104,
+      "status": "refuted",
+      "total": 10
+    },
+    {
+      "actual": 504,
+      "bothLocal": true,
+      "expected": 725,
+      "index": 0,
+      "leanchecker": true,
+      "past": 4,
+      "request": 104,
+      "status": "refuted",
+      "total": 10
+    }
+  ],
+  "schema": 1,
+  "sharedPages": [
+    {
+      "block": 13,
+      "generation": 1,
+      "reader": 102,
+      "version": 41,
+      "writer": 101
+    },
+    {
+      "block": 13,
+      "generation": 7,
+      "reader": 104,
+      "version": 42,
+      "writer": 103
+    }
+  ],
+  "source": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "sourceMatrices": 60,
+  "training": {
+    "afterLossMicros": 5231313,
+    "beforeLossMicros": 5389476,
+    "changedLayers": 30,
+    "changedWords": 30642,
+    "learningRate": "0.001",
+    "mode": "sgd",
+    "parameters": 53084160
+  },
+  "versions": [
+    41,
+    42
+  ],
+  "width": 576,
+  "workloadSHA256": "2440c38a59d33baab54dd99238aef42db897896e0ab9ee9b1065bfcb8171c5b1",
+  "world": 3
+}
