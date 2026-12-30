@@ -64,7 +64,12 @@ def check(root, work, case):
 
 def combine(root, work, live):
     device, scheduler = work / "device", work / "scheduler"
-    shutil.copytree(work / "reset", device, ignore=shutil.ignore_patterns("schedule.json", "vllm.json"))
+    # Reproduce the small documented input with the actual physical-only CLI.
+    proc = subprocess.run([sys.executable, "-EBS", "-m", "integrations.fleet.demo", "--root", root,
+                           "--case", "good", "--out", device], cwd=HERE, capture_output=True, timeout=120)
+    require(proc.returncode == 0, f"cannot stage fleet input: {proc.stderr[-500:]!r}")
+    run("pack", root, work / "already-joined", "--device", work / "reset", "--capture", "reset",
+        "--blocks", "6", "--block-size", "4", code=2)
     shutil.copytree(work / "reset", scheduler, ignore=shutil.ignore_patterns("audit.json", "bindings.json", "fleet.json"))
     device_pin, scheduler_pin = sha((device / "fleet.json").read_bytes()), sha((scheduler / "vllm.json").read_bytes())
     args = ["--device", device, "--expect-fleet", device_pin, "--expect-order", scheduler_pin]

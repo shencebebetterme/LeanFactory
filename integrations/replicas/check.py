@@ -33,18 +33,24 @@ def run(root, work, live):
         if case == "edited":
             policy = folder / "runs/tp2/vllm.json"
             policy.write_bytes(policy.read_bytes() + b"\n")
-        proc = subprocess.run([sys.executable, "-EBS", "-m", "integrations.replicas.run",
-                               "--input", folder, "--out", out, "--root", root,
-                               "--expect-order", spec["orderSHA256"]], cwd=HERE, stdin=subprocess.DEVNULL,
-                              capture_output=True, timeout=1800)
+        # Cover the documented hub report location as well as the standalone layout.
+        cmd = (["factory.acceptance", "rollout", folder] if case == "matched" else
+               ["integrations.replicas.run", "--input", folder, "--expect-order", spec["orderSHA256"]])
+        proc = subprocess.run([sys.executable, "-EBS", "-m", *cmd, "--out", out, "--root", root],
+                              cwd=HERE, stdin=subprocess.DEVNULL, capture_output=True, timeout=1800)
         require(proc.returncode == expected, f"unexpected exit for {case}: {(proc.stderr or proc.stdout)[-850:]!r}")
         if case == "edited":
             require(not out.exists() and b"unapproved owner files" in proc.stderr, "accepted a different approval")
             print(case, "invalid", flush=True)
             continue
+        if case == "matched":
+            require((out / "report.html").is_file(), "missing hub report")
+            out = out / "cases/rollout"
+            require((out / "backends/report.html").is_file(), "missing nested report")
         result = read_document(out / "result.json")
         info, source = result["details"], (out / "proofs/Match.lean").read_text()
-        require(proc.stdout == encoded(result) and info["kernel"]["leanchecker"] and
+        require((case == "matched" or proc.stdout == encoded(result)) and info["orderSHA256"] == spec["orderSHA256"]
+                and info["kernel"]["leanchecker"] and
                 bool(result.get("releases")) == (expected == 0), "incorrect identity projection")
         if case == "matched":
             require(len(result["releases"]) == 4 and "theorem everyLayer" in source and

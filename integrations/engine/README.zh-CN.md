@@ -44,19 +44,30 @@ python3 -BS -m integrations.engine.tests --compare "$d/cpu" --root ..
 
 ### 换用自己的 Llama
 
-提供本地 `config.json` 和完整 BF16 Safetensors 权重，可使用单文件或分片。第二版模型只允许改变 MLP 的 gate/up。也可用 `--projections trainer-v42.safetensors` 替代 `--candidate`，要求文件恰好包含每层拆开的 `model.layers.I.mlp.gate_proj.weight` 和 `up_proj.weight`。控制器只读取允许的配置字段，独立复核张量字节范围，并重新序列化模型。引擎跳过分词器和远程代码。
+提供本地 `config.json` 和完整 BF16 Safetensors 权重，可使用单文件或分片。第二版模型只允许改变 MLP 的 gate/up。也可用 `--projections trainer-v317.safetensors` 替代 `--candidate`，要求文件恰好包含每层拆开的 `model.layers.I.mlp.gate_proj.weight` 和 `up_proj.weight`。控制器只读取允许的配置字段，独立复核张量字节范围，并重新序列化模型。引擎跳过分词器和远程代码。
 
-复制 [smol-prompts.json](smol-prompts.json)，修改模型标识、两个递增版本号和两个不同的整数 token 列表。每个列表含 33 至 62 个合法词表 ID，前 32 个须相同。支持无偏置、SiLU、默认 RoPE 的普通 Llama，2 至 32 层，隐藏宽度不超过 1024，每个头的维度为 64 或 128，中间层宽度是 32 的倍数，位置数至少为 64，词表最多 65,536 项。还需满足[权重体积限制](../pretrained/common.py)。
+可从[两路示例的原生请求](../replicas/native-requests.json)或[公开模型请求](smol-prompts.json)复制并修改模型名、两个递增的 31 位非负版本号和两组不同的整数 token。每个列表含 33 至 62 个合法词表 ID，前 32 个须相同。采集器在每版重复这两次请求，按运行顺序分配本地请求号 0 至 3，不能直接导入任意线上请求号。[TP 采集器](../replicas/README.zh-CN.md#用自有的两版模型运行)另用一份短提示词。
+
+支持无偏置、SiLU、默认 RoPE 的普通 Llama，2 至 32 层，隐藏宽度不超过 1024，每个头的维度为 64 或 128，中间层宽度是 32 的倍数，位置数至少为 64，词表最多 65,536 项。还需满足[权重体积限制](../pretrained/common.py)。支持无标记 Safetensors。若含 `weight_sync`，版本必须与计划相符，训练端完整输入需为 `rank=null`。来源 `world` 为正整数，可以与单 rank 接收端不同。请勿传入 worker 分片。
+
+替换下方两个模型路径，独立审核计划后再使用摘要。`--case plan --out DIR` 将计划写入 `DIR/scheduler/vllm.json`，路径与正式输入一致。如需[批量审批](../ACCEPTANCE.zh-CN.md)，请在 `inputs/案例名/scheduler/vllm.json` 冻结该文件，并在采集后保持同一案例名和相对路径。
 
 ```sh
-python3 -BS -m integrations.engine.capture --case plan --base "$base" --candidate "$next" --requests "$order"
-# 独立审阅计划并将 orderSHA256 记为 $pin。
+d=$(mktemp -d)
+base=/models/base
+next=/models/next
+order=integrations/replicas/native-requests.json
+python3 -BS -m integrations.engine.capture --case plan --base "$base" --candidate "$next" \
+  --requests "$order" --out "$d/approved"
+pin=$(sha256sum "$d/approved/scheduler/vllm.json" | cut -d' ' -f1)
 python3 -BS -m integrations.engine.capture --base "$base" --candidate "$next" --requests "$order" \
   --expect-order "$pin" --out "$d/owned"
 python3 -BS -m integrations.engine.run --input "$d/owned" --expect-order "$pin" --out "$d/review"
 ```
 
 计划摘要绑定提示词、版本及预期 gate/up 交接内容。验收时可用 `--expect-cold` 提供独立留存的 `cold.json` 文件 SHA-256。私有权重、输入输出 token、logits 和生成的证明文件都应留在本地。
+
+只复验接入文件和计划路径可运行 `python3 -BS -m integrations.engine.tests --plans --root ..`，需要采集环境，无需启动生成引擎。
 
 ### 用 30 层 SmolLM2-135M 复现
 

@@ -53,6 +53,7 @@ def prepare(args):
     versions = intent["versions"]
     ids(versions, 2, 2)
     require(versions[0] < versions[1], "expected two increasing publication versions")
+    job["versions"] = versions
     cold, warm = intent["cold"], intent["warm"]
     for seq in cold, warm:
         ids(seq, 33, 62)
@@ -98,8 +99,10 @@ def invoke(repo, scratch, script, *params):
     result = subprocess.run([repo / ".venv/bin/python", "-IB", BASE / script, repo, *params],
                             cwd=scratch, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=1200)
     if result.returncode:
-        message = (result.stderr or result.stdout).decode("utf-8", errors="replace")
-        raise Failure(f"{script} failed ({result.returncode})\n{message[-3000:]}")
+        # vLLM emits the worker's exception on stdout and its driver's traceback on stderr.
+        stage = f"{script} {params[0]}" if params else script
+        detail = b"\n".join((result.stdout[-6000:], result.stderr[-4000:])).decode("utf-8", errors="replace")
+        raise Failure(f"{stage} failed ({result.returncode})\n{detail}")
 
 
 def capture(args):
@@ -120,7 +123,8 @@ def capture(args):
         if args.case == "plan":
             if args.out is not None:
                 args.out.mkdir(mode=0o700)
-                (args.out / "vllm.json").write_bytes(encoded(order))
+                (args.out / "scheduler").mkdir(mode=0o700)
+                (args.out / "scheduler/vllm.json").write_bytes(encoded(order))
             return dict(order=order, orderSHA256=pin)
         # Each cold version starts from its own checkpoint in a separate OS process.
         for run in ("first", "second", *cases):
@@ -156,12 +160,12 @@ def capture(args):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("--root", type=Path, default=HERE.parent)
-    cli.add_argument("--out", type=Path, help="fresh directory under an existing parent")
+    cli.add_argument("--out", type=Path, help="fresh directory under an existing parent. A plan writes scheduler/vllm.json")
     cli.add_argument("--case", default="reset", choices=(*CASES, "all", "plan"))
     cli.add_argument("--base", type=Path)
     branch = cli.add_mutually_exclusive_group()
     branch.add_argument("--candidate", type=Path, help="second complete Llama checkpoint")
-    branch.add_argument("--projections", type=Path, help="second version's split gate/up Safetensors")
+    branch.add_argument("--projections", type=Path, help="second version's complete split trainer gate/up Safetensors")
     cli.add_argument("--requests", type=Path, help="JSON with model, versions, cold and warm")
     cli.add_argument("--expect-order", help="SHA-256 printed by an independent plan run")
     args = cli.parse_args()

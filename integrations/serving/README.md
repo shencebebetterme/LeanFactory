@@ -34,6 +34,8 @@ Inspect the hit table in `review/report.html`. Both local proofs in `stop` pass.
 
 ## Connect your own collectors
 
+For two local Llama checkpoints, follow the [paired request example](../replicas/README.md#run-your-own-two-checkpoints). The TP collector accepts a nonconsecutive candidate version via `--second-version`. Its short prompt file is separate from the native engine's 32-token-prefix example.
+
 1. Follow the [physical handoff guide](../fleet/README.md) to supply a `device` directory containing `fleet.json`, `audit.json`, `bindings.json`, `weights/release.json` and all local safetensors. Retain the approved fleet file digest independently before the run.
 2. If you have a separate [vLLM recording](../vllm/README.md), provide a `scheduler` directory with `vllm.json`, `schedule.json` and the same `weights/`. Both manifests and weight trees must match byte for byte. Pass the independently approved order digests as `--expect-fleet` and `--expect-order`.
 3. Run `rollout` on the assembled directory with the [combined intent digest](../ACCEPTANCE.md) from your release system. Archive the inputs, approval and report together. The following variables refer to the approved inputs and digests.
@@ -60,7 +62,16 @@ done
 python3 -BS -m integrations.serving.tests --root "$root" --live
 ```
 
-For a smaller live replay use `--device "$d/good" --blocks 6 --block-size 4`. The `stale` strategy deliberately omits invalidation inside the isolated local experiment. Keep production invalidation enabled. Allow several GiB for independent copies of the weights and working files. Handle tokens, addresses and tensor metadata as internal data.
+For a small live scheduler replay, start with the physical-only fleet demo. The earlier `$d/good` from `serving.demo` already contains a schedule and cannot serve as `--device`.
+
+```sh
+python3 -BS -m integrations.fleet.demo --root "$root" --case good --out "$d/device"
+python3 -BS -m integrations.serving.pack --device "$d/device" --root "$root" \
+  --capture reset --blocks 6 --block-size 4 --out "$d/rescheduled"
+python3 -BS -m factory.acceptance rollout "$d/rescheduled" --root "$root" --out "$d/rescheduled-review"
+```
+
+The `stale` strategy deliberately omits invalidation inside the isolated local experiment. Keep production invalidation enabled. Allow several GiB for independent copies of the weights and working files. Handle tokens, addresses and tensor metadata as internal data.
 
 ## Measurement and scope
 

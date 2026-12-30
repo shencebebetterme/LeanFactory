@@ -87,6 +87,25 @@ def directory(path):
     return path.resolve(strict=True)
 
 
+def check_trainer(raw, version):
+    """Verify any producer stamp before serializing a fresh receiver layout."""
+    size = int.from_bytes(raw[:8], "little")
+    need(1 < size <= 16 << 20 and 8 + size <= len(raw), "invalid Safetensors header")
+    metadata = parse(raw[8:8 + size]).get("__metadata__", {})
+    need(type(metadata) is dict, "invalid Safetensors metadata")
+    if "weight_sync" not in metadata:
+        return
+    tag = metadata["weight_sync"]
+    need(type(tag) is str, "expected a weight_sync metadata string")
+    stamp = parse(tag.encode("utf-8"))
+    need(stamp.keys() == {"version", "world", "rank"}, "incomplete or unknown weight_sync fields")
+    need(type(stamp["version"]) is int and stamp["version"] == version,
+         f"weight_sync version does not match approved version {version}")
+    need(stamp["rank"] is None, "weight_sync rank must be null on a trainer input")
+    # A complete trainer matrix can move from TP3 into a single-rank engine.
+    need(type(stamp["world"]) is int and stamp["world"] > 0, "invalid weight_sync producer world")
+
+
 def checkpoint(path, public):
     """Only config.json and local Safetensors are read. No model-supplied code."""
     path = directory(path)

@@ -32,7 +32,7 @@ python3 -BS -m factory.acceptance rollout "$d/capture/misroute" --root .. --out 
 
 [The downloader](download.py) fetches only `config.json` and `model.safetensors` from revision `93efa2f097d58c2a74874c7e644dbc9b0cee75a2` of HuggingFaceTB/SmolLM2-135M. It checks size and SHA-256 against [the pins](common.py). With local files, use `download --check DIR` in place of `download --out DIR`. The capture runs offline. Omitting `--controls` creates only `good/` and `summary.json`. Use a fresh output directory. Keep captures private, as they include the actual training and worker matrices, token IDs and physical observations.
 
-To rerun every Lean check on the three saved packets without PyTorch, use the first command below. The second also repeats training and capture, then checks an independent pair of tiny sharded Llama checkpoints under a different model name, two ranks and versions 101 and 102. Add `--exact` to compare [the recorded CPU results](measured.json) byte for byte. BF16 outputs and updates can depend on hardware and library revisions.
+To rerun every Lean check on the three saved packets without PyTorch, use the first command below. The second also repeats training and capture, then checks an independent pair of tiny sharded Llama checkpoints under a different model name, two ranks and versions 101 and 317. Add `--exact` to compare [the recorded CPU results](measured.json) byte for byte. BF16 outputs and updates can depend on hardware and library revisions.
 
 ```sh
 python3 -BS -m integrations.pretrained.tests --root .. --capture "$d/capture" --out "$d/recheck"
@@ -47,12 +47,14 @@ The live suite also [injects faults at actual model calls](live_faults.py). A pr
 
 ```sh
 python3 -BS -m integrations.pretrained.run --root .. --model example/branch-a \
-  --checkpoint /models/base --candidate /models/next --first-version 240 --world 2 \
-  --prompts /data/probes.json --out "$d/local"
+  --checkpoint /models/base --candidate /models/next --first-version 240 --second-version 317 --world 2 \
+  --prompts integrations/replicas/tp-prompts.json --out "$d/local"
 python3 -BS -m factory.acceptance rollout "$d/local/good" --root .. --out "$d/local-proof"
 ```
 
-Use immutable, regular local files. Each model directory contains `config.json` and either a single `model.safetensors` or `model.safetensors.index.json` with flat shard names. The loader constructs the installed Transformers `LlamaForCausalLM` class explicitly. It never imports code from a model directory. The default model ID enforces the public pins. Use a distinct stable ID for custom checkpoints, training inputs or candidates.
+Use immutable, regular local files. The example uses [the TP request file](../replicas/tp-prompts.json). Replace its token lists with your own vocabulary IDs. Versions must satisfy `0 ≤ first < second < 2³¹`. Omitting `--second-version` selects the first version plus one, preserving the defaults of 41 and 42. A file bearing a `weight_sync` stamp must match its input version and have a null trainer rank. To test just a small sharded branch, nonconsecutive versions and live fault controls, run `python3 -BS -m integrations.pretrained.tests --root .. --local --out "$d/local-tests"`.
+
+Each model directory contains `config.json` and either a single `model.safetensors` or `model.safetensors.index.json` with flat shard names. The loader constructs the installed Transformers `LlamaForCausalLM` class explicitly. It never imports code from a model directory. The default model ID enforces the public pins. Use a distinct stable ID for custom checkpoints, training inputs or candidates.
 
 * This CPU path supports plain bias-free SiLU Llama, BF16, full attention, default unscaled RoPE and up to 64 layers. The MLP intermediate size must divide evenly among 1–8 ranks. Use at most 1 GiB per checkpoint and per two-release packet, with at most 24 MiB per fused layer/rank. Larger deployments can attach the monitors directly and submit the resulting files to the fleet verifier.
 * With `--candidate`, only gate/up projections may differ between branches. Geometry and every other parameter are compared. Without it, a local SGD step updates only gate/up, leaving the source files untouched.

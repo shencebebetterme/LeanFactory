@@ -34,6 +34,8 @@ cat "$d/stop/cases/rollout/proofs/Joint.lean"
 
 ## 接入现有采集链
 
+自有两版 Llama 可直接参照[两路请求示例](../replicas/README.zh-CN.md#用自有的两版模型运行)。TP 采集器可通过 `--second-version` 指定不相邻的第二版号。TP 侧用短提示词，原生引擎的 32 词元共享前缀样例另用一份文件。
+
 1. 用[物理交接指南](../fleet/README.zh-CN.md)生成含 `fleet.json`、`audit.json`、`bindings.json`、`weights/release.json` 和所有本地 safetensors 的 `device` 目录。对真实服务应在发布前固定 `fleet.json` 的字节摘要。
 2. 已有独立的 [vLLM 调度记录](../vllm/README.zh-CN.md)时，提供包含 `vllm.json`、`schedule.json` 与同一 `weights/` 的 `scheduler` 目录。两个清单和权重文件树须完全一致。事先批准两个订单文件，用 `--expect-fleet`、`--expect-order` 校验摘要。下例中的变量来自可信发布系统。
 3. `pack` 仅组装材料。对新目录执行 `rollout`，并从审批系统传入[两个订单的联合摘要](../ACCEPTANCE.zh-CN.md)。验收后保留原始目录、报告及签批记录。
@@ -60,7 +62,16 @@ done
 python3 -BS -m integrations.serving.tests --root "$root" --live
 ```
 
-小型离线演练也可用 `--device "$d/good" --blocks 6 --block-size 4` 进行同样的实采。`--capture stale` 仅在本机隔离的实验调度器上重放，不能用于线上关闭缓存失效策略。保留权重的多份独立副本和临时文件时，请预留数 GiB 本地空间。真实采集和证明包含词元、矩阵摘要及地址，按内部资料处理。
+如需用小模型实采调度记录，先用 `fleet.demo` 生成纯物理记录。前面 `serving.demo` 生成的 `$d/good` 已包含调度记录，不能再次传给 `--device`。
+
+```sh
+python3 -BS -m integrations.fleet.demo --root "$root" --case good --out "$d/device"
+python3 -BS -m integrations.serving.pack --device "$d/device" --root "$root" \
+  --capture reset --blocks 6 --block-size 4 --out "$d/rescheduled"
+python3 -BS -m factory.acceptance rollout "$d/rescheduled" --root "$root" --out "$d/rescheduled-review"
+```
+
+`--capture stale` 仅在本机隔离的实验调度器上重放，不能用于线上关闭缓存失效策略。保留权重的多份独立副本和临时文件时，请预留数 GiB 本地空间。真实采集和证明包含词元、矩阵摘要及地址，按内部资料处理。
 
 ## 实测与证明范围
 

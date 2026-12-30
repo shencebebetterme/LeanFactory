@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from .common import (FLEET_SCHEMA, HUB, NAME, PINS, PROMPTS, REPO, REVISION, checkpoint, encode,
                      fingerprint, need, parse, read, schedule, write)
-from .run import HERE, fault, projection_digests
+from .run import HERE, fault, projection_digests, release_versions
 
 PYTHON = [sys.executable, "-EBS", "-m"]
 CAPTURE = [*PYTHON, "integrations.pretrained.run"]
@@ -35,6 +35,10 @@ def invalids(tmp):
             return
         raise ValueError("accepted malformed checkpoint or workload")
 
+    need(release_versions(41) == [41, 42] and release_versions(240, 317) == [240, 317],
+         "incorrect default or explicit version pair")
+    for pair in ((-1, 1), (1, 1), (42, 41), (2**31 - 1, None), (1, 2**31), (0, True)):
+        rejects(release_versions, *pair)
     rejects(parse, b'{"world":1,"world":2}')
     bad = tmp / "bad"
     bad.mkdir()
@@ -195,14 +199,15 @@ def local_branch(root, temp):
     command([python, "-IB", HERE / "fixture.py", local])
     packet = temp / "capture"
     raw = command([*CAPTURE, "--checkpoint", local / "base", "--candidate", local / "candidate",
-                   "--model", "local/demo", "--world", "2", "--first-version", "101",
+                   "--model", "local/demo", "--world", "2", "--first-version", "101", "--second-version", "317",
                    "--prompts", local / "workload.json", "--root", root, "--out", packet])
     data = parse(raw)
     need(data["producer"]["training"] == dict(mode="external", changedLayers=1, changedWords=1)
          and data["checkedCheckpointMatrices"] == {"base": 4, "candidate": 4},
          "external branch substituted a training step")
     accepted = verify(root, packet / "good", temp / "verified", 0)
-    need([row["version"] for row in accepted["releases"]] == [101, 101, 102, 102] and
+    need(data["versions"] == [101, 317] and
+         [row["version"] for row in accepted["releases"]] == [101, 101, 317, 317] and
          accepted["details"]["delivery"]["comparedWords"] == 24576, "external branch ignored")
     command([root / "lean-kv-cache/.venv/bin/python", "-IB", HERE / "live_faults.py",
              root, temp, local, packet, "local"])
@@ -212,6 +217,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--root", type=Path, default=HUB.parent)
     source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--local", action="store_true", help="run only a small sharded checkpoint and live controls")
     source.add_argument("--checkpoint", type=Path, help="recapture all three cases and test a local sharded branch")
     source.add_argument("--capture", type=Path, help="reverify an existing --controls capture without PyTorch")
     parser.add_argument("--out", type=Path, required=True)
@@ -220,10 +226,16 @@ def main():
     root, dest = args.root.resolve(strict=True), args.out.resolve()
     try:
         need(not os.path.lexists(args.out), "choose a new output directory")
-        need(not dest.is_relative_to((args.checkpoint or args.capture).resolve()), "separate inputs from outputs")
+        need(not args.local or not args.exact, "--exact requires the pinned public capture")
+        need(args.local or not dest.is_relative_to((args.checkpoint or args.capture).resolve()),
+             "separate inputs from outputs")
         dest.mkdir(mode=0o700)
         with TemporaryDirectory(dir=dest) as tmp:
             invalids(Path(tmp))
+            if args.local:
+                local_branch(root, dest)
+                print("Verified a sharded local branch at versions 101 and 317, including live fault controls.")
+                return
             if args.checkpoint:
                 recorded = dest / "capture"
                 command([*CAPTURE, "--root", root, "--checkpoint", args.checkpoint.resolve(),

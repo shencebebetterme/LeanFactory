@@ -44,19 +44,30 @@ python3 -BS -m integrations.engine.tests --compare "$d/cpu" --root ..
 
 ### Use your own Llama
 
-Provide local `config.json` and a complete BF16 Safetensors checkpoint, single-file or sharded. The candidate may change only MLP gate/up weights. Alternatively, use `--projections trainer-v42.safetensors` in place of `--candidate` with exactly one split `model.layers.I.mlp.gate_proj.weight` and `up_proj.weight` per layer. The controller reads restricted configuration fields, checks tensor byte ranges independently and serializes fresh checkpoints. It skips tokenization and remote code.
+Provide local `config.json` and a complete BF16 Safetensors checkpoint, single-file or sharded. The candidate may change only MLP gate/up weights. Alternatively, use `--projections trainer-v317.safetensors` in place of `--candidate` with exactly one split `model.layers.I.mlp.gate_proj.weight` and `up_proj.weight` per layer. The controller reads restricted configuration fields, checks tensor byte ranges independently and serializes fresh checkpoints. It skips tokenization and remote code.
 
-Copy [smol-prompts.json](smol-prompts.json) and edit its service label, two increasing version numbers and two distinct integer token lists. Both lists must contain 33–62 in-vocabulary IDs and share their first 32 IDs. Use a plain bias-free SiLU Llama with default RoPE, 2–32 layers, width up to 1024, head size 64 or 128, intermediate size divisible by 32, at least 64 positions and at most 65,536 vocabulary entries. The [checkpoint size limits](../pretrained/common.py) also apply.
+Use [native-requests.json](../replicas/native-requests.json) for a short, editable request example or [smol-prompts.json](smol-prompts.json) for the public recording. Supply your service label, two increasing 31-bit nonnegative version numbers and two distinct integer token lists. Each list contains 33–62 in-vocabulary IDs and shares the first 32 IDs with the other. The recorder replays both prompts at each version with local request IDs 0–3. It does not import arbitrary service request IDs. The [TP collector](../replicas/README.md#run-your-own-two-checkpoints) has its own short prompts.
+
+Use a plain bias-free SiLU Llama with default RoPE, 2–32 layers, width up to 1024, head size 64 or 128, intermediate size divisible by 32, at least 64 positions and at most 65,536 vocabulary entries. The [checkpoint size limits](../pretrained/common.py) also apply. Untagged Safetensors remain supported. A `weight_sync` stamp must identify the approved version and a full trainer input with `rank=null`. The producer world must be positive and can differ from the single-rank receiver. Do not supply a worker shard.
+
+Set the two paths below. Inspect the planned order independently before using its digest. With `--case plan --out DIR`, the file is `DIR/scheduler/vllm.json`, matching the final evidence layout. When freezing [batch intent](../ACCEPTANCE.md), put this file at `inputs/CASE/scheduler/vllm.json` and keep the same case ID and file location through collection.
 
 ```sh
-python3 -BS -m integrations.engine.capture --case plan --base "$base" --candidate "$next" --requests "$order"
-# Store the independently reviewed orderSHA256 in $pin.
+d=$(mktemp -d)
+base=/models/base
+next=/models/next
+order=integrations/replicas/native-requests.json
+python3 -BS -m integrations.engine.capture --case plan --base "$base" --candidate "$next" \
+  --requests "$order" --out "$d/approved"
+pin=$(sha256sum "$d/approved/scheduler/vllm.json" | cut -d' ' -f1)
 python3 -BS -m integrations.engine.capture --base "$base" --candidate "$next" --requests "$order" \
   --expect-order "$pin" --out "$d/owned"
 python3 -BS -m integrations.engine.run --input "$d/owned" --expect-order "$pin" --out "$d/review"
 ```
 
 The order commits to the token sequences, versions and expected gate/up handoff. Use `--expect-cold` at review time with an independently retained SHA-256 of `cold.json` to pin the reference observations too. Keep private weights, prompts, output proof files and logits local. Treat all token IDs as sensitive.
+
+To check only the source formats and approval layout, run `python3 -BS -m integrations.engine.tests --plans --root ..`. This uses the capture environment without starting a generation engine.
 
 ### Repeat with the 30-layer SmolLM2-135M release
 

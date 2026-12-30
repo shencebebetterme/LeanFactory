@@ -90,7 +90,8 @@ def main():
     args = SimpleNamespace(checkpoint=checkpoint / "base" if tiny else checkpoint,
                            candidate=checkpoint / "candidate" if tiny else None,
                            model="local/demo" if tiny else NAME, world=2 if tiny else 3,
-                           first_version=101 if tiny else 41, prompts=checkpoint / "workload.json" if tiny else None,
+                           first_version=101 if tiny else 41, second_version=317 if tiny else None,
+                           prompts=checkpoint / "workload.json" if tiny else None,
                            controls=False)
     order = make_order(args)
     with TemporaryDirectory(dir=tmp) as name:

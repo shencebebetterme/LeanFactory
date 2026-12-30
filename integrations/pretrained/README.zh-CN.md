@@ -32,7 +32,7 @@ python3 -BS -m factory.acceptance rollout "$d/capture/misroute" --root .. --out 
 
 [下载器](download.py)只会从 HuggingFaceTB/SmolLM2-135M 的修订版 `93efa2f097d58c2a74874c7e644dbc9b0cee75a2` 获取 `config.json` 和 `model.safetensors`，并按[固定值](common.py)核验大小与 SHA-256。已有文件时使用 `download --check DIR` 离线检查。采集阶段不联网。去掉 `--controls` 只生成 `good/` 与 `summary.json`。输出目录必须是新目录。采集物包含实际训练权重、各 rank 矩阵、词元编号与物理记录，应按私有数据管理。
 
-以下第一条命令在不加载 PyTorch 的情况下，对保存的三组输入重做 Lean 验证。第二条还会重新训练、实采，并另用一对本地生成的小型分片 Llama 检查点，测试自定义模型名、两个 rank 和版本 101、102。若需与[实测摘要](measured.json)逐字节比对，可加 `--exact`。不同硬件和依赖版本可能产生不同的 BF16 结果。
+以下第一条命令在不加载 PyTorch 的情况下，对保存的三组输入重做 Lean 验证。第二条还会重新训练、实采，并另用一对本地生成的小型分片 Llama 检查点，测试自定义模型名、两个 rank 和版本 101、317。若需与[实测摘要](measured.json)逐字节比对，可加 `--exact`。不同硬件和依赖版本可能产生不同的 BF16 结果。
 
 ```sh
 python3 -BS -m integrations.pretrained.tests --root .. --capture "$d/capture" --out "$d/recheck"
@@ -47,10 +47,12 @@ python3 -BS -m integrations.pretrained.tests --root .. --checkpoint "$d/model" -
 
 ```sh
 python3 -BS -m integrations.pretrained.run --root .. --model example/branch-a \
-  --checkpoint /models/base --candidate /models/next --first-version 240 --world 2 \
-  --prompts /data/probes.json --out "$d/local"
+  --checkpoint /models/base --candidate /models/next --first-version 240 --second-version 317 --world 2 \
+  --prompts integrations/replicas/tp-prompts.json --out "$d/local"
 python3 -BS -m factory.acceptance rollout "$d/local/good" --root .. --out "$d/local-proof"
 ```
+
+上例使用[两路示例的 TP 请求](../replicas/tp-prompts.json)，可替换为自己的词表 ID。两个版本号都是非负整数，须满足 `0 ≤ first < second < 2³¹`。省略 `--second-version` 时取首版号加一，默认仍为 41、42。若文件已有 `weight_sync` 标记，版本须与对应的输入版本一致，训练端 `rank` 必须为空。只测试小型分片模型、非相邻版本和前向故障可运行 `python3 -BS -m integrations.pretrained.tests --root .. --local --out "$d/local-tests"`。
 
 每个模型目录需要 `config.json`，再放一份 `model.safetensors`，或放 `model.safetensors.index.json` 及其引用的同目录分片。采用只读常规文件，采集期间不要更改。程序显式构造环境中已安装的 Transformers `LlamaForCausalLM`，不从模型目录导入代码。默认模型名强制核验公开文件摘要。自备检查点、提示或候选版本请另取稳定的模型名。
 

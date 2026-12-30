@@ -9,7 +9,7 @@ import torch
 import transformers
 from transformers import LlamaConfig, LlamaForCausalLM
 
-from common import need, parse, read
+from common import check_trainer, need, parse, read
 
 
 def model_for(job, role="base"):
@@ -30,7 +30,10 @@ def model_for(job, role="base"):
     for key in files:
         if not key.endswith(".safetensors"):
             continue
-        tensors = load(checked(key))
+        raw = checked(key)
+        check_trainer(raw, job["versions"][0 if role == "base" else 1])
+        tensors = load(raw)
+        del raw
         need(tensors and not params.keys() & tensors.keys(), "duplicate or empty shard")
         if mapping:
             need(all(mapping[n] == key for n in tensors), "tensor index mismatch")

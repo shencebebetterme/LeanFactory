@@ -27,7 +27,43 @@ printf '%s\n' "$w/collision-report/report.html"
 | `collision` | The TP backend runs an independent SGD step from the same initial model and calls it version 42. The native engine uses the original candidate. | Both pass locally. Layers 0 and 1 of version 42 have different digests across backends. |
 | `gap` | Require three layers for the valid two-layer inputs. | Both local reviews and shared-key consistency pass. Layer 2 of version 41 is missing. |
 
-Follow “Backend reviews” from `report.html` to see each release, physical page, hit and cold reference. All subreports are regenerated. The file `proofs/Match.lean` proves `everyLayer` and `everyBackend` on the fresh batch decision or proves `denied`. Each version and layer identity goes to the registry once.
+Follow “Backend reviews” from `report.html` to see each release, physical page, hit and cold reference. All subreports are regenerated. The main CLI writes `cases/rollout/proofs/Match.lean` inside the report directory. The standalone verifier writes `proofs/Match.lean`. This module proves `everyLayer` and `everyBackend` on the fresh batch decision or proves `denied`. Each version and layer identity goes to the registry once.
+
+## Run your own two checkpoints
+
+Start with the [CPU generation setup](../engine/README.md) and the [two TP and Transformers environments](../pretrained/README.md). Use complete local BF16 Llama checkpoints with identical geometry and only gate/up changes. The example requires an even intermediate dimension, two TP ranks and vocabulary IDs 1–11. Set `base` and `next` to your directories. Independently review the approved native order before using the digest. The recorded trainer file feeds the native worker, including its version and trainer-role checks.
+
+| Input | Required fields | Requests |
+|---|---|---|
+| [native-requests.json](native-requests.json) | `model`, `versions`, `cold`, `warm` | IDs 0–3. Two distinct prompts of 33–62 IDs share their first 32 tokens. |
+| [tp-prompts.json](tp-prompts.json) | `train`, `cold`, `warm` | IDs 101–104. Two prompts of 5–20 IDs share exactly one four-token page. The training list is required even with an external candidate. |
+
+The two built-in collectors use different prompt lengths and assign local IDs. Each replays its pair at each version. To use different releases, update the native JSON, both version arguments, the trainer filename and the replica contract together. Omitting `--second-version` selects the first version plus one. To change models, update the label in the JSON and both `--model` arguments.
+
+```sh
+set -eu
+root=..
+w=$(mktemp -d)
+base=/models/base
+next=/models/next
+p=integrations/replicas
+layers=$(python3 -BS -c 'import json,sys; print(json.load(open(sys.argv[1]))["num_hidden_layers"])' "$base/config.json")
+python3 -BS -m integrations.engine.capture --case plan --root "$root" --base "$base" \
+  --candidate "$next" --requests "$p/native-requests.json" --out "$w/approved"
+pin=$(sha256sum "$w/approved/scheduler/vllm.json" | cut -d' ' -f1)
+python3 -BS -m integrations.pretrained.run --root "$root" --model example/branch-a \
+  --checkpoint "$base" --candidate "$next" --world 2 --first-version 240 --second-version 317 \
+  --prompts "$p/tp-prompts.json" --out "$w/device"
+python3 -BS -m integrations.engine.capture --root "$root" --base "$base" \
+  --projections "$w/device/good/weights/trainer-v317.safetensors" --requests "$p/native-requests.json" \
+  --expect-order "$pin" --out "$w/native"
+python3 -BS -m integrations.serving.pack --root "$root" --device "$w/device/good" \
+  --capture reset --blocks 6 --block-size 4 --out "$w/tp"
+python3 -BS -m integrations.replicas.pack --model example/branch-a --layers "$layers" --versions 240 317 \
+  --native "$w/native" --serving tp-reset "$w/tp" --out "$w/pair"
+python3 -BS -m factory.acceptance rollout "$w/pair" --root "$root" --max-input-gib 2 --out "$w/report"
+python3 -BS -m factory.acceptance rollout "$w/pair" --root "$root" --max-input-gib 2 --verify "$w/report"
+```
 
 ## Bring your deployments
 

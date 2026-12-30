@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -10,7 +11,9 @@ from tempfile import TemporaryDirectory
 from factory.acceptance.protocol import encoded, require, sha
 from factory.acceptance.trees import inventory, read_document
 from factory.projects import HERE, Failure
-from .capture import BASE, CASES
+from integrations.pretrained.common import check_trainer
+from integrations.pretrained.run import make_order
+from .capture import BASE, CASES, DEFAULT, invoke as assemble, prepare
 from .demo import stage
 from .policy import scores
 
@@ -18,13 +21,85 @@ ORDER = "1809f8815e7431e89916ec374fdfed1f3ad1aa7ad7b1c7b77157f3b2ec8a9839"
 COLD = "98c1ecc0f0bcb29aba70154db528bafbce9ca64e831056576afde90f6468884f"
 
 
-def invoke(root, operation, code, *arguments):
+def invoke(root, operation, code, *arguments, message=None):
     proc = subprocess.run([sys.executable, "-EBS", "-m", "integrations.engine." + operation,
                            "--root", root, *arguments], cwd=HERE, stdin=subprocess.DEVNULL,
                           capture_output=True, timeout=6000)
     require(proc.returncode == code,
             f"expected {code}, got {proc.returncode} for {operation}. {proc.stderr[-1500:]!r}")
+    if message is not None:
+        require(message in proc.stderr, f"wrong input rejection: {proc.stderr[-500:]!r}")
     return proc.stdout
+
+
+def tagged(raw, stamp):
+    """Change metadata only. Retain every original tensor, shape and offset."""
+    end = 8 + int.from_bytes(raw[:8], "little")
+    header = json.loads(raw[8:end])
+    if stamp is None:
+        header.pop("__metadata__", None)
+    else:
+        header["__metadata__"] = {"weight_sync": json.dumps(stamp)}
+    body = json.dumps(header, separators=(",", ":")).encode()
+    body += b" " * (-len(body) % 8)
+    return len(body).to_bytes(8, "little") + body + raw[end:]
+
+
+def stamps():
+    source = (BASE / "sample/scheduler/weights/trainer-42.safetensors").read_bytes()
+    good = dict(version=42, world=3, rank=None)
+    for stamp in (good, None):
+        check_trainer(tagged(source, stamp), 42)
+    for bad in (dict(good, version=41), dict(good, version=42.0), dict(good, rank=0),
+                dict(good, rank=False), dict(good, world=0), dict(good, world=True),
+                dict(version=42, rank=None), dict(good, extra=1)):
+        try:
+            check_trainer(tagged(source, bad), 42)
+        except ValueError:
+            continue
+        raise AssertionError("invalid trainer label accepted")
+
+
+def plans(root, work):
+    """Exercise both candidate routes and the exact owner-only directory layout."""
+    seed = work / "seed"
+    seed.mkdir()
+    job = prepare(argparse.Namespace(base=None, candidate=None, projections=None, requests=None))
+    job["geometry"]["intermediate_size"] = 192  # Supports a TP3 source and TP1 receiver.
+    (seed / "job.json").write_bytes(encoded(job))
+    assemble(root / "lean-weight-sync", seed, "prepare.py")
+    examples = BASE.parent / "replicas"
+    owner = prepare(argparse.Namespace(base=seed / "model0", candidate=seed / "model1", projections=None,
+                                       requests=examples / "native-requests.json", out=None))
+    tp = make_order(argparse.Namespace(checkpoint=seed / "model0", candidate=seed / "model1", world=2,
+                                       model="example/branch-a", first_version=240, second_version=317,
+                                       prompts=examples / "tp-prompts.json", controls=False))
+    require(owner["order"]["model"] == tp["model"] and owner["versions"] == tp["versions"] == [240, 317]
+            and [r["past"] for r in owner["order"]["requests"]] == [0, 32, 0, 32]
+            and [r["past"] for r in tp["requests"]] == [0, 4, 0, 4], "incompatible documented request plans")
+    expected = (seed / "planned/vllm.json").read_bytes()
+    (work / "requests.json").write_bytes(encoded(DEFAULT))
+    args = ["--case", "plan", "--base", seed / "model0", "--requests", work / "requests.json"]
+    source = (seed / "planned/weights/trainer-42.safetensors").read_bytes()
+    good = dict(version=42, world=3, rank=None)
+    for name, stamp, code in (("checkpoint", None, 0), ("tp3", good, 0), ("untagged", None, 0),
+                              ("version", dict(good, version=41), 2), ("rank", dict(good, rank=0), 2)):
+        dest = work / name
+        branch = ["--candidate", seed / "model1"]
+        if name != "checkpoint":
+            candidate = work / (name + ".safetensors")
+            candidate.write_bytes(tagged(source, stamp))
+            branch = ["--projections", candidate]
+        # No expected digest on negative controls. Validate the tag itself.
+        result = invoke(root, "capture", code, *args, *branch, "--out", dest,
+                        message=("weight_sync " + name).encode() if code else None)
+        if code:
+            require(not dest.exists(), "published a plan with inconsistent source metadata")
+        else:
+            require(json.loads(result)["orderSHA256"] == sha(expected)
+                    and inventory(dest).keys() == {"scheduler/", "scheduler/vllm.json"}
+                    and (dest / "scheduler/vllm.json").read_bytes() == expected,
+                    "wrong approval layout or changed trainer projection")
 
 
 def review(root, src, out, code, *pins):
@@ -177,6 +252,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("--root", type=Path, default=HERE.parent)
     mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--plans", action="store_true", help="test checkpoint and stamped projection plans only")
     mode.add_argument("--live", action="store_true", help="run all CPU engines and compare every byte")
     mode.add_argument("--compare", type=Path, help="compare an existing --case all capture to recorded data")
     mode.add_argument("--smol", type=Path, help="verify a complete SmolLM2 --case all capture")
@@ -190,6 +266,12 @@ def main():
             public(root, work, args.smol.resolve(), args.training_report)
             print("Verified all three 30-layer CPU engine captures.")
             return
+        stamps()
+        if args.live or args.plans:
+            plans(root, work)
+            if args.plans:
+                print("Verified approval paths, candidate versions, trainer roles and TP3 to TP1 materialization.")
+                return
         captured = args.compare
         if args.live:
             captured = work / "cpu"

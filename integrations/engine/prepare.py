@@ -12,6 +12,7 @@ from factory.acceptance.protocol import encoded, require, sha
 from factory.acceptance.trees import read_bytes, read_document
 from safetensors.torch import load
 from checkpoint import model_for, parts
+from common import check_trainer
 from export_weights import save_projection, weights
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
@@ -26,6 +27,7 @@ def models(job):
             spec = job["projections"]
             payload = read_bytes(Path(spec["path"]), spec["bytes"])
             require(sha(payload) == spec["sha256"], "candidate changed")
+            check_trainer(payload, job["versions"][1])
             tensors = load(payload)
             second = deepcopy(first)
             for i, pair in parts(second).items():

@@ -18,16 +18,24 @@ from .common import (FLEET_SCHEMA, HUB, NAME, PROMPTS, REPO, REVISION, checkpoin
 HERE = Path(__file__).resolve().parent
 
 
+def release_versions(first, second=None):
+    if second is None:
+        second = first + 1
+    need(type(first) is int and type(second) is int and 0 <= first < second < 2**31,
+         "expected two increasing 31-bit release versions")
+    return [first, second]
+
+
 def make_order(args):
     need(sys.platform == "linux", "the CPU capture uses Linux Gloo and abstract IPC sockets")
-    need(1 <= args.world <= 8 and 0 <= args.first_version < 2**31 - 1, "invalid world or version")
+    need(1 <= args.world <= 8, "expected 1 to 8 ranks")
+    ids = release_versions(args.first_version, args.second_version)
     need(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/@-]{0,127}", args.model), "invalid model ID")
     public = args.model == NAME
     need(not public or not (args.candidate or args.prompts), "provide a distinct model ID for alternate branches")
     base = directory(args.checkpoint)
     files = checkpoint(base, public)
     config = geometry(base, args.world)
-    ids = [args.first_version, args.first_version + 1]
     prompts = parse(read(args.prompts, 65536)) if args.prompts else PROMPTS
     calls = schedule(prompts, config, ids)
     order = dict(base=dict(directory=str(base), files=files), versions=ids, geometry=config, model=args.model,
@@ -208,7 +216,8 @@ def main():
     cli.add_argument("--controls", action="store_true", help="also record a loader fault and a worker fault")
     cli.add_argument("--model", default=NAME, help="release ID. The default enforces the public model pins")
     cli.add_argument("--world", type=int, default=3, help="number of vLLM MLP TP processes")
-    cli.add_argument("--first-version", type=int, default=41, help="base version, followed by its successor")
+    cli.add_argument("--first-version", type=int, default=41, help="base version (default 41)")
+    cli.add_argument("--second-version", type=int, help="candidate version (default first version plus one)")
     cli.add_argument("--prompts", type=Path, help="JSON file with train, cold, warm integer token lists")
     cli.add_argument("--candidate", type=Path, help="alternate local checkpoint in place of a CPU SGD step")
     args = cli.parse_args()
