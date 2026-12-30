@@ -8,13 +8,17 @@
 
 ## 运行归档案例
 
-使用 Linux、Python 3.11 及以上版本和[含 Lean 工具链的可信子仓](../README.zh-CN.md#离线运行)。在 LeanFactory 主仓根目录执行。解码器用子仓的固定 Python 环境以隔离模式启动。若已安装 PyArrow 27.0.0，可跳过环境安装。
+在 LeanFactory 根目录执行，使用 Linux、Python 3.11 及以上版本和[含 Lean 工具链的可信子仓](../README.zh-CN.md#离线运行)。列式文件在独立进程中解码。默认使用 `<root>/lean-iceberg/.venv/bin/python`，需要 PyArrow 27.0.0 及其 Parquet 模块。该环境已就绪时跳过创建与安装步骤。
+
+已有独立环境时，在 `record`、`convert`、`verify` 和 `export.check` 命令上加 `--decoder-python "$py"`。将 `py` 设为可信的解释器文件路径。相对路径从调用目录计算，仅在命令行指定，不从导出文件读取。单独切换外层 Python 不会切换解码器。直接输入标准 JSON 结果时无需 PyArrow。
 
 ```sh
 dir=integrations/iceberg/export
 repo=../lean-iceberg
 python3 -m venv "$repo/.venv"
 "$repo/.venv/bin/python" -m pip install -r "$dir/requirements.txt"
+py="$repo/.venv/bin/python"
+"$py" -IB -c 'import pyarrow, pyarrow.parquet; print(pyarrow.__version__)'
 work=$(mktemp -d)
 orders="$dir/sample/orders"
 python3 -BS -m integrations.iceberg.export verify --root .. --id orders \
@@ -85,7 +89,7 @@ with open("answer.arrow", "xb") as out:
 `convert` 输出普通 `iceberg-result-v1` 文件及导入回执，只检查格式和绑定字段，尚无正确性判定。`verify` 的任一侧也可传入已有结果 JSON。需要多表验收时，可在 [pack](../pack.py) 中重复传入 `--case` 后交给[离线入口](../run.py)。
 
 ```sh
-python3 -BS -m integrations.iceberg.export convert --root .. \
+python3 -BS -m integrations.iceberg.export convert --root .. --decoder-python "$py" \
   --snapshot "$orders/snapshot.json" --source "$orders/pyiceberg.arrow" --out "$work/converted"
 python3 -BS -m integrations.iceberg.export verify --root .. --id orders \
   --snapshot "$orders/snapshot.json" --baseline "$orders/duckdb" \
@@ -106,7 +110,7 @@ python3 -BS -m integrations.iceberg.run --root .. \
 
 ## 重现实测
 
-[实测脚本](live.py) 使用真实本地 Iceberg 表、DuckDB `COPY`、PyIceberg 扫描和 Arrow IPC 写入器。业务数据为合成数据。[对照生成器](controls.py)另行注入不完整文件、类型和行值错误。重新建表时标识符和物理摘要可能不同，测试比较逻辑结果并重新构建证书。
+[实测脚本](live.py) 使用真实本地 Iceberg 表、DuckDB `COPY`、PyIceberg 扫描和 Arrow IPC 写入器。业务数据为合成数据。[对照生成器](controls.py)另行注入不完整文件、类型和行值错误。重新建表时标识符和物理摘要可能不同，测试比较逻辑结果并重新构建证书。 本地建表与历史版本实测使用子仓的 `.venv` 和 `.venv/legacy`。
 
 ```sh
 "$repo/.venv/bin/python" -m pip install -r "$repo/requirements.txt"

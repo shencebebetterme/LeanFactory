@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from ..formats import (MAX_DOCUMENT, PENDING, RESULT, canonical, check_binding, check_result, check_snapshot,
                        decode, digest, fields, identical, label, read, require, rows_digest, write)
-from . import EXECUTION, MANIFEST, MAX_CELLS, MAX_PARTS, MAX_ROWS, MAX_SOURCE
+from . import EXECUTION, MANIFEST, MAX_CELLS, MAX_PARTS, MAX_ROWS, MAX_SOURCE, PYARROW_VERSION
 
 ENCODINGS = {"parquet": "parquet", "ipc-file": "arrow", "ipc-stream": "arrows"}
 MAX_RECEIPT = 2 << 20
@@ -59,8 +59,12 @@ def distinct_files(files):
 
 
 class Importer:
-    def __init__(self, root):
+    def __init__(self, root, *, decoder_python=None):
         self.repo = root.resolve(strict=True) / "lean-iceberg"
+        # Anchor relative paths at the caller before the child changes directory.
+        # Resolving bin/python symlinks would also lose the selected virtualenv.
+        self.decoder = (self.repo / ".venv/bin/python" if decoder_python is None
+                        else Path(decoder_python).absolute())
         scripts = self.repo / "scripts"
         require((scripts / "upgrade_format.py").is_file(), "expected the trusted lean-iceberg workspace")
         sys.path.insert(0, str(scripts))
@@ -91,11 +95,20 @@ class Importer:
         return snap
 
     def parse(self, raw):
+        launch_error = (f"cannot start decoder Python at {self.decoder}. Create that environment "
+                        f"or pass --decoder-python PATH with PyArrow {PYARROW_VERSION}")
         with TemporaryDirectory() as tmp:
             env = dict(PATH=os.environ["PATH"], HOME=tmp, TMPDIR=tmp, OPENBLAS_NUM_THREADS="1",
                        OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", ARROW_NUM_THREADS="1")
-            result = subprocess.run([self.repo / ".venv/bin/python", "-IB", Path(__file__).with_name("decoder.py")],
-                                    cwd=self.repo, input=raw, capture_output=True, env=env, timeout=120)
+            try:
+                result = subprocess.run([self.decoder, "-IB", Path(__file__).with_name("decoder.py")],
+                                        cwd=self.repo, input=raw, capture_output=True, env=env, timeout=120)
+            except OSError as exc:
+                raise ValueError(launch_error) from exc
+        require(result.returncode not in (126, 127), launch_error)
+        if result.returncode == os.EX_CONFIG:
+            raise ValueError(f"decoder Python at {self.decoder} cannot load PyArrow {PYARROW_VERSION} with Parquet. "
+                             "Install integrations/iceberg/export/requirements.txt there or pass --decoder-python PATH")
         if result.returncode:
             msg = result.stderr.decode("utf-8", errors="replace").strip()
             if not (result.returncode == 2 and re.fullmatch(r"[A-Za-z0-9 ,.-]{1,160}", msg)):

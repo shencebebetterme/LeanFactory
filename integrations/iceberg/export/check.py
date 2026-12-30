@@ -1,10 +1,12 @@
 """Rebuild the real export proofs and exercise type, binding and completeness failures."""
 
 import argparse
+import os
 from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from venv import EnvBuilder
 
 from factory.acceptance.trees import inventory
 from ..formats import canonical, decode, digest, read, require, write
@@ -15,20 +17,20 @@ def load(path):
     return decode(read(path))
 
 
-def verify(root, sample, work):
+def verify(root, sample, work, decoder_python=None):
     orders = sample / "orders"
     ledger = sample / "settlements"
     baseline = ledger / "duckdb"
     cases = work / "controls"
-    invoke(root / "lean-iceberg", [root / "lean-iceberg/.venv/bin/python", "-IB",
-                                    HERE / "controls.py", sample, cases])
+    python = root / "lean-iceberg/.venv/bin/python" if decoder_python is None else decoder_python.absolute()
     runs = 0
 
-    def call(op, *args, code=0, reason=None):
+    def call(op, *args, code=0, reason=None, checkout=root, decoder=decoder_python):
         nonlocal runs
         runs += 1
         out = work / f"run-{runs}"
-        job = subprocess.run([*COMMAND, op, "--root", root, "--out", out, *args],
+        options = [] if decoder is None else ["--decoder-python", decoder]
+        job = subprocess.run([*COMMAND, op, "--root", checkout, "--out", out, *options, *args],
                              cwd=HUB, capture_output=True, timeout=240)
         require(job.returncode == code, f"command {runs} expected {code}, got {job.returncode}. {job.stderr[-500:]!r}")
         if code == 2:
@@ -63,6 +65,26 @@ def verify(root, sample, work):
                             "certificate did not bind its exported rows")
         return out
 
+    # Simulate a freezer-only checkout with its reader installed in a different environment.
+    detached = work / "workspace"
+    scripts = detached / "lean-iceberg/scripts"
+    scripts.mkdir(parents=True)
+    for source in ("upgrade_format.py", "verify.py"):
+        shutil.copyfile(root / "lean-iceberg/scripts" / source, scripts / source)
+    export = ["--snapshot", orders / "snapshot.json", "--source", orders / "pyiceberg.arrow"]
+    call("convert", *export, checkout=detached, decoder=None, code=2,
+         reason=os.fsencode(detached / "lean-iceberg/.venv/bin/python"))
+    call("convert", *export, decoder=work / "absent", code=2, reason=b"--decoder-python PATH")
+    bare = work / "no arrow"
+    EnvBuilder(with_pip=False, symlinks=True).create(bare)
+    call("convert", *export, decoder=bare / "bin/python", code=2, reason=b"cannot load PyArrow 27.0.0")
+    relative = os.path.relpath(python, HUB)
+    selected = call("convert", *export, checkout=detached, decoder=relative)
+    # A normalized JSON result must still work without a decoder installation.
+    normalized = call("convert", "--snapshot", orders / "snapshot.json", "--source", selected / "result.json",
+                      checkout=detached, decoder=None)
+    require(read(selected / "result.json") == read(normalized / "result.json"), "JSON-only conversion changed rows")
+    invoke(root / "lean-iceberg", [python, "-IB", HERE / "controls.py", sample, cases])
     result = pair(ledger, ledger / "pyiceberg.arrow")
     rows = load(result / "input/table/candidate.json")["rows"]
     require(rows == [
@@ -82,7 +104,7 @@ def verify(root, sample, work):
     embedded = digest(read(ledger / "pyiceberg.arrow"))
     checked = call("verify", "--snapshot", ledger / "snapshot.json", "--baseline", baseline / "manifest.json",
                    "--candidate", ledger / "pyiceberg.arrow", "--baseline-sha256", first,
-                   "--candidate-sha256", embedded)
+                   "--candidate-sha256", embedded, decoder=relative)
     require(inventory(result) == inventory(checked), "source pin changed a verified result")
     for source, stamp in ((later / "duckdb", first), (later / "pyiceberg.arrow", embedded)):
         call("convert", "--snapshot", later / "snapshot.json", "--source", source, "--source-sha256", stamp,
@@ -113,6 +135,7 @@ def verify(root, sample, work):
             "wrong witness coordinates")
     # Output from convert is also directly usable by the existing offline packer and verifier.
     current = convert(orders / "pyiceberg.arrow", orders)
+    require(inventory(current) == inventory(selected), "decoder path changed the normalized result or receipt")
     with_json = pair(orders, current / "result.json")
     require(inventory(order_report / "report") == inventory(with_json / "report"), "JSON bridge changed the proof")
     for name in ("dictionary", "large-utf8"):
@@ -143,6 +166,9 @@ def verify(root, sample, work):
     header = work / "receipt.json"
     write(header, manifest["execution"])
     chunk = orders / "legacy/part-0000.arrows"
+    recorded = call("record", "--execution", header, "--files", chunk, chunk.with_name("part-0001.arrows"),
+                    checkout=detached, decoder=relative)
+    require(load(recorded / "manifest.json") == manifest, "alternate decoder changed the producer manifest")
     call("record", "--execution", header, "--files", chunk, code=2)
     call("record", "--execution", header, "--files", chunk, chunk, code=2)
     for i, mutation in enumerate([
@@ -191,10 +217,12 @@ def verify(root, sample, work):
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--decoder-python", type=Path, help="trusted Python with the pinned PyArrow")
     p.add_argument("--sample", type=Path, default=HERE / "sample")
     args = p.parse_args()
     with TemporaryDirectory() as tmp:
-        runs = verify(args.root.resolve(strict=True), args.sample.resolve(strict=True), Path(tmp))
+        decoder = args.decoder_python.absolute() if args.decoder_python is not None else None
+        runs = verify(args.root.resolve(strict=True), args.sample.resolve(strict=True), Path(tmp), decoder)
     print(f"Passed {runs} file import and certificate checks.")
 
 

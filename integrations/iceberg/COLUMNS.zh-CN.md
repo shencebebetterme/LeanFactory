@@ -29,10 +29,10 @@ cat "$w/stop/cases/iceberg/diffs/by-name.json"
 
 1. 从[实表采集流程](evolution/README.zh-CN.md)获得 `capture` 目录。使用固定版本的元数据、当前快照、单层字段和支持的投影与比较条件。外部查询也必须显式使用相同的表 UUID、快照和查询，独立记录执行信息。保留并审核 `capture.json` 的 SHA-256（`capture_pin`）。
 2. 在可使用 PyArrow 的采集环境按[结果导入约定](export/README.zh-CN.md)提供引擎导出 `exported` 及其独立摘要 `export_pin`。外部引擎如已输出 `iceberg-result-v1` JSON，可直接使用 `--candidate`。不得给不明来源的数据补填目标快照 ID。
-3. 在已有 `w` 与 `root` 的 shell 中运行下列命令，`py` 指向具备 PyArrow 的解释器。保存原始导出及 `normalized/import.json`，普通归一化结果不会保留完整二进制分片。
+3. 设置前文的 `w`、`root`，将 `py` 指向可信的 PyArrow 27.0.0 解释器，例如演进采集时的 `$work/venv/bin/python`。下例显式指定解码器。省略 `--decoder-python` 时，默认使用 `$root/lean-iceberg/.venv/bin/python`。保留原始文件和 `normalized/import.json`。
 
 ```sh
-"$py" -B -m integrations.iceberg.export convert --root "$root" \
+python3 -BS -m integrations.iceberg.export convert --root "$root" --decoder-python "$py" \
   --snapshot "$capture/snapshot.json" --source "$exported" --source-sha256 "$export_pin" \
   --out "$w/normalized"
 python3 -BS -m integrations.iceberg.columns --root "$root" --capture "$capture" \
@@ -41,8 +41,40 @@ python3 -BS -m factory.acceptance iceberg "$w/release" --root "$root" --out "$w/
 python3 -BS -m factory.acceptance iceberg "$w/release" --root "$root" --verify "$w/review"
 ```
 
-提前审批时用 `--waiting ENGINE VERSION` 替代 `--candidate FILE`。用 [`intent`](../ACCEPTANCE.zh-CN.md) 固定 `evolution.json`，其中包括表与查询绑定、物理布局摘要、各引擎版本和对照模式。将候选结果作为 `external.json` 补入，或重新打包并比对审批文件，再用 `seal` 固定整份输入。错误的引擎版本或快照会阻断复核。使用 `--waiting` 且其他项均通过时返回 3，不输出可登记的快照。
+## 先审批，再补交候选结果
 
-打开 `report.html` 查看引擎名、字段变化、行数、异常行与文件位置。`cases/iceberg/proofs/Columns.lean` 包含 `bound`、`absentMeansOptional`、各读取器的 `readerN` 及通过项的 `originN`。`result.json` 的 `details.fieldReaders` 给出从 0 开始的序号。外部结果同样进入物理来源证明。`diffs/` 给出各候选相对 PyIceberg 的完整差异。即使两边读错同一批行，参考证明仍会拒绝。
+以下例子使用[已采集的 Flink 结果](flink/sample/evolution)。`--waiting` 先登记引擎和版本。将案例放入 `inputs/iceberg/`，使其与 `plan.json` 中的案例 ID 一致。[`intent` 和 `seal`](../ACCEPTANCE.zh-CN.md) 都接收计划文件。`intent` 固定案例内的 `evolution.json`，包括快照、查询、物理布局摘要、读取器和对照模式。`seal` 固定全部输入。样例在本地计算摘要，正式验收请从独立审批渠道获得可信的采集、审批和最终计划摘要。
+
+```sh
+set -eu
+root=..
+w=$(mktemp -d)
+example=integrations/iceberg/flink/sample/evolution
+capture="$example/capture"
+capture_pin=$(sha256sum "$capture/capture.json" | cut -d' ' -f1)
+mkdir "$w/inputs"
+printf '%s\n' '{"schema":1,"cases":[{"id":"iceberg","direction":"iceberg"}]}' > "$w/plan.json"
+python3 -BS -m integrations.iceberg.columns --root "$root" --capture "$capture" \
+  --expect-capture "$capture_pin" --waiting flink-iceberg-bounded 1.20.6+1.10.2 \
+  --out "$w/inputs/iceberg"
+python3 -BS -m factory.acceptance intent "$w/plan.json" --out "$w/intent.json"
+owner=$(sha256sum "$w/intent.json" | cut -d' ' -f1)
+rc=0
+python3 -BS -m factory.acceptance batch "$w/plan.json" --root "$root" \
+  --expect-intent "$owner" --out "$w/pending" || rc=$?
+test "$rc" -eq 3
+
+cp "$example/flink.json" "$w/inputs/iceberg/external.json"
+python3 -BS -m factory.acceptance intent "$w/plan.json" --out "$w/after.json"
+cmp "$w/intent.json" "$w/after.json"
+python3 -BS -m factory.acceptance seal "$w/plan.json" --out "$w/sealed.json"
+plan_pin=$(sha256sum "$w/sealed.json" | cut -d' ' -f1)
+python3 -BS -m factory.acceptance batch "$w/sealed.json" --root "$root" \
+  --expect-intent "$owner" --expect-plan "$plan_pin" --out "$w/review"
+```
+
+首次验收返回 3，保留基线证明，等待候选结果。将归一化的 `iceberg-result-v1` 放入 `external.json` 后，`cmp` 应确认原审批未变，最终验收返回 0。变更批准的引擎或对照模式会改变审批摘要，重新封存仍需通过原 `--expect-intent` 检查。提交的版本或快照不符也会阻断验收。
+
+打开 `report.html` 查看引擎名、字段变化、行数、异常行与文件位置。`cases/iceberg/proofs/Columns.lean` 包含 `bound`、`absentMeansOptional`、各读取器的 `readerN` 及通过项的 `originN`。`cases/iceberg/result.json` 的 `details.fieldReaders` 给出从 0 开始的序号。外部结果同样进入物理来源证明。`cases/iceberg/diffs/` 给出各候选相对 PyIceberg 的完整差异。即使两边读错同一批行，参考证明仍会拒绝。
 
 适用范围继承[演进采集限制](evolution/README.zh-CN.md)。它要求本地、无分区、仅追加的 v2 表，暂不接收删除和字段类型提升。带位置删除或等值删除的表走[常规升级流程](README.zh-CN.md)。数据、采集者和元数据的真实性由部署方保证。按名对照通过且没有差异时返回 3，提示更换测试样本。复验负例和大额定点小数可运行 `python3 -BS -m integrations.iceberg.check_columns --root ..`。

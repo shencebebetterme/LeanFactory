@@ -8,13 +8,17 @@ Use a completed query export as the baseline, candidate or both. The engine writ
 
 ## Run an archived comparison
 
-Use Python 3.11+ on Linux and a [trusted sibling checkout with Lean](../README.md#try-the-archived-cases). Run from the LeanFactory hub. The decoder starts the sibling's pinned Python interpreter in isolated mode. If the sibling reader environment already contains PyArrow 27.0.0, skip its setup.
+Run from LeanFactory with Python 3.11+ on Linux and a [trusted sibling checkout with Lean](../README.md#try-the-archived-cases). Columnar files are decoded in a separate process. The default interpreter is `<root>/lean-iceberg/.venv/bin/python` with PyArrow 27.0.0 and its Parquet module. Skip creation and installation if that environment is ready.
+
+To reuse an existing environment, add `--decoder-python "$py"` to `record`, `convert`, `verify` or `export.check`. Set `py` to a trusted executable path, relative to the calling directory or absolute. Only the operator can select this path on the command line. Changing the outer Python alone leaves the decoder unchanged. Normalized JSON inputs need no PyArrow.
 
 ```sh
 dir=integrations/iceberg/export
 repo=../lean-iceberg
 python3 -m venv "$repo/.venv"
 "$repo/.venv/bin/python" -m pip install -r "$dir/requirements.txt"
+py="$repo/.venv/bin/python"
+"$py" -IB -c 'import pyarrow, pyarrow.parquet; print(pyarrow.__version__)'
 work=$(mktemp -d)
 orders="$dir/sample/orders"
 python3 -BS -m integrations.iceberg.export verify --root .. --id orders \
@@ -85,7 +89,7 @@ with open("answer.arrow", "xb") as out:
 `convert` writes an ordinary `iceberg-result-v1` file and an import receipt. It validates shape and provenance fields without issuing a verdict. Either role in `verify` can also consume an existing result JSON. For a multi-table release, repeat `--case` in [pack](../pack.py) and run the [offline gate](../run.py).
 
 ```sh
-python3 -BS -m integrations.iceberg.export convert --root .. \
+python3 -BS -m integrations.iceberg.export convert --root .. --decoder-python "$py" \
   --snapshot "$orders/snapshot.json" --source "$orders/pyiceberg.arrow" --out "$work/converted"
 python3 -BS -m integrations.iceberg.export verify --root .. --id orders \
   --snapshot "$orders/snapshot.json" --baseline "$orders/duckdb" \
@@ -106,7 +110,7 @@ For an independent digest from the job scheduler or artifact store, pass `--sour
 
 ## Rebuild the measurements
 
-The [live test](live.py) uses real local Iceberg tables, DuckDB `COPY`, PyIceberg scans and Arrow IPC writers. The data is synthetic. The [control generator](controls.py) separately injects malformed inputs and typed row changes. Fresh table IDs and physical hashes vary. The tests compare the logical observations and rebuild the certificates.
+The [live test](live.py) uses real local Iceberg tables, DuckDB `COPY`, PyIceberg scans and Arrow IPC writers. The data is synthetic. The [control generator](controls.py) separately injects malformed inputs and typed row changes. Fresh table IDs and physical hashes vary. The tests compare the logical observations and rebuild the certificates. The live writer and historical readers use the sibling’s `.venv` and `.venv/legacy`.
 
 ```sh
 "$repo/.venv/bin/python" -m pip install -r "$repo/requirements.txt"

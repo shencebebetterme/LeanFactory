@@ -57,6 +57,8 @@ query="$work/orders/query.json"
   --metadata "$meta" --verify "$work/verified"
 ```
 
+To check this capture against an Arrow IPC or Parquet warehouse export, reuse this environment with `--decoder-python "$py"` in the [external result conversion](../COLUMNS.md).
+
 For your table replace `meta` with an immutable `<table>/metadata/*.metadata.json` path and `query` with a JSON file. Supply the actual current snapshot ID from **that metadata file**. A valid example for the [recorded orders](sample/snapshot.json) follows.
 
 ```json

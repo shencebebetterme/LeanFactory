@@ -41,7 +41,7 @@ def verify(args, importer, snapshot, dest):
 
 
 def execute(args):
-    importer = Importer(args.root)
+    importer = Importer(args.root, decoder_python=args.decoder_python)
     with new_directory(args.out) as dest:
         if args.operation == "record":
             importer.record(args.execution, args.files, dest)
@@ -68,6 +68,8 @@ def main():
     for command in ("record", "convert", "verify"):
         p = commands.add_parser(command, allow_abbrev=False)
         p.add_argument("--root", type=Path, required=True, help="trusted workspace containing lean-iceberg")
+        p.add_argument("--decoder-python", type=Path, metavar="PATH",
+                       help="trusted Python with pinned PyArrow (default ROOT/lean-iceberg/.venv/bin/python)")
         p.add_argument("--out", type=Path, required=True, help="new directory")
         if command == "record":
             p.add_argument("--execution", type=Path, required=True, help="independent execution summary")

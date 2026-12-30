@@ -57,6 +57,8 @@ query="$work/orders/query.json"
   --metadata "$meta" --verify "$work/verified"
 ```
 
+将本次采集与仓库的 Arrow IPC 或 Parquet 导出一起验收时，可在[外部结果转换](../COLUMNS.zh-CN.md)中使用 `--decoder-python "$py"` 复用这里的环境。
+
 接入业务表时，将 `meta` 指向不可变的 `<table>/metadata/*.metadata.json`，将 `query` 指向查询 JSON。快照 ID 必须来自**该份元数据的当前快照**。下面的示例对应[已归档订单表](sample/snapshot.json)。
 
 ```json

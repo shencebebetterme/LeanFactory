@@ -1,6 +1,7 @@
 """Isolated single-file decoder. The file arrives on stdin, never as a dataset URI."""
 
 import base64
+import os
 import sys
 from pathlib import Path
 
@@ -12,12 +13,20 @@ if __name__ == "__main__" and sys.platform.startswith("linux"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 sys.path.insert(0, str(Path.cwd() / "scripts"))
-import pyarrow as pa
-import pyarrow.parquet as pq
 from upgrade_format import scalar, wire
 
 from integrations.iceberg.formats import MAX_DOCUMENT, canonical, decode, identical
-from integrations.iceberg.export import KEY, MAX_BATCHES, MAX_CELLS, MAX_ROWS, MAX_SOURCE
+from integrations.iceberg.export import KEY, MAX_BATCHES, MAX_CELLS, MAX_ROWS, MAX_SOURCE, PYARROW_VERSION
+
+try:
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    if pa.__version__ != PYARROW_VERSION:
+        raise ImportError("expected PyArrow " + PYARROW_VERSION)
+except (ImportError, OSError):
+    if __name__ == "__main__":
+        raise SystemExit(os.EX_CONFIG)
+    raise
 
 EOS = b"\xff\xff\xff\xff\x00\x00\x00\x00"
 ARROW = b"ARROW1"
@@ -140,7 +149,6 @@ def frames(source, raw):
 
 
 def convert(raw):
-    check(pa.__version__ == "27.0.0", "install the pinned PyArrow 27.0.0 reader")
     check(0 < len(raw) <= MAX_DOCUMENT, "expected a nonempty bounded file")
     pa.set_cpu_count(1)
     pa.set_io_thread_count(1)
