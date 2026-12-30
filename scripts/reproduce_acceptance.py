@@ -140,6 +140,13 @@ def reproduce(stage, options, code, local):
         runtime(out, stage.name == "divergence")
     if stage.name in {"cutover", "mismatch"}:
         cutover(out, stage.name == "mismatch")
+    if stage.name == "waiting":
+        report = read(out / "cases/iceberg/result.json")
+        rows = report["details"]["checks"]
+        need([r["status"] for r in rows] == ["accepted"] * 4 + ["pending"]
+             and all(r["binding"] == rows[0]["binding"] and r["expectedRows"] == 17 for r in rows)
+             and rows[-1]["candidate"]["engine"] == "flink-iceberg-bounded"
+             and "snapshots" not in report, "missing reader became eligible for registration")
     need(run(CLI, *args, "--verify", out, code=code)["replayed"], "review did not replay")
     return summary
 

@@ -10,6 +10,7 @@ from ..evolution.run import replay
 from ..formats import canonical, decode, digest, read, require, write
 from ..pack import package
 from ..run import process
+from . import mixed
 from .driver import ENGINE, VERSION, completed
 from .runtime import JARS, verified
 
@@ -111,6 +112,7 @@ def check(root, work):
     wait = process(work / "absent", work / "pending", root)
     require(wait["status"] == "pending" and "snapshots" not in wait and
             wait["details"]["checks"][0]["candidate"]["accepted"] is None, "missing read counted as complete")
+    mixed.check(root, mixed.SAMPLE, work)
     evolved = SAMPLE / "evolution"
     comparison = replay(repo, evolved / "capture", control=True, external=evolved / "flink.json",
                         out=work / "evolution")

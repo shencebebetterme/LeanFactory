@@ -26,6 +26,21 @@ python3 -EBS -m integrations.iceberg.run --root .. --input "$work/batch" --out "
 
 前两例可改用 `legacy.json` 作为候选，查看反证。证书能指出符合条件的已删除或幸存物理位置。遇到重复投影，仅凭一份多出的读数无法唯一确定它来自哪条记录。
 
+## 四组对照都通过，为什么仍然待补
+
+[实测归档](sample/mixed/)使用同一份物理清单、快照 303 和相同的筛选与投影。27 行物理数据经位置删除、分区等值删除及全局等值删除后再筛选。DuckDB 2.0.0、Spark 3.5.8 加载 Iceberg 1.9.2 和 1.10.2 且分别关闭、开启向量化选项，五次都返回 17 行，包含重复次数的结果摘要以 `83225e4e3d699b02` 开头。这里记录的是请求的向量化选项，实际每个文件的内部执行方式不在证明范围内。
+
+Flink 作业在分配切分时失败。[flink.json](sample/mixed/flink.json) 仅记录缺少结果。下面的计划包括四项 Spark 对比和一项必须执行的 Flink 对比。全部都用 DuckDB 作基线。Lean 会逐份核对参考行及每个已完成的读取结果。四项一致仍然返回 3，不产生可登记的快照。
+
+```sh
+python3 -EBS -m factory.acceptance init --only iceberg --scenario waiting --out "$work/mixed"
+rc=0
+python3 -EBS -m factory.acceptance batch "$work/mixed/plan.json" --root .. --out "$work/decision-mixed" || rc=$?
+test "$rc" = 3
+```
+
+保留 `inputs/iceberg/batch.json` 对应的独立审批。重新采集同一查询后，只在新建的工作副本内用真实的 `flink-mixed/candidate.json` 取代 `flink-mixed/pending.json`，保留原始报告。按[验收流程](../../ACCEPTANCE.zh-CN.md)核对原意图摘要，重新封存并复验。直接改用 Spark 文件会被发现。删掉必测项或修改引擎版本会改变审批摘要。更换快照、重写表或升级连接器时要另行审批。演练用的表和 `ledger` 是两次独立建表，共用了合成 UUID。应分开验证，避免把两个不同的物理清单当成同一张生产表。
+
 ## 读取自有表
 
 使用可信 Java 17。实测环境为 Linux 上的 Temurin 17.0.9+9。首次显式安装 JVM 依赖后，测量全程使用本地缓存。缓存、临时目录和新输出文件均放在表目录之外。
@@ -72,6 +87,13 @@ python3 -EBS -m integrations.iceberg.columns --root .. --input "$work/columns" -
 
 ```sh
 "$py" -EB -m "$app.live" --root .. --java "$java" --cache "$cache" --trace --dbgen
+```
+
+可选的 `--spark` 指定[已安装 Spark 和两个连接器的解释器](../README.zh-CN.md)。生成新的混合分区表并用 Flink 实际触发上述错误后，再用四个独立 JVM 读取同一份快照，重新比较五个作业。`--out` 将测试表、原始导出、跟踪和证明保留在新目录。中途停止时也会留下调试文件，只在命令完成后读取 `required-proof/result.json`。
+
+```sh
+TMPDIR=/tmp "$py" -EB -m "$app.live" --root .. --java "$java" --cache "$cache" \
+  --trace --dbgen --spark integrations/iceberg/.venv/bin/python --out "$work/readers"
 ```
 
 可选项 `--trace` 用 Linux `strace` 检查绑定和连接地址。`--dbgen` 用 DuckDB 生成明细，经 PyIceberg 两次真实提交，日期和定点数过滤从 6,005 行中选出 882 行，含 322 种不同投影。另加 `--legacy 旧版解释器路径` 可用[独立环境](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/requirements-legacy.txt)复现两个历史差异。重新生成的临时路径及元数据摘要会变化。

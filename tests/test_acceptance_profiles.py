@@ -1,5 +1,6 @@
 """Approval and evidence boundaries for native, field-ID and joint observations."""
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -10,6 +11,8 @@ from factory.acceptance.trees import inventory, read_document
 from factory.projects import Failure
 from integrations.corroborate.demo import stage as observers
 from integrations.corroborate.run import cases
+from integrations.iceberg.flink import mixed
+from integrations.iceberg.run import load_case
 from integrations.replicas.demo import stage
 from integrations.replicas.policy import missing_key, order
 from integrations.replicas.run import selection
@@ -41,6 +44,31 @@ class Profiles(unittest.TestCase):
         (self.root / "release.json").write_bytes(b"{}")
         with self.assertRaises(Failure):
             self.identify(self.root, "rollout")
+
+    def test_required_flink_reader_cannot_be_replaced_by_successful_spark(self):
+        data = self.root / "required"
+        mixed.stage(data)
+        _, approval, seal = self.identify(data, "iceberg")
+        doc = read_document(data / "batch.json")
+        self.assertEqual(len(doc["checks"]), 5)
+        item = doc["checks"][-1]
+        self.assertEqual(item["id"], "flink-mixed")
+        self.assertEqual(load_case(item, data).missing, "not-exported")
+        target = data / item["id"]
+        (target / "pending.json").unlink()
+        source = data / doc["checks"][0]["id"] / "candidate.json"
+        (target / "candidate.json").write_bytes(source.read_bytes())
+        with self.assertRaisesRegex(ValueError, "candidate reader mismatch"):
+            load_case(item, data)
+        _, updated, changed_seal = self.identify(data, "iceberg")
+        self.assertEqual(approval, updated)
+        self.assertNotEqual(seal, changed_seal)
+
+        # Removing the pending item and retaining four successful observations changes the order.
+        doc["checks"].pop()
+        shutil.rmtree(target)
+        (data / "batch.json").write_bytes(encoded(doc))
+        self.assertNotEqual(approval, self.identify(data, "iceberg")[1])
 
     def test_column_owner_and_code(self):
         req = self.root / "evolution.json"

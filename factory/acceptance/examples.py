@@ -45,7 +45,7 @@ EXERCISES = {
     "divergence": {"rollout": "stale", "iceberg": "names", "credit": "fork"},
     "physical": {"rollout": "reset", "iceberg": "equality", "credit": "iris"},
     "reject": {"rollout": "disagree", "iceberg": "equality-regression", "credit": "reassigned"},
-    "waiting": {"rollout": "pending", "iceberg": "equality-pending", "credit": "partial"},
+    "waiting": {"rollout": "pending", "iceberg": "mixed-spec", "credit": "partial"},
 }
 
 
@@ -53,6 +53,9 @@ def exercise(root, kind, case, dest):
     if kind == "rollout" and case in ("matched", "collision"):
         from integrations.replicas.demo import stage
         stage(case, dest)
+    elif kind == "iceberg" and case == "mixed-spec":
+        from integrations.iceberg.flink.mixed import stage
+        stage(dest)
     elif kind == "iceberg" and case in ("flink", "legacy"):
         from integrations.iceberg.pack import package
         source = INTEGRATIONS / "iceberg/flink/sample"

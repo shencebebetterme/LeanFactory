@@ -51,7 +51,7 @@ Use `cutover` and `mismatch` to rehearse a backend switch, a Flink upgrade revie
 | Two tables | [Flink](iceberg/flink/README.md) reads historical snapshot 202 and mixed-delete snapshot 303. Both agree with DuckDB. | Older PyIceberg reads an extra row and older DuckDB misses six. |
 | Settlement | Two payments in reverse order on [two local Anvil chains](anvil/README.md) reach the correct orders. | The amount-only allocation posts a transfer for 4102 to 4101. |
 
-**Flink limitation**　Our Flink 1.20.6 and Iceberg 1.10.2 job could not assign splits for the sample with data in partition spec 0 and global equality deletes in unpartitioned spec 1. Retain the verified 17-row DuckDB baseline [as pending](iceberg/flink/README.md) until a complete result is available.
+**Flink limitation**　Our Flink 1.20.6 and Iceberg 1.10.2 job could not assign splits for the sample with data in partition spec 0 and global equality deletes in unpartitioned spec 1. DuckDB and four Spark configurations returned the same 17 rows. [Keep the five comparisons in the plan](iceberg/flink/README.md) until a complete Flink result is available.
 
 Use `init --scenario waiting` for missing evidence. `sample` is a small starter. `alternate` passes separately. Combining both in `overlap` passes six local checks and generates six conflicts, one model version, one snapshot query, two nonces and two transfers. Scope `init` with `--only rollout`, `--only iceberg` or `--only credit`. Install a single direction with e.g. `setup rollout --root "$root"`.
 

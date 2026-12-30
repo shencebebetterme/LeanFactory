@@ -51,7 +51,7 @@ cat "$work/stop/cases/iceberg/diffs/returns.json"
 | 两张表 | [Flink](iceberg/flink/README.zh-CN.md) 读取历史快照 202 和含两种删除方式的快照 303，与 DuckDB 均相符。 | 旧版 PyIceberg 多读一行，旧版 DuckDB 漏读六行。 |
 | 到账 | [本地双 Anvil 链](anvil/README.zh-CN.md) 的两笔逆序到账均正确认领。 | 只按金额分配，把订单 4102 的同一转账记到 4101。 |
 
-**Flink 升级限制**　实测 Flink 1.20.6 与 Iceberg 1.10.2 在数据采用分区规范 0、全局等值删除采用无分区规范 1 的样例上无法分配任务。DuckDB 基线为 17 行。用 [待验操作](iceberg/flink/README.zh-CN.md)保留基线，拿到完整候选结果前不能放行。
+**Flink 升级限制**　实测 Flink 1.20.6 与 Iceberg 1.10.2 在数据采用分区规范 0、全局等值删除采用无分区规范 1 的样例上无法分配任务。DuckDB 和四种 Spark 配置在同一快照都返回相同的 17 行。用 [待验操作](iceberg/flink/README.zh-CN.md) 保留五项对比，拿到完整的 Flink 结果前不能放行。
 
 `init --scenario waiting` 测缺证据。`sample` 为基础演练。`alternate` 是单独可通过的另一批，`overlap` 把它与 `sample` 合并，六个单项都通过，联合验收会指出同版本不同权重、同一查询不同结果、两个重复 nonce 和两笔重复转账。可用 `--only rollout`、`--only iceberg` 或 `--only credit` 限定方向。只安装某个方向时用 `setup rollout --root "$root"` 等。
 

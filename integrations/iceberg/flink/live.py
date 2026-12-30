@@ -1,7 +1,9 @@
 """Recreate local tables, run actual bounded jobs and send the exports through Lean."""
 
 import argparse
+from contextlib import nullcontext
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -12,6 +14,7 @@ from ..evolution.run import replay
 from ..formats import canonical, decode, digest, read, require, rows_digest
 from ..pack import package
 from ..run import process
+from . import mixed as comparison
 from .check import SAMPLE, rejected
 from .driver import ENGINE, VERSION, capture, request_for
 
@@ -22,7 +25,7 @@ def table_tree(root):
     return {p.relative_to(root): digest(read(p)) for p in root.rglob("*") if p.is_file()}
 
 
-def run(root, cache, java, legacy, trace, dbgen, work):
+def run(root, cache, java, legacy, trace, dbgen, work, spark=None):
     repo = use_repository(root)
     import equality_fixture
     import upgrade
@@ -101,6 +104,12 @@ def run(root, cache, java, legacy, trace, dbgen, work):
     pending = process(work / "waiting", work / "mixed-proof", root)
     require(pending["status"] == "pending" and pending["details"]["checks"][0]["expectedRows"] == 17,
             "a failed split assignment must leave the comparison pending")
+    if spark:
+        source = table_tree(mixed.parent.parent)
+        shutil.copyfile(work / "waiting/mixed/pending.json", mixed_dir / "flink.json")
+        comparison.capture_spark(spark, mixed, mixed_dir)
+        require(table_tree(mixed.parent.parent) == source, "table changed during the Spark reads")
+        comparison.check(root, mixed_dir, work)
 
     frozen = work / "orders-capture/snapshot.json"
     changed = decode(read(frozen))
@@ -145,7 +154,11 @@ if __name__ == "__main__":
     cli.add_argument("--legacy", type=Path, help="also reproduce the old PyIceberg and DuckDB recordings")
     cli.add_argument("--trace", action="store_true", help="use Linux strace to check network endpoints")
     cli.add_argument("--dbgen", action="store_true", help="include a 6,005-row, two-commit date and decimal query")
+    cli.add_argument("--spark", type=Path, help="Spark venv Python for four reads of the mixed-spec query")
+    cli.add_argument("--out", type=Path, help="new directory to retain the local test tables and evidence")
     options = cli.parse_args()
-    with TemporaryDirectory() as temp:
+    if options.out:
+        options.out.mkdir(mode=0o700)
+    with (nullcontext(options.out) if options.out else TemporaryDirectory()) as temp:
         run(options.root.resolve(), options.cache.resolve(), options.java.resolve(), options.legacy,
-            options.trace, options.dbgen, Path(temp).resolve())
+            options.trace, options.dbgen, Path(temp).resolve(), options.spark)

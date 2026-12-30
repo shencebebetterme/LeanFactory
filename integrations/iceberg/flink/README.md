@@ -26,6 +26,21 @@ The offline check regenerates Lean proofs without a JVM. Each [recording](sample
 
 Use `legacy.json` as the candidate in either of the first two cases to get a refutation. The physical witness identifies matching deleted or surviving positions. A projected duplicate alone cannot identify its source record.
 
+## Why four matching Spark reads still leave the upgrade pending
+
+[These recordings](sample/mixed/) use one physical inventory, snapshot 303, projection and filter. The 27 input rows have position deletes, partition-scoped equality deletes and a global equality delete. DuckDB 2.0.0 and Spark 3.5.8 with Iceberg 1.9.2 and 1.10.2, each with vectorization disabled and enabled, all returned 17 rows. The multiset digest starts with `83225e4e3d699b02`. The option records the requested execution mode. Individual file readers may use other execution paths internally.
+
+Flink failed during split assignment. [flink.json](sample/mixed/flink.json) records the absence of a result. The plan requires four Spark comparisons and one Flink comparison, each against DuckDB. Lean checks the reference rows and each completed read. Even with four matches, the review exits 3 and emits no registrable snapshot.
+
+```sh
+python3 -EBS -m factory.acceptance init --only iceberg --scenario waiting --out "$work/mixed"
+rc=0
+python3 -EBS -m factory.acceptance batch "$work/mixed/plan.json" --root .. --out "$work/decision-mixed" || rc=$?
+test "$rc" = 3
+```
+
+Keep the independent approval of `inputs/iceberg/batch.json`. Once the same job succeeds, replace `flink-mixed/pending.json` with the actual `flink-mixed/candidate.json` in a new workspace copy. Preserve the prior report. Check the original intent digest, seal the new input and [repeat the review](../../ACCEPTANCE.md). A Spark export fails the reader check. Dropping the required job or changing its version changes the approval digest. A new snapshot, table rewrite or connector upgrade needs separate approval. These fixtures reuse a synthetic UUID across the mixed and `ledger` tables. Keep their inventories in separate reviews.
+
 ## Read a local table
 
 Use a trusted Java 17 executable and the pinned reader environment. The live run used Temurin 17.0.9+9 on Linux. Only the explicit installer fetches libraries. Keep the cache, scratch space and new output paths outside the table.
@@ -72,6 +87,13 @@ python3 -EBS -m integrations.iceberg.columns --root .. --input "$work/columns" -
 
 ```sh
 "$py" -EB -m "$app.live" --root .. --java "$java" --cache "$cache" --trace --dbgen
+```
+
+With `--spark`, use the [interpreter with Spark and both connectors installed](../README.md). This regenerates the mixed table, checks the actual Flink diagnostic, then uses four fresh Spark JVMs on that same snapshot. `--out` retains the test tables, exports, traces and proofs in a new directory. It may contain partial debugging files on interruption. Read `required-proof/result.json` after successful completion.
+
+```sh
+TMPDIR=/tmp "$py" -EB -m "$app.live" --root .. --java "$java" --cache "$cache" \
+  --trace --dbgen --spark integrations/iceberg/.venv/bin/python --out "$work/readers"
 ```
 
 `--trace` requires Linux `strace` and checks bind and connect addresses. `--dbgen` adds two real PyIceberg commits using DuckDB's generator. The date and decimal query selected 882 of 6,005 rows with 322 distinct projections. Add `--legacy PATH_TO_PYTHON` with a separate [legacy environment](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/requirements-legacy.txt) to remeasure the two older readers. Temporary fixture paths and metadata hashes vary between runs.

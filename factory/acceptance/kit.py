@@ -26,7 +26,7 @@ EXAMPLES = {
     "mismatch": ("错误切换", "Conflicting weights, two reader regressions and crossed orders", "refuted"),
     "physical": ("联合验收", "Serving, mixed deletes, Iris and merchant books", "accepted"),
     "reject": ("三处反例", "One discrepancy in each direction", "refuted"),
-    "waiting": ("待补证据", "Incomplete observations", "pending"),
+    "waiting": ("待补证据", "Four Spark passes, missing Flink result and incomplete observations", "pending"),
     "sample": ("基础样例", "Starter cases", "accepted"),
     "alternate": ("另一批记录", "Second batch in isolation", "accepted"),
     "overlap": ("跨批重叠", "Six local passes, six conflicts", "refuted"),
