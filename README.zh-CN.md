@@ -172,6 +172,8 @@ python3 factory.py --root ../one-checkout \
 
 [查看 13 个工业案例并接入自己的记录](examples/industrial.zh-CN.md)。用 `industrial` 选择全部新增项目，优先试权重交接、Iceberg 位置删除和稳定币对账。
 
+[湖仓升级实验](examples/iceberg/README.zh-CN.md)实测 60 次扫描。8 组多读中有 7 组首页金额未变。Lean 给出行号和金额分别从多长的前缀开始不同。
+
 如果只想复验这 13 个项目，在总仓根目录运行以下命令，使用一个尚不存在的输出目录。默认通过 HTTPS 获取锁定版本。加 `--local` 可复用干净的同级项目。
 
 ```sh

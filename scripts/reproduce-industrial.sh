@@ -35,6 +35,7 @@ factory=(python3 factory.py --root "$root" --jobs "$jobs")
 
 python3 -BS scripts/check_intake.py --root "$root" --jobs "$jobs" | tee "$out/intake.log"
 python3 -BS -m factory.exports --root "$root" --out "$out/exports"
+python3 -BS -m factory.iceberg_grid --root "$root" --jobs "$jobs" --out "$out/iceberg"
 python3 -m factory.readback --root "$root" --jobs "$jobs" --check --out "$out/readback" "${labels[@]}"
 python3 -BS -m factory.recompute --readback "$out/readback" --check --out "$out/recompute.json" "${labels[@]}"
 python3 -m factory.derivations --root "$root" --jobs "$jobs" --check --out "$out/derivations.json" "${names[@]}"

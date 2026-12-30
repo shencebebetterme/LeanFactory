@@ -172,6 +172,8 @@ Each project links to one theorem. The [run guide](PROJECTS.md) lists the comman
 
 [Run the 13 industrial cases or check your own recordings](examples/industrial.md). Select `industrial` to try them together. Start with weight synchronization, Iceberg deletes or merchant reconciliation.
 
+[The Iceberg upgrade experiment](examples/iceberg/README.md) ran 60 scans. Seven of eight incorrect reads preserved page amounts. Lean proves the exact page sizes that expose different keys and amounts for two recorded pairs.
+
 To replay just these 13 projects, run the following in the hub with a fresh output directory. The script clones the pinned versions over HTTPS. Append `--local` to reuse clean siblings.
 
 ```sh

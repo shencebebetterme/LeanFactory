@@ -176,6 +176,8 @@ Set `root` to the parent of the pinned projects. Follow the two linked setup gui
 | [lean-fix](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/README.md) · [中文](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/README.zh-CN.md) | JDK and `.venv/bin/python scripts/fetch.py` for QuickFIX/J. 在本地会话中重放。 | `scripts/check.sh --live` |
 | [lean-rosbag](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/README.md) · [中文](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/README.zh-CN.md) | Python rosbags and MCAP support. 本地文件对，无需连接机器人。 | `PYTHON=.venv/bin/python scripts/check.sh --framework` |
 
+Use the same two PyIceberg environments to [recapture the 60-scan comparison](../examples/iceberg/README.md). [湖仓补测](../examples/iceberg/README.zh-CN.md)另行重建两张表，核对 60 次扫描、40 份成对证明和前缀定理。
+
 When only this group is installed, run the first command below. It checks the selected 59 files and their regenerated certificates against the corresponding part of [the manifest](recapture.json). The second command also captures the transfers on the same CCTP target instance for the [joint payment proof](../examples/forwarding/README.md). The forwarding experiment stores its own [raw record](../examples/forwarding/records/forward.json).
 
 仅复采这组时，第一条命令核对 59 个文件及其重新签发的证书。第二条另外在同一个 CCTP 目标代币合约上实测转付，见[跨链到商户](../examples/forwarding/README.zh-CN.md)。需要先在两个子仓完成 `lake build`。

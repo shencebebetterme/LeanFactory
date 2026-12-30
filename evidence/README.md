@@ -20,6 +20,8 @@ The [paired comparisons](COMPARISONS.md) cover 37 commands with two successful r
 
 The [intake tests](../scripts/check_intake.py) issue and verify all 59 industrial recordings again, including two open obligations. They compare the single-record certificates with the baseline and joint observation manifests. 新入口按每份记录独立复验。39 份通过、18 份被反证，另有 2 份待核实或待交付。待办保留子项目原判定，便于区分账目未闭合与已准确记录的待交付任务。
 
+The [Iceberg grid](../examples/iceberg/README.md) adds 40 comparisons of 60 scans, including four original fixtures. [页长证明](../examples/iceberg/README.zh-CN.md)比较整行、物理键和金额的首个差异。该[补充报告](../examples/iceberg/report.json)由工业复验脚本另行生成。
+
 Use `JOBS=4 ./scripts/reproduce-industrial.sh ../industrial-review` from the hub for only the 13 projects, including the two joint proofs. 只复验这 13 个项目时，输出目录必须是新目录。加 `--local` 可复用干净的同级项目。
 
 ## Reproduce from public sources

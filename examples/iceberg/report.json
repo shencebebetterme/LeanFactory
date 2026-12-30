@@ -1,0 +1,18 @@
+{
+  "archiveSHA256": "a0a614dea54a8919665b9dfabad0c618ff8cb1428e2ae595b2e1d1243e6a9a85",
+  "audit": {
+    "leanchecker": true,
+    "modules": 2,
+    "proofSHA256": "07b3d5b767a4388d74bebd2b3df28cc9b93d5ffd7a9af7518f79591698c939ac",
+    "recordsSHA256": "29c3e7ac11da882c547f99093232b2cdf2afcb9c9af5eacca58bb9f7613ef536",
+    "theorems": 851
+  },
+  "comparisons": 40,
+  "identicalAmounts": 7,
+  "identicalPage": 2,
+  "matrixSHA256": "1e5464ceda21fb2b7efb2a43527e3029db0ef144f52643ae97b2b15c221a7aec",
+  "refuted": 8,
+  "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+  "scans": 60,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

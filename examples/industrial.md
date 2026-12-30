@@ -24,6 +24,8 @@
 
 The Iceberg case reproduces behavior in a historical PyIceberg release. Other cases include deliberate integration errors, changes in timing or order, and missing evidence. The observations do not establish general defects in upstream implementations.
 
+**Lakehouse upgrade check.** [60 scans and a proof about page lengths](iceberg/README.md) cover two delete schedules, two PyIceberg releases and ten parameter sets. Seven of eight faulty reads preserve page amounts, including two with identical rows. The industrial replay script includes this experiment.
+
 ## Reproduce from a clean checkout
 
 Use Git, Bash, Python 3.11+, a C compiler and [Lean 4.35.0](../lean-toolchain) from the hub directory. The first step retrieves the pinned projects over HTTPS. With clean sibling repositories, omit the clone step and use `..` as the root. Offline replay needs no framework packages, model weights or chain connection.
