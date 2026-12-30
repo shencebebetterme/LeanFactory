@@ -344,8 +344,8 @@
   "moduleSHA256": "34fd8a8753cee52e3f1f0b89aa0e6c51b67bcefda4cfc6ad173067747d39dec5",
   "proofSourceSHA256": "470fac1ca5fdad45b01b6ea572585fa3b832aae22aa09e667972e3d47e8c6771",
   "revisions": {
-    "lean-reorg": "8e439b482414fc2dee23c989840d7202feb8c998",
-    "lean-wallet-calls": "f4432be2d42185402ee39009ddb79bc01717686d"
+    "lean-reorg": "c43220509a3f5d599d795cd6bcada077a3bba93c",
+    "lean-wallet-calls": "c3071bcc39471a8faed146315b0601436099ef97"
   },
   "toolchain": "leanprover/lean4:v4.35.0"
 }

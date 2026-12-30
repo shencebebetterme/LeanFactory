@@ -1,6 +1,6 @@
 {
   "lean-collectives": {
-    "revision": "274a5507deeb18819d586604eb2525e31e7fe98b",
+    "revision": "bdbca11a4524680da9047789a8194b87769707af",
     "proofSHA256": "93dc1aa4cf54791571c047512ccad387fc328c82a669fb07e68df1284b07e88b",
     "source": "Collectives.lean",
     "line": 90,
@@ -16,7 +16,7 @@
     }
   },
   "lean-parquet": {
-    "revision": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933",
+    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
     "proofSHA256": "bf90eda95445bf3ee0620f4816cc838aa8fde2c49970988017ceac9bad7494c1",
     "source": "Parquet.lean",
     "line": 157,
@@ -32,7 +32,7 @@
     }
   },
   "lean-reorg": {
-    "revision": "8e439b482414fc2dee23c989840d7202feb8c998",
+    "revision": "c43220509a3f5d599d795cd6bcada077a3bba93c",
     "proofSHA256": "0127ffba4d218f30815fc92520aec454e0d8ff3065733e150dc5b13a2d27fa74",
     "source": "Reorg/Recovery.lean",
     "line": 72,
@@ -48,7 +48,7 @@
     }
   },
   "lean-resharding": {
-    "revision": "705b9e705c77e1ab2a4bec54c759c01d04e62090",
+    "revision": "3a463d860c070260e4dcf848d63b313bfe4921a6",
     "proofSHA256": "755003f0d9abc39b0470804d2bf6f24900b083f665b18b303dc76123fafb9bd3",
     "source": "Reshard/Optimizer.lean",
     "line": 96,
@@ -64,7 +64,7 @@
     }
   },
   "lean-seq-packing": {
-    "revision": "43787e1061bbd5e403dba92a493916d485957b08",
+    "revision": "cd3bff7443a3f9d7897119067fc2aaa8f0211a97",
     "proofSHA256": "8b3b69d4a0fe51d29de469d793592be06895853235cb008d561478c8e1b373cd",
     "source": "Packing/Measured.lean",
     "line": 109,
@@ -80,7 +80,7 @@
     }
   },
   "lean-erc-vaults": {
-    "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
+    "revision": "7e46af4df9fb794a7af451ad9e8e66d4a4c6c432",
     "proofSHA256": "5406272594eeb25393ea60493821e321ffd7fd5375acd59ccefd0ea85e8c226c",
     "source": "Vault/Accrual/Abi.lean",
     "line": 71,
@@ -96,7 +96,7 @@
     }
   },
   "lean-moe-routing": {
-    "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
+    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
     "proofSHA256": "27d6ab7c1e3a1f778a2298dcff83689842a4cfc04e0a20d458f6692518e9cc93",
     "source": "Moe/Parallel.lean",
     "line": 119,
@@ -112,7 +112,7 @@
     }
   },
   "lean-stablehlo": {
-    "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
     "proofSHA256": "2c2159c1012948c12d1772e2464d837606cf4a70a20eb1999509a156c4302598",
     "source": "StableHLO/Profile.lean",
     "line": 49,
@@ -128,7 +128,7 @@
     }
   },
   "lean-lora": {
-    "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
+    "revision": "875e25e44dca918b471f59b521c8c7cc9a35cdc0",
     "proofSHA256": "937b7dc4290a7fd79f15a59aa3774f76ec0fd1e1bfb441616de6703f52667540",
     "source": "Lora/Peft.lean",
     "line": 88,
@@ -144,7 +144,7 @@
     }
   },
   "lean-wallet-calls": {
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97",
     "proofSHA256": "d10ca66ea86c7521298405e3ddedad3de3728b8c1bba068a9f23fa3f03e0ce4f",
     "source": "Wallet/Evm.lean",
     "line": 133,
@@ -160,7 +160,7 @@
     }
   },
   "lean-erc7683": {
-    "revision": "2fe855f7a0be688d6b1fe1e773023d80fd967053",
+    "revision": "f7f2d0ba7ae826062a64639b9a6acc5629692547",
     "proofSHA256": "c5b97f8748856d2bae3525c03c7acd4ebcb55f070aae2b9967e4c396169f33e6",
     "source": "Intents/Check.lean",
     "line": 29,
@@ -176,7 +176,7 @@
     }
   },
   "lean-ai-labs": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "f7361a91be65de50cdb6eb983fc196979827a153941d4008d36fe20a02c8162c",
     "source": "MiniAutodiff/Capture.lean",
     "line": 40,
@@ -192,7 +192,7 @@
     }
   },
   "lean-apache-arrow": {
-    "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
+    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
     "proofSHA256": "11c27658368affd036f7582f056cb2f4891b6f16e8eca34f08396c2e042ecded",
     "source": "Arrow/Replay.lean",
     "line": 139,
@@ -208,7 +208,7 @@
     }
   },
   "lean-safetensors": {
-    "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+    "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a",
     "proofSHA256": "e431eeefbfd6561c533e3ada03f1a7e2e8f0766c72acf07b064aae79ef805b93",
     "source": "SafeTensors/BF16Half.lean",
     "line": 56,
@@ -224,7 +224,7 @@
     }
   },
   "lean-dlpack": {
-    "revision": "13d95d8a18028781b9e7291b6d66ef00668d4726",
+    "revision": "0ea83bacdbf1fd0cc48133157af08f76622c1d6e",
     "proofSHA256": "bced86dad00f566f3f0fae2ea5f3683fd61573d3b6475fb1a9d11570e70745a0",
     "source": "DLPack/Exchange.lean",
     "line": 33,
@@ -240,7 +240,7 @@
     }
   },
   "lean-mxfp4-convert": {
-    "revision": "f7667eeb825d85002c7d1c088d88a1f775fbdfed",
+    "revision": "adf09eec983af1bf45aac797054413572ec9c729",
     "proofSHA256": "e8d760b2e1de08d51be2fd7df21a57581a3d57613ccae44de2eed90fe5d9e42f",
     "source": "ModelConversion/Literal.lean",
     "line": 78,
@@ -256,7 +256,7 @@
     }
   },
   "lean-microscaling": {
-    "revision": "0a7dc3a62431ae6478bac3302c139977cb63ec73",
+    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
     "proofSHA256": "0200512fb02462ab21b9b5202a096972d6a5d1fa5035403d0d52789ca6f77cf8",
     "source": "Microscaling/GGML/Audit.lean",
     "line": 26,
@@ -272,7 +272,7 @@
     }
   },
   "lean-quantization": {
-    "revision": "81f72ef5b8204e0163001e0e85f522978d071080",
+    "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
     "proofSHA256": "413b8c5565378e42ca3a8002d419b0c7acfd6c80d26dc93fbb1df11b248a71a6",
     "source": "Quantization/MeasuredTrace.lean",
     "line": 90,
@@ -288,7 +288,7 @@
     }
   },
   "lean-quant-audit": {
-    "revision": "44112a064c00a51d32451e6b24b7ec5b048396e6",
+    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
     "proofSHA256": "4bc3833e1e0571c4a2860689822fc77d570fd8d5862431218739f9d46a5ba6df",
     "source": "DeploymentAudit/Capture.lean",
     "line": 32,
@@ -304,7 +304,7 @@
     }
   },
   "lean-agent-payments": {
-    "revision": "b2500a1cb320f191173dca551a3c958f5b65c515",
+    "revision": "d0be7ae8690969621a36015470974f78eb755cb9",
     "proofSHA256": "d54945a390e98b19d2a1884d577a2ab376334e24a94c103260ccef77d5c2f04a",
     "source": "Payments/CheckoutSafety.lean",
     "line": 69,
@@ -320,7 +320,7 @@
     }
   },
   "lean-eth-requests": {
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7",
     "proofSHA256": "40000a036cd09a4b590c98fc41dec897270d7d3bd9dfa84c701d5830441212e7",
     "source": "Prague/Diagnostics.lean",
     "line": 95,
@@ -336,7 +336,7 @@
     }
   },
   "lean-crypto-tactics": {
-    "revision": "38957eefe59be5b0e0ed4fb556c1083f89e8c02c",
+    "revision": "62fcb78a0751371bc6312fa494864990cc8db1a9",
     "proofSHA256": "cd75c3661e23e4dabd936161078e6e2ba906b4fc574bc27fb52f55d3b274455f",
     "source": "CryptoAutomation/Shuffle.lean",
     "line": 15,
@@ -352,7 +352,7 @@
     }
   },
   "lean-ml-dsa-codec": {
-    "revision": "794176efe658ba8029e5b9b73d5452746ef5510b",
+    "revision": "5ba819704375f8e404eeeda48ab3a66efc5f546d",
     "proofSHA256": "ea24a8fbb675b0412e83dd944d675ac14e0971ebcef0c3c78aeac89f5a65ce17",
     "source": "MlDsa/Rust.lean",
     "line": 96,
@@ -368,7 +368,7 @@
     }
   },
   "lean-ml-kem-ntt": {
-    "revision": "8dde030cb4d9db1569b5f7932327c7255c6b7f60",
+    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
     "proofSHA256": "0dffa9346d5aa9d2ff6c55e05d82bdee7d3d08edc706f430b62eb4ca216b8b39",
     "source": "MlKem/Object/PackingReplay.lean",
     "line": 9,
@@ -384,7 +384,7 @@
     }
   },
   "MiniGPU": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "b72a44abe37a4a1952a8d16eb6d28f6222f9d0ac6ef8c225e87948ffb37d4838",
     "source": "MiniGPU/Tile.lean",
     "line": 49,
@@ -400,7 +400,7 @@
     }
   },
   "MiniTensor": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "d9059b621b98fcd6634b8f64ec0cf9041f6309ed8b063230d721b38c87d46720",
     "source": "MiniTensor/AttentionScore.lean",
     "line": 29,
@@ -416,7 +416,7 @@
     }
   },
   "MiniFloat": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "e4d31d20d8adf9b79b7507bdc85c7661afeb1c52b182236de1253e079101cce1",
     "source": "MiniFloat/E2M1.lean",
     "line": 42,
@@ -432,7 +432,7 @@
     }
   },
   "MiniCompiler": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "111741f542a217b6210a761abc6422eee3d7278d59d4652fcc02fac7754a49cd",
     "source": "MiniCompiler/Half.lean",
     "line": 10,
@@ -448,7 +448,7 @@
     }
   },
   "MiniCollectives": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "630fb4900202081d35efda3558a6f91a872b22df630a3bcfaaeb3db4f26da447",
     "source": "MiniCollectives/Capture.lean",
     "line": 12,
@@ -464,7 +464,7 @@
     }
   },
   "MiniAttention": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "a3a7b6472b8eb183feffc5e87d05b77948fcb00371f2136523ec4669d2b1d435",
     "source": "MiniAttention/Online.lean",
     "line": 79,
@@ -480,7 +480,7 @@
     }
   },
   "MiniKVCache": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "7bee0fe20749a5c5f39bf9af66bf304ec7208bb7d37d3527f2b6f6aecff178e9",
     "source": "MiniKVCache/Pages.lean",
     "line": 48,
@@ -496,7 +496,7 @@
     }
   },
   "wallet": {
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97",
     "proofSHA256": "c822d8b0162f48a424fb1e950b625185e2c33e621e2ea492e09edf0186ced09b",
     "source": "Wallet/Receipts.lean",
     "line": 135,
@@ -512,7 +512,7 @@
     }
   },
   "viem-allowed": {
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97",
     "proofSHA256": "d635fec05ac089fe5c0c0ab100b618eb93441f4048a5d1304069ea2658caf829",
     "source": "Wallet/Viem.lean",
     "line": 60,
@@ -528,7 +528,7 @@
     }
   },
   "viem-blocked": {
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97",
     "proofSHA256": "1bc47b17a19a83e313e5beea3a494716c6250e9577565d4f3698226fd1f3c776",
     "source": "Wallet/Viem.lean",
     "line": 153,
@@ -544,7 +544,7 @@
     }
   },
   "encode": {
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7",
     "proofSHA256": "1cb72815a34a14716f022cc7e933e59638b25551b9d38256a3723502cb2fde07",
     "source": "Prague/Electra.lean",
     "line": 204,
@@ -560,7 +560,7 @@
     }
   },
   "produce": {
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7",
     "proofSHA256": "6439076abdf688df9e8dfe3f6dfd72182beddd28159a0b0ba921e526ea8c2b88",
     "source": "Prague/Production.lean",
     "line": 49,
@@ -576,7 +576,7 @@
     }
   },
   "queues": {
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7",
     "proofSHA256": "eecfb54e383095eda6943db1e4c0b3f264115a8e343ebb35463e50feeea1d037",
     "source": "Prague/Production.lean",
     "line": 161,
@@ -592,7 +592,7 @@
     }
   },
   "qwen": {
-    "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+    "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a",
     "proofSHA256": "42c889c84fef0b574c07198cf257d68ec18e1201a298589e7fd35be746d242b2",
     "source": "SafeTensors/BF16Block.lean",
     "line": 46,
@@ -608,7 +608,7 @@
     }
   },
   "qwen-wide": {
-    "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+    "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a",
     "proofSHA256": "a2dd0fc8249ca5572127c5414a71fedce150c73408f66a7d8ac58a7d79339bc5",
     "source": "SafeTensors/BF16Policies.lean",
     "line": 36,
@@ -624,7 +624,7 @@
     }
   },
   "row-words": {
-    "revision": "f7667eeb825d85002c7d1c088d88a1f775fbdfed",
+    "revision": "adf09eec983af1bf45aac797054413572ec9c729",
     "proofSHA256": "0330c2f8588a181a3efbc34a7e091e66b915f66dc489e1f3a6d8c9addaec8918",
     "source": "ModelConversion/Whole.lean",
     "line": 117,
@@ -640,7 +640,7 @@
     }
   },
   "groups": {
-    "revision": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933",
+    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
     "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
     "source": "ParquetGroups.lean",
     "line": 203,
@@ -656,7 +656,7 @@
     }
   },
   "continuation": {
-    "revision": "705b9e705c77e1ab2a4bec54c759c01d04e62090",
+    "revision": "3a463d860c070260e4dcf848d63b313bfe4921a6",
     "proofSHA256": "b3063f3f9e8ca1518abdf024c66f0bb9c3fe8e0b6dde7c77fbd520af21f65007",
     "source": "Reshard/Continuation.lean",
     "line": 99,
@@ -672,7 +672,7 @@
     }
   },
   "mixed": {
-    "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
+    "revision": "875e25e44dca918b471f59b521c8c7cc9a35cdc0",
     "proofSHA256": "f8fa3f04f8e6a3695b694fa03dfd347ffc23a549799295208423db8a7c1b8ade",
     "source": "Lora/Mixed.lean",
     "line": 192,
@@ -688,7 +688,7 @@
     }
   },
   "receipt-window": {
-    "revision": "8e439b482414fc2dee23c989840d7202feb8c998",
+    "revision": "c43220509a3f5d599d795cd6bcada077a3bba93c",
     "proofSHA256": "19b06b8db8f760f8bd17c7a4ceaf1f0945b0eb1904326ba968d20a9062e98adc",
     "source": "Reorg/ReceiptModel.lean",
     "line": 148,
@@ -704,7 +704,7 @@
     }
   },
   "lifetime": {
-    "revision": "13d95d8a18028781b9e7291b6d66ef00668d4726",
+    "revision": "0ea83bacdbf1fd0cc48133157af08f76622c1d6e",
     "proofSHA256": "a5d92be307a4cc34ba3b2bf06f55dcce5c773213a7ae0fc621beec0b3f56e9b5",
     "source": "DLPack/Lifetime.lean",
     "line": 87,
@@ -720,7 +720,7 @@
     }
   },
   "workers": {
-    "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
+    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
     "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
     "source": "Moe/Workers.lean",
     "line": 114,
@@ -736,7 +736,7 @@
     }
   },
   "settlement-retry": {
-    "revision": "b2500a1cb320f191173dca551a3c958f5b65c515",
+    "revision": "d0be7ae8690969621a36015470974f78eb755cb9",
     "proofSHA256": "4f02d785ec71dadd9ebe974b6dd5ba1dccd153579debda51cd4e95496eabf5b2",
     "source": "Payments/Settlement.lean",
     "line": 110,
@@ -752,7 +752,7 @@
     }
   },
   "custody": {
-    "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
+    "revision": "7e46af4df9fb794a7af451ad9e8e66d4a4c6c432",
     "proofSHA256": "c37053c4dca1b17bc1133bfd9587a18c8775291e89917e9212a5bb481c1b3913",
     "source": "Vault/Custody/Abi.lean",
     "line": 109,
@@ -768,7 +768,7 @@
     }
   },
   "overlap": {
-    "revision": "274a5507deeb18819d586604eb2525e31e7fe98b",
+    "revision": "bdbca11a4524680da9047789a8194b87769707af",
     "proofSHA256": "a0aff1fa87ca8aa9aaa5ba89981ee83bbdd8c1833f5c0ee2a30181f9643300c3",
     "source": "Overlap.lean",
     "line": 434,
@@ -784,7 +784,7 @@
     }
   },
   "kv-decode": {
-    "revision": "43787e1061bbd5e403dba92a493916d485957b08",
+    "revision": "cd3bff7443a3f9d7897119067fc2aaa8f0211a97",
     "proofSHA256": "fde4cfa9b924eb4ae735dcb019851b3188dffd159554cc0a9a62058fad5aa99c",
     "source": "Packing/KV.lean",
     "line": 96,
@@ -800,7 +800,7 @@
     }
   },
   "window": {
-    "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
     "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6",
     "source": "StableHLO/Window.lean",
     "line": 525,
@@ -816,7 +816,7 @@
     }
   },
   "nested": {
-    "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
+    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
     "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
     "source": "Arrow/Nested.lean",
     "line": 55,
@@ -832,7 +832,7 @@
     }
   },
   "wallet-delivery": {
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97",
     "proofSHA256": "95e1227f6af72c4953bd682a486d234af80dd3728ab68485ac1c4d92745b3706",
     "source": "Wallet/Delivery.lean",
     "line": 193,
@@ -848,7 +848,7 @@
     }
   },
   "request-fork": {
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7",
     "proofSHA256": "a2c4edf1267b3e7b5093a9fa5181c8dca49c48b82f756f30d175456858594c40",
     "source": "Prague/Fork.lean",
     "line": 134,
@@ -864,7 +864,7 @@
     }
   },
   "intent-batch": {
-    "revision": "2fe855f7a0be688d6b1fe1e773023d80fd967053",
+    "revision": "f7f2d0ba7ae826062a64639b9a6acc5629692547",
     "proofSHA256": "0f4a8c7b1c483244d1f74e02a65d45a65624dfbef70d0519c30c529253bde114",
     "source": "Intents/Batch.lean",
     "line": 191,
@@ -880,7 +880,7 @@
     }
   },
   "ties": {
-    "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+    "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a",
     "proofSHA256": "05d42c2839563b1c4249521a3f9056534f3846fdc729a6b3d0106031e8f0d5e4",
     "source": "SafeTensors/Ties.lean",
     "line": 100,
@@ -896,7 +896,7 @@
     }
   },
   "qdq-axis": {
-    "revision": "81f72ef5b8204e0163001e0e85f522978d071080",
+    "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
     "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710",
     "source": "Quantization/QAxis.lean",
     "line": 41,
@@ -912,7 +912,7 @@
     }
   },
   "vnni": {
-    "revision": "44112a064c00a51d32451e6b24b7ec5b048396e6",
+    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
     "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8",
     "source": "DeploymentAudit/VNNI.lean",
     "line": 55,
@@ -928,7 +928,7 @@
     }
   },
   "batchnorm": {
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "proofSHA256": "c3e2b401fd6745a37a62642c894042bb13b85ddf1fc9712e7a95fcdf0b72a588",
     "source": "MiniAutodiff/BatchNorm.lean",
     "line": 46,
@@ -944,7 +944,7 @@
     }
   },
   "pixels": {
-    "revision": "38957eefe59be5b0e0ed4fb556c1083f89e8c02c",
+    "revision": "62fcb78a0751371bc6312fa494864990cc8db1a9",
     "proofSHA256": "be5855c71c30e5f6c529541756c4989f5af199c4e24e7f17770de2977230400b",
     "source": "CryptoAutomation/Pixels.lean",
     "line": 169,
@@ -960,7 +960,7 @@
     }
   },
   "narrow": {
-    "revision": "0a7dc3a62431ae6478bac3302c139977cb63ec73",
+    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
     "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50",
     "source": "Microscaling/Narrow/Dot.lean",
     "line": 75,
@@ -976,7 +976,7 @@
     }
   },
   "public-transfer": {
-    "revision": "794176efe658ba8029e5b9b73d5452746ef5510b",
+    "revision": "5ba819704375f8e404eeeda48ab3a66efc5f546d",
     "proofSHA256": "dbad538f5ce4b97897e6b2b786b2aea8deb13f9c3135b7b28bcc991b16c03bf9",
     "source": "MlDsa/Transfer.lean",
     "line": 124,
@@ -992,7 +992,7 @@
     }
   },
   "mxfp4-shards": {
-    "revision": "f7667eeb825d85002c7d1c088d88a1f775fbdfed",
+    "revision": "adf09eec983af1bf45aac797054413572ec9c729",
     "proofSHA256": "b4eafd0a102238f8a4a6341582df699cb3aadfb12a18379cf8d7668cf3cba870",
     "source": "ModelConversion/Deploy.lean",
     "line": 168,
@@ -1008,7 +1008,7 @@
     }
   },
   "vectored": {
-    "revision": "8dde030cb4d9db1569b5f7932327c7255c6b7f60",
+    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
     "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8",
     "source": "MlKem/Vectored.lean",
     "line": 84,

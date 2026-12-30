@@ -12,6 +12,10 @@ class ReadingLinks(unittest.TestCase):
         source = HERE / "examples" / "training.md"
         local_link(source, "../PROJECTS.md#lean-resharding")
         local_link(source, "TrainingCase.lean")
+        local_link(source, "../README.md#training--teaching")
+        local_link(source, "../README.zh-CN.md#钱包与-web3")
+        with self.assertRaises(Failure):
+            local_link(source, "../README.md#training-&-teaching")
         for href in ("../PROJECTS.md#lean-missing", "../../lean-resharding/README.md",
                      "absent.lean", "file:///tmp"):
             with self.subTest(href=href), self.assertRaises(Failure):

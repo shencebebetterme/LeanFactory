@@ -14,14 +14,14 @@ from .tour import proof_line
 
 
 def local_link(document: Path, href: str) -> None:
-    """Our relative Markdown links use files and plain English or project headings."""
+    """Check files and the plain-text headings used here. GitHub drops the ampersand in topic headings."""
     url = urlsplit(href)
     target = (document.parent / unquote(url.path)).resolve() if url.path else document.resolve()
     if url.netloc or url.scheme or not target.is_relative_to(HERE) or not target.is_file():
         raise Failure(f"{document.name}: missing or unsafe link {href}")
     if url.fragment:
         headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
-        slugs = {h.lower().replace(" ", "-") for h in headings}
+        slugs = {h.lower().replace("&", "").replace(" ", "-") for h in headings}
         if unquote(url.fragment) not in slugs:
             raise Failure(f"{document.name}: missing heading {href}")
 

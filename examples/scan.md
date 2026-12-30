@@ -10,7 +10,7 @@ A query selects file rows 3, 9, 10 and 16. Rows 9 and 10 contribute no children.
 | Second query | 12, 15 | two from 12, three from 15 | Nothing |
 | Cross the two valid recordings | first query | second query | The file agrees but the predicates differ |
 | Prune across midnight | 9, 10, 16 | four from 3, four from 16 | The two leaf plans each scan 11 rows. One drops row 3 |
-| Reuse a chunk-local index | 3, 9, 10, 16 | eight from 3 | Four duplicate addresses despite correct values |
+| Reuse a chunk-local index | 3, 9, 10, 16 | all eight labeled 3 | Four duplicate addresses despite correct values |
 
 ## What joins the two proofs
 

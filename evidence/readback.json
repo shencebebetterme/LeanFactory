@@ -48,7 +48,7 @@
     "project": "lean-ai-labs",
     "projectionsSHA256": "a48aff0c1243118a1bd88e2439ebc702f9f25b0d5f3eed6791f25866dc5cfafb",
     "record": "BatchReplay.sample",
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11",
     "separations": 3
   },
   "continuation": {
@@ -221,7 +221,7 @@
     "project": "lean-resharding",
     "projectionsSHA256": "8a17f983d1f6f8c42a61aaefa217f1e43becb6b710bc7183d9647f415d364acc",
     "record": "ContinuationReplay.sample",
-    "revision": "705b9e705c77e1ab2a4bec54c759c01d04e62090",
+    "revision": "3a463d860c070260e4dcf848d63b313bfe4921a6",
     "separations": 91
   },
   "custody": {
@@ -361,7 +361,7 @@
     "project": "lean-erc-vaults",
     "projectionsSHA256": "43638449417a6aa94f890a98a2b887d3d01e5814e0fb6dad7773359dae41a92f",
     "record": "ConcreteVault.Custody.sample",
-    "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
+    "revision": "7e46af4df9fb794a7af451ad9e8e66d4a4c6c432",
     "separations": 55
   },
   "groups": {
@@ -501,7 +501,7 @@
     "project": "lean-parquet",
     "projectionsSHA256": "a5e783c07f5e128e6ec56436debcaf4e2f258854d4b0a75564acb4845243cf23",
     "record": "GroupReplay.sample",
-    "revision": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933",
+    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
     "separations": 55
   },
   "intent-batch": {
@@ -630,7 +630,7 @@
     "project": "lean-erc7683",
     "projectionsSHA256": "8428cfbc599c0b2827d36ed00168f68818a418258178223196c65cd0a1194ed1",
     "record": "BatchReplay.sample",
-    "revision": "2fe855f7a0be688d6b1fe1e773023d80fd967053",
+    "revision": "f7f2d0ba7ae826062a64639b9a6acc5629692547",
     "separations": 45
   },
   "kv-decode": {
@@ -825,7 +825,7 @@
     "project": "lean-seq-packing",
     "projectionsSHA256": "e4a5ff215ed7f4c78f1e52021a8a8b3abe69ea3166acdcd07c5c2456790a77b2",
     "record": "KVReplay.sample",
-    "revision": "43787e1061bbd5e403dba92a493916d485957b08",
+    "revision": "cd3bff7443a3f9d7897119067fc2aaa8f0211a97",
     "separations": 120
   },
   "lifetime": {
@@ -877,7 +877,7 @@
     "project": "lean-dlpack",
     "projectionsSHA256": "a9a5931898d75a39079ee34446ecace2755d4e50c1940a7cbb613b9d67aa12fa",
     "record": "Observed.sample",
-    "revision": "13d95d8a18028781b9e7291b6d66ef00668d4726",
+    "revision": "0ea83bacdbf1fd0cc48133157af08f76622c1d6e",
     "separations": 3
   },
   "mixed": {
@@ -956,7 +956,7 @@
     "project": "lean-lora",
     "projectionsSHA256": "0211291e1b1cc6081655182f8a33dbd8ea787330a6b0d2040b063870d95507a6",
     "record": "Observed.sample",
-    "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac",
+    "revision": "875e25e44dca918b471f59b521c8c7cc9a35cdc0",
     "separations": 6
   },
   "mxfp4-shards": {
@@ -1008,7 +1008,7 @@
     "project": "lean-mxfp4-convert",
     "projectionsSHA256": "02e3018a3217d18d7212b94db481171f62f5b34f341dd33edda5ac513b776bf0",
     "record": "ShardReplay.sample",
-    "revision": "f7667eeb825d85002c7d1c088d88a1f775fbdfed",
+    "revision": "adf09eec983af1bf45aac797054413572ec9c729",
     "separations": 3
   },
   "narrow": {
@@ -1060,7 +1060,7 @@
     "project": "lean-microscaling",
     "projectionsSHA256": "d6d720674df458d5b77bcbd041efb9be80508b62b0b698d17ff56feb6ff6ffdd",
     "record": "NarrowReplay.sample",
-    "revision": "0a7dc3a62431ae6478bac3302c139977cb63ec73",
+    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
     "separations": 3
   },
   "nested": {
@@ -1117,7 +1117,7 @@
     "project": "lean-apache-arrow",
     "projectionsSHA256": "f701427a05e7a381d60a079d13c2efb48d081aac665a7d25a10daea22bec4960",
     "record": "NestedReplay.sample",
-    "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3",
+    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
     "separations": 3
   },
   "overlap": {
@@ -1257,7 +1257,7 @@
     "project": "lean-collectives",
     "projectionsSHA256": "25f75fe0987028319b7457bb7f0e3b25230f309a95b9a9112bbd40cbb09ffe1f",
     "record": "OverlapReplay.sample",
-    "revision": "274a5507deeb18819d586604eb2525e31e7fe98b",
+    "revision": "bdbca11a4524680da9047789a8194b87769707af",
     "separations": 55
   },
   "pixels": {
@@ -1309,7 +1309,7 @@
     "project": "lean-crypto-tactics",
     "projectionsSHA256": "3f95317be6e62a90b2eed7dbdcc2ab81ade577265130d8f712cf3e05f396def6",
     "record": "PixelReplay.sample",
-    "revision": "38957eefe59be5b0e0ed4fb556c1083f89e8c02c",
+    "revision": "62fcb78a0751371bc6312fa494864990cc8db1a9",
     "separations": 3
   },
   "public-transfer": {
@@ -1361,7 +1361,7 @@
     "project": "lean-ml-dsa-codec",
     "projectionsSHA256": "f892c8e4d4f198b3abac6e2dea690851aebed751ff198497ad33bc06b5f99d61",
     "record": "TransferReplay.sample",
-    "revision": "794176efe658ba8029e5b9b73d5452746ef5510b",
+    "revision": "5ba819704375f8e404eeeda48ab3a66efc5f546d",
     "separations": 3
   },
   "qdq-axis": {
@@ -1413,7 +1413,7 @@
     "project": "lean-quantization",
     "projectionsSHA256": "5fffa3bef771f57350832b9d15f306d9f4ca2c98f94f1978305291339b06b2eb",
     "record": "AxisReplay.sample",
-    "revision": "81f72ef5b8204e0163001e0e85f522978d071080",
+    "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
     "separations": 3
   },
   "receipt-window": {
@@ -1575,7 +1575,7 @@
     "project": "lean-reorg",
     "projectionsSHA256": "bc6d3a38be12897d26af63fa1c81d289cad4cd953a512325472783828320e892",
     "record": "ReceiptReplay.sample",
-    "revision": "8e439b482414fc2dee23c989840d7202feb8c998",
+    "revision": "c43220509a3f5d599d795cd6bcada077a3bba93c",
     "separations": 78
   },
   "request-fork": {
@@ -1627,7 +1627,7 @@
     "project": "lean-eth-requests",
     "projectionsSHA256": "b1cffdc1877d1711f188912a9d0c8786f3e9c90b8bc2250bff82bd1e1dff00c9",
     "record": "ForkReplay.sample",
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7",
     "separations": 3
   },
   "settlement-retry": {
@@ -1692,7 +1692,7 @@
     "project": "lean-agent-payments",
     "projectionsSHA256": "f5ac71ae557303450c18938c6636e1e52ab17ec203d548b8d8e93df44754f3e5",
     "record": "SettlementReplay.sample",
-    "revision": "b2500a1cb320f191173dca551a3c958f5b65c515",
+    "revision": "d0be7ae8690969621a36015470974f78eb755cb9",
     "separations": 3
   },
   "ties": {
@@ -1766,7 +1766,7 @@
     "project": "lean-safetensors",
     "projectionsSHA256": "16990d1b7c944e5b346bccbdb6dc183d6a043b71ec157e2b80f24d4a095bcfe8",
     "record": "TiedReplay.sample",
-    "revision": "7c426b87ef479026069ee4f9125c6ab824914205",
+    "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a",
     "separations": 10
   },
   "vectored": {
@@ -1818,7 +1818,7 @@
     "project": "lean-ml-kem-ntt",
     "projectionsSHA256": "27aec7e0ce88946c33469aab98b4f7432cc520b36c0766f98393017cc4b4cb58",
     "record": "VectoredReplay.sample",
-    "revision": "8dde030cb4d9db1569b5f7932327c7255c6b7f60",
+    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
     "separations": 3
   },
   "vnni": {
@@ -1892,7 +1892,7 @@
     "project": "lean-quant-audit",
     "projectionsSHA256": "ffda15c0d5db9a63329199f0f9ec933fcaaac7a0d30c3bb4a70111f74b3b22ff",
     "record": "VNNIReplay.sample",
-    "revision": "44112a064c00a51d32451e6b24b7ec5b048396e6",
+    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
     "separations": 10
   },
   "wallet-delivery": {
@@ -1944,7 +1944,7 @@
     "project": "lean-wallet-calls",
     "projectionsSHA256": "0746c70edbdde22eb786a85708d20c6ab015e466db6612546b59ca7b89b2c5f9",
     "record": "DeliveryReplay.sample",
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97",
     "separations": 3
   },
   "window": {
@@ -2084,7 +2084,7 @@
     "project": "lean-stablehlo",
     "projectionsSHA256": "8b8d02e9deba88ffe45759f057db278a2de7cbd4d9540353b1d8377c16de53af",
     "record": "WindowReplay.sample",
-    "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
     "separations": 55
   },
   "workers": {
@@ -2246,7 +2246,7 @@
     "project": "lean-moe-routing",
     "projectionsSHA256": "9dc44299179f0804024d9c432bda037c50f6896315dcdc65dafcdf3fed72d7e9",
     "record": "WorkerReplay.sample",
-    "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
+    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
     "separations": 78
   }
 }

@@ -10,6 +10,7 @@ from .contrasts import contrasts
 from .derivations.review import pages as premise_pages
 from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
 from .joint_views import joint_views
+from .pair_cases import PAIRS
 from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock, read_json
 from .settlement import observations
 from .recordings import recordings
@@ -129,11 +130,13 @@ def catalog(rows: dict | None = None) -> str:
         "[Validation](README.md) · [复现说明](README.zh-CN.md) · "
         "[Examples](evidence/examples.json) · [Library audit](evidence/coverage.json)", "",
         f"**{len(rows)} repositories · {modules:,} modules · {thms:,} theorem declarations**", "",
-        "Run `lake build` in the linked revision before each command. A Lean file may pass silently. "
-        "The examples below were checked locally. You can also run "
-        "`python3 factory.py demo start` from the hub after cloning that route.", "",
-        "在对应版本的项目根目录先执行 `lake build`，再运行示例。Lean 文件通过时可以没有输出。"
-        "克隆入门路线后，也可在总仓库执行 `python3 factory.py demo start`。", "",
+        "Run each **Featured replay** from the LeanFactory root. The two commands fetch the pinned project "
+        "and check the comparison on its home page. Exit 0 means the expected results, including the rejection, "
+        "were reproduced. For **Library demo** and the commands that follow, change to the project root "
+        "and run `lake build` first. A Lean file may pass silently.", "",
+        "每个项目的**首页案例**都从 LeanFactory 根目录执行。两条命令分别下载锁定版本、复验对照记录。"
+        "退出码 0 表示复现了预期结果，包括反例被拒绝。要运行**库内演示**及后续命令，"
+        "请进入对应的项目目录，先运行 `lake build`。Lean 文件通过时可以没有输出。", "",
         "Each **L5** entry identifies one tested path, its assumptions, original files and the theorem used. "
         "See the [audit](evidence/README.md) for the grading criteria, "
         "[input substitution tests](evidence/certificates.json) and [live replays](evidence/SOURCES.md).", "",
@@ -144,10 +147,10 @@ def catalog(rows: dict | None = None) -> str:
         "The hub’s [joint proof](examples/README.md) is separate. "
         "计数含自动生成和私有引理，[联合证明](examples/README.zh-CN.md)单列。声明数量无法衡量标准覆盖率。", ""]
     lines.extend(["## Selected runs · 按路线复现", "",
-                  "| Selector | Example group · 组合 | Run order · 顺序 |", "|---|---|---|"])
+                  "| Route · 路线 | Run order · 顺序 |", "|---|---|"])
     for key, route in ROUTES.items():
         order = " → ".join(f"[{n.removeprefix('lean-')}](#{n})" for n in route.projects)
-        lines.append(f"| `{key}` | {route.en}<br>{route.zh} | {order} |")
+        lines.append(f"| `{key}`<br>{route.en}<br>{route.zh} | {order} |")
     lines.append("")
     for topic, (en, zh) in TOPICS.items():
         lines.extend([f"## {en} · {zh}", ""])
@@ -155,10 +158,16 @@ def catalog(rows: dict | None = None) -> str:
             if item["topic"] != topic:
                 continue
             status = " · ".join(GROUPS[item["group"]])
+            case = case_for(item)
+            label = case["label"]
             lines.extend([f"### {name}", "",
                           f"[`{item['revision'][:9]}`]({item['url']}) · [中文]({item['zhUrl']}) · "
                           f"{status} · {item['modules']} modules · {item['theorems']:,} declarations", "",
-                          item["en"] + "<br>", item["zh"], "",
+                          f"**Featured replay · 首页案例** `{label}` · "
+                          f"[Rejected input · 反例]({case['inputs'][2]['url']}) · "
+                          f"[Scope](evidence/PREMISES.md#{label}) · [前提](evidence/PREMISES.zh-CN.md#{label})", "",
+                          *replay_block(name, label), "", "**Library scope · 项目用途**", "",
+                          item["en"] + "<br>", item["zh"], "", "**Library demo · 库内演示**", "",
                           *run_lines(item)])
             if extra := item.get("integration"):
                 lines.extend(["**Implementation replay · 实现重放**", "", extra["en"] + "<br>", extra["zh"],
@@ -171,58 +180,156 @@ BEGIN = "<!-- begin generated directory -->"
 END = "<!-- end generated directory -->"
 
 
+def case_for(item: dict) -> dict:
+    """Each project features one checked comparison and its actual rejected input."""
+    cases = [p for p in item["certificate"]["profiles"] if "pair" in p]
+    if len(cases) != 1:
+        raise Failure(f"expected one featured comparison in {item['name']}")
+    case = cases[0]
+    spec = PAIRS[case["label"]]
+    if spec.project != item["name"] or [i["path"] for i in case["inputs"]] != [
+        spec.first, spec.second, spec.bad
+    ]:
+        raise Failure(f"unexpected comparison inputs in {item['name']}")
+    return case
+
+
+def replay_block(name: str, label: str) -> list[str]:
+    cmd = "python3 factory.py --root ../one-checkout \\"
+    return ["```sh", cmd, f"  clone {name} --https", cmd, f"  certify {name} --profile {label}", "```"]
+
+
+def first_replay(case: dict, zh: bool) -> list[str]:
+    """Use the observed rows of the two equivalent WHERE queries, not the alternate filter."""
+    good, _, bad = case["pair"]["observations"]
+    if (case["label"] != "groups" or good["scanRows"] != bad["scanRows"]
+            or good["full"] != bad["full"] or not good["accepted"] or bad["accepted"]
+            or good["lost"] or bad["lost"] != [3] or bad["unjustified"] != [1]):
+        raise Failure("review the midnight example after changing the DataFusion comparison")
+    scanned = good["scanRows"]
+    if zh:
+        lines = [
+            f"> **两条 DataFusion 查询都扫描了 {scanned} 行。其中一条漏掉了行号 3。**",
+            "",
+            "在同一份 Parquet 文件中，筛选 1970 年 1 月 3 日前（`R`）、日内时间为 01:00（`T`）的记录。"
+            "移动 `IS TRUE` 不应改变通过 `WHERE` 的行。",
+            "",
+            "| 过滤条件 | 保留组 | 扫描行数 | 返回行号 |",
+        ]
+    else:
+        lines = [
+            f"> **Both DataFusion queries scanned {scanned} rows. One missed row ID 3.**",
+            "",
+            "Select rows before 1970-01-03 (`R`) at 01:00 (`T`) in the same Parquet file. "
+            "Moving `IS TRUE` between conditions should preserve every `WHERE` match.",
+            "",
+            "| Filter | Groups | Scan | Row IDs |",
+        ]
+    lines.append("|---|---|---:|---|")
+    for i, sql, row in [(0, "R AND (T IS TRUE)", good), (2, "(R IS TRUE) AND T", bad)]:
+        groups = ", ".join(map(str, row["kept"]))
+        hits = ", ".join(map(str, row["hits"]))
+        lines.append(f"| [`{sql}`]({case['inputs'][i]['url']}) | {groups} | {row['scanRows']} | {hits} |")
+    lines.extend([
+        "",
+        "第 1 组从 23:00 跨到次日 02:00。只看两个端点的时刻，会漏掉中间的 01:00。"
+        "保留组号来自单独执行的扫描节点，返回行号来自完整查询。" if zh else
+        "Group 1 spans 23:00 to 02:00 the next day. Checking only the endpoints misses 01:00. "
+        "The scan node and the full query ran separately, yielding the group IDs and row IDs respectively.",
+        "",
+        "在总仓库根目录运行。需要 Git、Bash、Python 3.11+、C 编译器和 [Lean 4.35.0](lean-toolchain)，"
+        "无需安装 DataFusion。" if zh else
+        "Run from the hub root with Git, Bash, Python 3.11+, a C compiler and [Lean 4.35.0](lean-toolchain). "
+        "No DataFusion installation is needed.",
+        "",
+        *replay_block("lean-parquet", case["label"]),
+        "",
+        "`groups` 复验三份记录。总仓命令退出 0 表示两份正例通过，表中第二条查询"
+        "（`groups-unsafe.json`）按预期被拒绝。" if zh else
+        "`groups` checks three recordings. Exit 0 means both positive cases passed and the second query "
+        "in the table (`groups-unsafe.json`) was rejected as expected.",
+        "",
+        "[查看证明和假设](evidence/PREMISES.zh-CN.md#groups) · "
+        "[继续追踪 Arrow 写回](examples/scan.zh-CN.md)" if zh else
+        "[Inspect the proof and assumptions](evidence/PREMISES.md#groups) · "
+        "[Follow the rows into Arrow](examples/scan.md)",
+    ])
+    return lines
+
+
 def homepage(rows: dict, zh: bool) -> str:
     def link(name: str, short: bool = False) -> str:
         title = name.removeprefix("lean-") if short else name
         uri = rows[name]["zhUrl" if zh else "url"]
         return f"[{title}]({uri})"
 
+    lang = "zh" if zh else "en"
     count = len(rows)
     paths = sum(1 + len(row["certificate"]["profiles"]) for row in rows.values())
+    cases = {name: case_for(row) for name, row in rows.items()}
     archive = f"https://github.com/{OWNER}/LeanFactory/archive/refs/heads/main.zip"
     if zh:
-        intro = [
-            f"LeanFactory 汇集了 **{count} 个开源 Lean 4 验证库**，涵盖 AI 基础设施、数据系统、以太坊和密码学实现。",
-            "",
-            f"本仓库锁定各库的版本，提供统一命令，支持在本地[复验 {paths} 组证明](evidence/README.md)。"
-            "每个项目都能对照两份正例和一份反例。八条命令还有 24 份配套记录，"
-            "其中两次 KV 重排未通过检查，但 Lean 证明逐请求事件流依然相同。",
-            "",
-            "[运行手册](PROJECTS.md) · [正反例对照](evidence/COMPARISONS.md) · [从框架重新采集](evidence/SOURCES.md) · "
-            f"[下载离线黄页]({archive})，解压后打开 [directory.html](directory.html)",
-        ]
+        intro = (
+            f"用 **{count} 个 Lean 4 验证库** 检查模型训练、数据处理、以太坊交易和密码学实现。"
+            f"[本地复验 {paths} 项检查](evidence/README.md)。"
+        )
     else:
-        intro = [
-            f"LeanFactory brings together **{count} open-source Lean 4 verification libraries** for AI infrastructure, "
-            "data systems, Ethereum and cryptographic implementations.",
-            "",
-            f"This repository pins each library version and provides a single CLI to [replay {paths} proofs locally](evidence/README.md). "
-            "Each library has two successful recordings and a failure. Eight commands include 24 more recordings. "
-            "Two KV cache runs fail the routing check while provably preserving per-request event streams.",
-            "",
-            "[Run guide](PROJECTS.md) · [Compare recordings](evidence/COMPARISONS.md) · [Recapture framework data](evidence/SOURCES.md) · "
-            f"[Download the offline guide]({archive}) and open [directory.html](directory.html)",
-        ]
-    lines = [BEGIN, "", *intro, "", "<details>",
-             "<summary>推荐阅读路线</summary>" if zh else "<summary>Reading routes</summary>", ""]
-    for key, route in ROUTES.items():
-        path = " → ".join(link(n, short=True) for n in route.projects)
-        lines.append(f"- **{route.zh if zh else route.en}** · `{key}`<br>{path}")
-    lines.extend(["", "</details>", "", "## 按主题找项目" if zh else "## Browse by topic", ""])
+        intro = (
+            f"**{count} Lean 4 libraries** for AI infrastructure, data pipelines, Ethereum and cryptographic "
+            f"implementations. [Replay {paths} checks locally](evidence/README.md)."
+        )
+    lines = [BEGIN, "", intro, "", *first_replay(cases["lean-parquet"], zh), "",
+             "## 按主题找项目" if zh else "## Browse by topic", ""]
+    topics = [pair[int(zh)] for pair in TOPICS.values()]
+    lines.extend([
+        " · ".join(f"[{t}](#{t.lower().replace('&', '').replace(' ', '-')})" for t in topics),
+        "",
+        "每个项目都选取了[两份正例和一份反例](evidence/COMPARISONS.md)。"
+        "点击项目名看分步复现，点击“反例”看输入，点击“前提”看证明范围和仍需信任的部分。" if zh else
+        "Each project compares [two accepted inputs and one rejection](evidence/COMPARISONS.md). "
+        "Open a project for a walkthrough, **Input** for the rejected record or **Scope** for the assumptions.",
+        "",
+    ])
+    scope = "evidence/PREMISES.zh-CN.md" if zh else "evidence/PREMISES.md"
     for topic, labels in TOPICS.items():
         lines.extend(["### " + labels[int(zh)], "",
-                      "| 项目 | 可以检查什么 | 证明与演示 |" if zh else
-                      "| Project | What you can check | Proof & example |", "|---|---|---|"])
+                      "| 项目 | 能检查什么，实测发现了什么 |" if zh else
+                      "| Project | What to check and what the recording revealed |", "|---|---|"])
         for name, item in rows.items():
             if item["topic"] != topic:
                 continue
-            marker = "" if item["group"] == "existing" else " · " + GROUPS[item["group"]][int(zh)]
-            purpose = item["zh" if zh else "en"]
-            shown = item.get("integration", item)
-            lines.append(f"| {link(name)}{marker} | {purpose} | "
-                         f"[`{shown['theorem']}`]({shown['proofUrl']}) · "
-                         f"[{'运行' if zh else 'Run'}](PROJECTS.md#{name}) |")
+            case = cases[name]
+            replay = f"[{'运行' if zh else 'Run'}](PROJECTS.md#{name})"
+            record = f"[{'反例' if zh else 'Input'}]({case['inputs'][2]['url']})"
+            assumptions = f"[{'前提' if zh else 'Scope'}]({scope}#{case['label']})"
+            action, sep, finding = case[lang].partition("。" if zh else ". ")
+            if not sep or not finding or "|" in case[lang]:
+                raise Failure(f"expected a task and a finding in {name} ({lang})")
+            lines.append(f"| **{link(name)}**<br>{replay} · {record} · {assumptions} | "
+                         f"**{action}{sep.rstrip()}**<br>{finding} |")
         lines.append("")
+    lines.extend(["<details>", "<summary>推荐阅读路线</summary>" if zh else
+                  "<summary>Reading routes</summary>", ""])
+    for key, route in ROUTES.items():
+        path = " → ".join(link(n, short=True) for n in route.projects)
+        lines.append(f"- **{route.zh if zh else route.en}** · `{key}`<br>{path}")
+    lines.extend(["", "</details>", "", "<details>",
+                  "<summary>项目用途与代表性定理</summary>" if zh else
+                  "<summary>Library capabilities and selected theorems</summary>", "",
+                  "每个项目选列一条定理。`demo` 实际执行的示例见[运行手册](PROJECTS.md)，"
+                  "上方实测案例的证明见各行的“前提”。" if zh else
+                  "Each project links to one theorem. The [run guide](PROJECTS.md) lists the commands that `demo` runs. "
+                  "For the featured comparisons above, follow **Scope** in each row.",
+                  ""])
+    for name, item in rows.items():
+        shown = item.get("integration", item)
+        lines.append(f"- **{link(name, short=True)}** · "
+                     f"[`{shown['theorem']}`]({shown['proofUrl']})<br>{item[lang]}")
+    lines.extend(["", "</details>", "",
+                  f"[从框架重新采集](evidence/SOURCES.md) · [下载离线黄页]({archive})，解压后打开 "
+                  "[directory.html](directory.html)" if zh else
+                  f"[Recapture framework data](evidence/SOURCES.md) · [Download the offline guide]({archive}) "
+                  "and open [directory.html](directory.html)", ""])
     return "\n".join([*lines, END])
 
 

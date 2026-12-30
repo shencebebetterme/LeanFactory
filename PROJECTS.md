@@ -4,9 +4,9 @@
 
 **24 repositories · 622 modules · 21,859 theorem declarations**
 
-Run `lake build` in the linked revision before each command. A Lean file may pass silently. The examples below were checked locally. You can also run `python3 factory.py demo start` from the hub after cloning that route.
+Run each **Featured replay** from the LeanFactory root. The two commands fetch the pinned project and check the comparison on its home page. Exit 0 means the expected results, including the rejection, were reproduced. For **Library demo** and the commands that follow, change to the project root and run `lake build` first. A Lean file may pass silently.
 
-在对应版本的项目根目录先执行 `lake build`，再运行示例。Lean 文件通过时可以没有输出。克隆入门路线后，也可在总仓库执行 `python3 factory.py demo start`。
+每个项目的**首页案例**都从 LeanFactory 根目录执行。两条命令分别下载锁定版本、复验对照记录。退出码 0 表示复现了预期结果，包括反例被拒绝。要运行**库内演示**及后续命令，请进入对应的项目目录，先运行 `lake build`。Lean 文件通过时可以没有输出。
 
 Each **L5** entry identifies one tested path, its assumptions, original files and the theorem used. See the [audit](evidence/README.md) for the grading criteria, [input substitution tests](evidence/certificates.json) and [live replays](evidence/SOURCES.md).
 
@@ -16,28 +16,41 @@ Counts cover all audited library modules, including generated and private lemmas
 
 ## Selected runs · 按路线复现
 
-| Selector | Example group · 组合 | Run order · 顺序 |
-|---|---|---|
-| `replay` | Recheck a packed Llama batch and a local ERC-20 delivery<br>重放 Llama 打包训练和本地 ERC-20 交付 | [lora](#lean-lora) → [safetensors](#lean-safetensors) → [resharding](#lean-resharding) → [seq-packing](#lean-seq-packing) → [wallet-calls](#lean-wallet-calls) → [erc7683](#lean-erc7683) |
-| `parallel` | From gradient normalization to expert dispatch and return<br>从梯度归一化读到专家分发与回传 | [seq-packing](#lean-seq-packing) → [collectives](#lean-collectives) → [moe-routing](#lean-moe-routing) |
-| `scan` | Follow Parquet row IDs through filtering and nested Arrow writes<br>从 Parquet 行号追到过滤与 Arrow 嵌套写回 | [parquet](#lean-parquet) → [apache-arrow](#lean-apache-arrow) |
-| `branch` | Compare wallet confirmations with a receipt scan after a chain reorganization<br>链重组后，对照钱包确认与收据区间查询 | [wallet-calls](#lean-wallet-calls) → [reorg](#lean-reorg) |
-| `start` | Start with a wrong address, then follow a token to an expert<br>从读错地址开始，跟着一个 token 找到专家 | [ai-labs](#lean-ai-labs) → [dlpack](#lean-dlpack) → [moe-routing](#lean-moe-routing) |
-| `finetune` | Pack examples, merge a LoRA adapter and reload the checkpoint<br>打包样本、合并 LoRA 适配器，再换分片加载权重 | [seq-packing](#lean-seq-packing) → [lora](#lean-lora) → [resharding](#lean-resharding) |
-| `release` | Follow a checkpoint through conversion, repair and routing<br>从权重文件一路读到格式转换、修复与路由 | [safetensors](#lean-safetensors) → [mxfp4-convert](#lean-mxfp4-convert) → [quant-audit](#lean-quant-audit) → [moe-routing](#lean-moe-routing) |
-| `ledger` | Read wallet traces, orders and share accounting<br>从钱包批次读到订单结算、预算与金库份额 | [wallet-calls](#lean-wallet-calls) → [erc7683](#lean-erc7683) → [agent-payments](#lean-agent-payments) → [reorg](#lean-reorg) → [erc-vaults](#lean-erc-vaults) |
-| `source` | Go from finite tables to an implementation proof<br>从有限查表读到实现正确性证明 | [crypto-tactics](#lean-crypto-tactics) → [ml-dsa-codec](#lean-ml-dsa-codec) → [ml-kem-ntt](#lean-ml-kem-ntt) |
+| Route · 路线 | Run order · 顺序 |
+|---|---|
+| `replay`<br>Recheck a packed Llama batch and a local ERC-20 delivery<br>重放 Llama 打包训练和本地 ERC-20 交付 | [lora](#lean-lora) → [safetensors](#lean-safetensors) → [resharding](#lean-resharding) → [seq-packing](#lean-seq-packing) → [wallet-calls](#lean-wallet-calls) → [erc7683](#lean-erc7683) |
+| `parallel`<br>From gradient normalization to expert dispatch and return<br>从梯度归一化读到专家分发与回传 | [seq-packing](#lean-seq-packing) → [collectives](#lean-collectives) → [moe-routing](#lean-moe-routing) |
+| `scan`<br>Follow Parquet row IDs through filtering and nested Arrow writes<br>从 Parquet 行号追到过滤与 Arrow 嵌套写回 | [parquet](#lean-parquet) → [apache-arrow](#lean-apache-arrow) |
+| `branch`<br>Compare wallet confirmations with a receipt scan after a chain reorganization<br>链重组后，对照钱包确认与收据区间查询 | [wallet-calls](#lean-wallet-calls) → [reorg](#lean-reorg) |
+| `start`<br>Start with a wrong address, then follow a token to an expert<br>从读错地址开始，跟着一个 token 找到专家 | [ai-labs](#lean-ai-labs) → [dlpack](#lean-dlpack) → [moe-routing](#lean-moe-routing) |
+| `finetune`<br>Pack examples, merge a LoRA adapter and reload the checkpoint<br>打包样本、合并 LoRA 适配器，再换分片加载权重 | [seq-packing](#lean-seq-packing) → [lora](#lean-lora) → [resharding](#lean-resharding) |
+| `release`<br>Follow a checkpoint through conversion, repair and routing<br>从权重文件一路读到格式转换、修复与路由 | [safetensors](#lean-safetensors) → [mxfp4-convert](#lean-mxfp4-convert) → [quant-audit](#lean-quant-audit) → [moe-routing](#lean-moe-routing) |
+| `ledger`<br>Read wallet traces, orders and share accounting<br>从钱包批次读到订单结算、预算与金库份额 | [wallet-calls](#lean-wallet-calls) → [erc7683](#lean-erc7683) → [agent-payments](#lean-agent-payments) → [reorg](#lean-reorg) → [erc-vaults](#lean-erc-vaults) |
+| `source`<br>Go from finite tables to an implementation proof<br>从有限查表读到实现正确性证明 | [crypto-tactics](#lean-crypto-tactics) → [ml-dsa-codec](#lean-ml-dsa-codec) → [ml-kem-ntt](#lean-ml-kem-ntt) |
 
 ## Training & teaching · 训练与教学
 
 ### lean-collectives
 
-[`274a5507d`](https://github.com/shencebebetterme/lean-collectives/tree/274a5507deeb18819d586604eb2525e31e7fe98b) · [中文](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/README.zh-CN.md) · New · 新建 · 2 modules · 276 declarations
+[`bdbca11a4`](https://github.com/shencebebetterme/lean-collectives/tree/bdbca11a4524680da9047789a8194b87769707af) · [中文](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/README.zh-CN.md) · New · 新建 · 2 modules · 276 declarations
+
+**Featured replay · 首页案例** `overlap` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/overlap-cycle.json) · [Scope](evidence/PREMISES.md#overlap) · [前提](evidence/PREMISES.zh-CN.md#overlap)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-collectives --https
+python3 factory.py --root ../one-checkout \
+  certify lean-collectives --profile overlap
+```
+
+**Library scope · 项目用途**
 
 Check six Gloo operations across three ranks, including uneven AllToAll splits and per-element delivery.<br>
 重放三个进程的六种 Gloo 通信，检查不等长 AllToAll 切分与逐元素传输。
 
-[`accepted_semantics`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/Collectives.lean#L504) · [`examples/gloo.json`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/examples/gloo.json)
+**Library demo · 库内演示**
+
+[`accepted_semantics`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/Collectives.lean#L504) · [`examples/gloo.json`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/gloo.json)
 
 ```sh
 .lake/build/bin/collectives examples/gloo.json
@@ -45,7 +58,7 @@ Check six Gloo operations across three ranks, including uneven AllToAll splits a
 
 Exit 0 · 退出码 0 · `"rounds":6`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/examples/bad-split.json) · The sender and receiver disagree on the size of one transfer.<br>同一条传输的收发两端记录了不同的元素数。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/bad-split.json) · The sender and receiver disagree on the size of one transfer.<br>同一条传输的收发两端记录了不同的元素数。
 
 ```sh
 .lake/build/bin/collectives examples/bad-split.json
@@ -58,9 +71,9 @@ Expected exit 1 · 预期退出码 1 · `send/recv count`
 Element semantics of six operations in one completed integer Gloo group. Assumes ordered, complete records and in-range sums. Progress and backend implementation are outside the proof.<br>
 一个已完成 Gloo 进程组内六种整数通信的逐元素语义。假定记录有序完整、求和不溢出。未证明通信进度和后端实现。
 
-[`Collectives.accepted_semantics`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/Collectives.lean#L504) · 4 certificate declarations · 证书定理声明
+[`Collectives.accepted_semantics`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/Collectives.lean#L504) · 4 certificate declarations · 证书定理声明
 
-[`examples/gloo.json`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/examples/gloo.json)
+[`examples/gloo.json`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/gloo.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -97,9 +110,9 @@ def changed := { Replay.capture with ranks := Replay.capture.ranks.modify 0 fun 
 Check progress across three overlapping Gloo groups under blocking waits. Rank 0 hits a 150 ms timeout, submits the missing call and retries. All six group observations match the good run.<br>
 检查三个重叠 Gloo 子组在阻塞等待模型下能否推进。rank 0 等待 150 毫秒超时，补交缺失调用后重试，六次组内通信的观测与正例完全一致。
 
-[`Collectives.Overlap.sound`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/Overlap.lean#L446) · [Audit · 核验](evidence/profiles.json)
+[`Collectives.Overlap.sound`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/Overlap.lean#L446) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/overlap.json`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/examples/overlap.json) · [`examples/overlap-alt.json`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/examples/overlap-alt.json) · [`examples/overlap-cycle.json`](https://github.com/shencebebetterme/lean-collectives/blob/274a5507deeb18819d586604eb2525e31e7fe98b/examples/overlap-cycle.json)
+[`examples/overlap.json`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/overlap.json) · [`examples/overlap-alt.json`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/overlap-alt.json) · [`examples/overlap-cycle.json`](https://github.com/shencebebetterme/lean-collectives/blob/bdbca11a4524680da9047789a8194b87769707af/examples/overlap-cycle.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -150,12 +163,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-ai-labs
 
-[`0d2a1a218`](https://github.com/shencebebetterme/lean-ai-labs/tree/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1) · [中文](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/README.zh-CN.md) · Existing · 已有 · 37 modules · 690 declarations
+[`e194a3678`](https://github.com/shencebebetterme/lean-ai-labs/tree/e194a367848575ab1649397b5c38721dad634e11) · [中文](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/README.zh-CN.md) · Existing · 已有 · 37 modules · 690 declarations
+
+**Featured replay · 首页案例** `batchnorm` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/batchnorm/checkpoint.json) · [Scope](evidence/PREMISES.md#batchnorm) · [前提](evidence/PREMISES.zh-CN.md#batchnorm)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-ai-labs --https
+python3 factory.py --root ../one-checkout \
+  certify lean-ai-labs --profile batchnorm
+```
+
+**Library scope · 项目用途**
 
 Explore eight labs, from nine GPU address probes to a seeded gradient check on PyTorch FX data.<br>
 八个教学实验，从九组 GPU 地址探针到 PyTorch FX 带种子梯度复验。
 
-[`need_nine`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniGPU/LowerBound.lean#L51) · [`MiniGPU/Demo.lean`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniGPU/Demo.lean)
+**Library demo · 库内演示**
+
+[`need_nine`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniGPU/LowerBound.lean#L51) · [`MiniGPU/Demo.lean`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniGPU/Demo.lean)
 
 ```sh
 lake exe academy MiniGPU
@@ -163,7 +189,7 @@ lake exe academy MiniGPU
 
 Exit 0 · 退出码 0 · `different_addresses = 504`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/bad-gradient.json) · A backward hook changes a gradient from 47 to 5 while the value remains −24.<br>反向传播钩子把梯度从 47 改成 5，前向值仍为 −24。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/bad-gradient.json) · A backward hook changes a gradient from 47 to 5 while the value remains −24.<br>反向传播钩子把梯度从 47 改成 5，前向值仍为 −24。
 
 ```sh
 python3 scripts/autodiff.py examples/bad-gradient.json
@@ -176,9 +202,9 @@ Expected exit 1 · 预期退出码 1 · `"observed": [5, -29]`
 Seeded gradient increments for scalar FX addition and multiplication. Seven more CPU experiments test layout, strided views, E2M1, attention, signed division, Gloo and cache writes. Extraction and general floating-point rounding remain external.<br>
 标量加乘 FX 图的带种子梯度增量。另有七组 CPU 实验核验布局、步长视图、E2M1、注意力、有符号除法、Gloo 和缓存写入。未证明导出、通用浮点舍入或 GPU 执行。
 
-[`MiniAutodiff.Capture.check_iff`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniAutodiff/Capture.lean#L100) · 3 certificate declarations · 证书定理声明
+[`MiniAutodiff.Capture.check_iff`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniAutodiff/Capture.lean#L100) · 3 certificate declarations · 证书定理声明
 
-[`examples/autodiff.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/autodiff.json)
+[`examples/autodiff.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/autodiff.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -213,9 +239,9 @@ def changed := { Recorded.c with observed := Recorded.c.observed.modify 0 (· + 
 Nine CPU tensor probes identify one fixed scale address per slot. Row-major reads displace 504 slots.<br>
 九轮 CPU 张量探针确定每个位置的固定读取地址。按行读取导致 504 个位置错位。
 
-[`MiniGPU.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniGPU/Capture.lean#L26) · [Audit · 核验](evidence/profiles.json)
+[`MiniGPU.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniGPU/Capture.lean#L26) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniGPU.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniGPU.json) · [`examples/observations/MiniGPU-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniGPU-bad.json)
+[`examples/observations/MiniGPU.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniGPU.json) · [`examples/observations/MiniGPU-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniGPU-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -242,9 +268,9 @@ Observed.conclusion : MiniGPU.Capture.Spec Observed.sample
 Two basis queries determine all integer scores for the measured strided view.<br>
 用两组基向量的观测推导给定步长视图的任意整数查询得分。
 
-[`MiniTensor.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniTensor/Capture.lean#L23) · [Audit · 核验](evidence/profiles.json)
+[`MiniTensor.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniTensor/Capture.lean#L23) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniTensor.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniTensor.json) · [`examples/observations/MiniTensor-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniTensor-bad.json)
+[`examples/observations/MiniTensor.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniTensor.json) · [`examples/observations/MiniTensor-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniTensor-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -271,9 +297,9 @@ Observed.conclusion : MiniTensor.Capture.Spec Observed.sample
 Check nearest-even E2M1 rounding on 98 observed codes, including both signs of zero.<br>
 核验含正负零的 98 个 E2M1 观测码及最近偶数舍入。
 
-[`MiniFloat.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniFloat/Capture.lean#L23) · [Audit · 核验](evidence/profiles.json)
+[`MiniFloat.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniFloat/Capture.lean#L23) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniFloat.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniFloat.json) · [`examples/observations/MiniFloat-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniFloat-bad.json)
+[`examples/observations/MiniFloat.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniFloat.json) · [`examples/observations/MiniFloat-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniFloat-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -300,9 +326,9 @@ Observed.conclusion : MiniFloat.Capture.Spec Observed.sample
 Compare all signed bytes through compiled C. Right shift disagrees on 64 negative odd inputs.<br>
 穷举已编译 C 函数的有符号字节输入，右移替代除法错在 64 个负奇数上。
 
-[`MiniCompiler.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniCompiler/Capture.lean#L20) · [Audit · 核验](evidence/profiles.json)
+[`MiniCompiler.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniCompiler/Capture.lean#L20) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniCompiler.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniCompiler.json) · [`examples/observations/MiniCompiler-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniCompiler-bad.json)
+[`examples/observations/MiniCompiler.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniCompiler.json) · [`examples/observations/MiniCompiler-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniCompiler-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -329,9 +355,9 @@ Observed.conclusion : MiniCompiler.Capture.Spec Observed.sample
 Four Gloo ranks finish with equal sums under both strides. Their intermediate observations differ 18 times.<br>
 四进程 Gloo 两种步长的最终和相同，中间观测有 18 处差异。
 
-[`MiniCollectives.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniCollectives/Capture.lean#L28) · [Audit · 核验](evidence/profiles.json)
+[`MiniCollectives.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniCollectives/Capture.lean#L28) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniCollectives.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniCollectives.json) · [`examples/observations/MiniCollectives-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniCollectives-bad.json)
+[`examples/observations/MiniCollectives.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniCollectives.json) · [`examples/observations/MiniCollectives-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniCollectives-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -358,9 +384,9 @@ Observed.conclusion : MiniCollectives.Capture.Spec Observed.sample
 Two exact masked chunks. Omitting rescaling changes the ratio from −4/5 to +1.<br>
 两个带遮蔽的精确分块，遗漏重缩放后比值由 −4/5 变成 +1。
 
-[`MiniAttention.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniAttention/Capture.lean#L31) · [Audit · 核验](evidence/profiles.json)
+[`MiniAttention.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniAttention/Capture.lean#L31) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniAttention.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniAttention.json) · [`examples/observations/MiniAttention-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniAttention-bad.json)
+[`examples/observations/MiniAttention.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniAttention.json) · [`examples/observations/MiniAttention-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniAttention-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -387,9 +413,9 @@ Observed.conclusion : MiniAttention.Capture.Spec Observed.sample
 One shared-page write. Check every physical lane and derive that the other logical view is unchanged.<br>
 一次共享页写入，核对每个物理位置并推出另一个逻辑视图保持不变。
 
-[`MiniKVCache.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniKVCache/Capture.lean#L34) · [Audit · 核验](evidence/profiles.json)
+[`MiniKVCache.Capture.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniKVCache/Capture.lean#L34) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/observations/MiniKVCache.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniKVCache.json) · [`examples/observations/MiniKVCache-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/observations/MiniKVCache-bad.json)
+[`examples/observations/MiniKVCache.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniKVCache.json) · [`examples/observations/MiniKVCache-bad.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/observations/MiniKVCache-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -413,12 +439,12 @@ Observed.conclusion : MiniKVCache.Capture.Spec Observed.sample
 
 <details><summary>batchnorm · MiniAutodiff.BatchNorm.sound</summary>
 
-Rebuild every PyTorch BatchNorm1d buffer from pairwise distances. Checkpointing the layer preserves all 14 training ticks but counts four logical batches twice and changes all four evaluation ticks.<br>
-用样本两两差值重建 PyTorch BatchNorm1d 各步状态。整层激活检查点重算使四个逻辑批次计数翻倍，14 个训练输出刻度仍相同，4 个评估刻度全部改变。
+Rebuild PyTorch BatchNorm1d state from the initial buffers and ordered batches. Checkpointing the layer preserves all 14 training ticks but counts four logical batches twice and changes all four evaluation ticks.<br>
+从初态和有序批次重建 PyTorch BatchNorm1d 各步状态。整层激活检查点重算使四个逻辑批次计数翻倍，14 个训练输出刻度仍相同，4 个评估刻度全部改变。
 
-[`MiniAutodiff.BatchNorm.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/MiniAutodiff/BatchNorm.lean#L207) · [Audit · 核验](evidence/profiles.json)
+[`MiniAutodiff.BatchNorm.sound`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/MiniAutodiff/BatchNorm.lean#L207) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/batchnorm/direct.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/batchnorm/direct.json) · [`examples/batchnorm/cumulative.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/batchnorm/cumulative.json) · [`examples/batchnorm/checkpoint.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1/examples/batchnorm/checkpoint.json)
+[`examples/batchnorm/direct.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/batchnorm/direct.json) · [`examples/batchnorm/cumulative.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/batchnorm/cumulative.json) · [`examples/batchnorm/checkpoint.json`](https://github.com/shencebebetterme/lean-ai-labs/blob/e194a367848575ab1649397b5c38721dad634e11/examples/batchnorm/checkpoint.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -469,12 +495,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-seq-packing
 
-[`43787e106`](https://github.com/shencebebetterme/lean-seq-packing/tree/43787e1061bbd5e403dba92a493916d485957b08) · [中文](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/README.zh-CN.md) · Extended · 扩展 · 20 modules · 593 declarations
+[`cd3bff744`](https://github.com/shencebebetterme/lean-seq-packing/tree/cd3bff7443a3f9d7897119067fc2aaa8f0211a97) · [中文](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/README.zh-CN.md) · Extended · 扩展 · 20 modules · 593 declarations
+
+**Featured replay · 首页案例** `kv-decode` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/kv/stale.json) · [Scope](evidence/PREMISES.md#kv-decode) · [前提](evidence/PREMISES.zh-CN.md#kv-decode)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-seq-packing --https
+python3 factory.py --root ../one-checkout \
+  certify lean-seq-packing --profile kv-decode
+```
+
+**Library scope · 项目用途**
 
 Check TRL packing, Llama attention isolation and shifted supervision. Check the normalized DDP loss and all 64 probe gradients.<br>
 检查 TRL 打包、Llama 注意力隔离和移位监督，核对 DDP 归一化损失和全部 64 个探针梯度。
 
-[`source_mean`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/Packing/Measured.lean#L283) · [`examples/measured/ddp.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/measured/ddp.json)
+**Library demo · 库内演示**
+
+[`source_mean`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/Packing/Measured.lean#L283) · [`examples/measured/ddp.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/measured/ddp.json)
 
 ```sh
 .lake/build/bin/window --measured examples/measured/ddp.json
@@ -482,7 +521,7 @@ Check TRL packing, Llama attention isolation and shifted supervision. Check the 
 
 Exit 0 · 退出码 0 · `"global_count":5`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/local-mean.json) · A local mean gives the wrong weight to ranks with fewer supervised tokens.<br>按本地均值计算使监督 token 较少的进程权重偏高。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/local-mean.json) · A local mean gives the wrong weight to ranks with fewer supervised tokens.<br>按本地均值计算使监督 token 较少的进程权重偏高。
 
 ```sh
 lake exe window examples/local-mean.json
@@ -495,7 +534,7 @@ Expected exit 1 · 预期退出码 1 · `denominator`
 Replay TRL packing, assistant labels and shifted targets across three bins.<br>
 重放 TRL 打包、助手掩码和标签移位，核对三个窗口各自的监督项。
 
-[`objective_equivalence`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/Packing/SFT/Objective.lean#L115) · [`examples/sft/trl.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/sft/trl.json)
+[`objective_equivalence`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/Packing/SFT/Objective.lean#L115) · [`examples/sft/trl.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/sft/trl.json)
 
 ```sh
 .lake/build/bin/packing --sft examples/sft/trl.json
@@ -503,7 +542,7 @@ Replay TRL packing, assistant labels and shifted targets across three bins.<br>
 
 Exit 0 · 退出码 0 · `"bin_supervised":[4,3,0]`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/sft/all-ones.json) · An all-ones mask lets position 6 attend to the previous sample.<br>全 1 掩码让位置 6 看到了前一条样本。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/sft/all-ones.json) · An all-ones mask lets position 6 attend to the previous sample.<br>全 1 掩码让位置 6 看到了前一条样本。
 
 ```sh
 .lake/build/bin/packing --sft examples/sft/all-ones.json
@@ -516,9 +555,9 @@ Expected exit 1 · 预期退出码 1 · `"field":"trace.first_key"`
 Source-token loss and 64 measured gradient coordinates in an 8 × 8 DDP probe on a 10⁻¹² grid. The general normalization result assumes exact linear averaging.<br>
 8 × 8 DDP 探针从原始 token 对推出损失和 64 个实测梯度坐标，网格为 10⁻¹²。一般归一化定理假设精确线性平均。
 
-[`Packing.Measured.source_mean`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/Packing/Measured.lean#L283) · 6 certificate declarations · 证书定理声明
+[`Packing.Measured.source_mean`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/Packing/Measured.lean#L283) · 6 certificate declarations · 证书定理声明
 
-[`examples/measured/ddp.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/measured/ddp.json)
+[`examples/measured/ddp.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/measured/ddp.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -569,9 +608,9 @@ def changed := { MeasuredReplay.probe with ranks := MeasuredReplay.probe.ranks.m
 Follow Llama DynamicCache through left padding, a row swap, chunked decoding and compaction. Skipping the last layer's swap changes 40 of 80 logits but preserves all ten greedy choices.<br>
 跟踪 Llama DynamicCache 的左填充、行交换、分块解码与缩批。漏掉最后一层的行交换，80 个 logit 中有 40 个改变，10 次贪心选择却全部相同。
 
-[`Packing.KV.decode_equivalence`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/Packing/KV.lean#L433) · [Audit · 核验](evidence/profiles.json)
+[`Packing.KV.decode_equivalence`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/Packing/KV.lean#L433) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/kv/swap.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/swap.json) · [`examples/kv/compact.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/compact.json) · [`examples/kv/stale.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/43787e1061bbd5e403dba92a493916d485957b08/examples/kv/stale.json)
+[`examples/kv/swap.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/kv/swap.json) · [`examples/kv/compact.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/kv/compact.json) · [`examples/kv/stale.json`](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/kv/stale.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -627,12 +666,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-lora
 
-[`1e172845c`](https://github.com/shencebebetterme/lean-lora/tree/1e172845c65b30f3ff1d759e84c5f9e38d4347ac) · [中文](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/README.zh-CN.md) · Existing · 已有 · 9 modules · 128 declarations
+[`875e25e44`](https://github.com/shencebebetterme/lean-lora/tree/875e25e44dca918b471f59b521c8c7cc9a35cdc0) · [中文](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/README.zh-CN.md) · Existing · 已有 · 9 modules · 128 declarations
+
+**Featured replay · 首页案例** `mixed` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/mixed-bad.json) · [Scope](evidence/PREMISES.md#mixed) · [前提](evidence/PREMISES.zh-CN.md#mixed)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-lora --https
+python3 factory.py --root ../one-checkout \
+  certify lean-lora --profile mixed
+```
+
+**Library scope · 项目用途**
 
 Check a PEFT LoRA merge in either weight layout. Exact outputs agree, but the FP16 example gives 6144 vs 6148.<br>
 检查两种权重布局下的 PEFT LoRA 合并。精确算术下输出等价，FP16 样例却得到 6144 和 6148。
 
-[`accepts_iff_all_inputs`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/Lora/Merge.lean#L136) · [`examples/conv1d/case.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/case.json)
+**Library demo · 库内演示**
+
+[`accepts_iff_all_inputs`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/Lora/Merge.lean#L136) · [`examples/conv1d/case.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/case.json)
 
 ```sh
 lake exe lora examples/conv1d/case.json
@@ -640,7 +692,7 @@ lake exe lora examples/conv1d/case.json
 
 Exit 0 · 退出码 0 · `"scale":"3/2"`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/bad/hidden-weight.json) · The supplied input hides a wrong coefficient. A basis vector exposes it.<br>给定输入未触及错误权重，换成基向量就能发现。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/bad/hidden-weight.json) · The supplied input hides a wrong coefficient. A basis vector exposes it.<br>给定输入未触及错误权重，换成基向量就能发现。
 
 ```sh
 lake exe lora examples/bad/hidden-weight.json
@@ -653,9 +705,9 @@ Expected exit 1 · 预期退出码 1 · `"witness_input":["0","0","1"]`
 One PEFT projection, six original files, exact rational comparison of stored weights and observed outputs. Trusts tensor selection and capture. Arbitrary floating-point rounding is outside scope.<br>
 一层 PEFT 投影的六份原文件。按精确有理数核对实存权重和输出。信任张量选择与采集，未覆盖任意浮点舍入。
 
-[`Lora.Peft.certified`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/Lora/Peft.lean#L107) · 23 certificate declarations · 证书定理声明
+[`Lora.Peft.certified`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/Lora/Peft.lean#L107) · 23 certificate declarations · 证书定理声明
 
-[`examples/conv1d/input.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/input.json) · [`examples/conv1d/adapter_config.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/adapter_config.json) · [`examples/conv1d/base.safetensors`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/base.safetensors) · [`examples/conv1d/adapter_model.safetensors`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/adapter_model.safetensors) · [`examples/conv1d/peft_merged.safetensors`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/peft_merged.safetensors) · [`examples/conv1d/run.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/conv1d/run.json)
+[`examples/conv1d/input.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/input.json) · [`examples/conv1d/adapter_config.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/adapter_config.json) · [`examples/conv1d/base.safetensors`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/base.safetensors) · [`examples/conv1d/adapter_model.safetensors`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/adapter_model.safetensors) · [`examples/conv1d/peft_merged.safetensors`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/peft_merged.safetensors) · [`examples/conv1d/run.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/conv1d/run.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -690,9 +742,9 @@ def changed := { captured with candidate := captured.candidate.modify 4 (fun w =
 Check PEFT mixed adapters and the active stack on one linear layer. Two misrouted rows preserve all 60 measured outputs. A basis input separates the rational maps, giving 3/2 versus 7/2.<br>
 检查单层 PEFT 混批和多适配器合并。两行错派仍保留全部 60 个实测输出，换成基向量后有理数映射分别给出 3/2 与 7/2。
 
-[`Lora.Mixed.sound`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/Lora/Mixed.lean#L236) · [Audit · 核验](evidence/profiles.json)
+[`Lora.Mixed.sound`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/Lora/Mixed.lean#L236) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/mixed.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/mixed.json) · [`examples/mixed-reversed.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/mixed-reversed.json) · [`examples/mixed-bad.json`](https://github.com/shencebebetterme/lean-lora/blob/1e172845c65b30f3ff1d759e84c5f9e38d4347ac/examples/mixed-bad.json)
+[`examples/mixed.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/mixed.json) · [`examples/mixed-reversed.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/mixed-reversed.json) · [`examples/mixed-bad.json`](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/mixed-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -743,12 +795,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-resharding
 
-[`705b9e705`](https://github.com/shencebebetterme/lean-resharding/tree/705b9e705c77e1ab2a4bec54c759c01d04e62090) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/README.zh-CN.md) · Extended · 扩展 · 20 modules · 452 declarations
+[`3a463d860`](https://github.com/shencebebetterme/lean-resharding/tree/3a463d860c070260e4dcf848d63b313bfe4921a6) · [中文](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/README.zh-CN.md) · Extended · 扩展 · 20 modules · 452 declarations
+
+**Featured replay · 首页案例** `continuation` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/continuation/rng-drift.json) · [Scope](evidence/PREMISES.md#continuation) · [前提](evidence/PREMISES.zh-CN.md#continuation)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-resharding --https
+python3 factory.py --root ../one-checkout \
+  certify lean-resharding --profile continuation
+```
+
+**Library scope · 项目用途**
 
 Check Hugging Face index routes and PyTorch DCP restore bytes. Match AdamW state by parameter name.<br>
 核对 Hugging Face 索引和 PyTorch DCP 恢复的每个字节，再按参数名检查 AdamW 状态。
 
-[`next_sharded`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/Reshard/Optimizer.lean#L265) · [`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/optimizer/adam.json)
+**Library demo · 库内演示**
+
+[`next_sharded`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/Reshard/Optimizer.lean#L265) · [`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/optimizer/adam.json)
 
 ```sh
 .lake/build/bin/resume check examples/optimizer/adam.json
@@ -756,7 +821,7 @@ Check Hugging Face index routes and PyTorch DCP restore bytes. Match AdamW state
 
 Exit 0 · 退出码 0 · `"valid":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/optimizer/positional.json) · Positional loading swaps the states of equal-shaped parameters.<br>按位置加载时，同形参数的优化器状态被互换。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/optimizer/positional.json) · Positional loading swaps the states of equal-shaped parameters.<br>按位置加载时，同形参数的优化器状态被互换。
 
 ```sh
 .lake/build/bin/resume check examples/optimizer/positional.json
@@ -769,7 +834,7 @@ Expected exit 1 · 预期退出码 1 · `optimizer state came from`
 Follow a rank-local PyTorch DTensor value to a byte of a Hugging Face shard.<br>
 把 PyTorch DTensor 的进程局部值追溯到 Hugging Face 分片里的具体字节。
 
-[`verify_byte`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/Reshard/Dense.lean#L177) · [`examples/hf/restore.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/hf/restore.json)
+[`verify_byte`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/Reshard/Dense.lean#L177) · [`examples/hf/restore.json`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/hf/restore.json)
 
 ```sh
 .lake/build/bin/reshard restore examples/hf/restore.json examples/hf/model.safetensors.index.json
@@ -777,7 +842,7 @@ Follow a rank-local PyTorch DTensor value to a byte of a Hugging Face shard.<br>
 
 Exit 0 · 退出码 0 · `"values_checked":85`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/hf/swapped.index.json) · The reader still loads the weights after two index entries trade files.<br>索引把两项权重指向了对方的文件，读取器依然能恢复原值。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/hf/swapped.index.json) · The reader still loads the weights after two index entries trade files.<br>索引把两项权重指向了对方的文件，读取器依然能恢复原值。
 
 ```sh
 .lake/build/bin/reshard restore examples/hf/restore.json examples/hf/swapped.index.json
@@ -790,9 +855,9 @@ Expected exit 1 · 预期退出码 1 · `"reason":"index_mismatch"`
 AdamW identity and reassembled shard updates. Requires complete named state and identical inputs, RNG and deterministic arithmetic. The CPU test uses two logical ranks.<br>
 按参数名核对 AdamW 状态，证明各分片独立更新后重组等价。假定记录完整、输入和随机状态相同、算术确定。CPU 实验使用两个逻辑进程。
 
-[`Reshard.Optimizer.next_sharded`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/Reshard/Optimizer.lean#L265) · 5 certificate declarations · 证书定理声明
+[`Reshard.Optimizer.next_sharded`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/Reshard/Optimizer.lean#L265) · 5 certificate declarations · 证书定理声明
 
-[`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/optimizer/adam.json)
+[`examples/optimizer/adam.json`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/optimizer/adam.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -848,9 +913,9 @@ def changed := { ResumeCapture.record with loaded := ResumeCapture.record.loaded
 Resume a materialized sampler, CPU dropout, StepLR and AdamW under shared deterministic operations. One stray random draw changes all 17 updated values on the first step.<br>
 在共同的确定性运算假设下恢复固定的采样顺序、CPU dropout、StepLR 和 AdamW。多抽一次随机数就改变首步全部 17 个更新值。
 
-[`Reshard.Continuation.continuation`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/Reshard/Continuation.lean#L399) · [Audit · 核验](evidence/profiles.json)
+[`Reshard.Continuation.continuation`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/Reshard/Continuation.lean#L399) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/continuation/replay.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/continuation/replay.json) · [`examples/continuation/reseeded.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/continuation/reseeded.json) · [`examples/continuation/rng-drift.json`](https://github.com/shencebebetterme/lean-resharding/blob/705b9e705c77e1ab2a4bec54c759c01d04e62090/examples/continuation/rng-drift.json)
+[`examples/continuation/replay.json`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/continuation/replay.json) · [`examples/continuation/reseeded.json`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/continuation/reseeded.json) · [`examples/continuation/rng-drift.json`](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/continuation/rng-drift.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -908,12 +973,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-parquet
 
-[`f2e7123e9`](https://github.com/shencebebetterme/lean-parquet/tree/f2e7123e9f86ac44e60fa0a56df5fbcad9836933) · [中文](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/README.zh-CN.md) · New · 新建 · 2 modules · 242 declarations
+[`37e96f3da`](https://github.com/shencebebetterme/lean-parquet/tree/37e96f3da6a4a5e53770e781884398dc962c0303) · [中文](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/README.zh-CN.md) · New · 新建 · 2 modules · 242 declarations
+
+**Featured replay · 首页案例** `groups` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/groups-unsafe.json) · [Scope](evidence/PREMISES.md#groups) · [前提](evidence/PREMISES.zh-CN.md#groups)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-parquet --https
+python3 factory.py --root ../one-checkout \
+  certify lean-parquet --profile groups
+```
+
+**Library scope · 项目用途**
 
 Check Parquet row group pruning under SQL null semantics. A timestamp range crosses midnight.<br>
 按 SQL 三值逻辑检查 Parquet 行组剪枝，重放时间戳跨午夜时的漏行案例。
 
-[`accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/Parquet.lean#L220) · [`examples/datafusion-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/examples/datafusion-safe.json)
+**Library demo · 库内演示**
+
+[`accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/Parquet.lean#L220) · [`examples/datafusion-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/datafusion-safe.json)
 
 ```sh
 .lake/build/bin/parquet-prune examples/datafusion-safe.json
@@ -921,7 +999,7 @@ Check Parquet row group pruning under SQL null semantics. A timestamp range cros
 
 Exit 0 · 退出码 0 · `"accepted":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/examples/datafusion-unsafe.json) · Casting the timestamp bounds to time of day hides the midnight match.<br>只转换时间戳上下界会漏掉午夜的匹配行。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/datafusion-unsafe.json) · Casting the timestamp bounds to time of day hides the midnight match.<br>只转换时间戳上下界会漏掉午夜的匹配行。
 
 ```sh
 .lake/build/bin/parquet-prune examples/datafusion-unsafe.json
@@ -934,9 +1012,9 @@ Expected exit 1 · 预期退出码 1 · `"lost":[[0,1]]`
 Preservation of matching row positions under SQL null semantics. Offline replay binds a plan. File decoding and DataFusion’s single-group metrics are checked separately.<br>
 按 SQL 空值语义证明剪枝保留匹配行的位置。离线证书绑定计划。另核对文件解码和 DataFusion 单行组实测指标。
 
-[`Parquet.accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/Parquet.lean#L220) · 8 certificate declarations · 证书定理声明
+[`Parquet.accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/Parquet.lean#L220) · 8 certificate declarations · 证书定理声明
 
-[`examples/mixed-groups.json`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/examples/mixed-groups.json)
+[`examples/mixed-groups.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/mixed-groups.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -973,9 +1051,9 @@ def changed := plan.modify 1 (fun g => { g with skip := true })
 Compare DataFusion leaf rows with the ordered full scan for one timestamp filter. Two plans keep three groups and read 11 rows, yet one loses row 3. Leaf execution is measured separately.<br>
 对照时间戳过滤下的 DataFusion 叶节点记录和有序全表结果。两个计划都保留三组、扫描 11 行，其中一个漏掉行号 3。叶节点单独执行采集。
 
-[`Parquet.Multi.sound`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/ParquetGroups.lean#L237) · [Audit · 核验](evidence/profiles.json)
+[`Parquet.Multi.sound`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/ParquetGroups.lean#L237) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/groups-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/examples/groups-safe.json) · [`examples/groups-alt.json`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/examples/groups-alt.json) · [`examples/groups-unsafe.json`](https://github.com/shencebebetterme/lean-parquet/blob/f2e7123e9f86ac44e60fa0a56df5fbcad9836933/examples/groups-unsafe.json)
+[`examples/groups-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/groups-safe.json) · [`examples/groups-alt.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/groups-alt.json) · [`examples/groups-unsafe.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/groups-unsafe.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1053,12 +1131,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-apache-arrow
 
-[`2b2ae21a3`](https://github.com/shencebebetterme/lean-apache-arrow/tree/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3) · [中文](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/README.zh-CN.md) · Existing · 已有 · 43 modules · 1,668 declarations
+[`820932ae8`](https://github.com/shencebebetterme/lean-apache-arrow/tree/820932ae8be8b2901b7ad816e5bc03951f316969) · [中文](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/README.zh-CN.md) · Existing · 已有 · 43 modules · 1,668 declarations
+
+**Featured replay · 首页案例** `nested` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/nested-local.json) · [Scope](evidence/PREMISES.md#nested) · [前提](evidence/PREMISES.zh-CN.md#nested)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-apache-arrow --https
+python3 factory.py --root ../one-checkout \
+  certify lean-apache-arrow --profile nested
+```
+
+**Library scope · 项目用途**
 
 Compare Arrow results by ID. All four rows move but the predictions still match.<br>
 按 ID 核对 Arrow 推理结果。四行全部换位，逐条预测依然相同。
 
-[`uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/Arrow/Replay.lean#L186) · [`examples/keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/examples/keyed-shuffled.json)
+**Library demo · 库内演示**
+
+[`uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Replay.lean#L186) · [`examples/keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/keyed-shuffled.json)
 
 ```sh
 .lake/build/bin/arrow-slice --by-id examples/keyed-shuffled.json
@@ -1066,7 +1157,7 @@ Compare Arrow results by ID. All four rows move but the predictions still match.
 
 Exit 0 · 退出码 0 · `"moved_count":4`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/examples/keyed-stale.json) · Stale predictions disagree at three stable row IDs.<br>预测值沿用旧顺序，三个行 ID 对不上。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/keyed-stale.json) · Stale predictions disagree at three stable row IDs.<br>预测值沿用旧顺序，三个行 ID 对不上。
 
 ```sh
 .lake/build/bin/arrow-slice --by-id --trace examples/keyed-stale.json
@@ -1079,9 +1170,9 @@ Expected exit 1 · 预期退出码 1 · `row_mismatch`
 Unique take indices and per-row differences for ordinary --by-id. File replay also checks partition order and IPC indices. Trusts PyArrow decoding and stable ID assignment.<br>
 普通 --by-id 模式下重排索引的唯一性和逐行差异。文件复验还检查分区顺序和 IPC 索引。信任 PyArrow 解码与稳定 ID 分配。
 
-[`Arrow.Replay.uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/Arrow/Replay.lean#L186) · 36 certificate declarations · 证书定理声明
+[`Arrow.Replay.uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Replay.lean#L186) · 36 certificate declarations · 证书定理声明
 
-[`examples/keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/examples/keyed-shuffled.json)
+[`examples/keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/keyed-shuffled.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1121,9 +1212,9 @@ def changed := ArrowKeyedCase.takeIndices.reverse
 Filter sliced nullable lists of structs and check each flattened IPC write by file row, group, row in group and child slot. Using chunk-local parent indices on the whole table redirects four children from row 16 to row 3 while all eight payloads agree.<br>
 过滤切片后的可空结构体列表，逐项核对 IPC 写回的文件行号、行组、组内行号和子项位置。把块内父索引用于全表，会把第 16 行的四个子项写到第 3 行，八项载荷仍完全一致。
 
-[`Arrow.Nested.sound`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/Arrow/Nested.lean#L132) · [Audit · 核验](evidence/profiles.json)
+[`Arrow.Nested.sound`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Nested.lean#L132) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/nested-safe.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/examples/nested-safe.json) · [`examples/nested-alt.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/examples/nested-alt.json) · [`examples/nested-local.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/2b2ae21a3d87f485a3ca153dc2036aaa336e04d3/examples/nested-local.json)
+[`examples/nested-safe.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/nested-safe.json) · [`examples/nested-alt.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/nested-alt.json) · [`examples/nested-local.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/nested-local.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1174,12 +1265,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-safetensors
 
-[`7c426b87e`](https://github.com/shencebebetterme/lean-safetensors/tree/7c426b87ef479026069ee4f9125c6ab824914205) · [中文](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/README.zh-CN.md) · Existing · 已有 · 42 modules · 1,691 declarations
+[`db72acaf0`](https://github.com/shencebebetterme/lean-safetensors/tree/db72acaf03d928368b5cb6b8701448b3f37b4b3a) · [中文](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/README.zh-CN.md) · Existing · 已有 · 42 modules · 1,691 declarations
+
+**Featured replay · 首页案例** `ties` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/examples/ties/split.json) · [Scope](evidence/PREMISES.md#ties) · [前提](evidence/PREMISES.zh-CN.md#ties)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-safetensors --https
+python3 factory.py --root ../one-checkout \
+  certify lean-safetensors --profile ties
+```
+
+**Library scope · 项目用途**
 
 Check checkpoint bytes and locate BF16 weights whose INT8 magnitude changes from 64 to 63.<br>
 核对权重文件，定位 BF16 转 INT8 时绝对值从 64 变成 63 的位置。
 
-[`changed`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/SafeTensors/BF16Matrix.lean#L213) · [`examples/qwen_int8_excerpt.py`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/qwen_int8_excerpt.py)
+**Library demo · 库内演示**
+
+[`changed`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/SafeTensors/BF16Matrix.lean#L213) · [`examples/qwen_int8_excerpt.py`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/examples/qwen_int8_excerpt.py)
 
 ```sh
 python3 -S examples/qwen_int8_excerpt.py
@@ -1187,7 +1291,7 @@ python3 -S examples/qwen_int8_excerpt.py
 
 Exit 0 · 退出码 0 · `1,075 supplied half-peak positions`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/qwen-bad-activation.json) · Changing an activation to zero contradicts the original INT8 code.<br>激活值改成零，原来的 INT8 编码无法通过内核复验。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/examples/qwen-bad-activation.json) · Changing an activation to zero contradicts the original INT8 code.<br>激活值改成零，原来的 INT8 编码无法通过内核复验。
 
 ```sh
 python3 -S examples/qwen_int8_excerpt.py --json --decode examples/qwen-bad-activation.json
@@ -1200,9 +1304,9 @@ Expected exit 1 · 预期退出码 1 · `activation_mismatch (before)`
 The 168 Qwen INT8 summaries require frequency and per-word accuracy assumptions. Two full rows separately discharge these assumptions from 1,792 observed BF16 words and matching I8 bytes. Model extraction and full inference remain external.<br>
 Qwen INT8 的 168 份汇总需要频次与逐字精度前提。两整行另从实测的 1,792 个 BF16 权重与对应 I8 字节直接证明差异数。模型提取和完整推理在内核外。
 
-[`SafeTensors.BF16.Summary.changes`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/SafeTensors/BF16Policies.lean#L113) · 26 certificate declarations · 证书定理声明
+[`SafeTensors.BF16.Summary.changes`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/SafeTensors/BF16Policies.lean#L113) · 26 certificate declarations · 证书定理声明
 
-[`docs/qwen-int8.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/docs/qwen-int8.json) · [`docs/qwen-rounding.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/docs/qwen-rounding.json)
+[`docs/qwen-int8.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/docs/qwen-int8.json) · [`docs/qwen-rounding.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/docs/qwen-rounding.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1252,9 +1356,9 @@ def changed := PublishedINT8.projections.modify 0 (fun s => { s with ideal := s.
 Layer 21, row 567. All 896 BF16 words and matching ONNX I8 bytes. Difference counts are 3, 0, 3 for exact ratio, FP64 division and FP32 reciprocal.<br>
 第 21 层第 567 行全部 896 个 BF16 权重及对应 ONNX I8 字节。精确比例、FP64 除法、FP32 倒数乘法分别相差 3、0、3 处。
 
-[`SafeTensors.BF16.Block.count`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/SafeTensors/BF16Block.lean#L119) · [Audit · 核验](evidence/profiles.json)
+[`SafeTensors.BF16.Block.count`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/SafeTensors/BF16Block.lean#L119) · [Audit · 核验](evidence/profiles.json)
 
-[`docs/qwen-int8-block.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/docs/qwen-int8-block.json)
+[`docs/qwen-int8-block.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/docs/qwen-int8-block.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1286,9 +1390,9 @@ QwenBlock.changes : QwenBlock.row.changes QwenBlock.row.model.direct = 3 ∧
 Layer 0, row 1486. The same three comparisons give 0, 1, 0 differences on 896 weights.<br>
 第 0 层第 1486 行的 896 个权重。相同三项比较分别相差 0、1、0 处。
 
-[`SafeTensors.BF16.Block.count`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/SafeTensors/BF16Block.lean#L119) · [Audit · 核验](evidence/profiles.json)
+[`SafeTensors.BF16.Block.count`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/SafeTensors/BF16Block.lean#L119) · [Audit · 核验](evidence/profiles.json)
 
-[`docs/qwen-int8-block-wide.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/docs/qwen-int8-block-wide.json)
+[`docs/qwen-int8-block-wide.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/docs/qwen-int8-block-wide.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1320,9 +1424,9 @@ QwenBlock.changes : QwenBlock.row.changes QwenBlock.row.model.direct = 0 ∧
 Check a strict Safetensors reload against PyTorch parameter identity and view offsets. Two leaves share the same storage and preserve all 16 initial values and loss 74, yet SGD changes all 8 results.<br>
 核对 Safetensors 严格加载前后的 PyTorch 参数身份与视图偏移。两个参数仍共享存储，16 个初始读数和损失 74 均相同，一步 SGD 后 8 个物理位置的结果全部不同。
 
-[`SafeTensors.Ties.sound`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/SafeTensors/Ties.lean#L345) · [Audit · 核验](evidence/profiles.json)
+[`SafeTensors.Ties.sound`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/SafeTensors/Ties.lean#L345) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/ties/tied.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/ties/tied.json) · [`examples/ties/view.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/ties/view.json) · [`examples/ties/split.json`](https://github.com/shencebebetterme/lean-safetensors/blob/7c426b87ef479026069ee4f9125c6ab824914205/examples/ties/split.json)
+[`examples/ties/tied.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/examples/ties/tied.json) · [`examples/ties/view.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/examples/ties/view.json) · [`examples/ties/split.json`](https://github.com/shencebebetterme/lean-safetensors/blob/db72acaf03d928368b5cb6b8701448b3f37b4b3a/examples/ties/split.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1373,12 +1477,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-dlpack
 
-[`13d95d8a1`](https://github.com/shencebebetterme/lean-dlpack/tree/13d95d8a18028781b9e7291b6d66ef00668d4726) · [中文](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/README.zh-CN.md) · Existing · 已有 · 11 modules · 711 declarations
+[`0ea83bacd`](https://github.com/shencebebetterme/lean-dlpack/tree/0ea83bacdbf1fd0cc48133157af08f76622c1d6e) · [中文](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/README.zh-CN.md) · Existing · 已有 · 11 modules · 711 declarations
+
+**Featured replay · 首页案例** `lifetime` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/lifetime/numpy-bad.json) · [Scope](evidence/PREMISES.md#lifetime) · [前提](evidence/PREMISES.zh-CN.md#lifetime)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-dlpack --https
+python3 factory.py --root ../one-checkout \
+  certify lean-dlpack --profile lifetime
+```
+
+**Library scope · 项目用途**
 
 Check a CPU view and its ownership. Catch an incorrect transpose that stays in bounds.<br>
 检查 CPU 视图和所有权。两个视图都没越界，转置依然可能读错地址。
 
-[`same_reads`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/DLPack/Handoff.lean#L104) · [`examples/numpy/transpose.json`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/examples/numpy/transpose.json)
+**Library demo · 库内演示**
+
+[`same_reads`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/DLPack/Handoff.lean#L104) · [`examples/numpy/transpose.json`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/numpy/transpose.json)
 
 ```sh
 python3 tools/check_transfer.py examples/numpy/transpose.json
@@ -1386,7 +1503,7 @@ python3 tools/check_transfer.py examples/numpy/transpose.json
 
 Exit 0 · 退出码 0 · `"valid":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/examples/numpy/stale.json) · The capsule and consumer agree on byte 46, but the source view requires byte 18.<br>胶囊与接收方都读第 46 字节，源视图要求读第 18 字节。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/numpy/stale.json) · The capsule and consumer agree on byte 46, but the source view requires byte 18.<br>胶囊与接收方都读第 46 字节，源视图要求读第 18 字节。
 
 ```sh
 python3 tools/check_transfer.py examples/numpy/stale.json
@@ -1399,9 +1516,9 @@ Expected exit 1 · 预期退出码 1 · `address_mismatch`
 Read addresses across a versioned CPU DLPack handoff. Trusts the NumPy ABI and common allocation. Lifetime events, writes and GPU execution are outside the model.<br>
 版本化 CPU DLPack 交接中的读取地址。信任 NumPy ABI 和共同分配区。未证明释放时序、写入和 GPU 执行。
 
-[`DLPack.Handoff.same_reads`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/DLPack/Handoff.lean#L104) · 6 certificate declarations · 证书定理声明
+[`DLPack.Handoff.same_reads`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/DLPack/Handoff.lean#L104) · 6 certificate declarations · 证书定理声明
 
-[`examples/numpy/transpose.json`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/examples/numpy/transpose.json)
+[`examples/numpy/transpose.json`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/numpy/transpose.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1436,9 +1553,9 @@ def changed := { Evidence.transfer with received := { Evidence.transfer.received
 Follow serial DLPack adoption, discard and refusal on NumPy CPU. Returning a view for a copy delays the callback from event 8 to 13 even though all 16 words and the total of three callbacks agree.<br>
 跟踪 NumPy CPU 顺序接管、丢弃和拒收 DLPack。用视图代替复制会把回调从事件 8 推迟到 13，16 个读数和三次回调总数都不变。
 
-[`DLPack.Lifetime.sound`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/DLPack/Lifetime.lean#L576) · [Audit · 核验](evidence/profiles.json)
+[`DLPack.Lifetime.sound`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/DLPack/Lifetime.lean#L576) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/lifetime/numpy.json`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/examples/lifetime/numpy.json) · [`examples/lifetime/numpy-alt.json`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/examples/lifetime/numpy-alt.json) · [`examples/lifetime/numpy-bad.json`](https://github.com/shencebebetterme/lean-dlpack/blob/13d95d8a18028781b9e7291b6d66ef00668d4726/examples/lifetime/numpy-bad.json)
+[`examples/lifetime/numpy.json`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/lifetime/numpy.json) · [`examples/lifetime/numpy-alt.json`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/lifetime/numpy-alt.json) · [`examples/lifetime/numpy-bad.json`](https://github.com/shencebebetterme/lean-dlpack/blob/0ea83bacdbf1fd0cc48133157af08f76622c1d6e/examples/lifetime/numpy-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1489,12 +1606,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-mxfp4-convert
 
-[`f7667eeb8`](https://github.com/shencebebetterme/lean-mxfp4-convert/tree/f7667eeb825d85002c7d1c088d88a1f775fbdfed) · [中文](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/README.zh-CN.md) · Existing · 已有 · 13 modules · 507 declarations
+[`adf09eec9`](https://github.com/shencebebetterme/lean-mxfp4-convert/tree/adf09eec983af1bf45aac797054413572ec9c729) · [中文](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/README.zh-CN.md) · Existing · 已有 · 13 modules · 507 declarations
+
+**Featured replay · 首页案例** `mxfp4-shards` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/shards/misaligned.json) · [Scope](evidence/PREMISES.md#mxfp4-shards) · [前提](evidence/PREMISES.zh-CN.md#mxfp4-shards)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-mxfp4-convert --https
+python3 factory.py --root ../one-checkout \
+  certify lean-mxfp4-convert --profile mxfp4-shards
+```
+
+**Library scope · 项目用途**
 
 Compare a GPT-OSS gate/up file pair and check the exact affine map on finite BF16 inputs.<br>
 核对 GPT-OSS 的 gate/up 重排，证明有限 BF16 输入的精确仿射值保持不变。
 
-[`accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/ModelConversion/Activation.lean#L49) · [`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/pair/tiled.json)
+**Library demo · 库内演示**
+
+[`accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/ModelConversion/Activation.lean#L49) · [`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/pair/tiled.json)
 
 ```sh
 python3 -S scripts/check_pair.py examples/pair/tiled.json
@@ -1502,7 +1632,7 @@ python3 -S scripts/check_pair.py examples/pair/tiled.json
 
 Exit 0 · 退出码 0
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/pair/row-major.json) · A row-major scale layout doubles 32 weights with unchanged payload bytes.<br>载荷字节未变，行主序的缩放布局却让 32 个权重翻倍。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/pair/row-major.json) · A row-major scale layout doubles 32 weights with unchanged payload bytes.<br>载荷字节未变，行主序的缩放布局却让 32 个权重翻倍。
 
 ```sh
 python3 -S scripts/check_pair.py examples/pair/row-major.json
@@ -1515,9 +1645,9 @@ Expected exit 1 · 预期退出码 1 · `byte_mismatch`
 Six Safetensors fields and exact finite BF16 affine outputs. The small pair runs offline. The full replay reads layer 0, expert 0 of GPT-OSS 20B and checks 5,760 rows. Trusts extraction and integer encoding. No GPU rounding guarantee.<br>
 两份 Safetensors 的六个字段与有限 BF16 激活的精确仿射输出。小样本离线复验，完整路径读取 GPT-OSS 20B 第 0 层第 0 个专家的 5,760 行。信任提取及整数编码，未证明 GPU 舍入。
 
-[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/ModelConversion/Activation.lean#L49) · 6 certificate declarations · 证书定理声明
+[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/ModelConversion/Activation.lean#L49) · 6 certificate declarations · 证书定理声明
 
-[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/pair/tiled.json)
+[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/pair/tiled.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1565,9 +1695,9 @@ def changed := { CheckedPair.dst with scales := CheckedPair.dst.scales ^^^ 1 }
 Exercise the row and tile proof on a small pair. The optional full replay uses all 16,588,800 weights in one expert projection.<br>
 用小投影复验逐行和分块证明。可选的完整复验覆盖一个专家投影的全部 16,588,800 个权重。
 
-[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/ModelConversion/Activation.lean#L49) · [Audit · 核验](evidence/profiles.json)
+[`ModelConversion.accepted_bf16`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/ModelConversion/Activation.lean#L49) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/pair/tiled.json)
+[`examples/pair/tiled.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/pair/tiled.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1607,9 +1737,9 @@ CheckedPair.outputs : ∀ (x : ModelConversion.Activation CheckedPair.dims.cols)
 Load GPT-OSS MXFP4 across three uneven K slices with Transformers and Gloo. Rounding the high-nibble start down to a byte changes 99 of 192 BF16 words. Both all-ones outputs agree, both basis outputs differ.<br>
 用 Transformers 与 Gloo 分三段载入 GPT-OSS MXFP4。高半字节起点向下对齐到字节，192 个 BF16 字中有 99 个改变。全 1 输入的两个输出均相同，基向量的两个输出均改变。
 
-[`ModelConversion.Deploy.sound`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/ModelConversion/Deploy.lean#L304) · [Audit · 核验](evidence/profiles.json)
+[`ModelConversion.Deploy.sound`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/ModelConversion/Deploy.lean#L304) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/shards/split.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/shards/split.json) · [`examples/shards/alternate.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/shards/alternate.json) · [`examples/shards/misaligned.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/f7667eeb825d85002c7d1c088d88a1f775fbdfed/examples/shards/misaligned.json)
+[`examples/shards/split.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/shards/split.json) · [`examples/shards/alternate.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/shards/alternate.json) · [`examples/shards/misaligned.json`](https://github.com/shencebebetterme/lean-mxfp4-convert/blob/adf09eec983af1bf45aac797054413572ec9c729/examples/shards/misaligned.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1667,12 +1797,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-stablehlo
 
-[`99b9a33b6`](https://github.com/shencebebetterme/lean-stablehlo/tree/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c) · [中文](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/README.zh-CN.md) · Extended · 扩展 · 42 modules · 1,514 declarations
+[`bb7537cd7`](https://github.com/shencebebetterme/lean-stablehlo/tree/bb7537cd7a202622318a24384e9e1bae26f6a6e4) · [中文](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/README.zh-CN.md) · Extended · 扩展 · 42 modules · 1,514 declarations
+
+**Featured replay · 首页案例** `window` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/window/omitted.json) · [Scope](evidence/PREMISES.md#window) · [前提](evidence/PREMISES.zh-CN.md#window)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-stablehlo --https
+python3 factory.py --root ../one-checkout \
+  certify lean-stablehlo --profile window
+```
+
+**Library scope · 项目用途**
 
 Check that a deployment profile implies symbolic reshape, slice and broadcast constraints from a JAX export.<br>
 核对部署形状范围与步长能否保证 JAX 导出的符号 reshape、slice 和 broadcast 约束。
 
-[`Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/StableHLO/Profile.lean#L189) · [`examples/profile/aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/examples/profile/aligned.json)
+**Library demo · 库内演示**
+
+[`Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Profile.lean#L189) · [`examples/profile/aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/profile/aligned.json)
 
 ```sh
 python3 tools/check_profile.py examples/profile/aligned.json
@@ -1680,7 +1823,7 @@ python3 tools/check_profile.py examples/profile/aligned.json
 
 Exit 0 · 退出码 0 · `preserved`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/examples/profile/dense.json) · The dense profile admits a shape outside the export guards.<br>连续取值的部署范围允许不满足导出约束的形状。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/profile/dense.json) · The dense profile admits a shape outside the export guards.<br>连续取值的部署范围允许不满足导出约束的形状。
 
 ```sh
 python3 tools/check_profile.py examples/profile/dense.json
@@ -1693,9 +1836,9 @@ Expected exit 1 · 预期退出码 1 · `rejected`
 Dynamic guards and read correspondence for the supported JAX reshape, slice and broadcast graph. The offline request supplies source constraints. MLIR replay checks the exported graph separately.<br>
 指定 JAX reshape、slice、broadcast 图的动态约束及读取位置对应。离线请求给出源约束，另用 MLIR 模式核对导出图。
 
-[`StableHLO.Profile.Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/StableHLO/Profile.lean#L189) · 6 certificate declarations · 证书定理声明
+[`StableHLO.Profile.Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Profile.lean#L189) · 6 certificate declarations · 证书定理声明
 
-[`examples/profile/aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/examples/profile/aligned.json)
+[`examples/profile/aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/profile/aligned.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1730,9 +1873,9 @@ def changed := { request with width := { request.width with step := 1 } }
 Check a transposed JAX dynamic write and read across four signed index ranges. Dropping the write-row correction keeps all 26 output words but changes 18 source addresses on XLA CPU.<br>
 核对 JAX 转置部署下动态写入和读取的四个有符号索引区间。去掉写行的负索引修正后，XLA CPU 实测 26 个输出值全部相同，18 个来源地址却改变。
 
-[`StableHLO.Window.sound`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/StableHLO/Window.lean#L553) · [Audit · 核验](evidence/profiles.json)
+[`StableHLO.Window.sound`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Window.lean#L553) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/window/wrapped.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/examples/window/wrapped.json) · [`examples/window/saturated.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/examples/window/saturated.json) · [`examples/window/omitted.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c/examples/window/omitted.json)
+[`examples/window/wrapped.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/window/wrapped.json) · [`examples/window/saturated.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/window/saturated.json) · [`examples/window/omitted.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/window/omitted.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1783,12 +1926,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-microscaling
 
-[`0a7dc3a62`](https://github.com/shencebebetterme/lean-microscaling/tree/0a7dc3a62431ae6478bac3302c139977cb63ec73) · [中文](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/README.zh-CN.md) · Existing · 已有 · 61 modules · 1,900 declarations
+[`c7a25c9a7`](https://github.com/shencebebetterme/lean-microscaling/tree/c7a25c9a7d8365453bc904ad194d8243eb923480) · [中文](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/README.zh-CN.md) · Existing · 已有 · 61 modules · 1,900 declarations
+
+**Featured replay · 首页案例** `narrow` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/narrow-below.json) · [Scope](evidence/PREMISES.md#narrow) · [前提](evidence/PREMISES.zh-CN.md#narrow)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-microscaling --https
+python3 factory.py --root ../one-checkout \
+  certify lean-microscaling --profile narrow
+```
+
+**Library scope · 项目用途**
 
 Check each GGML MXFP4 × Q8_0 reduction prefix, even when the last word matches.<br>
 检查 GGML MXFP4 × Q8_0 每步的累加值。即使最终字相同，也能发现中途的偏差。
 
-[`Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/Microscaling/GGML/Replay.lean#L175) · [`examples/ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/examples/ggml-cpu.json)
+**Library demo · 库内演示**
+
+[`Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/GGML/Replay.lean#L175) · [`examples/ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/ggml-cpu.json)
 
 ```sh
 python3 scripts/ggml_trace.py examples/ggml-cpu.json
@@ -1796,7 +1952,7 @@ python3 scripts/ggml_trace.py examples/ggml-cpu.json
 
 Exit 0 · 退出码 0 · `4684dc70`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/examples/ggml-bad-prefix.json) · Only the second prefix differs by one bit.<br>仅第二个累加前缀相差一位。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/ggml-bad-prefix.json) · Only the second prefix differs by one bit.<br>仅第二个累加前缀相差一位。
 
 ```sh
 python3 scripts/ggml_trace.py examples/ggml-bad-prefix.json
@@ -1809,9 +1965,9 @@ Expected exit 1 · 预期退出码 1 · `"final_matches":true`
 All finite MXFP4 × Q8_0 prefix words under the declared split or fused policy, up to 16 blocks per proof. Trusts capture and policy choice. Backend dispatch is outside scope.<br>
 指定分步或融合策略下 MXFP4 × Q8_0 的逐前缀有限值，每张证书最多 16 块。信任采集和策略选择，未证明后端分派。
 
-[`MX.GGML.Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/Microscaling/GGML/Replay.lean#L175) · 4 certificate declarations · 证书定理声明
+[`MX.GGML.Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/GGML/Replay.lean#L175) · 4 certificate declarations · 证书定理声明
 
-[`examples/ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/examples/ggml-cpu.json)
+[`examples/ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/ggml-cpu.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1846,9 +2002,9 @@ def changed := { GGMLReplay.capture with blocks := GGMLReplay.capture.blocks.mod
 Check MXFP4 block dots, a binary32 sum and a binary16 cast on NumPy CPU. One lane sign changes the nearest half from 3c02 to 3c01 while both narrow stages still round correctly to the same words.<br>
 复算 NumPy CPU 的 MXFP4 块点积、binary32 总和和 binary16 转换。只改一个通道的符号，精确点积最近的半精度字从 3c02 变成 3c01，两级舍入却仍各自正确并且读数不变。
 
-[`MX.Narrow.Record.sound`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/Microscaling/Narrow/Dot.lean#L143) · [Audit · 核验](evidence/profiles.json)
+[`MX.Narrow.Record.sound`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/Narrow/Dot.lean#L143) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/narrow-above.json`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/examples/narrow-above.json) · [`examples/narrow-tie.json`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/examples/narrow-tie.json) · [`examples/narrow-below.json`](https://github.com/shencebebetterme/lean-microscaling/blob/0a7dc3a62431ae6478bac3302c139977cb63ec73/examples/narrow-below.json)
+[`examples/narrow-above.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/narrow-above.json) · [`examples/narrow-tie.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/narrow-tie.json) · [`examples/narrow-below.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/narrow-below.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1899,12 +2055,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-quantization
 
-[`81f72ef5b`](https://github.com/shencebebetterme/lean-quantization/tree/81f72ef5b8204e0163001e0e85f522978d071080) · [中文](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/README.zh-CN.md) · Existing · 已有 · 82 modules · 3,177 declarations
+[`a879c0672`](https://github.com/shencebebetterme/lean-quantization/tree/a879c06724a2625516683b784b7ccac313d7aac3) · [中文](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/README.zh-CN.md) · Existing · 已有 · 82 modules · 3,177 declarations
+
+**Featured replay · 首页案例** `qdq-axis` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/omitted.json) · [Scope](evidence/PREMISES.md#qdq-axis) · [前提](evidence/PREMISES.zh-CN.md#qdq-axis)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-quantization --https
+python3 factory.py --root ../one-checkout \
+  certify lean-quantization --profile qdq-axis
+```
+
+**Library scope · 项目用途**
 
 Decide whether one TOSA rescale can reproduce a full measured INT8 table from ONNX and ORT.<br>
 核验 ONNX 和 ORT 实测 INT8 全表，判断能否用一次 TOSA 缩放复现。
 
-[`word_at`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/Quantization/MeasuredTrace.lean#L101) · [`examples/measured/fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/examples/measured/fit.json)
+**Library demo · 库内演示**
+
+[`word_at`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/MeasuredTrace.lean#L101) · [`examples/measured/fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/measured/fit.json)
 
 ```sh
 python3 -S scripts/replay_measured.py examples/measured/fit.json
@@ -1912,7 +2081,7 @@ python3 -S scripts/replay_measured.py examples/measured/fit.json
 
 Exit 0 · 退出码 0 · `measured_fit`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/examples/measured/conflict.json) · Two rows force incompatible multipliers.<br>两行结果要求的乘数区间没有交集。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/measured/conflict.json) · Two rows force incompatible multipliers.<br>两行结果要求的乘数区间没有交集。
 
 ```sh
 python3 -S scripts/replay_measured.py examples/measured/conflict.json
@@ -1925,9 +2094,9 @@ Expected exit 1 · 预期退出码 1 · `no_single_rescale`
 One static scalar INT8 DQ to Q trace, rank at most 32 and at most 2,048 total positions. Checks every captured value against one modeled TOSA rescale. Trusts graph extraction and runtimes.<br>
 静态标量 INT8 DQ→Q 轨迹，秩至多 32，总位置数至多 2,048。逐项核对单次 TOSA 缩放模型。信任图提取和运行时采集。
 
-[`Quantization.Measured.Trace.word_at`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/Quantization/MeasuredTrace.lean#L101) · 13 certificate declarations · 证书定理声明
+[`Quantization.Measured.Trace.word_at`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/MeasuredTrace.lean#L101) · 13 certificate declarations · 证书定理声明
 
-[`examples/measured/fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/examples/measured/fit.json)
+[`examples/measured/fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/measured/fit.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -1974,9 +2143,9 @@ def changed := { MeasuredReplay.trace with enabled := MeasuredReplay.trace.enabl
 Check ONNX per-axis INT8 QDQ across Transpose. Omitting the new axis changes 12 of 18 codes while every calibration output agrees. A second input exposes seven changed values in ORT CPU.<br>
 检查 ONNX 逐轴 INT8 QDQ 跨转置改写。漏写新轴使 18 个量化编码中的 12 个变化，校准输出全部一致。换一个输入后 ORT CPU 出现七个输出差异。
 
-[`Quantization.QAxis.Trace.sound`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/Quantization/QAxis.lean#L194) · [Audit · 核验](evidence/profiles.json)
+[`Quantization.QAxis.Trace.sound`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/QAxis.lean#L194) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/axis/nchw.json`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/examples/axis/nchw.json) · [`examples/axis/nhwc.json`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/examples/axis/nhwc.json) · [`examples/axis/omitted.json`](https://github.com/shencebebetterme/lean-quantization/blob/81f72ef5b8204e0163001e0e85f522978d071080/examples/axis/omitted.json)
+[`examples/axis/nchw.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/nchw.json) · [`examples/axis/nhwc.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/nhwc.json) · [`examples/axis/omitted.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/omitted.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2027,12 +2196,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-quant-audit
 
-[`44112a064`](https://github.com/shencebebetterme/lean-quant-audit/tree/44112a064c00a51d32451e6b24b7ec5b048396e6) · [中文](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/README.zh-CN.md) · Existing · 已有 · 14 modules · 512 declarations
+[`f0189bc9d`](https://github.com/shencebebetterme/lean-quant-audit/tree/f0189bc9d044d8d8f13e84469170fe7aa7c205be) · [中文](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/README.zh-CN.md) · Existing · 已有 · 14 modules · 512 declarations
+
+**Featured replay · 首页案例** `vnni` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni-bad-count.json) · [Scope](evidence/PREMISES.md#vnni) · [前提](evidence/PREMISES.zh-CN.md#vnni)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-quant-audit --https
+python3 factory.py --root ../one-checkout \
+  certify lean-quant-audit --profile vnni
+```
+
+**Library scope · 项目用途**
 
 Verify a stored U8 × S8 repair for all pairings and prove its total absolute residual is minimal.<br>
 核对写回的 U8 × S8 修复，证明任意配对都安全且残差绝对值之和最小。
 
-[`verify_sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/DeploymentAudit/Plan.lean#L236) · [`examples/fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/fanout.repaired.json)
+**Library demo · 库内演示**
+
+[`verify_sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/Plan.lean#L236) · [`examples/fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.repaired.json)
 
 ```sh
 ./lean-audit verify examples/fanout.json examples/fanout.repaired.json
@@ -2040,7 +2222,7 @@ Verify a stored U8 × S8 repair for all pairings and prove its total absolute re
 
 Exit 0 · 退出码 0 · `"replayed": true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/fanout.json) · One pair saturates to 32767 instead of 64770.<br>一对乘积之和应为 64770，饱和后只剩 32767。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.json) · One pair saturates to 32767 instead of 64770.<br>一对乘积之和应为 64770，饱和后只剩 32767。
 
 ```sh
 ./lean-audit check examples/fanout.json
@@ -2053,9 +2235,9 @@ Expected exit 1 · 预期退出码 1 · `"wide": 64770`
 U8 × S8 repair in the supported matrix and Gather format, including the observed CPU batch. Trusts graph extraction and captured results. Backend behavior beyond the sample is unverified.<br>
 指定矩阵和 Gather 格式的 U8 × S8 修复及 CPU 实测批次。信任图提取与采集，未证明其他运行时输入的真实后端行为。
 
-[`DeploymentAudit.Capture.agrees`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/DeploymentAudit/Capture.lean#L58) · 11 certificate declarations · 证书定理声明
+[`DeploymentAudit.Capture.agrees`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/Capture.lean#L58) · 11 certificate declarations · 证书定理声明
 
-[`examples/fanout.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/fanout.json) · [`examples/fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/fanout.repaired.json) · [`examples/rows.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/rows.json) · [`examples/cpu.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/cpu.json)
+[`examples/fanout.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.json) · [`examples/fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.repaired.json) · [`examples/rows.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/rows.json) · [`examples/cpu.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/cpu.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2092,9 +2274,9 @@ def changed := { ProjectionEvidence.capture with outputs := ProjectionEvidence.c
 Check both VNNI accumulators against a packed U8 × S8 projection and compare with ONNX Runtime CPU. Counting 37 logical bytes instead of 48 physical bytes in the cross term adds 21,131 to the result.<br>
 核对 U8 × S8 投影的两个 VNNI 累加器并对照 ONNX Runtime CPU。零点交叉项把实际的 48 个字节按逻辑长度 37 计入，输出增加 21,131。
 
-[`DeploymentAudit.VNNI.sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/DeploymentAudit/VNNI.lean#L122) · [Audit · 核验](evidence/profiles.json)
+[`DeploymentAudit.VNNI.sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/VNNI.lean#L122) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/vnni.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/vnni.json) · [`examples/vnni-alt.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/vnni-alt.json) · [`examples/vnni-bad-count.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/44112a064c00a51d32451e6b24b7ec5b048396e6/examples/vnni-bad-count.json)
+[`examples/vnni.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni.json) · [`examples/vnni-alt.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni-alt.json) · [`examples/vnni-bad-count.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni-bad-count.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2145,12 +2327,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-moe-routing
 
-[`f24018ccf`](https://github.com/shencebebetterme/lean-moe-routing/tree/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8) · [中文](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/README.zh-CN.md) · Extended · 扩展 · 14 modules · 461 declarations
+[`1dfb99c12`](https://github.com/shencebebetterme/lean-moe-routing/tree/1dfb99c121947d89104201c2a5a2b1c347bb621e) · [中文](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/README.zh-CN.md) · Extended · 扩展 · 14 modules · 461 declarations
+
+**Featured replay · 首页案例** `workers` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers-bad.json) · [Scope](evidence/PREMISES.md#workers) · [前提](evidence/PREMISES.zh-CN.md#workers)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-moe-routing --https
+python3 factory.py --root ../one-checkout \
+  certify lean-moe-routing --profile workers
+```
+
+**Library scope · 项目用途**
 
 Trace expert jobs through two Gloo AllToAll calls, undo the permutation and compare weighted outputs with a single-rank reference.<br>
 追踪两次 Gloo AllToAll 的专家任务，逆置换后将加权输出与单进程参考结果比较。
 
-[`combined_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/Moe/Parallel.lean#L337) · [`examples/ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/ep.json)
+**Library demo · 库内演示**
+
+[`combined_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Parallel.lean#L337) · [`examples/ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep.json)
 
 ```sh
 lake exe moe --ep examples/ep.json examples/ep-transport.json
@@ -2158,7 +2353,7 @@ lake exe moe --ep examples/ep.json examples/ep-transport.json
 
 Exit 0 · 退出码 0 · `"valid":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/ep-transport-bad.json) · The exchange disagrees with the expected expert jobs or responses.<br>通信记录与应分发的任务或返回的专家结果不一致。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep-transport-bad.json) · The exchange disagrees with the expected expert jobs or responses.<br>通信记录与应分发的任务或返回的专家结果不一致。
 
 ```sh
 lake exe moe --ep examples/ep.json examples/ep-transport-bad.json
@@ -2171,9 +2366,9 @@ Expected exit 1 · 预期退出码 1 · `transport`
 Job identity, inverse and weighted merge through two Gloo exchanges. The dense scores, gates and integer expert responses are trusted. The proof covers routing around the expert kernels.<br>
 两次 Gloo 通信中的任务身份、逆置换与加权合并。信任稠密评分、门控和整数专家响应，未验证专家计算内核。
 
-[`Moe.EP.Trace.restored_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/Moe/Parallel.lean#L296) · 5 certificate declarations · 证书定理声明
+[`Moe.EP.Trace.restored_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Parallel.lean#L296) · 5 certificate declarations · 证书定理声明
 
-[`examples/ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/ep.json) · [`examples/ep-transport.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/ep-transport.json)
+[`examples/ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep.json) · [`examples/ep-transport.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep-transport.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2209,9 +2404,9 @@ def changed := { Captured.trace with restored := Captured.trace.restored.modify 
 Check each expert's local inputs, weights and ReLU activations against an integer reference. A wrong read survives three Gloo exchanges and leaves every combined value unchanged.<br>
 逐一核对专家读取的输入、本地权重和 ReLU 激活与整数参考实现。一次错读能通过三轮 Gloo 通信，所有合并值仍相同。
 
-[`Moe.Workers.Trace.sound`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/Moe/Workers.lean#L494) · [Audit · 核验](evidence/profiles.json)
+[`Moe.Workers.Trace.sound`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Workers.lean#L494) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/workers.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/workers.json) · [`examples/workers-alt.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/workers-alt.json) · [`examples/workers-bad.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/f24018ccf15d7c2c3e2326e0b2b201d465cdbac8/examples/workers-bad.json)
+[`examples/workers.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers.json) · [`examples/workers-alt.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers-alt.json) · [`examples/workers-bad.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers-bad.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2271,12 +2466,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-reorg
 
-[`8e439b482`](https://github.com/shencebebetterme/lean-reorg/tree/8e439b482414fc2dee23c989840d7202feb8c998) · [中文](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/README.zh-CN.md) · New · 新建 · 8 modules · 242 declarations
+[`c43220509`](https://github.com/shencebebetterme/lean-reorg/tree/c43220509a3f5d599d795cd6bcada077a3bba93c) · [中文](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/README.zh-CN.md) · New · 新建 · 8 modules · 242 declarations
+
+**Featured replay · 首页案例** `receipt-window` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/receipt-collision.json) · [Scope](evidence/PREMISES.md#receipt-window) · [前提](evidence/PREMISES.zh-CN.md#receipt-window)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-reorg --https
+python3 factory.py --root ../one-checkout \
+  certify lean-reorg --profile receipt-window
+```
+
+**Library scope · 项目用途**
 
 Replay a fork, duplicate deliveries and a backfill. Compare the index with a rebuild from canonical logs.<br>
 重放链分叉、重复通知和断线补扫，将增量索引与规范链日志全量重建结果逐条比对。
 
-[`recovery_sound`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/Reorg/Recovery.lean#L171) · [`examples/fork-replay.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/fork-replay.json)
+**Library demo · 库内演示**
+
+[`recovery_sound`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/Reorg/Recovery.lean#L171) · [`examples/fork-replay.json`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/fork-replay.json)
 
 ```sh
 .lake/build/bin/reorg --require-recovery examples/fork-replay.json
@@ -2284,7 +2492,7 @@ Replay a fork, duplicate deliveries and a backfill. Compare the index with a reb
 
 Exit 0 · 退出码 0 · `"indexed":3`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/missing-backfill.json) · An interrupted backfill misses the third canonical log.<br>断线后的补扫漏掉了第三条规范链日志。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/missing-backfill.json) · An interrupted backfill misses the third canonical log.<br>断线后的补扫漏掉了第三条规范链日志。
 
 ```sh
 .lake/build/bin/reorg --require-recovery examples/missing-backfill.json
@@ -2297,9 +2505,9 @@ Expected exit 1 · 预期退出码 1 · `"firstDifference":2`
 Structural fork recovery with a retained prefix and complete ordered backfill. The canonical chain is supplied. Use --require-recovery to exclude final-state comparison alone.<br>
 在给定规范链、保留前缀及完整有序补扫下证明分叉恢复。使用 --require-recovery 排除只比较最终状态的路径。
 
-[`Reorg.recovery_sound`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/Reorg/Recovery.lean#L171) · 3 certificate declarations · 证书定理声明
+[`Reorg.recovery_sound`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/Reorg/Recovery.lean#L171) · 3 certificate declarations · 证书定理声明
 
-[`examples/fork-replay.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/fork-replay.json)
+[`examples/fork-replay.json`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/fork-replay.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2335,12 +2543,12 @@ def changed := events.modify 6 (fun | .scan logs => .scan logs.dropLast | a => a
 
 <details><summary>receipt-window · Reorg.Receipts.audit_sound</summary>
 
-Rebuild a filtered log window from complete transaction lists and receipts. Two transactions in the same Ganache block expose receipt indices 0–2 where the range query returns 3–5.<br>
+Rebuild a filtered log window from complete transaction lists and receipts. For the second transaction in a Ganache block the receipt gives log indices 0–2 where the range query returns 3–5.<br>
 从完整交易列表和收据重建过滤日志。Ganache 同一区块第二笔交易的收据给出编号 0–2，区间查询返回 3–5。
 
-[`Reorg.Receipts.audit_sound`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/Reorg/Receipts.lean#L147) · [Audit · 核验](evidence/profiles.json)
+[`Reorg.Receipts.audit_sound`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/Reorg/Receipts.lean#L147) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/receipt-window.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/receipt-window.json) · [`examples/receipt-narrow.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/receipt-narrow.json) · [`examples/receipt-collision.json`](https://github.com/shencebebetterme/lean-reorg/blob/8e439b482414fc2dee23c989840d7202feb8c998/examples/receipt-collision.json)
+[`examples/receipt-window.json`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/receipt-window.json) · [`examples/receipt-narrow.json`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/receipt-narrow.json) · [`examples/receipt-collision.json`](https://github.com/shencebebetterme/lean-reorg/blob/c43220509a3f5d599d795cd6bcada077a3bba93c/examples/receipt-collision.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2391,12 +2599,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-wallet-calls
 
-[`f4432be2d`](https://github.com/shencebebetterme/lean-wallet-calls/tree/f4432be2d42185402ee39009ddb79bc01717686d) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/README.zh-CN.md) · Extended · 扩展 · 20 modules · 689 declarations
+[`c3071bcc3`](https://github.com/shencebebetterme/lean-wallet-calls/tree/c3071bcc39471a8faed146315b0601436099ef97) · [中文](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/README.zh-CN.md) · Extended · 扩展 · 20 modules · 689 declarations
+
+**Featured replay · 首页案例** `wallet-delivery` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/delivery/redirected.json) · [Scope](evidence/PREMISES.md#wallet-delivery) · [前提](evidence/PREMISES.zh-CN.md#wallet-delivery)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-wallet-calls --https
+python3 factory.py --root ../one-checkout \
+  certify lean-wallet-calls --profile wallet-delivery
+```
+
+**Library scope · 项目用途**
 
 Check EIP-5792 capabilities, atomicRequired and fallback. Trace viem requests to Anvil calls, logs and rollbacks.<br>
 核对 EIP-5792 能力协商、atomicRequired 与降级条件，追踪 viem 请求在 Anvil 中的执行、日志和回滚。
 
-[`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/Audit.lean#L182) · [`examples/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/atomic.json)
+**Library demo · 库内演示**
+
+[`confirmed_attribution`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/Audit.lean#L182) · [`examples/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/atomic.json)
 
 ```sh
 lake exe wallet examples/atomic.json
@@ -2404,7 +2625,7 @@ lake exe wallet examples/atomic.json
 
 Exit 0 · 退出码 0 · `"receipts":2`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/unsafe-fallback.json) · A client attempts separate transactions despite a mandatory atomic batch.<br>调用方要求原子执行，客户端却尝试拆成独立交易。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/unsafe-fallback.json) · A client attempts separate transactions despite a mandatory atomic batch.<br>调用方要求原子执行，客户端却尝试拆成独立交易。
 
 ```sh
 lake exe wallet examples/unsafe-fallback.json
@@ -2417,7 +2638,7 @@ Expected exit 1 · 预期退出码 1 · `"reason":"serial_fallback"`
 Bind viem requests to Anvil Multicall frames and four logs, including identical calls.<br>
 核对 viem 请求、Anvil 的 Multicall 执行帧及四条日志，区分内容相同的调用。
 
-[`confirmed_atomic`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/Evm.lean#L255) · [`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/evm/atomic.json)
+[`confirmed_atomic`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/Evm.lean#L255) · [`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/evm/atomic.json)
 
 ```sh
 .lake/build/bin/wallet --evm examples/evm/atomic.json
@@ -2425,7 +2646,7 @@ Bind viem requests to Anvil Multicall frames and four logs, including identical 
 
 Exit 0 · 退出码 0 · `"logOwners":[0,0,1,1]`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/evm/mismatch.json) · The request changed while its receipt and journal stayed the same.<br>回执和执行日志保持不变，请求数据却被改写。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/evm/mismatch.json) · The request changed while its receipt and journal stayed the same.<br>回执和执行日志保持不变，请求数据却被改写。
 
 ```sh
 .lake/build/bin/wallet --evm examples/evm/mismatch.json
@@ -2438,9 +2659,9 @@ Expected exit 1 · 预期退出码 1 · `"reason":"calldata"`
 Attribution, rollback and skipped calls on local EVM batches. Additional proofs cover wallet decisions and complete viem retries for two RPC errors. Trusts capture, chain context and log attribution in ordinary mode. No finality claim.<br>
 本地 EVM 批次的归属、回滚与跳过项。另核验普通钱包决策及两种 RPC 错误下的完整 viem 重试。信任采集和链上下文，普通模式还信任日志归属。未证明终局性。
 
-[`Wallet.Evm.Capture.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/Evidence.lean#L62) · 13 certificate declarations · 证书定理声明
+[`Wallet.Evm.Capture.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/Evidence.lean#L62) · 13 certificate declarations · 证书定理声明
 
-[`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/evm/atomic.json)
+[`examples/evm/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/evm/atomic.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2488,9 +2709,9 @@ def changed := { sample with transactions := sample.transactions.modify 0 fun tx
 Atomic SDK batch. Check polling, receipt attribution and transaction hashes from a supplied journal.<br>
 原子 SDK 批次。给定执行日志，核验轮询、收据归属和交易哈希。
 
-[`Wallet.Recording.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/Recording.lean#L146) · [Audit · 核验](evidence/profiles.json)
+[`Wallet.Recording.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/Recording.lean#L146) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/sdk/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/sdk/atomic.json)
+[`examples/sdk/atomic.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/sdk/atomic.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2525,9 +2746,9 @@ certified : sample.Evidence ∧
 A controlled −32601 followed by mined transactions. The policy allows fallback.<br>
 受控注入 −32601，后续交易实际打包。策略允许降级。
 
-[`Wallet.Evm.FallbackRun.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/Retry.lean#L71) · [Audit · 核验](evidence/profiles.json)
+[`Wallet.Evm.FallbackRun.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/Retry.lean#L71) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/viem/method-not-found.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/viem/method-not-found.json)
+[`examples/viem/method-not-found.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/viem/method-not-found.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2558,9 +2779,9 @@ certified : sample.Evidence ∧
 Anvil returned −32602. The SDK submitted transactions. Issuance exits 1 for policy refusal. Verification exits 0 for a correct rejection proof.<br>
 Anvil 返回 −32602，SDK 仍然提交。策略拒绝使发证退出 1，拒绝证明正确使核验退出 0。
 
-[`Wallet.Evm.FallbackRun.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/Retry.lean#L71) · [Audit · 核验](evidence/profiles.json)
+[`Wallet.Evm.FallbackRun.evidence`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/Retry.lean#L71) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/viem/anvil.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/viem/anvil.json)
+[`examples/viem/anvil.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/viem/anvil.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2594,9 +2815,9 @@ certified : sample.Evidence ∧
 Follow three Viem waits across an Anvil rollback. All three receipts succeed and the counter returns to 13, yet a replacement using the same nonce credits item 8 with three units intended for item 9.<br>
 跟踪 Anvil 回滚前后的三次 Viem 等待。三笔交易都成功，计数器也回到 13，但同 nonce 替换把 3 个单位记给了条目 8，原请求指定的是 9。
 
-[`Wallet.Delivery.sound`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/Wallet/DeliveryProof.lean#L277) · [Audit · 核验](evidence/profiles.json)
+[`Wallet.Delivery.sound`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/DeliveryProof.lean#L277) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/delivery/reincluded.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/delivery/reincluded.json) · [`examples/delivery/repriced.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/delivery/repriced.json) · [`examples/delivery/redirected.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/f4432be2d42185402ee39009ddb79bc01717686d/examples/delivery/redirected.json)
+[`examples/delivery/reincluded.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/delivery/reincluded.json) · [`examples/delivery/repriced.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/delivery/repriced.json) · [`examples/delivery/redirected.json`](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/examples/delivery/redirected.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2647,12 +2868,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-erc7683
 
-[`2fe855f7a`](https://github.com/shencebebetterme/lean-erc7683/tree/2fe855f7a0be688d6b1fe1e773023d80fd967053) · [中文](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/README.zh-CN.md) · Existing · 已有 · 8 modules · 606 declarations
+[`f7f2d0ba7`](https://github.com/shencebebetterme/lean-erc7683/tree/f7f2d0ba7ae826062a64639b9a6acc5629692547) · [中文](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/README.zh-CN.md) · Existing · 已有 · 8 modules · 606 declarations
+
+**Featured replay · 首页案例** `intent-batch` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/batch/reused.json) · [Scope](evidence/PREMISES.md#intent-batch) · [前提](evidence/PREMISES.zh-CN.md#intent-batch)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-erc7683 --https
+python3 factory.py --root ../one-checkout \
+  certify lean-erc7683 --profile intent-batch
+```
+
+**Library scope · 项目用途**
 
 Replay an ERC-7683 resolver order. This escrow model pays 101 and returns 9 only under the order constraints.<br>
 重放 ERC-7683 resolver 订单。核对履约条件和收款人，再看 110 个托管单位如何分成 101 付款和 9 退款。
 
-[`checked_accounting`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/Intents/Check.lean#L65) · [`examples/filled.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/filled.json)
+**Library demo · 库内演示**
+
+[`checked_accounting`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/Intents/Check.lean#L65) · [`examples/filled.json`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/filled.json)
 
 ```sh
 lake exe intents examples/filled.json
@@ -2660,7 +2894,7 @@ lake exe intents examples/filled.json
 
 Exit 0 · 退出码 0 · `"outcome":"fulfilled"`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/wrong-recipient.json) · The amounts balance, but the payment goes to the wrong recipient.<br>金额平衡，收款人却与订单不符。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/wrong-recipient.json) · The amounts balance, but the payment goes to the wrong recipient.<br>金额平衡，收款人却与订单不符。
 
 ```sh
 lake exe intents examples/wrong-recipient.json
@@ -2673,9 +2907,9 @@ Expected exit 1 · 预期退出码 1 · `"reason":"invalidTransition"`
 One finalized resolver order under a fixed ERC-7683 protocol. Covers ABI values, prefix accounting and recipient. Trusts custody, finality and exact transfers.<br>
 固定 ERC-7683 resolver 协议下单笔终局订单的 ABI、逐前缀会计与收款人。信任托管、终局性与精确转账。
 
-[`Intents.checked_prefixes`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/Intents/Evidence.lean#L34) · 12 certificate declarations · 证书定理声明
+[`Intents.checked_prefixes`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/Intents/Evidence.lean#L34) · 12 certificate declarations · 证书定理声明
 
-[`examples/filled.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/filled.json)
+[`examples/filled.json`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/filled.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2711,9 +2945,9 @@ def changed := { ConcreteIntent.observed with events := ConcreteIntent.observed.
 Match each payment to one earlier delivery in the same source domain. Two local pools admit order 42. A relay keyed only by ID reuses delivery 6 while all three isolated histories pass.<br>
 按来源域核对每笔付款与在先交付。两个本地托管池都有 42 号订单，只按订单号索引的中继让两笔付款共用第 6 次调用的交付记录。三笔逐单检查仍通过。
 
-[`Intents.Batch.sound`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/Intents/Batch.lean#L646) · [Audit · 核验](evidence/profiles.json)
+[`Intents.Batch.sound`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/Intents/Batch.lean#L646) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/batch/interleaved.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/batch/interleaved.json) · [`examples/batch/alternate.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/batch/alternate.json) · [`examples/batch/reused.json`](https://github.com/shencebebetterme/lean-erc7683/blob/2fe855f7a0be688d6b1fe1e773023d80fd967053/examples/batch/reused.json)
+[`examples/batch/interleaved.json`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/batch/interleaved.json) · [`examples/batch/alternate.json`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/batch/alternate.json) · [`examples/batch/reused.json`](https://github.com/shencebebetterme/lean-erc7683/blob/f7f2d0ba7ae826062a64639b9a6acc5629692547/examples/batch/reused.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2764,12 +2998,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-agent-payments
 
-[`b2500a1cb`](https://github.com/shencebebetterme/lean-agent-payments/tree/b2500a1cb320f191173dca551a3c958f5b65c515) · [中文](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/README.zh-CN.md) · Existing · 已有 · 22 modules · 934 declarations
+[`d0be7ae86`](https://github.com/shencebebetterme/lean-agent-payments/tree/d0be7ae8690969621a36015470974f78eb755cb9) · [中文](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/README.zh-CN.md) · Existing · 已有 · 22 modules · 934 declarations
+
+**Featured replay · 首页案例** `settlement-retry` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/settlement-duplicate.json) · [Scope](evidence/PREMISES.md#settlement-retry) · [前提](evidence/PREMISES.zh-CN.md#settlement-retry)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-agent-payments --https
+python3 factory.py --root ../one-checkout \
+  certify lean-agent-payments --profile settlement-retry
+```
+
+**Library scope · 项目用途**
 
 Replay AP2 and x402 checkout. Recover from a lost acknowledgement without issuing a second permit.<br>
 重放 AP2 与 x402 结算。确认丢失后依靠持久日志恢复，避免重复发放许可。
 
-[`permit_once`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/Payments/Recovery.lean#L178) · [`examples/durable.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/durable.json)
+**Library demo · 库内演示**
+
+[`permit_once`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/Payments/Recovery.lean#L178) · [`examples/durable.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/durable.json)
 
 ```sh
 lake exe payments examples/durable.json
@@ -2777,7 +3024,7 @@ lake exe payments examples/durable.json
 
 Exit 0 · 退出码 0 · `"acked"`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/checkout-invalid.sdk.json) · The supplied permit points to another transaction.<br>给定许可指向了另一笔交易。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/checkout-invalid.sdk.json) · The supplied permit points to another transaction.<br>给定许可指向了另一笔交易。
 
 ```sh
 python3 scripts/verify_checkout.py examples/checkout.json examples/checkout-invalid.sdk.json examples/proofs/checkout.lean
@@ -2790,9 +3037,9 @@ Expected exit 1 · 预期退出码 1 · `observation mismatch`
 AP2 and x402 checkout decisions, reservations and permissions in a supplied SDK transcript. Trusts the recorded external results and host state. Network settlement is outside scope.<br>
 给定 SDK 记录下 AP2 与 x402 结算决策、额度预留与许可。信任外部结果及主机状态，未证明网络清算。
 
-[`Payments.Checkout.report_safe`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/Payments/CheckoutEvidence.lean#L196) · 6 certificate declarations · 证书定理声明
+[`Payments.Checkout.report_safe`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/Payments/CheckoutEvidence.lean#L196) · 6 certificate declarations · 证书定理声明
 
-[`examples/checkout.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/checkout.json) · [`examples/checkout.sdk.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/checkout.sdk.json)
+[`examples/checkout.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/checkout.json) · [`examples/checkout.sdk.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/checkout.sdk.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2830,9 +3077,9 @@ def changed := { ConcreteCheckout.observed with permits := ConcreteCheckout.obse
 Check both SQLite journals after each process exit. A retry after a split commit records 103 cents against 74 reserved and a 100-cent cap. These are local test balances.<br>
 逐次退出后核对两份 SQLite 账本。拆分提交后重试，74 美分的预留实际记账 103 美分，超过 100 美分上限。仅用本地测试余额。
 
-[`Payments.Settlement.sound`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/Payments/SettlementSafety.lean#L320) · [Audit · 核验](evidence/profiles.json)
+[`Payments.Settlement.sound`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/Payments/SettlementSafety.lean#L320) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/settlement-retry.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/settlement-retry.json) · [`examples/settlement-pending.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/settlement-pending.json) · [`examples/settlement-duplicate.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/b2500a1cb320f191173dca551a3c958f5b65c515/examples/settlement-duplicate.json)
+[`examples/settlement-retry.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/settlement-retry.json) · [`examples/settlement-pending.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/settlement-pending.json) · [`examples/settlement-duplicate.json`](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/settlement-duplicate.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2888,12 +3135,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-erc-vaults
 
-[`1ee6898df`](https://github.com/shencebebetterme/lean-erc-vaults/tree/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e) · [中文](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/README.zh-CN.md) · Extended · 扩展 · 36 modules · 1,580 declarations
+[`7e46af4df`](https://github.com/shencebebetterme/lean-erc-vaults/tree/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432) · [中文](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/README.zh-CN.md) · Extended · 扩展 · 36 modules · 1,580 declarations
+
+**Featured replay · 首页案例** `custody` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/custody-double-refund.evm.json) · [Scope](evidence/PREMISES.md#custody) · [前提](evidence/PREMISES.zh-CN.md#custody)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-erc-vaults --https
+python3 factory.py --root ../one-checkout \
+  certify lean-erc-vaults --profile custody
+```
+
+**Library scope · 项目用途**
 
 Replay an EVM vault policy for interest, management fees and performance fees. Check conservation and the high-water mark.<br>
 重放本地 EVM 金库的计息、管理费和业绩费策略，核对守恒与高水位。
 
-[`every_reading`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/Vault/Accrual/Ledger.lean#L227) · [`examples/accrual.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/accrual.evm.json)
+**Library demo · 库内演示**
+
+[`every_reading`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/Vault/Accrual/Ledger.lean#L227) · [`examples/accrual.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/accrual.evm.json)
 
 ```sh
 .lake/build/bin/vault examples/accrual.evm.json
@@ -2901,7 +3161,7 @@ Replay an EVM vault policy for interest, management fees and performance fees. C
 
 Exit 0 · 退出码 0 · `"checked":8`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/accrual-invalid.json) · The reported accounting differs from the policy at step index 3.<br>下标为 3 的会计记录不符合计费策略。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/accrual-invalid.json) · The reported accounting differs from the policy at step index 3.<br>下标为 3 的会计记录不符合计费策略。
 
 ```sh
 .lake/build/bin/vault examples/accrual-invalid.json
@@ -2914,9 +3174,9 @@ Expected exit 1 · 预期退出码 1 · `"mismatch":3`
 Per-step fees, conservation and treasury receipts for a fixed-share policy. Trusts the EVM capture and supplied time and loss. The policy is a fixture choice beyond ERC-4626.<br>
 固定份额策略下的逐步计费、守恒和金库收款。信任 EVM 记录、时间与损失输入。费率策略由样例选定，ERC-4626 没有规定这些费率。
 
-[`Vault.Accrual.Abi.treasury_balance`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/Vault/Accrual/Abi.lean#L96) · 9 certificate declarations · 证书定理声明
+[`Vault.Accrual.Abi.treasury_balance`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/Vault/Accrual/Abi.lean#L96) · 9 certificate declarations · 证书定理声明
 
-[`examples/accrual.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/accrual.json) · [`examples/accrual.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/accrual.evm.json)
+[`examples/accrual.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/accrual.json) · [`examples/accrual.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/accrual.evm.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -2956,9 +3216,9 @@ def changed := ConcreteVault.Accrual.observedCalls.modify 0 (fun c => { c with l
 Reconcile all 22 prefixes of a Centrifuge deposit and cancellation with token transfers. A test escrow duplicates a refund while the token supply still balances.<br>
 在 Centrifuge 存入和取消流程的 22 个前缀上逐一对账。测试托管合约重复退款时，代币总量仍守恒。
 
-[`Vault.Custody.every_prefix`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/Vault/Custody/History.lean#L120) · [Audit · 核验](evidence/profiles.json)
+[`Vault.Custody.every_prefix`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/Vault/Custody/History.lean#L120) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/custody.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/custody.evm.json) · [`examples/custody-late-fill.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/custody-late-fill.evm.json) · [`examples/custody-double-refund.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e/examples/custody-double-refund.evm.json)
+[`examples/custody.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/custody.evm.json) · [`examples/custody-late-fill.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/custody-late-fill.evm.json) · [`examples/custody-double-refund.evm.json`](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/custody-double-refund.evm.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3010,12 +3270,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-eth-requests
 
-[`cc4ef785b`](https://github.com/shencebebetterme/lean-eth-requests/tree/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3) · [中文](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/README.zh-CN.md) · Existing · 已有 · 17 modules · 642 declarations
+[`55da28318`](https://github.com/shencebebetterme/lean-eth-requests/tree/55da2831869fc86c88d838c9ef527ea38a32caf7) · [中文](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/README.zh-CN.md) · Existing · 已有 · 17 modules · 642 declarations
+
+**Featured replay · 首页案例** `request-fork` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/fork-stale.json) · [Scope](evidence/PREMISES.md#request-fork) · [前提](evidence/PREMISES.zh-CN.md#request-fork)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-eth-requests --https
+python3 factory.py --root ../one-checkout \
+  certify lean-eth-requests --profile request-fork
+```
+
+**Library scope · 项目用途**
 
 Reconstruct Electra payloads from a local EVM capture and reject empty typed Prague requests.<br>
 从本地 EVM 采集记录还原 Electra 载荷，并拒绝只有类型字节的 Prague 请求。
 
-[`payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/Prague/Evidence.lean#L33) · [`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-electra.json)
+**Library demo · 库内演示**
+
+[`payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/Prague/Evidence.lean#L33) · [`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-electra.json)
 
 ```sh
 .lake/build/bin/requests --strict examples/evm-electra.json
@@ -3023,7 +3296,7 @@ Reconstruct Electra payloads from a local EVM capture and reject empty typed Pra
 
 Exit 0 · 退出码 0 · `"valid":true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/tag-only.json) · A type tag has no payload.<br>请求只剩类型字节，没有载荷。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/tag-only.json) · A type tag has no payload.<br>请求只剩类型字节，没有载荷。
 
 ```sh
 .lake/build/bin/requests --strict examples/tag-only.json
@@ -3036,9 +3309,9 @@ Expected exit 1 · 预期退出码 1 · `EmptyExecutionRequest`
 Electra order, uniqueness and byte reconstruction. Encoding, production and fee queues have separate observations. Assume complete logs, trusted callers, empty initial queues, one system call per block and excess up to 2,048. Block validity is external.<br>
 Electra 顺序、唯一性与字节还原。编码、生产和费用队列有独立实测记录。假定日志完整、调用者可信、起始队列为空、每块一次系统调用且超额量不超过 2,048。未证明区块有效性。
 
-[`Prague.Electra.payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/Prague/Evidence.lean#L33) · 3 certificate declarations · 证书定理声明
+[`Prague.Electra.payload_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/Prague/Evidence.lean#L33) · 3 certificate declarations · 证书定理声明
 
-[`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-electra.json)
+[`examples/evm-electra.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-electra.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3073,9 +3346,9 @@ def changed := groups.modify 0 List.dropLast
 Derive canonical Electra bytes from typed deposit, withdrawal and consolidation requests.<br>
 由类型化存款、提款和合并请求核验 Electra 编码。
 
-[`Prague.Electra.Production.encode_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/Prague/Production.lean#L17) · [Audit · 核验](evidence/profiles.json)
+[`Prague.Electra.Production.encode_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/Prague/Production.lean#L17) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/evm-encode.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-encode.json) · [`examples/evm-encode.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-encode.observed.json)
+[`examples/evm-encode.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-encode.json) · [`examples/evm-encode.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-encode.observed.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3103,9 +3376,9 @@ certified : Prague.Electra.Production.Encoded subject observed
 Check request production from deposit logs, system returns and queue tails.<br>
 核验存款日志、系统返回和队列尾部对应的请求生产结果。
 
-[`Prague.Electra.Production.produce_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/Prague/Production.lean#L93) · [Audit · 核验](evidence/profiles.json)
+[`Prague.Electra.Production.produce_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/Prague/Production.lean#L93) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/evm-produce.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-produce.json) · [`examples/evm-produce.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-produce.observed.json)
+[`examples/evm-produce.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-produce.json) · [`examples/evm-produce.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-produce.observed.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3133,9 +3406,9 @@ certified : Prague.Electra.Production.Produced subject observed
 Block-by-block admission, fee, excess and FIFO order with empty initial queues.<br>
 从空队列出发逐块核对准入、费用、超额与先进先出顺序。
 
-[`Prague.Electra.Production.queues_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/Prague/Production.lean#L297) · [Audit · 核验](evidence/profiles.json)
+[`Prague.Electra.Production.queues_sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/Prague/Production.lean#L297) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/evm-queues.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-queues.json) · [`examples/evm-queues.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/evm-queues.observed.json)
+[`examples/evm-queues.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-queues.json) · [`examples/evm-queues.observed.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/evm-queues.observed.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3163,9 +3436,9 @@ certified : Prague.Electra.Production.Certified subject observed
 Revert and replay a Prague queue in EthereumJS. Reusing a cached source for slot 3 cites orphan block 20 instead of 30, even with identical EVM log, return and live storage bytes.<br>
 在 EthereumJS 回退并重放 Prague 队列。复用槽位 3 的来源缓存，把区块 30 误记为废弃区块 20，全部 EVM 日志、返回值和存活队列字节仍相同。
 
-[`Prague.Electra.Fork.sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/Prague/Fork.lean#L357) · [Audit · 核验](evidence/profiles.json)
+[`Prague.Electra.Fork.sound`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/Prague/Fork.lean#L357) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/fork.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/fork.json) · [`examples/fork-withdrawal.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/fork-withdrawal.json) · [`examples/fork-stale.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3/examples/fork-stale.json)
+[`examples/fork.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/fork.json) · [`examples/fork-withdrawal.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/fork-withdrawal.json) · [`examples/fork-stale.json`](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/fork-stale.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3218,12 +3491,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-crypto-tactics
 
-[`38957eefe`](https://github.com/shencebebetterme/lean-crypto-tactics/tree/38957eefe59be5b0e0ed4fb556c1083f89e8c02c) · [中文](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/docs/zh.md) · Existing · 已有 · 13 modules · 309 declarations
+[`62fcb78a0`](https://github.com/shencebebetterme/lean-crypto-tactics/tree/62fcb78a0751371bc6312fa494864990cc8db1a9) · [中文](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/docs/zh.md) · Existing · 已有 · 13 modules · 309 declarations
+
+**Featured replay · 首页案例** `pixels` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/pixels/swapped.json) · [Scope](evidence/PREMISES.md#pixels) · [前提](evidence/PREMISES.zh-CN.md#pixels)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-crypto-tactics --https
+python3 factory.py --root ../one-checkout \
+  certify lean-crypto-tactics --profile pixels
+```
+
+**Library scope · 项目用途**
 
 Read Clang’s shuffle mask and prove that every value crosses to the other eight-byte half.<br>
 读取 Clang 洗牌掩码，证明每个值都移到另一个八字节半区。
 
-[`check_iff`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/CryptoAutomation/Shuffle.lean#L22) · [`examples/shuffle/halves.ll`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/examples/shuffle/halves.ll)
+**Library demo · 库内演示**
+
+[`check_iff`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/CryptoAutomation/Shuffle.lean#L22) · [`examples/shuffle/halves.ll`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/shuffle/halves.ll)
 
 ```sh
 python3 scripts/shuffle.py examples/shuffle/halves.ll
@@ -3231,7 +3517,7 @@ python3 scripts/shuffle.py examples/shuffle/halves.ll
 
 Exit 0 · 退出码 0 · `"accepted": true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/examples/shuffle/duplicate.ll) · A duplicated source lane breaks output lane 8.<br>重复的源位置使输出下标 8 读错。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/shuffle/duplicate.ll) · A duplicated source lane breaks output lane 8.<br>重复的源位置使输出下标 8 读错。
 
 ```sh
 python3 scripts/shuffle.py examples/shuffle/duplicate.ll
@@ -3244,9 +3530,9 @@ Expected exit 1 · 预期退出码 1 · `"first": 8`
 The single supported Clang IR shuffle exchanges two eight-byte halves for all lane values. Trusts the narrow IR reader. Whole-program compiler behavior is outside scope.<br>
 指定 Clang IR 洗牌指令对任意数据交换两个八字节半区。信任受限 IR 读取器，未证明整个编译器。
 
-[`CryptoAutomation.Shuffle.check_iff`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/CryptoAutomation/Shuffle.lean#L22) · 3 certificate declarations · 证书定理声明
+[`CryptoAutomation.Shuffle.check_iff`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/CryptoAutomation/Shuffle.lean#L22) · 3 certificate declarations · 证书定理声明
 
-[`examples/shuffle/halves.ll`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/examples/shuffle/halves.ll)
+[`examples/shuffle/halves.ll`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/shuffle/halves.ll)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3286,9 +3572,9 @@ def changed := Recorded.lanes.modify 0 (fun _ => 9)
 Follow both Clang shuffle graphs for a 4×4 RGBA tile. Swapping two rows in both directions restores every image, yet 32 packed bytes and 32 independently decoded bytes differ in the recording.<br>
 追踪 Clang 的两段 4×4 RGBA 重排程序。打包和解包同时互换中间两行，任意图像仍可往返还原，实测打包和独立解包却各错了 32 字节。
 
-[`CryptoAutomation.Pixels.sound`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/CryptoAutomation/Pixels.lean#L192) · [Audit · 核验](evidence/profiles.json)
+[`CryptoAutomation.Pixels.sound`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/CryptoAutomation/Pixels.lean#L192) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/pixels/top.json`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/examples/pixels/top.json) · [`examples/pixels/bottom.json`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/examples/pixels/bottom.json) · [`examples/pixels/swapped.json`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/38957eefe59be5b0e0ed4fb556c1083f89e8c02c/examples/pixels/swapped.json)
+[`examples/pixels/top.json`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/pixels/top.json) · [`examples/pixels/bottom.json`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/pixels/bottom.json) · [`examples/pixels/swapped.json`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/examples/pixels/swapped.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3339,12 +3625,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-ml-dsa-codec
 
-[`794176efe`](https://github.com/shencebebetterme/lean-ml-dsa-codec/tree/794176efe658ba8029e5b9b73d5452746ef5510b) · [中文](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/docs/zh.md) · Existing · 已有 · 20 modules · 646 declarations
+[`5ba819704`](https://github.com/shencebebetterme/lean-ml-dsa-codec/tree/5ba819704375f8e404eeeda48ab3a66efc5f546d) · [中文](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/docs/zh.md) · Existing · 已有 · 20 modules · 646 declarations
+
+**Featured replay · 首页案例** `public-transfer` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/transfer/lexical.json) · [Scope](evidence/PREMISES.md#public-transfer) · [前提](evidence/PREMISES.zh-CN.md#public-transfer)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-ml-dsa-codec --https
+python3 factory.py --root ../one-checkout \
+  certify lean-ml-dsa-codec --profile public-transfer
+```
+
+**Library scope · 项目用途**
 
 Show that re-encoding a successfully parsed ML-DSA signature recovers every input byte.<br>
 证明 ML-DSA 签名通过格式解析后，重新编码可以逐字节还原输入。
 
-[`canonical`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/MlDsa/Rust.lean#L146) · [`examples/signature44.txt`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/examples/signature44.txt)
+**Library demo · 库内演示**
+
+[`canonical`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/MlDsa/Rust.lean#L146) · [`examples/signature44.txt`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/signature44.txt)
 
 ```sh
 python3 scripts/signature.py examples/signature44.txt
@@ -3352,7 +3651,7 @@ python3 scripts/signature.py examples/signature44.txt
 
 Exit 0 · 退出码 0 · `"decoded": true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/examples/truncated.txt) · The public signature record is truncated.<br>公开签名记录被截短。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/truncated.txt) · The public signature record is truncated.<br>公开签名记录被截短。
 
 ```sh
 python3 scripts/signature.py examples/truncated.txt
@@ -3365,9 +3664,9 @@ Expected exit 1 · 预期退出码 1 · `"decoded": false`
 Canonical decoding and re-encoding of public ML-DSA signature bytes. Trusts text extraction and fixture provenance. Signature verification is outside scope.<br>
 公开 ML-DSA 签名字节的规范解码与重新编码。信任文本提取和样例来源，未验证签名有效性。
 
-[`MlDsa.Rust.canonical`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/MlDsa/Rust.lean#L146) · 3 certificate declarations · 证书定理声明
+[`MlDsa.Rust.canonical`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/MlDsa/Rust.lean#L146) · 3 certificate declarations · 证书定理声明
 
-[`examples/signature44.txt`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/examples/signature44.txt)
+[`examples/signature44.txt`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/signature44.txt)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3404,9 +3703,9 @@ def changed := Recorded.wire.dropLast
 Reassemble three public records from CSV fragments read through SQLite. Sorting offsets as text places 1024 before 512. All 10,356 bytes are counted, yet their order changes.<br>
 用 SQLite 读取 CSV 分片并拼回三条公开记录。将偏移按文本排序会让 1024 排在 512 前面。两次都读到 10,356 个字节，拼接内容却不同。
 
-[`MlDsa.Transfer.sound`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/MlDsa/Transfer.lean#L279) · [Audit · 核验](evidence/profiles.json)
+[`MlDsa.Transfer.sound`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/MlDsa/Transfer.lean#L279) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/transfer/ordered.json`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/examples/transfer/ordered.json) · [`examples/transfer/alternate.json`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/examples/transfer/alternate.json) · [`examples/transfer/lexical.json`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/794176efe658ba8029e5b9b73d5452746ef5510b/examples/transfer/lexical.json)
+[`examples/transfer/ordered.json`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/transfer/ordered.json) · [`examples/transfer/alternate.json`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/transfer/alternate.json) · [`examples/transfer/lexical.json`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/examples/transfer/lexical.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3457,12 +3756,25 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 ### lean-ml-kem-ntt
 
-[`8dde030cb`](https://github.com/shencebebetterme/lean-ml-kem-ntt/tree/8dde030cb4d9db1569b5f7932327c7255c6b7f60) · [中文](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/docs/zh.md) · Existing · 已有 · 66 modules · 1,689 declarations
+[`738b058da`](https://github.com/shencebebetterme/lean-ml-kem-ntt/tree/738b058da222fd13c5f7d97b96f6639873cb8931) · [中文](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/docs/zh.md) · Existing · 已有 · 66 modules · 1,689 declarations
+
+**Featured replay · 首页案例** `vectored` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/vectored/retry.json) · [Scope](evidence/PREMISES.md#vectored) · [前提](evidence/PREMISES.zh-CN.md#vectored)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-ml-kem-ntt --https
+python3 factory.py --root ../one-checkout \
+  certify lean-ml-kem-ntt --profile vectored
+```
+
+**Library scope · 项目用途**
 
 Compare recorded RustCrypto public bytes with two ML-KEM packing models.<br>
 将 RustCrypto 实测公开字节与两个 ML-KEM 打包模型逐字节对照。
 
-[`both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/MlKem/Object/PackingReplay.lean#L18) · [`examples/encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/examples/encoding2.json)
+**Library demo · 库内演示**
+
+[`both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L18) · [`examples/encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/encoding2.json)
 
 ```sh
 python3 scripts/encoding.py examples/encoding2.json
@@ -3470,7 +3782,7 @@ python3 scripts/encoding.py examples/encoding2.json
 
 Exit 0 · 退出码 0 · `"accepted": true`
 
-[Counterexample · 反例](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/examples/changed-tail.json) · Only the last suffix byte changed.<br>只有后缀的最后一个字节被改动。
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/changed-tail.json) · Only the last suffix byte changed.<br>只有后缀的最后一个字节被改动。
 
 ```sh
 python3 scripts/encoding.py examples/changed-tail.json
@@ -3483,9 +3795,9 @@ Expected exit 1 · 预期退出码 1 · `"first": 799`
 Public serialization of two to four rows plus a 32-byte suffix under two packing models. Trusts the recorded rows and linked-code extraction. Coverage ends at the byte format.<br>
 两个打包模型下 2 至 4 行与 32 字节后缀的公开序列化。信任所给行数据和链接代码提取，结论限于字节格式。
 
-[`MlKem.Object.PackingReplay.both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/MlKem/Object/PackingReplay.lean#L18) · 10 certificate declarations · 证书定理声明
+[`MlKem.Object.PackingReplay.both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L18) · 10 certificate declarations · 证书定理声明
 
-[`examples/encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/examples/encoding2.json)
+[`examples/encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/encoding2.json)
 
 ```sh
 out=$(mktemp -d) &&
@@ -3530,9 +3842,9 @@ def changed := Recorded.wire.dropLast
 Reassemble public bytes after a short Linux pwritev and scattered preadv reads. A retry view starting one byte early preserves every count but changes 27 bytes from offset 743.<br>
 用 Linux pwritev 短写后重试，再通过 preadv 分散读取，重组公开字节。重试时将缓冲区视图提前一字节，读写计数均相同，从偏移 743 开始有 27 个字节不同。
 
-[`MlKem.Vectored.sound`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/MlKem/Vectored.lean#L211) · [Audit · 核验](evidence/profiles.json)
+[`MlKem.Vectored.sound`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Vectored.lean#L211) · [Audit · 核验](evidence/profiles.json)
 
-[`examples/vectored/body.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/examples/vectored/body.json) · [`examples/vectored/header.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/examples/vectored/header.json) · [`examples/vectored/retry.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/8dde030cb4d9db1569b5f7932327c7255c6b7f60/examples/vectored/retry.json)
+[`examples/vectored/body.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/vectored/body.json) · [`examples/vectored/header.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/vectored/header.json) · [`examples/vectored/retry.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/vectored/retry.json)
 
 ```sh
 out=$(mktemp -d) &&

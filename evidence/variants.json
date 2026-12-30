@@ -9,7 +9,7 @@
     "pairings": 81,
     "project": "lean-resharding",
     "result": "ContinuationReplay.result",
-    "revision": "705b9e705c77e1ab2a4bec54c759c01d04e62090",
+    "revision": "3a463d860c070260e4dcf848d63b313bfe4921a6",
     "sources": {
       "examples/continuation/cursor.json": "d00cebb4082119e96ed376a910e00b92774c80c5fe683650e2032004765f0b38",
       "examples/continuation/order.json": "0c685c2116c2b40760ceae1671a1b2e593706530429f7a82d87fcd6a4b8767eb",
@@ -146,7 +146,7 @@
     "pairings": 81,
     "project": "lean-erc-vaults",
     "result": "ConcreteVault.Custody.result",
-    "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e",
+    "revision": "7e46af4df9fb794a7af451ad9e8e66d4a4c6c432",
     "sources": {
       "examples/custody-double-refund.evm.json": "9bc5719cb80ad8e3cbe44bbef012d71e2bd5c9535cc7d9be1749581e64b3f0f2",
       "examples/custody-late-fill.evm.json": "2cdd216860a8bd8468d3ebbea6225711494c7ac103b17d7835eab5ee78f2a539",
@@ -280,7 +280,7 @@
     "pairings": 81,
     "project": "lean-parquet",
     "result": "GroupReplay.result",
-    "revision": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933",
+    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
     "sources": {
       "examples/groups-alt.json": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
       "examples/groups-safe.json": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
@@ -414,7 +414,7 @@
     "pairings": 81,
     "project": "lean-seq-packing",
     "result": "KVReplay.result",
-    "revision": "43787e1061bbd5e403dba92a493916d485957b08",
+    "revision": "cd3bff7443a3f9d7897119067fc2aaa8f0211a97",
     "sources": {
       "examples/kv/compact.json": "0921c2ab202db15daa151d1a531956ea01dca79c231914bcbb5edb0d74f65b7d",
       "examples/kv/equal.json": "36fcaa6f666d8546904496eba691917edec85aa1865080b49ea786f122217cbb",
@@ -553,7 +553,7 @@
     "pairings": 81,
     "project": "lean-collectives",
     "result": "OverlapReplay.result",
-    "revision": "274a5507deeb18819d586604eb2525e31e7fe98b",
+    "revision": "bdbca11a4524680da9047789a8194b87769707af",
     "sources": {
       "examples/overlap-alt.json": "9ecbbb2a0c68ef35f6d6e063ae4df351c6183d8bcae95b918217a2957ca76ce5",
       "examples/overlap-cycle.json": "3de777ae081dcbb51b3aeb89baa07ab8ebcfec552277cd7ab9ce1eb8d257706e",
@@ -687,7 +687,7 @@
     "pairings": 81,
     "project": "lean-reorg",
     "result": "ReceiptReplay.result",
-    "revision": "8e439b482414fc2dee23c989840d7202feb8c998",
+    "revision": "c43220509a3f5d599d795cd6bcada077a3bba93c",
     "sources": {
       "examples/receipt-collision.json": "8b5b42a775d641670077deeec4aaaf910b287ab9d58650bbb7209e36ef4f7c2b",
       "examples/receipt-narrow.json": "f1711352f29f7c8ccbad6156b9dad224b1200884ebd593e3cf3816a2979227ac",
@@ -823,7 +823,7 @@
     "pairings": 81,
     "project": "lean-stablehlo",
     "result": "WindowReplay.result",
-    "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c",
+    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
     "sources": {
       "examples/window/omitted.json": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
       "examples/window/saturated.json": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea",
@@ -957,7 +957,7 @@
     "pairings": 81,
     "project": "lean-moe-routing",
     "result": "WorkerReplay.result",
-    "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8",
+    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
     "sources": {
       "examples/extended/redistributed.json": "39fb69184968b46d9cb749f6d46cb22f965201fe518d641c41cdb9a6389c66d6",
       "examples/workers-alt.json": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",

@@ -69,8 +69,8 @@
     },
     "inputs": 3,
     "project": "lean-ai-labs",
-    "readbackSHA256": "1c0a0f509ea8e7a312444186de4db85c9e6a32e28418e4781be605df2e382a17",
-    "revision": "0d2a1a21887f5c5a84c4b9b6a440c6ea4cac81e1"
+    "readbackSHA256": "91c9b4a46a6c3ec118af299de67344af16395fb0db12408f0f31ca44513dd218",
+    "revision": "e194a367848575ab1649397b5c38721dad634e11"
   },
   "continuation": {
     "comparisons": {
@@ -174,8 +174,8 @@
     },
     "inputs": 14,
     "project": "lean-resharding",
-    "readbackSHA256": "4c77f1aa080c08f0988729d92f4f12e6d18af082477c29b0f7fcaa7120a6ab33",
-    "revision": "705b9e705c77e1ab2a4bec54c759c01d04e62090"
+    "readbackSHA256": "30dcf8f6d5882c1703d793a367d2b54315606a321311ef99490b259a45da598d",
+    "revision": "3a463d860c070260e4dcf848d63b313bfe4921a6"
   },
   "custody": {
     "comparisons": {
@@ -280,8 +280,8 @@
     },
     "inputs": 11,
     "project": "lean-erc-vaults",
-    "readbackSHA256": "5f0210cbe4ac1e6974c95879a5bfb57dc21aa83ec61b43dc4382dcb86cb7e65a",
-    "revision": "1ee6898df802dfd3ddeb975da28c4d6ab0b44b5e"
+    "readbackSHA256": "c6a60f872e5e2bfc0ac5fd8d6afcf81c139ea9589e51a503e7f17ab085ef1adc",
+    "revision": "7e46af4df9fb794a7af451ad9e8e66d4a4c6c432"
   },
   "groups": {
     "comparisons": {
@@ -380,8 +380,8 @@
     },
     "inputs": 11,
     "project": "lean-parquet",
-    "readbackSHA256": "e78d9417561751a8ac0e4d739dffc909e01dbb11367b76b04a15cb7387371090",
-    "revision": "f2e7123e9f86ac44e60fa0a56df5fbcad9836933"
+    "readbackSHA256": "8d2317751520ebe560a72c034944c0fcb7e12a733e96b27e2d3408f74e9c904e",
+    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303"
   },
   "intent-batch": {
     "comparisons": {
@@ -542,8 +542,8 @@
     },
     "inputs": 10,
     "project": "lean-erc7683",
-    "readbackSHA256": "619f76359446e391429fd6f9caf0caa6408e01c8392c24bf11f85a898d95547c",
-    "revision": "2fe855f7a0be688d6b1fe1e773023d80fd967053"
+    "readbackSHA256": "61d6cf0d81c502621cc8fbe1de4886571cfa3896a4c73756458d7a0a77f56727",
+    "revision": "f7f2d0ba7ae826062a64639b9a6acc5629692547"
   },
   "kv-decode": {
     "comparisons": {
@@ -627,8 +627,8 @@
     },
     "inputs": 16,
     "project": "lean-seq-packing",
-    "readbackSHA256": "3e1b58185738f32b0d3fd8298d3ca94ec8253b75f3e4b0c9c4936202548ea1b5",
-    "revision": "43787e1061bbd5e403dba92a493916d485957b08"
+    "readbackSHA256": "4ed0c33b712972bbb0e28bf03dff7c92d6900b97d0faa40ebd082cbb1dbbd320",
+    "revision": "cd3bff7443a3f9d7897119067fc2aaa8f0211a97"
   },
   "lifetime": {
     "comparisons": {
@@ -711,8 +711,8 @@
     },
     "inputs": 3,
     "project": "lean-dlpack",
-    "readbackSHA256": "c6f4c944ed6fb763c23d442c23416cdacb8870f690f36955d0376a37c2db1ada",
-    "revision": "13d95d8a18028781b9e7291b6d66ef00668d4726"
+    "readbackSHA256": "6b7602b3ce9eab8b63a85a0c3fa21730a76b1b4b53d72316a98db7c4f6d41b6b",
+    "revision": "0ea83bacdbf1fd0cc48133157af08f76622c1d6e"
   },
   "mixed": {
     "comparisons": {
@@ -788,8 +788,8 @@
     },
     "inputs": 4,
     "project": "lean-lora",
-    "readbackSHA256": "ce55e676b268d05d6039e7ff69e7836fbf704961bcf67b5ba8f1bbdc99b6cb28",
-    "revision": "1e172845c65b30f3ff1d759e84c5f9e38d4347ac"
+    "readbackSHA256": "507ae19a3527d2227b65e5564ff3ef19b1ff4268e89569ede9a8a126ede09bcc",
+    "revision": "875e25e44dca918b471f59b521c8c7cc9a35cdc0"
   },
   "mxfp4-shards": {
     "comparisons": {
@@ -886,8 +886,8 @@
     },
     "inputs": 3,
     "project": "lean-mxfp4-convert",
-    "readbackSHA256": "6215e90708b867bf1eef6356a64de23886cded116b5dec66c46787985bb0bf63",
-    "revision": "f7667eeb825d85002c7d1c088d88a1f775fbdfed"
+    "readbackSHA256": "103233bb24c8c61ff56936d21fc1e903e602459af741fffeae39579f9d3a4c8f",
+    "revision": "adf09eec983af1bf45aac797054413572ec9c729"
   },
   "narrow": {
     "comparisons": {
@@ -991,8 +991,8 @@
     },
     "inputs": 3,
     "project": "lean-microscaling",
-    "readbackSHA256": "e8547267f55d3e98fba973a765d764b3667a336524c7d1c18d74165dd8c17a26",
-    "revision": "0a7dc3a62431ae6478bac3302c139977cb63ec73"
+    "readbackSHA256": "a6a5d452ad086b0e5acf439da90d5172388839ed9739769ca6559411426dfcc0",
+    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480"
   },
   "nested": {
     "comparisons": {
@@ -1101,8 +1101,8 @@
     },
     "inputs": 3,
     "project": "lean-apache-arrow",
-    "readbackSHA256": "08e221cf2236596eaf9ab754b0071d224d61d64def65b9442b2af0ea2fa45f05",
-    "revision": "2b2ae21a3d87f485a3ca153dc2036aaa336e04d3"
+    "readbackSHA256": "cb3d55906275765e30bf13f34f8d07e172a0a4443f42a95066cd8b70ef356381",
+    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969"
   },
   "overlap": {
     "comparisons": {
@@ -1189,8 +1189,8 @@
     },
     "inputs": 11,
     "project": "lean-collectives",
-    "readbackSHA256": "f2b8e8f0d657b5834ee25b19c6f545a5ab854c9a8062d5af5e5202249255f22d",
-    "revision": "274a5507deeb18819d586604eb2525e31e7fe98b"
+    "readbackSHA256": "790fe591a2be217747d93e73af40ed1f97f5857d7bf8ac0f115d5258aa8bc487",
+    "revision": "bdbca11a4524680da9047789a8194b87769707af"
   },
   "pixels": {
     "comparisons": {
@@ -1257,8 +1257,8 @@
     },
     "inputs": 3,
     "project": "lean-crypto-tactics",
-    "readbackSHA256": "c0883d7023328ff3e9893b54ecce11e96ff65d039e547d4b130e22cbbc580c79",
-    "revision": "38957eefe59be5b0e0ed4fb556c1083f89e8c02c"
+    "readbackSHA256": "ab27b6ce1a59b2a46200ffd87f466608c59c856889a302b9eb7113c6318b46bb",
+    "revision": "62fcb78a0751371bc6312fa494864990cc8db1a9"
   },
   "public-transfer": {
     "comparisons": {
@@ -1352,8 +1352,8 @@
     },
     "inputs": 3,
     "project": "lean-ml-dsa-codec",
-    "readbackSHA256": "04d96762b4b64561ab8365f9b7a1f6e62fad74c15799abb5475a2bbb7228ea7e",
-    "revision": "794176efe658ba8029e5b9b73d5452746ef5510b"
+    "readbackSHA256": "af2b5470d03d9dc4a9e5344d7c31f21ad12dbd53ebc5614b2f4d99db3e8656ac",
+    "revision": "5ba819704375f8e404eeeda48ab3a66efc5f546d"
   },
   "qdq-axis": {
     "comparisons": {
@@ -1450,8 +1450,8 @@
     },
     "inputs": 3,
     "project": "lean-quantization",
-    "readbackSHA256": "e2a3ca7cd8a466342ed8ba8d6702b4ee12c22991212a6ad6cf954bc9a8b0190a",
-    "revision": "81f72ef5b8204e0163001e0e85f522978d071080"
+    "readbackSHA256": "49c5483f16c7eb325d9b1a61ef9a876a15baa396a4f48a3228c1203c8a967edb",
+    "revision": "a879c06724a2625516683b784b7ccac313d7aac3"
   },
   "receipt-window": {
     "comparisons": {
@@ -1548,8 +1548,8 @@
     },
     "inputs": 13,
     "project": "lean-reorg",
-    "readbackSHA256": "7d4346d0ccf689897f64ff10f917e573a3b582fce7a02e5dd838232faf93fd66",
-    "revision": "8e439b482414fc2dee23c989840d7202feb8c998"
+    "readbackSHA256": "d390b931aa077ca7f065006952fc778f096782baf641237bb72d2e1d89a24ea9",
+    "revision": "c43220509a3f5d599d795cd6bcada077a3bba93c"
   },
   "request-fork": {
     "comparisons": {
@@ -1627,8 +1627,8 @@
     },
     "inputs": 3,
     "project": "lean-eth-requests",
-    "readbackSHA256": "b6bec21928908cb788f47ca075ed38e192546584bbcca435f9fcc3ac7ad37b12",
-    "revision": "cc4ef785b08e9edf1b1ad759827ab1b78c29bfc3"
+    "readbackSHA256": "d4979de17482ba4a61d879eba1198853f9d6356b0e5e1290cce15fd8d1990b83",
+    "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7"
   },
   "settlement-retry": {
     "comparisons": {
@@ -1701,8 +1701,8 @@
     },
     "inputs": 3,
     "project": "lean-agent-payments",
-    "readbackSHA256": "2f0ca5235048c5aa08150a963cee001851e65c12b697c47d22e986d4d624691a",
-    "revision": "b2500a1cb320f191173dca551a3c958f5b65c515"
+    "readbackSHA256": "f43cfcab03611e0552d61549e05a3720d1cd035a0b50ba1397d6c1472a08808b",
+    "revision": "d0be7ae8690969621a36015470974f78eb755cb9"
   },
   "ties": {
     "comparisons": {
@@ -1808,8 +1808,8 @@
     },
     "inputs": 5,
     "project": "lean-safetensors",
-    "readbackSHA256": "7d075e8671a5558203f251f8d846ff4d1677405ad834fb0a87bdd56489418d7d",
-    "revision": "7c426b87ef479026069ee4f9125c6ab824914205"
+    "readbackSHA256": "1b93d0d410caff40f87dd0fd33912db078624f7a8c7061edf00528718711ab9b",
+    "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a"
   },
   "vectored": {
     "comparisons": {
@@ -1914,8 +1914,8 @@
     },
     "inputs": 3,
     "project": "lean-ml-kem-ntt",
-    "readbackSHA256": "ed42bb5cec9548c310306954c54280a99e5d024a908240da8fd30a8020e6d73c",
-    "revision": "8dde030cb4d9db1569b5f7932327c7255c6b7f60"
+    "readbackSHA256": "f6d0bcc43efcdc8eaed85a6da1f8ddd05d1ebb2d51f729f890c887529da6576f",
+    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931"
   },
   "vnni": {
     "comparisons": {
@@ -2000,8 +2000,8 @@
     },
     "inputs": 5,
     "project": "lean-quant-audit",
-    "readbackSHA256": "c91e0ac8aad15a38ab7e6ddc2794f67218a47226ea511c57320cfbc5e7038683",
-    "revision": "44112a064c00a51d32451e6b24b7ec5b048396e6"
+    "readbackSHA256": "7f91967c219cf49c1bdffe4520080c099125a198aa7e986220fdb50f2c049ec6",
+    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be"
   },
   "wallet-delivery": {
     "comparisons": {
@@ -2104,8 +2104,8 @@
     },
     "inputs": 3,
     "project": "lean-wallet-calls",
-    "readbackSHA256": "312ce35176a1f93fa02b8cac813e6ce969879349e1bacecc90234054f742c078",
-    "revision": "f4432be2d42185402ee39009ddb79bc01717686d"
+    "readbackSHA256": "94637906db234e7328da31baf5e4ea35d4d72450d1b0b1393c91ade73d58203e",
+    "revision": "c3071bcc39471a8faed146315b0601436099ef97"
   },
   "window": {
     "comparisons": {
@@ -2238,8 +2238,8 @@
     },
     "inputs": 11,
     "project": "lean-stablehlo",
-    "readbackSHA256": "80c910f0fcc62a12724aae007fc9f14818b6b2c601c77370ae4457605779b4f0",
-    "revision": "99b9a33b6340ed4f934adfdef2a9f89c26ddcf0c"
+    "readbackSHA256": "4662a73c8234def13de11e88017699ba7aaaf478b7ce429f1e7b3810ed192ad3",
+    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4"
   },
   "workers": {
     "comparisons": {
@@ -2383,7 +2383,7 @@
     },
     "inputs": 13,
     "project": "lean-moe-routing",
-    "readbackSHA256": "f130b6aa55e137b230bc49be6044a5ab359a13d03a7fe2ae13c004dd073d6dc9",
-    "revision": "f24018ccf15d7c2c3e2326e0b2b201d465cdbac8"
+    "readbackSHA256": "b2bffff5b32f91309481f6f3394012345fec786b714cd7f08684c23b99a1243a",
+    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e"
   }
 }

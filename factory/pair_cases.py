@@ -117,8 +117,8 @@ PAIRS = {
         dict(valid=False, reason="receipt_log_index", matched=6, observed=6, firstDifference=3,
              detail=dict(block=5, transaction=1, receiptLogIndex=0, expectedLogIndex=3)),
         "node scripts/capture-receipts.mjs {out}",
-        "Rebuild a filtered log window from complete transaction lists and receipts. Two transactions "
-        "in the same Ganache block expose receipt indices 0–2 where the range query returns 3–5.",
+        "Rebuild a filtered log window from complete transaction lists and receipts. For the second transaction "
+        "in a Ganache block the receipt gives log indices 0–2 where the range query returns 3–5.",
         "从完整交易列表和收据重建过滤日志。Ganache 同一区块第二笔交易的收据给出编号 0–2，区间查询返回 3–5。",
         Control("Drop the reverted transaction's log-free receipt.", "删除执行回退交易的无日志收据。",
                 """{ @ with blocks := @.blocks.modify 1 fun b =>
@@ -545,9 +545,9 @@ theorem probe : (changed.deploy (changed.x.set 0 0)).output = 7791 ∧
              observed_batches=8, first=dict(step=1, field="num_batches_tracked", expected=1, observed=2),
              errors=dict(training=0, buffer=12, evaluation=4, freeze=0)),
         "{python} tests/capture_batchnorm.py {out}",
-        "Rebuild every PyTorch BatchNorm1d buffer from pairwise distances. Checkpointing the layer "
+        "Rebuild PyTorch BatchNorm1d state from the initial buffers and ordered batches. Checkpointing the layer "
         "preserves all 14 training ticks but counts four logical batches twice and changes all four evaluation ticks.",
-        "用样本两两差值重建 PyTorch BatchNorm1d 各步状态。整层激活检查点重算使四个逻辑批次计数翻倍，"
+        "从初态和有序批次重建 PyTorch BatchNorm1d 各步状态。整层激活检查点重算使四个逻辑批次计数翻倍，"
         "14 个训练输出刻度仍相同，4 个评估刻度全部改变。",
         Control("Use population variance in the first running update. Keep the final buffers and outputs.",
                 "首次运行方差更新误用总体方差，保留末态和全部输出。",
