@@ -81,3 +81,20 @@ python3 -BS -m factory.acceptance batch "$p/sealed.json" --root "$root" \
 Gate on the exit code. Save `junit.xml` and `report.json` with the raw inputs. Both pending and refuted reviews produce JUnit failures. A successful replay of a refutation still exits 1 and a replay of pending evidence exits 3, with `replayed=true`. Exercise all six scenarios, four invalid-input controls, history and retry handling with `python3 -BS scripts/reproduce_acceptance.py "$work/all" --root "$root"`. Replace the root option with `--https` for fresh checkouts.
 
 Per-case proofs are under `cases/ID/`. See `gate/Decision.lean` for the batch and [Gate.lean](../factory/acceptance/Gate.lean) for its rules. Generated Lean sources undergo kernel replay and declaration checks. [Python](../factory/acceptance/runner.py) extracts batch claims from the per-case observations. Each review covers the given window, decoding rules and measured objects. Authenticity, consensus, business completeness and applicability to another environment require independent evidence. This tool does not deploy a model, switch engines or make a payment. Protect reports containing financial data, tokens or addresses.
+
+## Build an offline transfer kit
+
+Use a clean hub and five complete, pinned Git repositories. Choose a new ZIP path outside the repositories.
+
+```sh
+python3 -BS -m factory.acceptance.kit --root "$root" --out "$work/review-kit.zip"
+```
+
+This regenerates and verifies the public exercises. It packages the current commits of the six repositories and their reachable Git history, examples, reports and receipts. It excludes runtime environments, the registry database and your working input directories. Review the Git history before sharing it. Transfer the printed ZIP digest independently. Preinstall the toolchain and Git. After extracting, open `LeanFactory-acceptance/index.html` and run these two commands from its directory.
+
+```sh
+bash restore.sh ./projects
+bash replay.sh ./projects all
+```
+
+The replay script checks each exercise against its expected exit code. It returns 0 when all expectations match. Gate your own data with the actual exit code of the individual or batch commands above.

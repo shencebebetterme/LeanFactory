@@ -81,3 +81,20 @@ python3 -BS -m factory.acceptance batch "$p/sealed.json" --root "$root" \
 将命令退出码作为放行条件，保存 `junit.xml`、`report.json` 与原始输入。待补和拒绝均产生失败的 JUnit 记录。成功重放反例仍返回 1，成功重放待补仍返回 3，另有 `replayed=true`。用 `python3 -BS scripts/reproduce_acceptance.py "$work/all" --root "$root"` 可一次复验六套样例、四项错误输入控制、历史登记与幂等重试。若需从全新 Git 目录演练，改用 `--https`。
 
 单项证明见各 `cases/ID/`，批次证明在 `gate/Decision.lean`，规则见 [Gate.lean](../factory/acceptance/Gate.lean)。生成的 Lean 代码经内核重放和声明检查。各项观察到批次声明的提取由 [Python](../factory/acceptance/runner.py) 完成。验收限于给定窗口、解码规则和被观测对象。采集真实性、节点共识、完整业务范围、生产环境与样例的一致性均需外部保证。程序不部署、切换引擎或付款。脱机报告可能含财务记录、词元和地址，按内部数据保管。
+
+## 为隔离网络制作交付包
+
+使用干净的主仓和五个完整的锁定子仓，选择版本库外的新 ZIP 路径。
+
+```sh
+python3 -BS -m factory.acceptance.kit --root "$root" --out "$work/review-kit.zip"
+```
+
+命令会重新生成并验证公开演练，将六个 Git 仓库当前提交及这些提交可达的历史、样例、报告和复核回执封装到一起。不会收集工作区中的业务输入、运行环境和登记数据库。交付前检查仓库历史是否允许共享。通过独立渠道传递命令输出的 ZIP 摘要。工具链和 Git 需要提前安装。解压后打开 `LeanFactory-acceptance/index.html`，从该目录运行下面两条命令。
+
+```sh
+bash restore.sh ./projects
+bash replay.sh ./projects all
+```
+
+复核脚本按各样例的预期退出码检查结果，六组全部符合预期才返回 0。验收自己的数据时直接使用上面的单项或批次命令，并保留其实际退出码。
