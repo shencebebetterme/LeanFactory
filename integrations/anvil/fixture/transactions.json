@@ -1,0 +1,16 @@
+{
+  "destination": [
+    "0x11042beccc16ac2a027ff9414e5c3c95baf370134bfae50c62cd61c777b537ca",
+    "0x6eda5561dd0dec1ff9f8cc7dd72f9cb7c15ff7cf2f4390de1f93362980b2f34f"
+  ],
+  "destinationTip": 23,
+  "schema": 1,
+  "source": [
+    "0x1d8f9f0b92ef476b0423973b429f7be57034daf59797765722be61cb4872380e",
+    "0x3d4235687e5d8b529aafb7010486f63729c074cf7b9e0751250f17f1a8109fe8"
+  ],
+  "sourceAnchor": {
+    "hash": "0xf6050686e37f1546d355225444f383a2cfe32b63f2562db100615f7b507197b5",
+    "height": 23
+  }
+}

@@ -1,6 +1,6 @@
 # Reconcile two read-only EVM providers with merchant books
 
-[中文](README.zh-CN.md) · [Credit rules](../credit/README.md) · [PostgreSQL](../postgres/README.md) · [Circle Iris](../iris/README.md) · [Cross-batch history](../REGISTRY.md) · [Two independent observations](../corroborate/README.md)
+[中文](README.zh-CN.md) · [Credit rules](../credit/README.md) · [PostgreSQL](../postgres/README.md) · [Circle Iris](../iris/README.md) · [Cross-batch history](../REGISTRY.md) · [Two independent observations](../corroborate/README.md) · [Anvil exercise](../anvil/README.md)
 
 `integrations.rpc.reconcile` joins a separately approved transaction selection, observations from two nodes, merchant orders and actual postings. Supply either an approved deployment with order bindings or the Iris archive for plain burns. The collector reads existing chain data. It uses no signing key, submits no transactions and never updates the merchant ledger.
 

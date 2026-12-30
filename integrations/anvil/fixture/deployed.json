@@ -1,0 +1,86 @@
+{
+  "destination": [
+    {
+      "address": "0xd3aa556287afe63102e5797bfddd2a1e8dbb3ea5",
+      "contract": "MessageTransmitterV2",
+      "runtimeSHA256": "5a5e51e3837714718451c0c53b9b44553311eeeeae5a69dcb2d32c2bc2226752"
+    },
+    {
+      "address": "0x32cf1f3a98aeaf57b88b3740875d19912a522c1a",
+      "contract": "AdminUpgradableProxy",
+      "runtimeSHA256": "8d520051be78467648d730f5ca4fdd93f15dc2d56dae8359fdb264acea341e47"
+    },
+    {
+      "address": "0xd17e1233a03affb9092d5109179b43d6a8828607",
+      "contract": "TokenMinterV2",
+      "runtimeSHA256": "d6ff6eb033ad084400fe15fafa2019cabd5c205b031aacf5154265d7f6f1a1f5"
+    },
+    {
+      "address": "0x5cca2cf3f8a0e5a5af6a1e9a54a0c98510d92081",
+      "contract": "SignatureChecker",
+      "runtimeSHA256": "98673c32edbf1d0e588374be3b4b888ad5bc122b5b92da3aefb98f5099797132"
+    },
+    {
+      "address": "0x559e01ac5e8fe78963998d632e510bef3e306a78",
+      "contract": "FiatTokenV2_2",
+      "runtimeSHA256": "10ae96c80958f208f219d41b6ebd399e74955abd239176e029a2b1f10947abb1"
+    },
+    {
+      "address": "0x2249f43fb8c546fd644555be4dc5a39068de3de4",
+      "contract": "FiatTokenProxy",
+      "runtimeSHA256": "b510d7ca37f5dd3828ed23c9141dfd976dbd6ac6227850262c119be4714f25c3"
+    },
+    {
+      "address": "0xd1a269d9b0dfb66cfdaf89cf0c6e6f8df0615ad0",
+      "contract": "TokenMessengerV2",
+      "runtimeSHA256": "024b19b1dec051195e66e59b8e1065bbf9a0cff09e48ffafb309228483a6feba"
+    },
+    {
+      "address": "0xe0f8cee346a702cca192a6ec807ff89b4c6bc70e",
+      "contract": "AdminUpgradableProxy",
+      "runtimeSHA256": "8d520051be78467648d730f5ca4fdd93f15dc2d56dae8359fdb264acea341e47"
+    }
+  ],
+  "source": [
+    {
+      "address": "0xe78a0f7e598cc8b0bb87894b0f60dd2a88d6a8ab",
+      "contract": "MessageTransmitterV2",
+      "runtimeSHA256": "c176342d82088663ddedbd6fd999c27cce1acf156c463ad5bd054f7d87552931"
+    },
+    {
+      "address": "0x5b1869d9a4c187f2eaa108f3062412ecf0526b24",
+      "contract": "AdminUpgradableProxy",
+      "runtimeSHA256": "8d520051be78467648d730f5ca4fdd93f15dc2d56dae8359fdb264acea341e47"
+    },
+    {
+      "address": "0xcfeb869f69431e42cdb54a4f4f105c19c080a601",
+      "contract": "TokenMinterV2",
+      "runtimeSHA256": "d6ff6eb033ad084400fe15fafa2019cabd5c205b031aacf5154265d7f6f1a1f5"
+    },
+    {
+      "address": "0x254dffcd3277c0b1660f6d42efbb754edababc2b",
+      "contract": "SignatureChecker",
+      "runtimeSHA256": "dc76273ca4bc1f213783205b34a0d6de7b620ae1bee1392634063b0ca8a32c81"
+    },
+    {
+      "address": "0xc89ce4735882c9f0f0fe26686c53074e09b0d550",
+      "contract": "FiatTokenV2_2",
+      "runtimeSHA256": "dd2b5380c7d19932527049614d7d8fc1fcdc3558e73ee9c798212c4db0a4b093"
+    },
+    {
+      "address": "0x2249f43fb8c546fd644555be4dc5a39068de3de4",
+      "contract": "FiatTokenProxy",
+      "runtimeSHA256": "b510d7ca37f5dd3828ed23c9141dfd976dbd6ac6227850262c119be4714f25c3"
+    },
+    {
+      "address": "0x0e696947a06550def604e82c26fd9e493e576337",
+      "contract": "TokenMessengerV2",
+      "runtimeSHA256": "109434804db9a7301b2655bcbd231f0fba08382e6d423c6597b8006371b46307"
+    },
+    {
+      "address": "0xdb56f2e9369e0d7bd191099125a3f6c370f8ed15",
+      "contract": "AdminUpgradableProxy",
+      "runtimeSHA256": "8d520051be78467648d730f5ca4fdd93f15dc2d56dae8359fdb264acea341e47"
+    }
+  ]
+}

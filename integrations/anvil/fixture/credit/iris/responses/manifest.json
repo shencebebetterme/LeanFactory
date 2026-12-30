@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "origin": "synthetic-local",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v2/messages/0?transactionHash=0x1d8f9f0b92ef476b0423973b429f7be57034daf59797765722be61cb4872380e",
+      "httpStatus": 200,
+      "file": "waiting.json"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/messages/0?transactionHash=0x3d4235687e5d8b529aafb7010486f63729c074cf7b9e0751250f17f1a8109fe8",
+      "httpStatus": 200,
+      "file": "standard.json"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/messages/0?transactionHash=0x1d8f9f0b92ef476b0423973b429f7be57034daf59797765722be61cb4872380e",
+      "httpStatus": 200,
+      "file": "fast.json"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Check a bridge credit with two providers
 
-[中文](README.zh-CN.md) · [Single credit review](../credit/README.md) · [Read-only RPC](../rpc/README.md) · [Deduplication across batches](../REGISTRY.md)
+[中文](README.zh-CN.md) · [Single credit review](../credit/README.md) · [Read-only RPC](../rpc/README.md) · [Deduplication across batches](../REGISTRY.md) · [Anvil exercise](../anvil/README.md)
 
 Use two independent exports of the same transactions, cut, order book and merchant postings. Each side must first pass its own CCTP V2, receipt, confirmation, fee and posting checks. [Agreement.lean](Agreement.lean) then requires equality of the modeled observations. One list of nonces and transfer positions is counted on success. The tool never writes transactions or ledger entries.
 

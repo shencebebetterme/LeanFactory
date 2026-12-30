@@ -1,0 +1,164 @@
+{
+  "anvil": "4072e48705af9d93e3c0f6e29e93b5e9a40caed8",
+  "balances": {
+    "destination": [
+      {
+        "balances": [
+          0,
+          0,
+          0
+        ],
+        "blockHash": "0xe48230ca4dc68007f07d06bb18e9ea2ac12bcfa4391ad8d23792658e8835d06f",
+        "supply": 0
+      },
+      {
+        "balances": [
+          1000000,
+          1000000,
+          27
+        ],
+        "blockHash": "0x4230eb2d9c3ea76beb92f872205a313628aec953d1eb70b257582546a2b79102",
+        "supply": 2000027
+      },
+      {
+        "balances": [
+          1000000,
+          1000000,
+          27
+        ],
+        "blockHash": "0x0f49a992dcca0c6edaa521334f7c91f3b3d3ad32f39037cfe67b754ae69e43f5",
+        "supply": 2000027
+      }
+    ],
+    "source": [
+      {
+        "balances": [
+          10000000
+        ],
+        "blockHash": "0xf6050686e37f1546d355225444f383a2cfe32b63f2562db100615f7b507197b5",
+        "supply": 10000000
+      },
+      {
+        "balances": [
+          7999973
+        ],
+        "blockHash": "0xd34e785ebe12ce2ce6501c3b01371bbcdd7437d916cfca1d08574631b450a78f",
+        "supply": 7999973
+      }
+    ]
+  },
+  "controls": {
+    "afterReorg": {
+      "exit": 3,
+      "reason": "waiting for destination receipt 0x11042beccc16ac2a027ff9414e5c3c95baf370134bfae50c62cd61c777b537ca",
+      "status": "pending"
+    },
+    "dropBackgroundReceipt": {
+      "exit": 2,
+      "reason": "block receipt count mismatch",
+      "status": "invalid"
+    },
+    "duringReorg": {
+      "exit": 2,
+      "reason": "destination eth_call failed or produced an invalid response",
+      "status": "invalid"
+    },
+    "replacement": {
+      "height": 21,
+      "newHash": "0xbb7c033900125d03fef936ddae0db867dd52f10290bfbc8c2923365ee28348e9",
+      "newSupply": 0,
+      "originalReceipt": null,
+      "previousHash": "0x4230eb2d9c3ea76beb92f872205a313628aec953d1eb70b257582546a2b79102",
+      "previousHashError": -32001
+    }
+  },
+  "decisions": {
+    "accepted": {
+      "amounts": {
+        "burned": 2000027,
+        "fees": 27,
+        "merchantNet": 2000000,
+        "minted": 2000000
+      },
+      "coverage": {
+        "allReceipts": true,
+        "kernelLogs": 13,
+        "kernelReceipts": 5,
+        "logs": 13,
+        "receipts": 5
+      },
+      "credited": 2,
+      "orderBlockTxLogFee": [
+        [
+          4102,
+          21,
+          1,
+          2,
+          0
+        ],
+        [
+          4101,
+          21,
+          3,
+          7,
+          27
+        ]
+      ],
+      "status": "accepted"
+    },
+    "amount-only": {
+      "credited": 0,
+      "reason": "merchant journal",
+      "status": "refuted"
+    }
+  },
+  "intentSHA256": "15844860e9c571ac4bc121b31d7dfea5a56d3877c32f85758d8923c7ce247bf7",
+  "requestsPerReview": {
+    "destination": {
+      "bulk": [
+        {
+          "height": 21,
+          "logs": 12,
+          "receipts": 4
+        },
+        {
+          "height": 22,
+          "logs": 1,
+          "receipts": 1
+        }
+      ],
+      "canonicalBlocks": {
+        "0x0f49a992dcca0c6edaa521334f7c91f3b3d3ad32f39037cfe67b754ae69e43f5": 2,
+        "0x4230eb2d9c3ea76beb92f872205a313628aec953d1eb70b257582546a2b79102": 2,
+        "0x8152ef47c7d98707add1dc4136b0fda717a66c2124b8a5cbe5fc15dff11556ca": 2,
+        "0xe48230ca4dc68007f07d06bb18e9ea2ac12bcfa4391ad8d23792658e8835d06f": 3
+      },
+      "errors": [],
+      "requests": {
+        "eth_call": 9,
+        "eth_chainId": 2,
+        "eth_getBlockByNumber": 8,
+        "eth_getBlockReceipts": 2,
+        "eth_getTransactionByHash": 2,
+        "eth_getTransactionReceipt": 4
+      }
+    },
+    "source": {
+      "bulk": [],
+      "canonicalBlocks": {
+        "0xf6050686e37f1546d355225444f383a2cfe32b63f2562db100615f7b507197b5": 1
+      },
+      "errors": [],
+      "requests": {
+        "eth_call": 1,
+        "eth_chainId": 2,
+        "eth_getBlockByNumber": 8,
+        "eth_getTransactionByHash": 2,
+        "eth_getTransactionReceipt": 6
+      }
+    }
+  },
+  "schema": 1,
+  "selectionSHA256": "d1d137da18a8ae75e7d1992e05882f602cdd0de0a5b6a39d99f361ed8b8019b8",
+  "transport": "live"
+}

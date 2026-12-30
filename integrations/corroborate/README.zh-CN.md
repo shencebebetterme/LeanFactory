@@ -1,6 +1,6 @@
 # 同一笔跨链到账，两个节点是否看到同一条链
 
-[English](README.md) · [单节点对账](../credit/README.zh-CN.md) · [只读 RPC 采集](../rpc/README.zh-CN.md) · [跨批防重](../REGISTRY.zh-CN.md)
+[English](README.md) · [单节点对账](../credit/README.zh-CN.md) · [只读 RPC 采集](../rpc/README.zh-CN.md) · [跨批防重](../REGISTRY.zh-CN.md) · [本地 Anvil 重组实测](../anvil/README.zh-CN.md)
 
 适合清结算团队在给订单记账前独立复核两个提供方的导出。两侧使用同一批订单、交易、账户和商户账。先分别验证 CCTP V2 销毁、目标链铸币、回执、确认深度、费用与实际入账，再用 [Agreement.lean](Agreement.lean) 证明两侧的类型化观测相同。通过时只提交一组可消费的 nonce 和转账位置。工具只读，绝不发起链上或账务写入。
 
