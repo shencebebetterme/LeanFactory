@@ -1,0 +1,17 @@
+deriving instance Lean.ToJson for KVCache.Lease, KVCache.Layout, KVCache.Release,
+  KVCache.View, KVCache.Frame
+
+open Lean in
+def exportRecord (t : KVCache.Trace) : Json :=
+  Json.mkObj [("layout", toJson t.layout), ("releases", toJson t.releases),
+              ("events", toJson (t.events.map event))]
+where
+  event : KVCache.Event → Json
+    | .run f => Json.mkObj [("op", toJson "run"), ("frame", toJson f)]
+    | .fork src dst table copies =>
+      Json.mkObj [("op", toJson "fork"), ("source", toJson src), ("target", toJson dst),
+                  ("table", toJson table), ("copies", toJson (copies.map fun p => [p.1, p.2]))]
+    | .free r => Json.mkObj [("op", toJson "free"), ("request", toJson r)]
+    | .load v => Json.mkObj [("op", toJson "load"), ("version", toJson v)]
+    | .evict => Json.mkObj [("op", toJson "evict")]
+    | .reset => Json.mkObj [("op", toJson "reset")]

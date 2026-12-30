@@ -28,8 +28,8 @@ class PremiseGuides(unittest.TestCase):
             self.assertEqual(set(re.findall(r"\]\(#([a-z0-9-]+)\)", doc)), {k.lower() for k in self.notes})
             links.append(re.findall(r"\]\((https://github\.com/[^)]+)\)", doc))
         self.assertEqual(links[0], links[1])
-        self.assertEqual(len(links[0]), 207)
-        self.assertEqual(sum("#L" in url for url in links[0]), 128)
+        self.assertEqual(len(links[0]), 285)
+        self.assertEqual(sum("#L" in url for url in links[0]), 180)
 
     def test_stale_reviews(self):
         for edit in (lambda d: d.pop("ties"),

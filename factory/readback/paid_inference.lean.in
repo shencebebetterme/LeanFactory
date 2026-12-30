@@ -1,0 +1,5 @@
+deriving instance Lean.ToJson for PaidInference.Terms, PaidInference.Intent,
+  PaidInference.Authorization, PaidInference.Reply, PaidInference.Attempt, PaidInference.Charge,
+  PaidInference.Output, PaidInference.Job, PaidInference.Trace
+
+def exportRecord (t : PaidInference.Trace) : Lean.Json := Lean.toJson t

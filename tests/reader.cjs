@@ -22,18 +22,43 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
     const paired=manifest.entries.filter(e=>e.pair);
     const report=JSON.parse(fs.readFileSync(join(home,"evidence/profiles.json"))).profiles;
     assert.equal(paired.length,report.filter(r=>r.pair).length);
-    assert.equal(paired.length,24);
-    assert.equal(manifest.entries.length,40+paired.length);
+    assert.equal(paired.length,37);
+    assert.equal(manifest.entries.length,53+paired.length);
     const extended=paired.filter(e=>e.related);
     const companions=extended.flatMap(e=>e.related.items);
-    assert.equal(extended.length,8);
-    assert.equal(companions.length,24);
-    assert.equal(companions.filter(x=>!x.resultHolds).length,19);
+    assert.equal(extended.length,13);
+    assert.equal(companions.length,31);
+    assert.equal(companions.filter(x=>!x.resultHolds).length,25);
     assert.equal(companions.filter(x=>x.exit&&x.resultHolds&&x.routingRefuted).length,2);
-    assert.equal(companions.filter(x=>!x.exit).length,3);
-    assert.equal(extended.flatMap(e=>e.related.replays).length,156);
-    assert.equal(Object.keys(manifest.files).length,241+16*paired.length+2*(companions.length+extended.length));
+    assert.equal(companions.filter(x=>!x.exit).length,4);
+    assert.equal(extended.flatMap(e=>e.related.replays).length,186);
+    const embedded=Object.keys(manifest.files);
+    assert.equal(embedded.filter(path=>path.startsWith("proofs/")).length,693);
+    assert.equal(embedded.filter(path=>path.startsWith("inputs/")).length,303);
+    assert.equal(embedded.length,996);
     assert.equal(await page.locator("#list button").count(),manifest.entries.length);
+    const joint=paired.filter(e=>e.joint);
+    assert.deepEqual(joint.map(e=>e.key).sort(),["cctp","kv-cache","stablecoin-ledger","weight-sync"]);
+    for(const e of joint){
+      const item=e.joint;
+      assert.equal(item.count,item.name==="Rollout"?5:6);
+      const peer=joint.find(other=>other.name===item.other);
+      assert.equal(peer.joint.other,e.name);
+      assert.equal(peer.joint.cases,item.cases);
+      assert.equal(peer.joint.proof,item.proof);
+      assert.ok(manifest.files[item.cases]&&manifest.files[item.proof]);
+      if(item.name==="Credit"){
+        const report=JSON.parse(fs.readFileSync(join(home,"evidence/credit.json")));
+        assert.equal(Object.keys(item.forwarding.proofs).length,2);
+        assert.equal(Object.keys(item.forwarding.files).length,4);
+        for(const [alias,path] of Object.entries(item.forwarding.proofs)){
+          assert.equal(manifest.files[path].sha,report.inputs[alias].proofSHA256);
+        }
+        for(const [file,path] of Object.entries(item.forwarding.files)){
+          assert.equal(manifest.files[path].sha,report.forwarding.files[file]);
+        }
+      }
+    }
     for(const e of paired){
       const r=report.find(row=>row.label===e.label),p=r.pair;
       assert.deepEqual(e.pair.observations,[r.observation,p.observation,p.fault.observation]);
@@ -153,7 +178,8 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
                 });
               }
               const labels=[...document.querySelectorAll("#tabs button")].map(b=>b.textContent);
-              if(labels.length!==active.modules.length+(active.scan||active.branch?2:0)||new Set(labels).size!==labels.length)throw new Error(active.key);
+              const extra=active.joint?.forwarding?4:(active.scan||active.branch||active.joint?2:0);
+              if(labels.length!==active.modules.length+extra||new Set(labels).size!==labels.length)throw new Error(active.key);
               document.getElementById("all").click();
             }
             for(const b of document.querySelectorAll(".bar button")){
@@ -172,6 +198,26 @@ const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
         await page.click("#toggle");
       }
     }
+    for (const [name,keys,theorem] of [
+      ["Rollout",["kv-cache","weight-sync"],"theorem reuse "],
+      ["Credit",["cctp","stablecoin-ledger"],"theorem neitherPaid "]
+    ]) {
+      await page.fill("#q",name+".lean");
+      const rows=page.locator("#list button");
+      assert.deepEqual((await rows.evaluateAll(items=>items.map(item=>item.dataset.key))).sort(),keys);
+      for(const button of await rows.all()){
+        await button.click();
+        assert.ok((await page.textContent("#cli")).includes("factory.joins "+name));
+        await page.locator('#tabs button[data-file$="/'+name+'.lean"]').click();
+        assert.ok((await page.textContent("#source")).includes(theorem));
+      }
+    }
+    await page.fill("#q","MerchantReassigned.lean comparison.json");
+    assert.equal(await page.locator("#list button").count(),2);
+    await page.click("#inputs button[data-file='inputs/forwarding/comparison.json']");
+    assert.equal(JSON.parse(await page.textContent("#source")).bad.mismatches.length,2);
+    await page.click("#tabs button[data-file='proofs/credit/MerchantReassigned.lean']");
+    assert.ok((await page.textContent("#source")).startsWith("-- input-sha256 "));
     await page.fill("#q","layer_gather skipped.json");
     assert.equal(await page.locator("#list button").count(),1);
     await page.evaluate(()=>document.getElementById("observed").open=true);

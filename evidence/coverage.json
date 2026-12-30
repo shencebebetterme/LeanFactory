@@ -168,6 +168,97 @@
       "name": "lean-ml-kem-ntt",
       "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
       "theorems": 1689
+    },
+    {
+      "dirty": false,
+      "modules": 8,
+      "name": "lean-weight-sync",
+      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+      "theorems": 292
+    },
+    {
+      "dirty": false,
+      "modules": 1,
+      "name": "lean-iceberg",
+      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+      "theorems": 100
+    },
+    {
+      "dirty": false,
+      "modules": 4,
+      "name": "lean-stablecoin-ledger",
+      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+      "theorems": 167
+    },
+    {
+      "dirty": false,
+      "modules": 7,
+      "name": "lean-kv-cache",
+      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+      "theorems": 299
+    },
+    {
+      "dirty": false,
+      "modules": 5,
+      "name": "lean-tensor-layout",
+      "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+      "theorems": 137
+    },
+    {
+      "dirty": false,
+      "modules": 2,
+      "name": "lean-ai-metering",
+      "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+      "theorems": 116
+    },
+    {
+      "dirty": false,
+      "modules": 3,
+      "name": "lean-nccl-trace",
+      "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+      "theorems": 175
+    },
+    {
+      "dirty": false,
+      "modules": 5,
+      "name": "lean-cctp",
+      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+      "theorems": 214
+    },
+    {
+      "dirty": false,
+      "modules": 4,
+      "name": "lean-async-nav",
+      "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+      "theorems": 227
+    },
+    {
+      "dirty": false,
+      "modules": 5,
+      "name": "lean-paid-inference",
+      "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+      "theorems": 141
+    },
+    {
+      "dirty": false,
+      "modules": 1,
+      "name": "lean-cdc",
+      "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+      "theorems": 144
+    },
+    {
+      "dirty": false,
+      "modules": 3,
+      "name": "lean-fix",
+      "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+      "theorems": 137
+    },
+    {
+      "dirty": false,
+      "modules": 6,
+      "name": "lean-rosbag",
+      "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+      "theorems": 121
     }
   ],
   "toolchain": "leanprover/lean4:v4.35.0",

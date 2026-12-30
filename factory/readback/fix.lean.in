@@ -1,0 +1,4 @@
+deriving instance Lean.ToJson for FIX.Order, FIX.Lot, FIX.Kind, FIX.Report,
+  FIX.Wire, FIX.Frame, FIX.Trace
+
+def exportRecord (t : FIX.Trace) : Lean.Json := Lean.toJson t

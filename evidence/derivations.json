@@ -167,6 +167,102 @@
       "/MiniTensor.Capture.sound[2:2]"
     ]
   },
+  "ai-metering/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "f775adef3c9c18953aa960eb1d5c54a9b230423155a540791008dec25e0e8fdb"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-ai-metering",
+    "proofSHA256": "65406fc28c517917ebe14cbfba9dfd098a34b0b84730b493e5aa128f7c471e7a",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+    "rule": "AIMetering.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/AIMetering.sound[2:2]"
+    ]
+  },
+  "ai-metering/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "778caf8dd49d0a693dafe02d8f3c69e2c9477ed7229640fa8b4bb00ba8cf3143"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-ai-metering",
+    "proofSHA256": "7ab148371d51fc88d08d65de34c7aaa060d2e223b56f99a18d5313a85ced06c7",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+    "rule": "AIMetering.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/AIMetering.sound[2:2]"
+    ]
+  },
+  "async-nav/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "0810da87d59602e7a44ace269bf68869690ddc13c938d20ff46fd7879c64dcf4"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-async-nav",
+    "proofSHA256": "10fb2d5107e9c805aaa4c8aad5bdecee2e7113e7e7048e67df67f94941a63da8",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+    "rule": "AsyncNAV.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/AsyncNAV.sound[2:2]"
+    ]
+  },
+  "async-nav/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "08deb0be2060aa1c80892661966f6ba182a9baa19024ef6105f9d704942515e6"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-async-nav",
+    "proofSHA256": "9c730fded49f04bb848f15b8287f12075f7d9d5cf2561cfdab56b3198484a5c3",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+    "rule": "AsyncNAV.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/AsyncNAV.sound[2:2]"
+    ]
+  },
   "batchnorm/R1": {
     "form": "application",
     "inputs": [
@@ -213,6 +309,102 @@
     "witness": "BatchReplay.checked",
     "witnessPaths": [
       "/MiniAutodiff.BatchNorm.sound[2:2]"
+    ]
+  },
+  "cctp/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "0fcad18b2982ab83101984a8f5bd63471e2bd79b2ad067a96697d6aad40ac92b"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-cctp",
+    "proofSHA256": "803fa4ab36e87cacf1ce77065193e1468378fa0277a4fe5ab6e01153e49077b9",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "rule": "CCTP.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/CCTP.sound[2:2]"
+    ]
+  },
+  "cctp/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "40da7cbafb23023b498c38284d16d11fc000869387a12bb48bff5028216b2f86"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-cctp",
+    "proofSHA256": "857e35291d936df9e9e18f08c74f549881c3aac9bec2da0a0328d6fe8b67dcfc",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "rule": "CCTP.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/CCTP.sound[2:2]"
+    ]
+  },
+  "cdc/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "b3efe413924c5b807f73a34cc52e57b5927d50213f96c4fdaab873e9c07e1924"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-cdc",
+    "proofSHA256": "04c23fb2ff9cd7da0e3fc9d983fda78b228dfc0dbf54da7b0923ef8336e21560",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+    "rule": "CDC.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/CDC.sound[2:2]"
+    ]
+  },
+  "cdc/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "b386ce4e6e5912da693cb4c4cfbe5d4f094c7264cbb700e4213bb4e79c630e84"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-cdc",
+    "proofSHA256": "50ff98262694358d06ace5028346c1546447383f53691b933a7365934aa10eb8",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+    "rule": "CDC.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/CDC.sound[2:2]"
     ]
   },
   "continuation/R1": {
@@ -531,6 +723,54 @@
       "/Prague.Electra.Production.encode_sound[3:3]"
     ]
   },
+  "fix/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "a3a3541abcc2fdc629241e8c364d169427d8aec4167943aa60d38f76a694ed8e"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-fix",
+    "proofSHA256": "e1d2a549b249706b3487bc1b803d691ffa5997cb35171139426c07b29185de0c",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+    "rule": "FIX.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/FIX.sound[2:2]"
+    ]
+  },
+  "fix/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "ef8bf1217d0373afbf9e3182b275f73a423c9e1c4309d75c8be2c86c408ef639"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-fix",
+    "proofSHA256": "b25f2d47864a037cfa61434fe9ecfff767836a9395a0209304412f68729d66b2",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+    "rule": "FIX.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/FIX.sound[2:2]"
+    ]
+  },
   "groups/R1": {
     "form": "application",
     "inputs": [
@@ -675,6 +915,54 @@
       "/Parquet.Multi.sound[2:2]"
     ]
   },
+  "iceberg/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "9a9f132051c2edf94d6ba15d1a08f05bb141a544b0b81be99c95cfb2f7cf5c73"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-iceberg",
+    "proofSHA256": "e4ff2664e1d0983e92b5fd74d6fc7f1090138d019284499ecc1b9c2a33995b66",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "rule": "Iceberg.sound",
+    "rulePath": "/@2",
+    "theorems": 9,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/Iceberg.sound[2:2]"
+    ]
+  },
+  "iceberg/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "ffadb16a9a2b41538c18160e78c0461a08c21a058118d222762aad7723961ab4"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-iceberg",
+    "proofSHA256": "2a3f8f39ec73c42f8466c7b93dadaeb05dff20743968ec2cf5ac4e98eb197c51",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "rule": "Iceberg.sound",
+    "rulePath": "/@2",
+    "theorems": 6,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/Iceberg.sound[2:2]"
+    ]
+  },
   "intent-batch/R1": {
     "form": "application",
     "inputs": [
@@ -745,6 +1033,54 @@
     "witness": "BatchReplay.checked",
     "witnessPaths": [
       "/Intents.Batch.sound[2:2]"
+    ]
+  },
+  "kv-cache/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "bb54eb3befae0f0962018c463e9f357c0a119a24865125b528070eb6f47986dd"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-kv-cache",
+    "proofSHA256": "41c1891571b6032f805f6890a167c441cbb837264d8ff71f5d8244c9e208a8d4",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "rule": "KVCache.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/KVCache.sound[2:2]"
+    ]
+  },
+  "kv-cache/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "75726143135d846f9e205dcbeaea9875b321954187c07a612b2b5bf8cbba9e2f"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-kv-cache",
+    "proofSHA256": "f478b5f380ae4346c4d1bb0f5119004797a7cbf1630a44821cb18ac49fa334ce",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "rule": "KVCache.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/KVCache.sound[2:2]"
     ]
   },
   "kv-decode/R1": {
@@ -967,6 +1303,30 @@
       "/Iff.mp[4:4]"
     ]
   },
+  "lean-ai-metering": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "617bc7617c70461c028750fd70114da41c64bc07b32ad3c2d5fdc6275f4c1730"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-ai-metering",
+    "proofSHA256": "5665126352381ed2626652327ac5f9e56954f18b2d02b8fff73126ad7317a8b2",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+    "rule": "AIMetering.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/AIMetering.sound[2:2]"
+    ]
+  },
   "lean-apache-arrow": {
     "form": "application",
     "inputs": [
@@ -989,6 +1349,78 @@
     "witness": "ArrowKeyedCase.checkedTake",
     "witnessPaths": [
       "/\u03bb/Arrow.Replay.uniqueTake[5:6]"
+    ]
+  },
+  "lean-async-nav": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "22f1b349c4529c49d1263c5304015324b1efc80c2df05bf6f358e37eb408b058"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-async-nav",
+    "proofSHA256": "46c79e2e8bf0e56c429121d5b77decc7d73086ce29f6fc517d30726d167fe8ec",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+    "rule": "AsyncNAV.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/AsyncNAV.sound[2:2]"
+    ]
+  },
+  "lean-cctp": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "4f4e7a3c136bae5c536e3a47e0a0a664513df9a56233811d6c8e3b22cb3b3463"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-cctp",
+    "proofSHA256": "bcd113f9fe9662d0549b93497b32edf8dff0387d232c2b6ebdb42c09bd3e4f6f",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "rule": "CCTP.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/CCTP.sound[2:2]"
+    ]
+  },
+  "lean-cdc": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "696f0189d1df50aafe472c19feaacbb639dcd61c58c1b8cb8f2a773236ffedee"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-cdc",
+    "proofSHA256": "6c7be75b914563e1dd0dd85b2dba708597751fe5ed2a3ef51fc35f734f425bee",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+    "rule": "CDC.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/CDC.sound[2:2]"
     ]
   },
   "lean-collectives": {
@@ -1137,6 +1569,78 @@
     "witness": "accepted",
     "witnessPaths": [
       "/Prague.Electra.payload_sound[2:2]"
+    ]
+  },
+  "lean-fix": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "0caa5183d0a3f844d4e9bb05b77517d1e6452f0e31feb7a16f80ba5932d41cdf"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-fix",
+    "proofSHA256": "f2ada84ebb40559dc51021ee14a583b1a0da9b05831336dc5d744871c43b0ec0",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+    "rule": "FIX.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/FIX.sound[2:2]"
+    ]
+  },
+  "lean-iceberg": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "7dfe18bd3bc98aa8685a514e2aa94ed1d2c5ad486b14524de0709083a1d3cb34"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-iceberg",
+    "proofSHA256": "39dd4db90c96a0498472da9fd440e0494b8d1b731acfa16058b4abeef7ce8cdc",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "rule": "Iceberg.sound",
+    "rulePath": "/@2",
+    "theorems": 6,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/Iceberg.sound[2:2]"
+    ]
+  },
+  "lean-kv-cache": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "3934484658452203645c5f1ac53807ab40deec5bca9ae9c33b24dce9ad354bc2"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-kv-cache",
+    "proofSHA256": "efcdd0971c5b57a70b3a1db0e987b6b99059f7b6c44be19ad843ac220ed281f9",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "rule": "KVCache.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/KVCache.sound[2:2]"
     ]
   },
   "lean-lora": {
@@ -1307,6 +1811,54 @@
       "/\u03bb/\u03bb/ModelConversion.accepted_bf16[4:6]"
     ]
   },
+  "lean-nccl-trace": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "53497d33f7dec7e03c634704860a9d53ecc771af90836900159fdaf4befd3b41"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-nccl-trace",
+    "proofSHA256": "758da300ac9e6ee32493ecee89ad405ca1bcce88162215280e4ea1aaf96cd350",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+    "rule": "NCCLTrace.sound",
+    "rulePath": "/@2",
+    "theorems": 12,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/NCCLTrace.sound[2:2]"
+    ]
+  },
+  "lean-paid-inference": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "213fe75fe7a35c3f3727b87dcd955988602bad9d5a37d7da9e97659bd2b836b0"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-paid-inference",
+    "proofSHA256": "a4a6a84bce1e706be70b9504f7b25f2cd893daf572d07f928ce2e50993eed73c",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+    "rule": "PaidInference.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/PaidInference.sound[2:2]"
+    ]
+  },
   "lean-parquet": {
     "form": "application",
     "inputs": [
@@ -1439,6 +1991,30 @@
       "/\u03bb/\u03bb/\u03bb/\u03bb/Reshard.Optimizer.next_sharded[3:6]"
     ]
   },
+  "lean-rosbag": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "524ca993acf8390abd59861bb3545ab0974fa181cd023b0fe43071c94301325a"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-rosbag",
+    "proofSHA256": "61c20e83e0731ae191f0f70f160636173ed1da09a6c49fce896bade2f5afc04c",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+    "rule": "ROSBag.sound",
+    "rulePath": "/@2",
+    "theorems": 13,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/ROSBag.sound[2:2]"
+    ]
+  },
   "lean-safetensors": {
     "form": "membership",
     "inputs": [
@@ -1491,6 +2067,30 @@
       "/\u03bb/\u03bb/\u03bb/\u03bb/Packing.Measured.source_mean[5:9]"
     ]
   },
+  "lean-stablecoin-ledger": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "67d50afbff884b7c504089d1198408d262982f28984a550ab5d82d16419d67cf"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-stablecoin-ledger",
+    "proofSHA256": "26513dff52d410caff69dc7adde0d4191601bd274b575b1727efdbecc8cadbc9",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "rule": "StablecoinLedger.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/StablecoinLedger.sound[2:2]"
+    ]
+  },
   "lean-stablehlo": {
     "form": "application",
     "inputs": [
@@ -1513,6 +2113,30 @@
     "witness": "checked",
     "witnessPaths": [
       "/StableHLO.Profile.Request.same_reads[2:2]"
+    ]
+  },
+  "lean-tensor-layout": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "73122f4c15b4aa0bb457c9cc5f9d62764d0a102616065117e427da777f8e23fc"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-tensor-layout",
+    "proofSHA256": "205bb8fc3eaf1644f58465ee3d81c8dbf5222942c55d383f01bd249effb11b9b",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+    "rule": "TensorLayout.sound",
+    "rulePath": "/@2",
+    "theorems": 9,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/TensorLayout.sound[2:2]"
     ]
   },
   "lean-wallet-calls": {
@@ -1540,6 +2164,30 @@
       "/And.intro[4:4]/Eq.mpr[3:4]/id[2:2]/congrArg[6:6]/congrArg[6:6]/congrArg[6:6]/congrArg[6:6]/congr[7:8]/congrArg[6:6]/congrFun'[5:6]/congrArg[6:6]/congr[7:8]/congrArg[6:6]",
       "/And.intro[4:4]/Eq.mpr[3:4]/id[2:2]/congrArg[6:6]/congrArg[6:6]/congrArg[6:6]/congrArg[6:6]/congr[7:8]/congrArg[6:6]/congrFun'[5:6]/congrArg[6:6]/congr[8:8]/congrFun'[5:6]/congrArg[6:6]/Wallet.Evm.Capture.trace_valid[2:2]",
       "/And.intro[4:4]/Eq.mpr[3:4]/id[2:2]/congrArg[6:6]/congrArg[6:6]/congrArg[6:6]/congrArg[6:6]/congr[8:8]/congrFun'[5:6]/congrArg[6:6]/ite_congr[10:12]/congrFun'[5:6]/congrArg[6:6]/congrFun'[5:6]/congrArg[6:6]/Wallet.Evm.Capture.trace_valid[2:2]"
+    ]
+  },
+  "lean-weight-sync": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/baseline.json",
+        "sha256": "f2015847adeb87fa3efc0f637f33c9cc6d6d4d3084523628f8b5dfbe126315e9"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-weight-sync",
+    "proofSHA256": "ed67770f08eb5ab507422eb7b5912ad877ce2116db398578c15632aabbaaacdc",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "rule": "WeightSync.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/WeightSync.sound[2:2]"
     ]
   },
   "lifetime/R1": {
@@ -1734,6 +2382,54 @@
       "/MX.Narrow.Record.sound[2:2]"
     ]
   },
+  "nccl-trace/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "ce8f2556b5e6c74fa4b155b6c50ee10a506119fc53c7f4e6d575416ef913e154"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-nccl-trace",
+    "proofSHA256": "8b8c7649e99d46d78c071784ab88f64b2e36a1e199cd5b62118dd42e97f7f677",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+    "rule": "NCCLTrace.sound",
+    "rulePath": "/@2",
+    "theorems": 12,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/NCCLTrace.sound[2:2]"
+    ]
+  },
+  "nccl-trace/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "dad6d5614f70bd52bfd8990be5c6d2c2fb111709ec0d3b15acf6d4dc79e13d18"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-nccl-trace",
+    "proofSHA256": "a2074822e838ee0fb2ba44b21bd2cec2bddc09fc741e2d7918e8e436cca3a6d9",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+    "rule": "NCCLTrace.sound",
+    "rulePath": "/@2",
+    "theorems": 12,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/NCCLTrace.sound[2:2]"
+    ]
+  },
   "nested/R1": {
     "form": "application",
     "inputs": [
@@ -1924,6 +2620,78 @@
     "witness": "OverlapReplay.checked",
     "witnessPaths": [
       "/Collectives.Overlap.sound[2:2]"
+    ]
+  },
+  "paid-inference/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "b42e3a0da3a0f874a12e40809eaf736aeed1fa478313e9a219c93286292631f4"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-paid-inference",
+    "proofSHA256": "387cdb125c91263a5ef2f82a6f216fd4295716ac04edd2118cb937e8b32678d8",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+    "rule": "PaidInference.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/PaidInference.sound[2:2]"
+    ]
+  },
+  "paid-inference/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "91707ebfdd3deb8c7943a2d63b9353ecc2f169fcb3ff4bd7dc39ed9608eeadb7"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-paid-inference",
+    "proofSHA256": "198a41e864762b09a5cce7a114627d8525da80a1bff6d17b350ddf7949d8caf0",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+    "rule": "PaidInference.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/PaidInference.sound[2:2]"
+    ]
+  },
+  "paid-inference/R4": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/pending.json",
+        "sha256": "ed2984f0fbdf05fed9209b16e9241240aabdbd57dd17073ceb22641473e89f57"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-paid-inference",
+    "proofSHA256": "4b27dee2e1d6760045c6edacd2b17e13af53170fdae8c0092e054e3f2d95095c",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+    "rule": "PaidInference.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/PaidInference.sound[2:2]"
     ]
   },
   "pixels/R1": {
@@ -2366,6 +3134,54 @@
       "/Prague.Electra.Fork.sound[2:2]"
     ]
   },
+  "rosbag/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "d5f513c4d9e88bf504c2fb8a9b65133888edce49344cbe9d1fca9aaa2a0f6adf"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-rosbag",
+    "proofSHA256": "2cd75680c3838e5c281819fc102657397940dcdea4cab4b996318c45ed4b590a",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+    "rule": "ROSBag.sound",
+    "rulePath": "/@2",
+    "theorems": 13,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/ROSBag.sound[2:2]"
+    ]
+  },
+  "rosbag/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "2adc9f478c9955d12f7a5979f5e735c1cc42b7ccf7fd29b3619697c2a3a52f36"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-rosbag",
+    "proofSHA256": "959d5efdcb302c081e3dd176b0691320c2fa1f7633c1b26fcbece9f93effb11a",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+    "rule": "ROSBag.sound",
+    "rulePath": "/@2",
+    "theorems": 13,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/ROSBag.sound[2:2]"
+    ]
+  },
   "row-words": {
     "form": "application",
     "inputs": [
@@ -2436,6 +3252,102 @@
     "witness": "SettlementReplay.checked",
     "witnessPaths": [
       "/Payments.Settlement.sound[5:5]"
+    ]
+  },
+  "stablecoin-ledger/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "a0743e9c993d649559dd18273800e3d69a38fde10eab1a70a389cfc824d2134e"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-stablecoin-ledger",
+    "proofSHA256": "c6bb8bf86f9bbcd38da193706c557dd9a1d1e38dbad07903d5f6ca71e3bcc432",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "rule": "StablecoinLedger.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/StablecoinLedger.sound[2:2]"
+    ]
+  },
+  "stablecoin-ledger/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "3a75232793a861918bbc82a3b7cdd19725ec644c639c404d04f0c54e348b1d21"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-stablecoin-ledger",
+    "proofSHA256": "a45b2963e79ba4f992e472b2b8aa36cd834f2e2a506a762a4830ab1cc4fff52e",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "rule": "StablecoinLedger.sound",
+    "rulePath": "/@2",
+    "theorems": 7,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/StablecoinLedger.sound[2:2]"
+    ]
+  },
+  "tensor-layout/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "783d3314b49d6c9311a5e09b0af557931a5db4361e040f4beb1038b0f2654826"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-tensor-layout",
+    "proofSHA256": "2f1b5bc27397b9cb1da1ac06e9c3b303fc6813b74f17a8b6396072ef4000f06d",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+    "rule": "TensorLayout.sound",
+    "rulePath": "/@2",
+    "theorems": 9,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/TensorLayout.sound[2:2]"
+    ]
+  },
+  "tensor-layout/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "54082a8d4c6d4bc6a4428aa2b7553ca8750e3c790b55b10996176e1b38135ab7"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-tensor-layout",
+    "proofSHA256": "a5b718aed5906e28df49b7f7d39d117cbed50a6b8d6865857283b42e2be3ae38",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+    "rule": "TensorLayout.sound",
+    "rulePath": "/@2",
+    "theorems": 9,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/TensorLayout.sound[2:2]"
     ]
   },
   "ties/R1": {
@@ -2702,6 +3614,54 @@
     "witness": "DeliveryReplay.checked",
     "witnessPaths": [
       "/Wallet.Delivery.sound[2:2]"
+    ]
+  },
+  "weight-sync/R1": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/good.json",
+        "sha256": "6e16210d6e4a232277eda974960eedc20dc9a0d7a8ebf2a24da07cc2d6db27b0"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-weight-sync",
+    "proofSHA256": "93e520283d4ff23d92df2a78868b35a4fa3dfabbc8ebe17e4c6ac74df76aa16f",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "rule": "WeightSync.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/WeightSync.sound[2:2]"
+    ]
+  },
+  "weight-sync/R2": {
+    "form": "application",
+    "inputs": [
+      {
+        "location": "examples/alternate.json",
+        "sha256": "782a83af40adf46897fe2abd66d6b347d4c079459267f1cb293b123994960340"
+      }
+    ],
+    "issued": 0,
+    "leanchecker": true,
+    "project": "lean-weight-sync",
+    "proofSHA256": "6d80519efc2eb4e422503fa65b4f4bf89af129ef1ee58ebb98954853958c28ce",
+    "record": "Replay.sample",
+    "result": "Replay.result",
+    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "rule": "WeightSync.sound",
+    "rulePath": "/@2",
+    "theorems": 5,
+    "verified": 0,
+    "witness": "Replay.checked",
+    "witnessPaths": [
+      "/WeightSync.sound[2:2]"
     ]
   },
   "window/R1": {

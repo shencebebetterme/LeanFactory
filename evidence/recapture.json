@@ -2662,6 +2662,1177 @@
       "proofSHA256": "e431eeefbfd6561c533e3ada03f1a7e2e8f0766c72acf07b064aae79ef805b93",
       "revision": "db72acaf03d928368b5cb6b8701448b3f37b4b3a",
       "theorems": 26
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "782a83af40adf46897fe2abd66d6b347d4c079459267f1cb293b123994960340",
+        "examples/bad.json": "2f22c01b5862375ba2069f94f38d9fe261ecd0f7633eb84f66de5a3c7cee2d12",
+        "examples/baseline.json": "f2015847adeb87fa3efc0f637f33c9cc6d6d4d3084523628f8b5dfbe126315e9",
+        "examples/good.json": "6e16210d6e4a232277eda974960eedc20dc9a0d7a8ebf2a24da07cc2d6db27b0"
+      },
+      "dependency": {
+        "file": "WeightSync.lean",
+        "line": 80,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "WeightSync.Valid Replay.sample",
+        "rule": "WeightSync.sound",
+        "ruleType": "\u2200 {t : WeightSync.Trace}, WeightSync.check t = true \u2192 WeightSync.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "WeightSync.check Replay.sample = true"
+      },
+      "name": "lean-weight-sync",
+      "pairs": {
+        "weight-sync": {
+          "contrastSHA256": "ef18420cd42414b14f29bcfef2834a9b8012ddc976c5d658ea3a7fc65aaff890",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "differingWords": 1,
+              "first": {
+                "col": 1,
+                "found": 16072,
+                "fusedRow": 4,
+                "part": "up",
+                "previous": 16072,
+                "rank": 1,
+                "sourceRow": 4,
+                "version": 8,
+                "wanted": 15944
+              },
+              "holdoutMatch": false,
+              "residentWords": 128,
+              "servedMatch": true,
+              "servedWords": 80,
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "250606f3ea5fd87a7751009eb0d9b4cd46a6844aef204f88fa4d8186b4871bad",
+            "sha256": "2f22c01b5862375ba2069f94f38d9fe261ecd0f7633eb84f66de5a3c7cee2d12"
+          },
+          "first": "93e520283d4ff23d92df2a78868b35a4fa3dfabbc8ebe17e4c6ac74df76aa16f",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "94e53d988e244869ac851b0b3241584e30881cb60a9586094d2047c32f131a1d",
+              "proofSHA256": "526c2f8c3f1fe461f6814525242299b2ddceee4cd79ca06ca5d0b0c5fd57ba72"
+            },
+            "Formatted": {
+              "inputSHA256": "247d5bae5f5d9b330152a0a128991d88f8683cfced991f97bbb52a2d4ed27666",
+              "proofSHA256": "fadf380a0b168f61f485f00ac18aa101da42d39457bba8580bc9b9163b7f8163"
+            },
+            "Reordered": {
+              "inputSHA256": "f7476f11833b0b583fd43bbde630da9c09e4c931520c4698831fc77ab6182e80",
+              "proofSHA256": "cc283565077e0bf3449ca8f8c43efd801edbb355a6dbda5e4963702188faa19d"
+            }
+          },
+          "second": "6d80519efc2eb4e422503fa65b4f4bf89af129ef1ee58ebb98954853958c28ce"
+        }
+      },
+      "proofSHA256": "ed67770f08eb5ab507422eb7b5912ad877ce2116db398578c15632aabbaaacdc",
+      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+      "theorems": 5
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "ffadb16a9a2b41538c18160e78c0461a08c21a058118d222762aad7723961ab4",
+        "examples/bad.json": "c17c6fc1da884edf62cfcefcbbc1972e7483e8bff293c7c493da8b9adfa117df",
+        "examples/baseline.json": "7dfe18bd3bc98aa8685a514e2aa94ed1d2c5ad486b14524de0709083a1d3cb34",
+        "examples/good.json": "9a9f132051c2edf94d6ba15d1a08f05bb141a544b0b81be99c95cfb2f7cf5c73"
+      },
+      "dependency": {
+        "file": "Iceberg.lean",
+        "line": 203,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "Iceberg.Valid Replay.sample",
+        "rule": "Iceberg.sound",
+        "ruleType": "\u2200 {t : Iceberg.Trace}, Iceberg.check t = true \u2192 Iceberg.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "Iceberg.check Replay.sample = true"
+      },
+      "name": "lean-iceberg",
+      "pairs": {
+        "iceberg": {
+          "contrastSHA256": "f3cc3bf27c61d9e8c6f1cf5c38ede0e7bd82bea9c5997909a9f5c0ca669c5d9b",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "failed": [
+                "fullScan",
+                "page"
+              ],
+              "loaded": [],
+              "page": [
+                [
+                  1,
+                  2,
+                  8
+                ],
+                [
+                  1,
+                  3,
+                  8
+                ]
+              ],
+              "resurrected": [
+                [
+                  1,
+                  2,
+                  8
+                ]
+              ],
+              "sameAmounts": true,
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "1dc142449e3366cb41037fd35c1ff29f0cb01f2caecc62d712b2ed2becb5ad71",
+            "sha256": "c17c6fc1da884edf62cfcefcbbc1972e7483e8bff293c7c493da8b9adfa117df"
+          },
+          "first": "e4ff2664e1d0983e92b5fd74d6fc7f1090138d019284499ecc1b9c2a33995b66",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "ca1e3732c91208ef14aedb041dc3c9ec23467f6eb3bc07cef124419423f9b135",
+              "proofSHA256": "ca4710a507cfdd02345366847fcb32d3ca61bd844365742cc9f8d86484a4218e"
+            },
+            "Formatted": {
+              "inputSHA256": "736cdd54978587264ef6415eef1505299959786204ff6944d5cca1842e2dc4a2",
+              "proofSHA256": "81677c94785689eeb6f415b876c5116b39e585d4294a231470b60d48ba139dce"
+            },
+            "Reordered": {
+              "inputSHA256": "a329cdd0a8600072a47a8a3564d0d38983354a147ccfbd98037e8d640f43df6a",
+              "proofSHA256": "3709079f0cdced6e6c398ef4a3b8939be2aa1a0318ee4cc95ab91ec9738ad009"
+            }
+          },
+          "second": "2a3f8f39ec73c42f8466c7b93dadaeb05dff20743968ec2cf5ac4e98eb197c51"
+        }
+      },
+      "proofSHA256": "39dd4db90c96a0498472da9fd440e0494b8d1b731acfa16058b4abeef7ce8cdc",
+      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+      "theorems": 6
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "3a75232793a861918bbc82a3b7cdd19725ec644c639c404d04f0c54e348b1d21",
+        "examples/bad.json": "dfb974ccb7668a87be8efc44753f386cdb19572b620e4354bd61550e9b8c042a",
+        "examples/baseline.json": "67d50afbff884b7c504089d1198408d262982f28984a550ab5d82d16419d67cf",
+        "examples/good.json": "a0743e9c993d649559dd18273800e3d69a38fde10eab1a70a389cfc824d2134e"
+      },
+      "dependency": {
+        "file": "StablecoinLedger.lean",
+        "line": 163,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "StablecoinLedger.Valid Replay.sample",
+        "rule": "StablecoinLedger.sound",
+        "ruleType": "\u2200 {t : StablecoinLedger.Trace}, StablecoinLedger.check t = true \u2192 StablecoinLedger.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "StablecoinLedger.check Replay.sample = true"
+      },
+      "name": "lean-stablecoin-ledger",
+      "pairs": {
+        "stablecoin-ledger": {
+          "contrastSHA256": "96d348241a838240ed41307494717b26e6716ae89111e0e54a0be04eb715dadd",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "confirmations": 2,
+              "frame": 1,
+              "lastPosted": [
+                750000,
+                1000000
+              ],
+              "qualified": [
+                0,
+                2,
+                2,
+                2,
+                3
+              ],
+              "reason": "journal",
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "815e312dccb71b3a597a3bfa66aa6f403533fc2da142ecb115eb444f3cec08c6",
+            "sha256": "dfb974ccb7668a87be8efc44753f386cdb19572b620e4354bd61550e9b8c042a"
+          },
+          "first": "c6bb8bf86f9bbcd38da193706c557dd9a1d1e38dbad07903d5f6ca71e3bcc432",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "4b66ef2975e98a973ada4768401ccd24353fd7a4ed47005f1e1a79675476ac05",
+              "proofSHA256": "a6172963ad61a9b604569f627865b3ace18807ead5ac87867366bfab0be55a0a"
+            },
+            "Formatted": {
+              "inputSHA256": "ccbdb9c9c7a0813eb4ac428d7de673dae60c40c81920c0d12a86d4a10fdcfdb0",
+              "proofSHA256": "9f830e7f290132c24d6611c329044206fae092885132247133b89aa62f335472"
+            },
+            "Reordered": {
+              "inputSHA256": "61c279190135103d83b2a922364b150b520f63fc1b0db13c778aff8a62d91cd8",
+              "proofSHA256": "9ef24d79b54bad9017046afe7ba4a2b74fad77055a8e8a4e5179082dcb87f68a"
+            }
+          },
+          "second": "a45b2963e79ba4f992e472b2b8aa36cd834f2e2a506a762a4830ab1cc4fff52e"
+        }
+      },
+      "proofSHA256": "26513dff52d410caff69dc7adde0d4191601bd274b575b1727efdbecc8cadbc9",
+      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+      "theorems": 7
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "75726143135d846f9e205dcbeaea9875b321954187c07a612b2b5bf8cbba9e2f",
+        "examples/bad.json": "9614560b4843c17e732ea81e8e7a906f893c17f37b03a4723c50710b9d81beaf",
+        "examples/baseline.json": "3934484658452203645c5f1ac53807ab40deec5bca9ae9c33b24dce9ad354bc2",
+        "examples/drift.json": "884b947580b380c5c26649ddaf224b737f89d2ea5cf9e94eb059d56fcc9a72dd",
+        "examples/good.json": "bb54eb3befae0f0962018c463e9f357c0a119a24865125b528070eb6f47986dd",
+        "examples/stale.json": "195f0a63da4652de94a46064f6d4f75e06eb622a7f71671c628a9fc982842d24"
+      },
+      "dependency": {
+        "file": "KVCache/Replay.lean",
+        "line": 52,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "KVCache.Valid Replay.sample",
+        "rule": "KVCache.sound",
+        "ruleType": "\u2200 {t : KVCache.Trace}, KVCache.check t = true \u2192 KVCache.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "KVCache.check Replay.sample = true"
+      },
+      "name": "lean-kv-cache",
+      "pairs": {
+        "kv-cache": {
+          "contrastSHA256": "dc3175ab4c80b2e942f6db47cb9d4c40d3fb521d0282c51eb43f97d4f34d5932",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "detail": {
+                "block": 7,
+                "born": 1,
+                "logical": 0,
+                "request": 12,
+                "requested": 8,
+                "stored": 7
+              },
+              "firstBad": 6,
+              "logitChanges": 0,
+              "logits": 36,
+              "reason": "version_reuse",
+              "reused": 9,
+              "verified": true,
+              "writes": 7
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "88496297b4dcdd8f9e05f9bc866c3c0086b02c461fcdc3e35b999b50edf0af1d",
+            "sha256": "9614560b4843c17e732ea81e8e7a906f893c17f37b03a4723c50710b9d81beaf"
+          },
+          "first": "41c1891571b6032f805f6890a167c441cbb837264d8ff71f5d8244c9e208a8d4",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "a9c22e5057ac27ce541740f1f0055de2f4303b83d89941e194de1b5ab1b6f42d",
+              "proofSHA256": "8816122745180de78c5863814d866aadb99bc3c0b58569aa14389d93f8ecc80e"
+            },
+            "Formatted": {
+              "inputSHA256": "c92d5b4654fdd836bd69755f9b5a84337d5c9f5effaac2069fadb5e4c8a9044b",
+              "proofSHA256": "a678dfadcd58e2f59c311333a28fa494634c1b33aae29a3896f081fdeb44d65f"
+            },
+            "Reordered": {
+              "inputSHA256": "84ee744bff85efc9fe9b13da65602223040c53d974476065685d389eff4dc9f2",
+              "proofSHA256": "bac8128a6bb9230b6deb26189d2baf7d9464d20a4079e8a235550cb0b6ef29bf"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "firstBad": 6,
+                "logitChanges": 12,
+                "reason": "version_reuse"
+              },
+              "path": "examples/drift.json",
+              "proofSHA256": "877b13b30147344e48c1b5bf3e42f89aaf866cb0950b6e191f49e2978d8c6398",
+              "sha256": "884b947580b380c5c26649ddaf224b737f89d2ea5cf9e94eb059d56fcc9a72dd",
+              "verified": 1
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "firstBad": 7,
+                "logitChanges": 0,
+                "reason": "projection_words"
+              },
+              "path": "examples/stale.json",
+              "proofSHA256": "392db966f4abee0a85921372df378d5178e750815034d64dfe9438a628523e43",
+              "sha256": "195f0a63da4652de94a46064f6d4f75e06eb622a7f71671c628a9fc982842d24",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "cca5adc576b0e1ba4e2bfbb0cab369595acc019b5700d13cb253e157b5e0e283",
+          "second": "f478b5f380ae4346c4d1bb0f5119004797a7cbf1630a44821cb18ac49fa334ce"
+        }
+      },
+      "proofSHA256": "efcdd0971c5b57a70b3a1db0e987b6b99059f7b6c44be19ad843ac220ed281f9",
+      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+      "theorems": 7
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "54082a8d4c6d4bc6a4428aa2b7553ca8750e3c790b55b10996176e1b38135ab7",
+        "examples/bad.json": "8741e1b98c74636dde453635f347a25c622789cf3eb15f3dbc11c9c6948f040c",
+        "examples/baseline.json": "73122f4c15b4aa0bb457c9cc5f9d62764d0a102616065117e427da777f8e23fc",
+        "examples/good.json": "783d3314b49d6c9311a5e09b0af557931a5db4361e040f4beb1038b0f2654826"
+      },
+      "dependency": {
+        "file": "TensorLayout.lean",
+        "line": 7,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "TensorLayout.Valid Replay.sample",
+        "rule": "TensorLayout.sound",
+        "ruleType": "\u2200 {t : TensorLayout.Trace}, TensorLayout.check t = true \u2192 TensorLayout.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "TensorLayout.check Replay.sample = true"
+      },
+      "name": "lean-tensor-layout",
+      "pairs": {
+        "tensor-layout": {
+          "contrastSHA256": "5cda54641b7e537fb4af2e199a03284383838ac07728a45e79b9653eeb964c38",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "badPadding": 128,
+              "changedScales": 384,
+              "firstCoefficient1024": [
+                1,
+                0,
+                0,
+                1024,
+                2048
+              ],
+              "packedByteSum": 53376,
+              "physicalBytes": 1024,
+              "shape": [
+                2,
+                96,
+                64
+              ],
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "ab0d100feb4548a6990f6de7aabb806309610440113199c4dfc9a0a848fc1c3f",
+            "sha256": "8741e1b98c74636dde453635f347a25c622789cf3eb15f3dbc11c9c6948f040c"
+          },
+          "first": "2f1b5bc27397b9cb1da1ac06e9c3b303fc6813b74f17a8b6396072ef4000f06d",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "6aa055ddbcd7cce9e060d78dbb1059b66eafb75a90bc0455df51d0beabcd0f3d",
+              "proofSHA256": "e11bad3aef4e49a9a3b4d7460e7710ecbd86d4d65c0cee235902a707114f8424"
+            },
+            "Formatted": {
+              "inputSHA256": "9147da05bdb3f0b4c482e0a17082e1109edff028ca1f88a9df597af95c34621c",
+              "proofSHA256": "c25bb0e3fbc2624e72520ffc58e8c2feade31d3313c1e667098fafb0bc56b3fc"
+            },
+            "Reordered": {
+              "inputSHA256": "260e4594dd7b7ee60557bff54dbf8cbb4745b8bf5c6a0713a797ab2ebbe48ee5",
+              "proofSHA256": "4e21dbeab17225ef419878736e7212a06a6a505a760e554e82c98fe91f6ebe0f"
+            }
+          },
+          "second": "a5b718aed5906e28df49b7f7d39d117cbed50a6b8d6865857283b42e2be3ae38"
+        }
+      },
+      "proofSHA256": "205bb8fc3eaf1644f58465ee3d81c8dbf5222942c55d383f01bd249effb11b9b",
+      "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+      "theorems": 9
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "778caf8dd49d0a693dafe02d8f3c69e2c9477ed7229640fa8b4bb00ba8cf3143",
+        "examples/bad.json": "96908194a5a092c1704d19dc8a84d9637eebb407f76e7c4e2c312814ea6f45f4",
+        "examples/baseline.json": "617bc7617c70461c028750fd70114da41c64bc07b32ad3c2d5fdc6275f4c1730",
+        "examples/good.json": "f775adef3c9c18953aa960eb1d5c54a9b230423155a540791008dec25e0e8fdb",
+        "examples/pending.json": "951ecda279bd99ccaac33d953b647dbd073a3173da81bd6c5bdfddafa8ea7bf4"
+      },
+      "dependency": {
+        "file": "AIMetering.lean",
+        "line": 117,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "AIMetering.Valid Replay.sample",
+        "rule": "AIMetering.sound",
+        "ruleType": "\u2200 {t : AIMetering.Trace}, AIMetering.check t = true \u2192 AIMetering.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "AIMetering.check Replay.sample = true"
+      },
+      "name": "lean-ai-metering",
+      "pairs": {
+        "ai-metering": {
+          "contrastSHA256": "ac71cbd670a5bd2e82dfe8bd3a74660234f6b5003bc8dddf605871992262dafc",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "attempts": 3,
+              "providerObservedNanoUSD": 5440000,
+              "retailDueNanoUSD": 3360000,
+              "retailPostedNanoUSD": 3360000,
+              "shifted": [
+                {
+                  "due": 1920000,
+                  "posted": 1440000,
+                  "tenant": 7
+                },
+                {
+                  "due": 1440000,
+                  "posted": 1920000,
+                  "tenant": 9
+                }
+              ],
+              "status": "mismatch",
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "7e79894af5382396768d4fe3b87bb086b17fdcf74165161ba6cc02eb547fae91",
+            "sha256": "96908194a5a092c1704d19dc8a84d9637eebb407f76e7c4e2c312814ea6f45f4"
+          },
+          "first": "65406fc28c517917ebe14cbfba9dfd098a34b0b84730b493e5aa128f7c471e7a",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "450fe1c78a9bd0dd4593f804ec30a6df6dbebf3a8b5a96e67ad9c804ea03ae8b",
+              "proofSHA256": "d3cc816b26297af5e8b872649bf86cfd12365616a5c76d374b4919a00a0d55e1"
+            },
+            "Formatted": {
+              "inputSHA256": "b4938e0cb0c968cfff7ef4d8e44a187b4f45f1d7c431fd839273d87be765799c",
+              "proofSHA256": "79d0b5958b7ed62cc16ed928f930007c179238b9806101b957ea34125d9529e0"
+            },
+            "Reordered": {
+              "inputSHA256": "24df19eb63f29bf551abbc3bf4ea4e87b1ac13adc959c55b42bc4bb60ec84519",
+              "proofSHA256": "b9b8f6918aa868f1533c1ee1c1d4b70848e37d5ac7571c894299467dd6a5ea93"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "pending": [
+                  11
+                ],
+                "providerObservedNanoUSD": 2240000,
+                "retailPostedNanoUSD": 3360000,
+                "shifted": [],
+                "status": "pending"
+              },
+              "path": "examples/pending.json",
+              "proofSHA256": "9aedbb6681fed6e7b019624b79472de925124e5ffd48df81c8cf680daad8b4b5",
+              "sha256": "951ecda279bd99ccaac33d953b647dbd073a3173da81bd6c5bdfddafa8ea7bf4",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "a6d16ad6505fb23e4ff01bd5c75162b6abc3219ab980f987f719b417c9bbb22f",
+          "second": "7ab148371d51fc88d08d65de34c7aaa060d2e223b56f99a18d5313a85ced06c7"
+        }
+      },
+      "proofSHA256": "5665126352381ed2626652327ac5f9e56954f18b2d02b8fff73126ad7317a8b2",
+      "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+      "theorems": 7
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "dad6d5614f70bd52bfd8990be5c6d2c2fb111709ec0d3b15acf6d4dc79e13d18",
+        "examples/bad.json": "ed76e9104568e9a3e13000471ec3f7bbe18eca2bd590c4f6ba93dd7e3101cf87",
+        "examples/baseline.json": "53497d33f7dec7e03c634704860a9d53ecc771af90836900159fdaf4befd3b41",
+        "examples/good.json": "ce8f2556b5e6c74fa4b155b6c50ee10a506119fc53c7f4e6d575416ef913e154",
+        "examples/masked.json": "b0e2b723c10d4c696ea25f60843455faed355fc7ce40a6c9bc9867004d7ae659"
+      },
+      "dependency": {
+        "file": "NCCLTrace.lean",
+        "line": 100,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "NCCLTrace.Valid Replay.sample",
+        "rule": "NCCLTrace.sound",
+        "ruleType": "\u2200 {t : NCCLTrace.Trace}, NCCLTrace.check t = true \u2192 NCCLTrace.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "NCCLTrace.check Replay.sample = true"
+      },
+      "name": "lean-nccl-trace",
+      "pairs": {
+        "nccl-trace": {
+          "contrastSHA256": "3718907bd28f97a63d2a9f8b7cab3e22ca8e497774bd4a80a7a3aa8f16063c60",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "backend": "gloo",
+              "calls": 2,
+              "reason": "parameter_order",
+              "totals": [
+                28,
+                28,
+                40,
+                40
+              ],
+              "verified": true,
+              "wireMean": true,
+              "wrongNamedWords": 8
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "b106bdd2f0e10db96888b15a4bb07674d41a83b1961a349f52f5cd3b04f6a01a",
+            "sha256": "ed76e9104568e9a3e13000471ec3f7bbe18eca2bd590c4f6ba93dd7e3101cf87"
+          },
+          "first": "8b8c7649e99d46d78c071784ab88f64b2e36a1e199cd5b62118dd42e97f7f677",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "e5cde3d621d5ce60f20758208a95a15256b698e735ba6f69f46128c7d39decdf",
+              "proofSHA256": "c186409bb04a53ae8844652ed249c90b848a85fc6fa9232bc272597f44c4eb6a"
+            },
+            "Formatted": {
+              "inputSHA256": "056acdc87af7061fb96dae62ec9986317b65f539e3ac5cc3060a557a34eeee26",
+              "proofSHA256": "750483892d0d948d6b05731b08f0f8514e9288a80f6d86db61335cf2cb1e0798"
+            },
+            "Reordered": {
+              "inputSHA256": "b67153049f748627fe6618d0b4d24ab21ad9f4999647b59f5b3fd767a1aae940",
+              "proofSHA256": "1f4230907782c207130aa63a24d6cb93a51970a2a3c25aa1ae3ed622273aa09d"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "layoutMatch": false,
+                "namedMean": true,
+                "reason": "parameter_order",
+                "totals": [
+                  16,
+                  16,
+                  24,
+                  24
+                ],
+                "wrongNamedWords": 0
+              },
+              "path": "examples/masked.json",
+              "proofSHA256": "21a4572e32a192187e835eadfb2d842e2d9db25b3c93a70e595f186a4aaeb06e",
+              "sha256": "b0e2b723c10d4c696ea25f60843455faed355fc7ce40a6c9bc9867004d7ae659",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "7633f4c5b24a73635708a9948f0034e27325f294608d5bcbea2f88d4a94cec7f",
+          "second": "a2074822e838ee0fb2ba44b21bd2cec2bddc09fc741e2d7918e8e436cca3a6d9"
+        }
+      },
+      "proofSHA256": "758da300ac9e6ee32493ecee89ad405ca1bcce88162215280e4ea1aaf96cd350",
+      "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+      "theorems": 12
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "40da7cbafb23023b498c38284d16d11fc000869387a12bb48bff5028216b2f86",
+        "examples/bad.json": "ecf77bf643332f12b485601d5c048ba37f406c3855fa99a22bed2ee1e6c6f3ed",
+        "examples/baseline.json": "4f4e7a3c136bae5c536e3a47e0a0a664513df9a56233811d6c8e3b22cb3b3463",
+        "examples/good.json": "0fcad18b2982ab83101984a8f5bd63471e2bd79b2ad067a96697d6aad40ac92b"
+      },
+      "dependency": {
+        "file": "CCTP/Settlement.lean",
+        "line": 145,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "CCTP.Valid Replay.sample",
+        "rule": "CCTP.sound",
+        "ruleType": "\u2200 {t : CCTP.Trace}, CCTP.check t = true \u2192 CCTP.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "CCTP.check Replay.sample = true"
+      },
+      "name": "lean-cctp",
+      "pairs": {
+        "cctp": {
+          "contrastSHA256": "a50155d0e24a671c26afa179adc9f1d2e631c78fa4348ea9e4ba54fc4b5416e1",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "balanced": true,
+              "burned": 2000027,
+              "checks": {
+                "balances": true,
+                "burn": true,
+                "burn_pairing": true,
+                "envelope": true,
+                "mint": true,
+                "nonce_uniqueness": true,
+                "nonempty": true,
+                "order_uniqueness": true,
+                "posting_pairing": false,
+                "replay": true,
+                "route": true
+              },
+              "fees": 27,
+              "posted": 2000000,
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "c5b9711efd58c65b2c745582ce494eec9cb1cdb04307aaa51e30e212e781082c",
+            "sha256": "ecf77bf643332f12b485601d5c048ba37f406c3855fa99a22bed2ee1e6c6f3ed"
+          },
+          "first": "803fa4ab36e87cacf1ce77065193e1468378fa0277a4fe5ab6e01153e49077b9",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "121174bd2767d180d04f62293a0b9dab6ebe08ef637054a8651503c51ed2e27f",
+              "proofSHA256": "cc003f9188da4d765f850a33ed433a9047f32b09b7ff2917373acf45d23ac033"
+            },
+            "Formatted": {
+              "inputSHA256": "73d947f74e4765d0a228e4927a5d95f5843235d4453a6c453d9fe8c0e5edb719",
+              "proofSHA256": "9debff92c657de28a5e0f440b29262826732645869399203ce0e2dea39aaaeaa"
+            },
+            "Reordered": {
+              "inputSHA256": "98a7e849addf444ef7eabe3abcbcadeef2d9982d176e12582b8d545405e04181",
+              "proofSHA256": "53cc755faca4b1a46aeddc7f61c70fd8829272a9c604030548aec29187a1e73e"
+            }
+          },
+          "second": "857e35291d936df9e9e18f08c74f549881c3aac9bec2da0a0328d6fe8b67dcfc"
+        }
+      },
+      "proofSHA256": "bcd113f9fe9662d0549b93497b32edf8dff0387d232c2b6ebdb42c09bd3e4f6f",
+      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+      "theorems": 5
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "08deb0be2060aa1c80892661966f6ba182a9baa19024ef6105f9d704942515e6",
+        "examples/bad.json": "b3c111c98e4f709bd12cb692216695db2388d551ca619303ee297e01791d2b0d",
+        "examples/baseline.json": "22f1b349c4529c49d1263c5304015324b1efc80c2df05bf6f358e37eb408b058",
+        "examples/good.json": "0810da87d59602e7a44ace269bf68869690ddc13c938d20ff46fd7879c64dcf4"
+      },
+      "dependency": {
+        "file": "AsyncNAV.lean",
+        "line": 23,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "AsyncNAV.Valid Replay.sample",
+        "rule": "AsyncNAV.sound",
+        "ruleType": "\u2200 {t : AsyncNAV.Trace}, AsyncNAV.check t = true \u2192 AsyncNAV.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "AsyncNAV.check Replay.sample = true"
+      },
+      "name": "lean-async-nav",
+      "pairs": {
+        "async-nav": {
+          "contrastSHA256": "8a8d191b739e29d8dcfed546773d96ebc4797a5675fc2f50677557fd9ec55a6a",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "balanced": true,
+              "cashPaid": 33923844,
+              "drifts": [
+                {
+                  "booked": 5,
+                  "epoch": 3,
+                  "paid": 29394582979795788125,
+                  "repriced": 28928989397413020942,
+                  "request": 37
+                },
+                {
+                  "booked": 5,
+                  "epoch": 3,
+                  "paid": 39257881798519831448,
+                  "repriced": 38636059136980611236,
+                  "request": 38
+                },
+                {
+                  "booked": 4,
+                  "epoch": 2,
+                  "paid": 17408000,
+                  "repriced": 17688170,
+                  "request": 39
+                },
+                {
+                  "booked": 4,
+                  "epoch": 2,
+                  "paid": 8192000,
+                  "repriced": 8323845,
+                  "request": 40
+                }
+              ],
+              "heldCash": 1,
+              "heldShares": 1,
+              "revaluation": 41200046,
+              "rounds": 2,
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "c519a0403b4336436d77e9752c872c4b7527374699a83bab3c7c8cab01bbb153",
+            "sha256": "b3c111c98e4f709bd12cb692216695db2388d551ca619303ee297e01791d2b0d"
+          },
+          "first": "10fb2d5107e9c805aaa4c8aad5bdecee2e7113e7e7048e67df67f94941a63da8",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "5f6d013d1d3c0b29fa5e0e8b26f5a7ed0879fbdc7f411e1de6c1618ab270b7c0",
+              "proofSHA256": "f62e91f67a198d40b99195a87a88406901f0a9f1a568bf11936477b0db40c5a8"
+            },
+            "Formatted": {
+              "inputSHA256": "f75bf653074a6e067a48a7b1d6b174cff164ebeb79deefd45f8324c41f5aff04",
+              "proofSHA256": "92d65560a9e6fc535a2d95847536282e78e57803e0efe3cb81abf1d68255d0e3"
+            },
+            "Reordered": {
+              "inputSHA256": "97cb8e91216fdbc0a7911589a19b23bc170c9bf53572ff85dc341fb8b9f66c2a",
+              "proofSHA256": "f6c7fa424a66cdde7e4ccb870b17c3d019e7a3be1f00503019b4314579013932"
+            }
+          },
+          "second": "9c730fded49f04bb848f15b8287f12075f7d9d5cf2561cfdab56b3198484a5c3"
+        }
+      },
+      "proofSHA256": "46c79e2e8bf0e56c429121d5b77decc7d73086ce29f6fc517d30726d167fe8ec",
+      "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+      "theorems": 5
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "91707ebfdd3deb8c7943a2d63b9353ecc2f169fcb3ff4bd7dc39ed9608eeadb7",
+        "examples/bad.json": "1cd882e04eb45922fe2f672bc5ea67760541c54cddce6cc6aa0ec1fa757d1e33",
+        "examples/baseline.json": "213fe75fe7a35c3f3727b87dcd955988602bad9d5a37d7da9e97659bd2b836b0",
+        "examples/duplicate.json": "fb5289e5e126776af261f060eab20dd8b76281287038b3398a390579453ddfee",
+        "examples/good.json": "b42e3a0da3a0f874a12e40809eaf736aeed1fa478313e9a219c93286292631f4",
+        "examples/pending.json": "ed2984f0fbdf05fed9209b16e9241240aabdbd57dd17073ceb22641473e89f57"
+      },
+      "dependency": {
+        "file": "PaidInference.lean",
+        "line": 35,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "PaidInference.Valid Replay.sample",
+        "rule": "PaidInference.sound",
+        "ruleType": "\u2200 {t : PaidInference.Trace}, PaidInference.check t = true \u2192 PaidInference.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "PaidInference.check Replay.sample = true"
+      },
+      "name": "lean-paid-inference",
+      "pairs": {
+        "paid-inference": {
+          "contrastSHA256": "f2733c2e5f3fc203ac0d7691e83f08990e409c7f07ce205391ef976ceb974f45",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "attempts": 4,
+              "charges": 2,
+              "collected": 58000,
+              "doneIds": [
+                7000,
+                7005
+              ],
+              "pendingIds": [],
+              "reason": "Routed",
+              "replyMismatch": [
+                7000,
+                7005
+              ],
+              "runs": 2,
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "08eeb73b31ffbdecd790d8612c7d500ad31853dd799ba7b1a057c31b5a36ff93",
+            "sha256": "1cd882e04eb45922fe2f672bc5ea67760541c54cddce6cc6aa0ec1fa757d1e33"
+          },
+          "first": "387cdb125c91263a5ef2f82a6f216fd4295716ac04edd2118cb937e8b32678d8",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "75973b4aa150ab5da783cc0934390f92ad87e641e090cf083564ebd6b3f95459",
+              "proofSHA256": "ccd4276d27c5e2db6094f129ae40b4e7cb7436dbf1f2e4defbfde1365c9a8ed5"
+            },
+            "Formatted": {
+              "inputSHA256": "05219269dba67766410cdcdad132cdb5392f9c93a5f65a09e4029ba811ed64b4",
+              "proofSHA256": "216793c5e959f55c3c7d91ac15ec445e0ea77f1fd2e063d24da3437f4b85a9fe"
+            },
+            "Reordered": {
+              "inputSHA256": "b553f700c963edb65aaa53cb2bec8fb1c791b92ba1cf86adf3ee5140c6088b0b",
+              "proofSHA256": "30e25a6311316e90037af3229f431c8642644f1406bc1a031fab896dc09b7cdd"
+            }
+          },
+          "related": [
+            {
+              "issued": 0,
+              "observation": {
+                "accepted": true,
+                "charges": 1,
+                "collected": 29000,
+                "doneIds": [],
+                "pendingIds": [
+                  7075
+                ],
+                "runs": 1
+              },
+              "path": "examples/pending.json",
+              "proofSHA256": "4b27dee2e1d6760045c6edacd2b17e13af53170fdae8c0092e054e3f2d95095c",
+              "sha256": "ed2984f0fbdf05fed9209b16e9241240aabdbd57dd17073ceb22641473e89f57",
+              "verified": 0
+            },
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "chargeCountMismatch": [
+                  7075
+                ],
+                "charges": 2,
+                "collected": 58000,
+                "runs": 1
+              },
+              "path": "examples/duplicate.json",
+              "proofSHA256": "0b2275336ef5875012e6532974c03ad758913d319d3892faf42986a55153c0c3",
+              "sha256": "fb5289e5e126776af261f060eab20dd8b76281287038b3398a390579453ddfee",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "337a726ffcadd380d71d46a0a61404346d7386aab6f32c8757ce7c5fa400d123",
+          "second": "198a41e864762b09a5cce7a114627d8525da80a1bff6d17b350ddf7949d8caf0"
+        }
+      },
+      "proofSHA256": "a4a6a84bce1e706be70b9504f7b25f2cd893daf572d07f928ce2e50993eed73c",
+      "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+      "theorems": 5
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "b386ce4e6e5912da693cb4c4cfbe5d4f094c7264cbb700e4213bb4e79c630e84",
+        "examples/bad.json": "841e2d8a3beb68d9fca8729232af31fbff7f972e39fac93e32fe03352dfa8cc5",
+        "examples/baseline.json": "696f0189d1df50aafe472c19feaacbb639dcd61c58c1b8cb8f2a773236ffedee",
+        "examples/good.json": "b3efe413924c5b807f73a34cc52e57b5927d50213f96c4fdaab873e9c07e1924"
+      },
+      "dependency": {
+        "file": "CDC.lean",
+        "line": 297,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "CDC.Valid Replay.sample",
+        "rule": "CDC.sound",
+        "ruleType": "\u2200 {t : CDC.Trace}, CDC.check t = true \u2192 CDC.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "CDC.check Replay.sample = true"
+      },
+      "name": "lean-cdc",
+      "pairs": {
+        "cdc": {
+          "contrastSHA256": "9d805adae1bde0e3042d3b1331ee40fdebe4084668db16a392e928b373631d58",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "arrivals": [
+                1,
+                2,
+                1,
+                2,
+                3
+              ],
+              "badCuts": [
+                3
+              ],
+              "badWrites": [
+                3,
+                4
+              ],
+              "finalMatches": true,
+              "firstConflict": {
+                "delivery": 3,
+                "expected": {
+                  "cursor": 2,
+                  "rows": [
+                    [
+                      65543,
+                      30
+                    ],
+                    [
+                      65547,
+                      5
+                    ],
+                    [
+                      131079,
+                      70
+                    ]
+                  ]
+                },
+                "observed": {
+                  "cursor": 2,
+                  "rows": [
+                    [
+                      65543,
+                      50
+                    ],
+                    [
+                      65547,
+                      5
+                    ],
+                    [
+                      131079,
+                      50
+                    ]
+                  ]
+                },
+                "sameCount": true,
+                "sameTotal": true
+              },
+              "verified": true,
+              "writes": [
+                3,
+                3,
+                3,
+                3,
+                6
+              ]
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "ad700265b71376c2f0fc4798cccb6fb811bfc37b0677121677eacd1631966504",
+            "sha256": "841e2d8a3beb68d9fca8729232af31fbff7f972e39fac93e32fe03352dfa8cc5"
+          },
+          "first": "04c23fb2ff9cd7da0e3fc9d983fda78b228dfc0dbf54da7b0923ef8336e21560",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "1f0f54ca452457a551f3f403aee7c7f1e46e60097296b9bd340ab23ea95751b4",
+              "proofSHA256": "de48fdc55f124edd73e164629c8bf3a94d4c7155e166e71841ca674ec876c633"
+            },
+            "Formatted": {
+              "inputSHA256": "e74d39babc0a5dab02e327665e1ff9b5231f053b83bd454c1a22459874e59b66",
+              "proofSHA256": "2366030d6fe3250bd823bfd9a5bfe1098935306fb2dfceb5e11a19940bdece1b"
+            },
+            "Reordered": {
+              "inputSHA256": "f2e1a1a6de1de0fd95f775e7321bf1f13c00ec56e5f4fd998af10d4e331bf753",
+              "proofSHA256": "8e10ff1262f09828b1d428f028608fbca9971d1613a0e7a0b55aba13b977271a"
+            }
+          },
+          "second": "50ff98262694358d06ace5028346c1546447383f53691b933a7365934aa10eb8"
+        }
+      },
+      "proofSHA256": "6c7be75b914563e1dd0dd85b2dba708597751fe5ed2a3ef51fc35f734f425bee",
+      "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+      "theorems": 7
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "ef8bf1217d0373afbf9e3182b275f73a423c9e1c4309d75c8be2c86c408ef639",
+        "examples/bad.json": "ea418c9340e2bedbd3ccda5d8549b2c1d93b0d6a839ef28862be3007bca29c6d",
+        "examples/baseline.json": "0caa5183d0a3f844d4e9bb05b77517d1e6452f0e31feb7a16f80ba5932d41cdf",
+        "examples/good.json": "a3a3541abcc2fdc629241e8c364d169427d8aec4167943aa60d38f76a694ed8e"
+      },
+      "dependency": {
+        "file": "FIX.lean",
+        "line": 94,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "FIX.Valid Replay.sample",
+        "rule": "FIX.sound",
+        "ruleType": "\u2200 {t : FIX.Trace}, FIX.check t = true \u2192 FIX.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "FIX.check Replay.sample = true"
+      },
+      "name": "lean-fix",
+      "pairs": {
+        "fix": {
+          "contrastSHA256": "a4a072d928a2934c2721e3299c9f1bede1a0c1ea1cf690e29ebd17830134cede",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "aggregateCheck": true,
+              "finalBook": [
+                {
+                  "exec": 7002,
+                  "price": 1000,
+                  "quantity": 4
+                },
+                {
+                  "exec": 7005,
+                  "price": 1150,
+                  "quantity": 6
+                }
+              ],
+              "finalQuantity": 10,
+              "finalValueHundredths": 10900,
+              "frames": 7,
+              "resends": [
+                4
+              ],
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "b4f84c2465bf4b1d99739299977845145f573d1d03af15b9e6322ce295e35757",
+            "sha256": "ea418c9340e2bedbd3ccda5d8549b2c1d93b0d6a839ef28862be3007bca29c6d"
+          },
+          "first": "e1d2a549b249706b3487bc1b803d691ffa5997cb35171139426c07b29185de0c",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "9842d17bdc74133b25d26ff4f0d5b8e69e9b316d08a75d41beb6055f90b2f940",
+              "proofSHA256": "501da16e4f62fa37af302ef090a3535b55e17c8d033358b9dff3188a0d2b73e5"
+            },
+            "Formatted": {
+              "inputSHA256": "dd6859ca93aa6c97570395e4e3b27a020854bd6c480f6e859e632338f8816069",
+              "proofSHA256": "b9d4ea8df17312ab6f5dfac95b11a9c6cb960b08109d0303b2964836ada38669"
+            },
+            "Reordered": {
+              "inputSHA256": "88b749f8f2bd7b831b4519e2cd6f1837c0866aa670e38951b8f476c9114c6a29",
+              "proofSHA256": "cb9ac3aaa1a739da77b88ad1fb54e7a5b2c34aa10ae914cfca7c71ba156dfd92"
+            }
+          },
+          "second": "b25f2d47864a037cfa61434fe9ecfff767836a9395a0209304412f68729d66b2"
+        }
+      },
+      "proofSHA256": "f2ada84ebb40559dc51021ee14a583b1a0da9b05831336dc5d744871c43b0ec0",
+      "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+      "theorems": 7
+    },
+    {
+      "compared": {
+        "examples/alternate.json": "2adc9f478c9955d12f7a5979f5e735c1cc42b7ccf7fd29b3619697c2a3a52f36",
+        "examples/bad.json": "313a1d377eb5ebc613f9a0c96436d4091de014ad36dd5c0243debe6dd38ef167",
+        "examples/baseline.json": "524ca993acf8390abd59861bb3545ab0974fa181cd023b0fe43071c94301325a",
+        "examples/drift.json": "dd5e1f1d2e75bf1dcaf35bd5f946d27d1d99e77a24912e63be54aa1e394ca956",
+        "examples/good.json": "d5f513c4d9e88bf504c2fb8a9b65133888edce49344cbe9d1fca9aaa2a0f6adf"
+      },
+      "dependency": {
+        "file": "ROSBag/Policy.lean",
+        "line": 55,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "ROSBag.Valid Replay.sample",
+        "rule": "ROSBag.sound",
+        "ruleType": "\u2200 {t : ROSBag.Trace}, ROSBag.check t = true \u2192 ROSBag.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "ROSBag.check Replay.sample = true"
+      },
+      "name": "lean-rosbag",
+      "pairs": {
+        "rosbag": {
+          "contrastSHA256": "00235a02fa09a8e1ac6244e7b5c2e698dca16bf72679a1f7da99e2280793da96",
+          "fault": {
+            "command": "python3 -S scripts/verify.py examples/bad.json",
+            "commands": "out=$(mktemp -d) &&\n{ status=0\npython3 -S scripts/verify.py examples/bad.json --write \"$out\"/Proof.lean || status=$?\ntest \"$status\" -eq 1\n} &&\npython3 -S scripts/verify.py examples/bad.json --verify \"$out\"/Proof.lean",
+            "diagnostic": "\"accepted\": false",
+            "exit": 1,
+            "observation": {
+              "accepted": false,
+              "conflicts": [
+                {
+                  "applied": 1,
+                  "expected": 5,
+                  "point": 6,
+                  "replayXYZ": [
+                    12,
+                    3,
+                    1
+                  ],
+                  "sourceXYZ": [
+                    12,
+                    3,
+                    1
+                  ]
+                }
+              ],
+              "consumerMatches": true,
+              "timely": true,
+              "transport": true,
+              "valuesMatch": true,
+              "verified": true
+            },
+            "path": "examples/bad.json",
+            "proofSHA256": "cf52b38612fcf4fceb8d8ec8029a2eb253eac94fe4146558a00a1b9aa8145d81",
+            "sha256": "313a1d377eb5ebc613f9a0c96436d4091de014ad36dd5c0243debe6dd38ef167"
+          },
+          "first": "2cd75680c3838e5c281819fc102657397940dcdea4cab4b996318c45ed4b590a",
+          "formats": {
+            "Compact": {
+              "inputSHA256": "88eabad1303ea8cb0952cf571491393a2f61e7317c18c82ad47ee9fd190a5a7d",
+              "proofSHA256": "202f7882b81fb2deb35762d385652dd3bc35fe19fcc0a157d373985d964a9606"
+            },
+            "Formatted": {
+              "inputSHA256": "0929c0e4ae4b8ad1b8a59a5ce977620591e3723a25c317326cfd82c4630f363d",
+              "proofSHA256": "38d77942851a882e84fe6140f30995009a92bbb8fbf0881b790d1086fa98ce17"
+            },
+            "Reordered": {
+              "inputSHA256": "9bfdf5bd5602190fd73b1af32b6677904371937f2f312ef8c5a76764e9cbc114",
+              "proofSHA256": "826954ff6851c59d6175a428ae5e7f06aff00546ba25e896f78c8f92f168ed18"
+            }
+          },
+          "related": [
+            {
+              "issued": 1,
+              "observation": {
+                "accepted": false,
+                "conflicts": [
+                  {
+                    "applied": 1,
+                    "expected": 5,
+                    "point": 6,
+                    "replayXYZ": [
+                      13,
+                      3,
+                      1
+                    ],
+                    "sourceXYZ": [
+                      11,
+                      3,
+                      1
+                    ]
+                  }
+                ],
+                "consumerMatches": true,
+                "timely": true,
+                "transport": true,
+                "valuesMatch": false
+              },
+              "path": "examples/drift.json",
+              "proofSHA256": "96648eb21ce4c044c449a76d4f862726badbdabe2a9569bc7caa05881c5503b3",
+              "sha256": "dd5e1f1d2e75bf1dcaf35bd5f946d27d1d99e77a24912e63be54aa1e394ca956",
+              "verified": 1
+            }
+          ],
+          "relatedSHA256": "bf866d25c6fa62e2c2a71ebe2c342cf546993cf51943e9f573740137affa17a9",
+          "second": "959d5efdcb302c081e3dd176b0691320c2fa1f7633c1b26fcbece9f93effb11a"
+        }
+      },
+      "proofSHA256": "61c20e83e0731ae191f0f70f160636173ed1da09a6c49fce896bade2f5afc04c",
+      "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+      "theorems": 13
     }
   ],
   "toolchain": "leanprover/lean4:v4.35.0"

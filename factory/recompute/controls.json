@@ -524,5 +524,298 @@
       ],
       "error": "mismatched weight"
     }
+  ],
+  "ai-metering": [
+    {
+      "name": "uncached-overcharge",
+      "index": 1,
+      "edits": [
+        ["raw", ["statement", 2, "amount"], 3200000, 3200001],
+        ["view", ["statement", 2, "amount"], 3200000, 3200001]
+      ],
+      "error": "provider amount"
+    },
+    {
+      "name": "charge-wrong-attempt",
+      "index": 1,
+      "edits": [
+        ["raw", ["ledger", 0, "attempt"], 13, 11],
+        ["view", ["ledger", 0, "attempt"], 13, 11]
+      ],
+      "error": "delivery verdict"
+    }
+  ],
+  "async-nav": [
+    {
+      "name": "proposal-precedes-observation",
+      "index": 1,
+      "edits": [
+        ["raw", ["rounds", 0, "mark", "proposedAt"], 42, 40],
+        ["view", ["rounds", 0, "mark", "proposedAt"], 42, 40]
+      ],
+      "error": "NAV strike chronology"
+    },
+    {
+      "name": "shift-one-unit-between-redeemers",
+      "index": 2,
+      "edits": [
+        ["raw", ["rounds", 1, "redemptions", "orders", 0, "quote"], 8972273, 8972274],
+        ["view", ["rounds", 1, "redemptions", "orders", 0, "quote"], 8972273, 8972274],
+        ["raw", ["rounds", 1, "redemptions", "orders", 0, "claim", "paid"], 8972273, 8972274],
+        ["view", ["rounds", 1, "redemptions", "orders", 0, "claim", "paid"], 8972273, 8972274],
+        ["raw", ["rounds", 1, "redemptions", "orders", 0, "claim", "transfer", "amount"], 8972273, 8972274],
+        ["view", ["rounds", 1, "redemptions", "orders", 0, "claim", "transfer", "amount"], 8972273, 8972274],
+        ["raw", ["rounds", 1, "redemptions", "orders", 0, "booking", "paid"], 8972273, 8972274],
+        ["view", ["rounds", 1, "redemptions", "orders", 0, "booking", "paid"], 8972273, 8972274],
+        ["raw", ["rounds", 1, "redemptions", "orders", 1, "quote"], 5981515, 5981514],
+        ["view", ["rounds", 1, "redemptions", "orders", 1, "quote"], 5981515, 5981514],
+        ["raw", ["rounds", 1, "redemptions", "orders", 1, "claim", "paid"], 5981515, 5981514],
+        ["view", ["rounds", 1, "redemptions", "orders", 1, "claim", "paid"], 5981515, 5981514],
+        ["raw", ["rounds", 1, "redemptions", "orders", 1, "claim", "transfer", "amount"], 5981515, 5981514],
+        ["view", ["rounds", 1, "redemptions", "orders", 1, "claim", "transfer", "amount"], 5981515, 5981514],
+        ["raw", ["rounds", 1, "redemptions", "orders", 1, "booking", "paid"], 5981515, 5981514],
+        ["view", ["rounds", 1, "redemptions", "orders", 1, "booking", "paid"], 5981515, 5981514]
+      ],
+      "error": "claim differs from frozen floor"
+    }
+  ],
+  "cctp": [
+    {
+      "name": "expired-at-delivery",
+      "index": 1,
+      "edits": [
+        ["raw", ["receipts", 1, "block"], 101, 108],
+        ["view", ["receipts", 1, "block"], 101, 108]
+      ],
+      "error": "receipt has expired"
+    },
+    {
+      "name": "raise-fee-keep-supply",
+      "index": 2,
+      "edits": [
+        ["raw", ["receipts", 0, "fee"], 40, 41],
+        ["view", ["receipts", 0, "fee"], 40, 41],
+        ["raw", ["receipts", 0, "collected"], 40, 41],
+        ["view", ["receipts", 0, "collected"], 40, 41],
+        ["raw", ["receipts", 0, "net"], 299, 298],
+        ["view", ["receipts", 0, "net"], 299, 298],
+        ["raw", ["receipts", 0, "credit"], 299, 298],
+        ["view", ["receipts", 0, "credit"], 299, 298],
+        ["raw", ["journal", 0, "net"], 299, 298],
+        ["view", ["journal", 0, "net"], 299, 298]
+      ],
+      "error": "executed fee exceeds authorized cap"
+    }
+  ],
+  "cdc": [
+    {
+      "name": "cdc-masked-tenant-drift",
+      "index": 1,
+      "edits": [
+        ["raw", ["sessions", 1, "deliveries", 0, "cut", "rows", 0, 1], 30, 50],
+        ["raw", ["sessions", 1, "deliveries", 0, "cut", "rows", 2, 1], 70, 50],
+        ["view", ["sessions", 1, "deliveries", 0, "cut", "rows", 0, "units"], 30, 50],
+        ["view", ["sessions", 1, "deliveries", 0, "cut", "rows", 2, "units"], 70, 50]
+      ],
+      "error": "CDC keyed rows inconsistent with delivery and trigger count"
+    },
+    {
+      "name": "cdc-invisible-checkpoint-write",
+      "index": 2,
+      "edits": [
+        ["raw", ["sessions", 2, "deliveries", 0, "writes"], 0, 1],
+        ["view", ["sessions", 2, "deliveries", 0, "writes"], 0, 1]
+      ],
+      "error": "CDC trigger delta inconsistent with sink writes"
+    }
+  ],
+  "fix": [
+    {
+      "name": "retired-lot-at-equal-price",
+      "index": 1,
+      "edits": [
+        ["raw", ["frames", 3, "book", 0, "exec"], 7001, 7002],
+        ["view", ["frames", 3, "book", 0, "exec"], 7001, 7002]
+      ],
+      "error": "booking identity verdict"
+    },
+    {
+      "name": "redeliver-suppressed-correction",
+      "index": 2,
+      "edits": [
+        ["raw", ["frames", 5, "callback"], null, 8003],
+        ["view", ["frames", 5, "callback"], null, 8003]
+      ],
+      "error": "PossDup callback redelivered"
+    }
+  ],
+  "iceberg": [
+    {
+      "name": "lost-mixed-delete",
+      "index": 1,
+      "edits": [
+        ["raw", ["tasks", 0, "deletes"], [0], []],
+        ["view", ["tasks", 0, "deletes"], [0], []]
+      ],
+      "error": "task attachments disagree with loaded positions"
+    },
+    {
+      "name": "same-value-wrong-ordinal",
+      "index": 2,
+      "edits": [
+        ["raw", ["page", 1, 1], 4, 6],
+        ["view", ["page", 1, "pos"], 4, 6]
+      ],
+      "error": "ordered page differs from scan prefix"
+    }
+  ],
+  "kv-cache": [
+    {
+      "name": "read-parent-instead-of-private-copy",
+      "index": 1,
+      "edits": [
+        ["raw", ["events", 2, "reads", 4], 80, 96],
+        ["view", ["events", 2, "frame", "reads", 4], 80, 96]
+      ],
+      "error": "KV read outside assigned block"
+    },
+    {
+      "name": "reuse-pre-reset-generation",
+      "index": 1,
+      "edits": [
+        ["raw", ["events", 7, "table", 0, 1], 8, 1],
+        ["view", ["events", 7, "frame", "view", "table", 0, "born"], 8, 1]
+      ],
+      "error": "KV allocation generation"
+    }
+  ],
+  "nccl-trace": [
+    {
+      "name": "alias-local-process-group",
+      "index": 1,
+      "edits": [
+        ["raw", ["events", 2, "pgId"], 2, 1],
+        ["view", ["events", 2, "pgId"], 2, 1]
+      ],
+      "error": "ambiguous rank-local process group ID"
+    },
+    {
+      "name": "swap-equal-total-results-on-both-ranks",
+      "index": 3,
+      "edits": [
+        ["raw", ["buckets", 2, "reduced"], [11, 10, 10, 9], [10, 11, 10, 9]],
+        ["view", ["buckets", 2, "reduced"], [11, 10, 10, 9], [10, 11, 10, 9]],
+        ["raw", ["buckets", 3, "reduced"], [11, 10, 10, 9], [10, 11, 10, 9]],
+        ["view", ["buckets", 3, "reduced"], [11, 10, 10, 9], [10, 11, 10, 9]]
+      ],
+      "error": "observed gradients disagree with flat all-reduce"
+    }
+  ],
+  "paid-inference": [
+    {
+      "name": "retry-identifier",
+      "index": 1,
+      "edits": [
+        ["raw", ["attempts", 2, "auth", "identifier"], 7000, 7005],
+        ["view", ["attempts", 2, "auth", "identifier"], 7000, 7005]
+      ],
+      "error": "payment identifier"
+    },
+    {
+      "name": "consistent-wrong-score",
+      "index": 1,
+      "edits": [
+        ["raw", ["jobs", 0, "output", "scores", 1], 2993, 2994],
+        ["view", ["jobs", 0, "output", "scores", 1], 2993, 2994],
+        ["raw", ["runs", 0, "output", "scores", 1], 2993, 2994],
+        ["view", ["runs", 0, "output", "scores", 1], 2993, 2994],
+        ["raw", ["attempts", 2, "reply", "scores", 1], 2993, 2994],
+        ["view", ["attempts", 2, "reply", "scores", 1], 2993, 2994]
+      ],
+      "error": "centroid scores"
+    }
+  ],
+  "rosbag": [
+    {
+      "name": "transform-disagrees-with-cdr",
+      "index": 1,
+      "edits": [
+        ["raw", ["source", 0, "xyz", 0], 10, 11],
+        ["view", ["source", 0, "xyz", "x"], 10, 11]
+      ],
+      "error": "ROSBag CDR coordinates"
+    },
+    {
+      "name": "mask-stale-pose-with-intended-parent",
+      "index": 3,
+      "edits": [
+        ["raw", ["readings", 2, "calibration"], 1, 5],
+        ["view", ["readings", 2, "calibration"], 1, 5]
+      ],
+      "error": "ROSBag consumer parent"
+    }
+  ],
+  "stablecoin-ledger": [
+    {
+      "name": "early-credit",
+      "index": 1,
+      "edits": [
+        ["raw", ["frames", 0, "posted", 0], 0, 1000000],
+        ["view", ["frames", 0, "posted", 0], 0, 1000000]
+      ],
+      "error": "posted balance"
+    },
+    {
+      "name": "wrong-invoice",
+      "index": 1,
+      "edits": [
+        ["raw", ["policy", "orders", 0, "due"], 1000000, 1000001],
+        ["view", ["policy", "orders", 0, "due"], 1000000, 1000001]
+      ],
+      "error": "order amount"
+    }
+  ],
+  "tensor-layout": [
+    {
+      "name": "erase-batch-boundary",
+      "index": 1,
+      "edits": [
+        ["raw", ["batches"], 2, 1],
+        ["raw", ["rows"], 96, 192],
+        ["view", ["shape", "batches"], 2, 1],
+        ["view", ["shape", "rows"], 96, 192]
+      ],
+      "error": "owner tags fit neither measured swizzle"
+    },
+    {
+      "name": "swap-source-scales",
+      "index": 2,
+      "edits": [
+        ["raw", ["source"], "3c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41433c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41433c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41433c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41434446484a44", "3e3c40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41433c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41433c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41433c3e40423c3d3f41433d3e40423c3e3f41433d3f40423c3e4041433d3f41423c3e4042433d3f41434446484a44"],
+        ["view", ["source", 0], 60, 62],
+        ["view", ["source", 1], 62, 60]
+      ],
+      "error": "packed bytes do not follow tagged source scales"
+    }
+  ],
+  "weight-sync": [
+    {
+      "name": "stale-ack",
+      "index": 1,
+      "edits": [
+        ["raw", ["frames", 1, "workers", 1, "ack"], 8, 7],
+        ["view", ["frames", 1, "workers", 1, "ack"], 8, 7]
+      ],
+      "error": "rank acknowledgement"
+    },
+    {
+      "name": "release-gap",
+      "index": 1,
+      "edits": [
+        ["raw", ["frames", 1, "start"], 4, 5],
+        ["view", ["frames", 1, "start"], 4, 5]
+      ],
+      "error": "interval coverage"
+    }
   ]
 }

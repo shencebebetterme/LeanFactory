@@ -2,7 +2,7 @@
 
 [Validation](README.md) · [复现说明](README.zh-CN.md) · [Examples](evidence/examples.json) · [Library audit](evidence/coverage.json)
 
-**24 repositories · 622 modules · 21,859 theorem declarations**
+**37 repositories · 676 modules · 24,129 theorem declarations**
 
 Run each **Featured replay** from the LeanFactory root. The two commands fetch the pinned project and check the comparison on its home page. Exit 0 means the expected results, including the rejection, were reproduced. For **Library demo** and the commands that follow, change to the project root and run `lake build` first. A Lean file may pass silently.
 
@@ -18,6 +18,7 @@ Counts cover all audited library modules, including generated and private lemmas
 
 | Route · 路线 | Run order · 顺序 |
 |---|---|
+| `industrial`<br>Replay framework, storage and ledger handoffs<br>复验框架、数据存储和账本之间的交接 | [weight-sync](#lean-weight-sync) → [iceberg](#lean-iceberg) → [stablecoin-ledger](#lean-stablecoin-ledger) → [kv-cache](#lean-kv-cache) → [tensor-layout](#lean-tensor-layout) → [ai-metering](#lean-ai-metering) → [nccl-trace](#lean-nccl-trace) → [cctp](#lean-cctp) → [async-nav](#lean-async-nav) → [paid-inference](#lean-paid-inference) → [cdc](#lean-cdc) → [fix](#lean-fix) → [rosbag](#lean-rosbag) |
 | `replay`<br>Recheck a packed Llama batch and a local ERC-20 delivery<br>重放 Llama 打包训练和本地 ERC-20 交付 | [lora](#lean-lora) → [safetensors](#lean-safetensors) → [resharding](#lean-resharding) → [seq-packing](#lean-seq-packing) → [wallet-calls](#lean-wallet-calls) → [erc7683](#lean-erc7683) |
 | `parallel`<br>From gradient normalization to expert dispatch and return<br>从梯度归一化读到专家分发与回传 | [seq-packing](#lean-seq-packing) → [collectives](#lean-collectives) → [moe-routing](#lean-moe-routing) |
 | `scan`<br>Follow Parquet row IDs through filtering and nested Arrow writes<br>从 Parquet 行号追到过滤与 Arrow 嵌套写回 | [parquet](#lean-parquet) → [apache-arrow](#lean-apache-arrow) |
@@ -962,6 +963,264 @@ python3 -S scripts/continuation.py examples/continuation/rng-drift.json --write 
 test "$status" -eq 1
 } &&
 python3 -S scripts/continuation.py examples/continuation/rng-drift.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-weight-sync
+
+[`1bcc56965`](https://github.com/shencebebetterme/lean-weight-sync/tree/1bcc569654850e805458f6e7bcb3c18fe351507b) · [中文](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/README.zh-CN.md) · New · 新建 · 8 modules · 292 declarations
+
+**Featured replay · 首页案例** `weight-sync` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/bad.json) · [Scope](evidence/PREMISES.md#weight-sync) · [前提](evidence/PREMISES.zh-CN.md#weight-sync)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-weight-sync --https
+python3 factory.py --root ../one-checkout \
+  certify lean-weight-sync --profile weight-sync
+```
+
+**Library scope · 项目用途**
+
+Follow BF16 gate and up projections from training through tensor-parallel loading to sampling.<br>
+跟踪训练端的 BF16 gate 与 up 投影，核对张量并行加载和采样区间。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/bad.json) · One rank retains part of the previous release despite a new version label.<br>版本标签已经更新，一个进程仍在使用上一版的部分权重。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+CPU workers and a bounded fused projection. Trust the captured trainer words, rank order and forward observations. No guarantee about unobserved layers or GPU execution.<br>
+限 CPU 工作进程和给定融合投影。信任训练端的字、进程顺序与前向采集，未覆盖未观测的层或 GPU 执行。
+
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · 5 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Advance the start of the first sampling interval by one token.<br>首个采样区间的起点向后移动一个 token。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+WeightSync.sound : ∀ {t : WeightSync.Trace}, WeightSync.check t = true → WeightSync.Valid t
+
+Replay.checked : WeightSync.check Replay.sample = true
+
+Replay.result : WeightSync.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with frames := Replay.sample.frames.modify 0 fun f => { f with start := f.start + 1 } }
+```
+
+</details>
+
+<details><summary>weight-sync · WeightSync.sound</summary>
+
+Follow BF16 gate and up projections from training through tensor-parallel loading to sampling. One rank retains part of the previous release despite a new version label.<br>
+跟踪训练端的 BF16 gate 与 up 投影，核对张量并行加载和采样区间。版本标签已经更新，一个进程仍在使用上一版的部分权重。
+
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Advance the start of the first sampling interval by one token.<br>首个采样区间的起点向后移动一个 token。
+
+```lean
+WeightSync.sound : ∀ {t : WeightSync.Trace}, WeightSync.check t = true → WeightSync.Valid t
+
+Replay.checked : WeightSync.check Replay.sample = true
+
+Replay.result : WeightSync.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+CPU workers and a bounded fused projection. Trust the captured trainer words, rank order and forward observations. No guarantee about unobserved layers or GPU execution.<br>
+限 CPU 工作进程和给定融合投影。信任训练端的字、进程顺序与前向采集，未覆盖未观测的层或 GPU 执行。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-nccl-trace
+
+[`36139c6dc`](https://github.com/shencebebetterme/lean-nccl-trace/tree/36139c6dce4747c8015063c5dee66378bed0d176) · [中文](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/README.zh-CN.md) · New · 新建 · 3 modules · 175 declarations
+
+**Featured replay · 首页案例** `nccl-trace` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/bad.json) · [Scope](evidence/PREMISES.md#nccl-trace) · [前提](evidence/PREMISES.zh-CN.md#nccl-trace)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-nccl-trace --https
+python3 factory.py --root ../one-checkout \
+  certify lean-nccl-trace --profile nccl-trace
+```
+
+**Library scope · 项目用途**
+
+Compare PyTorch Flight Recorder collectives with DDP gradient bucket membership.<br>
+对照 PyTorch Flight Recorder 通信记录与 DDP 梯度桶的参数归属。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/bad.json) · Changing the parameter order on one rank moves gradients between parameters. Both sums are 40.<br>一个进程的参数次序不同，梯度分给了错误的参数，两边的总和都是 40。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+The captured CPU Gloo operations and parameter metadata. Trace collection and parameter identity are assumed. GPU execution, progress and NCCL internals are outside the claim.<br>
+限 CPU Gloo 实测操作与参数元数据。假定采集和参数标识可信，未证明 GPU 执行、通信进度或 NCCL 实现。
+
+[`NCCLTrace.sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · 12 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Increment the first reduced value.<br>首个归约值增加一。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+NCCLTrace.sound : ∀ {t : NCCLTrace.Trace}, NCCLTrace.check t = true → NCCLTrace.Valid t
+
+Replay.checked : NCCLTrace.check Replay.sample = true
+
+Replay.result : NCCLTrace.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with buckets := Replay.sample.buckets.modify 0 fun b => { b with reduced := b.reduced.modify 0 (· + 1) } }
+```
+
+</details>
+
+<details><summary>nccl-trace · NCCLTrace.sound</summary>
+
+Compare PyTorch Flight Recorder collectives with DDP gradient bucket membership. Changing the parameter order on one rank moves gradients between parameters. Both sums are 40.<br>
+对照 PyTorch Flight Recorder 通信记录与 DDP 梯度桶的参数归属。一个进程的参数次序不同，梯度分给了错误的参数，两边的总和都是 40。
+
+[`NCCLTrace.sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Increment the first reduced value.<br>首个归约值增加一。
+
+```lean
+NCCLTrace.sound : ∀ {t : NCCLTrace.Trace}, NCCLTrace.check t = true → NCCLTrace.Valid t
+
+Replay.checked : NCCLTrace.check Replay.sample = true
+
+Replay.result : NCCLTrace.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+The captured CPU Gloo operations and parameter metadata. Trace collection and parameter identity are assumed. GPU execution, progress and NCCL internals are outside the claim.<br>
+限 CPU Gloo 实测操作与参数元数据。假定采集和参数标识可信，未证明 GPU 执行、通信进度或 NCCL 实现。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
 ```
 
 Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
@@ -2462,6 +2721,264 @@ Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或
 
 </details>
 
+### lean-kv-cache
+
+[`39d346822`](https://github.com/shencebebetterme/lean-kv-cache/tree/39d346822e029fb05160fdc11a0cf902d68f9551) · [中文](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/README.zh-CN.md) · New · 新建 · 7 modules · 299 declarations
+
+**Featured replay · 首页案例** `kv-cache` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/bad.json) · [Scope](evidence/PREMISES.md#kv-cache) · [前提](evidence/PREMISES.zh-CN.md#kv-cache)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-kv-cache --https
+python3 factory.py --root ../one-checkout \
+  certify lean-kv-cache --profile kv-cache
+```
+
+**Library scope · 项目用途**
+
+Check which release populated each physical page read during a Llama prefix hit.<br>
+检查 Llama 命中前缀时，各物理缓存页来自哪个权重版本。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/bad.json) · A masked weight change leaves the logits unchanged even when the request reads a stale prefix.<br>权重变化被后续运算掩盖，读取旧版前缀时 logits 仍然相同。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+A recorded CPU cache under a version isolation policy. Trust the block observations and version assignments. Output quality and unobserved device memory accesses are external.<br>
+对 CPU 缓存记录应用版本隔离策略。信任块访问记录与版本分配，未判断模型质量或未采集的设备读写。
+
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · 7 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Change the first page read.<br>修改首次读页的地址。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+KVCache.sound : ∀ {t : KVCache.Trace}, KVCache.check t = true → KVCache.Valid t
+
+Replay.checked : KVCache.check Replay.sample = true
+
+Replay.result : KVCache.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with events := Replay.sample.events.modify 0 fun | .run f => .run { f with reads := f.reads.modify 0 (· + 1) } | e => e }
+```
+
+</details>
+
+<details><summary>kv-cache · KVCache.sound</summary>
+
+Check which release populated each physical page read during a Llama prefix hit. A masked weight change leaves the logits unchanged even when the request reads a stale prefix.<br>
+检查 Llama 命中前缀时，各物理缓存页来自哪个权重版本。权重变化被后续运算掩盖，读取旧版前缀时 logits 仍然相同。
+
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Change the first page read.<br>修改首次读页的地址。
+
+```lean
+KVCache.sound : ∀ {t : KVCache.Trace}, KVCache.check t = true → KVCache.Valid t
+
+Replay.checked : KVCache.check Replay.sample = true
+
+Replay.result : KVCache.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+A recorded CPU cache under a version isolation policy. Trust the block observations and version assignments. Output quality and unobserved device memory accesses are external.<br>
+对 CPU 缓存记录应用版本隔离策略。信任块访问记录与版本分配，未判断模型质量或未采集的设备读写。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-tensor-layout
+
+[`63251338b`](https://github.com/shencebebetterme/lean-tensor-layout/tree/63251338b9d0fa69a773517a5e3f7480ca70e58d) · [中文](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/README.zh-CN.md) · New · 新建 · 5 modules · 137 declarations
+
+**Featured replay · 首页案例** `tensor-layout` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/bad.json) · [Scope](evidence/PREMISES.md#tensor-layout) · [前提](evidence/PREMISES.zh-CN.md#tensor-layout)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-tensor-layout --https
+python3 factory.py --root ../one-checkout \
+  certify lean-tensor-layout --profile tensor-layout
+```
+
+**Library scope · 项目用途**
+
+Compare TorchAO NVFP4 scale bytes with the batched addresses reported by CUTLASS.<br>
+对照 TorchAO 的 NVFP4 缩放字节与 CUTLASS 计算的批量地址。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/bad.json) · Flattening matrices before padding can preserve the byte count while moving the second batch's scales.<br>先将矩阵拼平再填充，字节总数可以保持不变，第二批缩放因子却发生错位。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+The host layout and the recorded scale values. Trust the selected operand and shape. No GPU kernel, numerical error bound or general claim of a defect in either library.<br>
+核对主机端布局与给定缩放值，信任操作数和形状的选择。未执行 GPU 内核，未证明数值误差界或任一库有普遍缺陷。
+
+[`TensorLayout.sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · 9 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Clear the packed scale table.<br>清空打包后的缩放表。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+TensorLayout.sound : ∀ {t : TensorLayout.Trace}, TensorLayout.check t = true → TensorLayout.Valid t
+
+Replay.checked : TensorLayout.check Replay.sample = true
+
+Replay.result : TensorLayout.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with packed := 0 }
+```
+
+</details>
+
+<details><summary>tensor-layout · TensorLayout.sound</summary>
+
+Compare TorchAO NVFP4 scale bytes with the batched addresses reported by CUTLASS. Flattening matrices before padding can preserve the byte count while moving the second batch's scales.<br>
+对照 TorchAO 的 NVFP4 缩放字节与 CUTLASS 计算的批量地址。先将矩阵拼平再填充，字节总数可以保持不变，第二批缩放因子却发生错位。
+
+[`TensorLayout.sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Clear the packed scale table.<br>清空打包后的缩放表。
+
+```lean
+TensorLayout.sound : ∀ {t : TensorLayout.Trace}, TensorLayout.check t = true → TensorLayout.Valid t
+
+Replay.checked : TensorLayout.check Replay.sample = true
+
+Replay.result : TensorLayout.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+The host layout and the recorded scale values. Trust the selected operand and shape. No GPU kernel, numerical error bound or general claim of a defect in either library.<br>
+核对主机端布局与给定缩放值，信任操作数和形状的选择。未执行 GPU 内核，未证明数值误差界或任一库有普遍缺陷。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
 ## Wallets & Web3 · 钱包与 Web3
 
 ### lean-reorg
@@ -3480,6 +3997,1169 @@ python3 -S scripts/fork.py examples/fork-stale.json --write "$out"/Proof.lean ||
 test "$status" -eq 1
 } &&
 python3 -S scripts/fork.py examples/fork-stale.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-stablecoin-ledger
+
+[`2bdce568e`](https://github.com/shencebebetterme/lean-stablecoin-ledger/tree/2bdce568e025b35701201ef26a9be06e42b82b1c) · [中文](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/README.zh-CN.md) · New · 新建 · 4 modules · 167 declarations
+
+**Featured replay · 首页案例** `stablecoin-ledger` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/bad.json) · [Scope](evidence/PREMISES.md#stablecoin-ledger) · [前提](evidence/PREMISES.zh-CN.md#stablecoin-ledger)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-stablecoin-ledger --https
+python3 factory.py --root ../one-checkout \
+  certify lean-stablecoin-ledger --profile stablecoin-ledger
+```
+
+**Library scope · 项目用途**
+
+Reconcile ERC-20 receipts with merchant accounts across a fork, retries and a refund.<br>
+在分叉、重试和退款过程中，核对 ERC-20 收据和商户账户。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/bad.json) · Matching deposits by amount alone credits the wrong order while preserving the total.<br>仅按金额匹配两笔等额收款，总额正确却入错了订单。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+A local test token and SQLite journal. The supplied canonical history, account registry and recordings are trusted. This check does not establish chain finality or bank settlement.<br>
+本地测试代币与 SQLite 分录。信任给定规范链、账户登记与采集结果，未证明链的最终性或银行结算。
+
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · 7 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Increase the first posted balance by one base unit.<br>首个已入账余额增加一个最小单位。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+StablecoinLedger.sound : ∀ {t : StablecoinLedger.Trace}, StablecoinLedger.check t = true → StablecoinLedger.Valid t
+
+Replay.checked : StablecoinLedger.check Replay.sample = true
+
+Replay.result : StablecoinLedger.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with frames := Replay.sample.frames.modify 0 (fun f => { f with posted := f.posted.modify 0 (· + 1) }) }
+```
+
+</details>
+
+<details><summary>stablecoin-ledger · StablecoinLedger.sound</summary>
+
+Reconcile ERC-20 receipts with merchant accounts across a fork, retries and a refund. Matching deposits by amount alone credits the wrong order while preserving the total.<br>
+在分叉、重试和退款过程中，核对 ERC-20 收据和商户账户。仅按金额匹配两笔等额收款，总额正确却入错了订单。
+
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Increase the first posted balance by one base unit.<br>首个已入账余额增加一个最小单位。
+
+```lean
+StablecoinLedger.sound : ∀ {t : StablecoinLedger.Trace}, StablecoinLedger.check t = true → StablecoinLedger.Valid t
+
+Replay.checked : StablecoinLedger.check Replay.sample = true
+
+Replay.result : StablecoinLedger.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+A local test token and SQLite journal. The supplied canonical history, account registry and recordings are trusted. This check does not establish chain finality or bank settlement.<br>
+本地测试代币与 SQLite 分录。信任给定规范链、账户登记与采集结果，未证明链的最终性或银行结算。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-cctp
+
+[`916e4856c`](https://github.com/shencebebetterme/lean-cctp/tree/916e4856c402afbc9e358824a4958af91d1acc14) · [中文](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/README.zh-CN.md) · New · 新建 · 5 modules · 214 declarations
+
+**Featured replay · 首页案例** `cctp` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/bad.json) · [Scope](evidence/PREMISES.md#cctp) · [前提](evidence/PREMISES.zh-CN.md#cctp)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-cctp --https
+python3 factory.py --root ../one-checkout \
+  certify lean-cctp --profile cctp
+```
+
+**Library scope · 项目用途**
+
+Follow CCTP v2 messages from a source burn to the destination mint and net posting.<br>
+从源端销毁跟踪 CCTP v2 消息，核对目标端铸造和净额入账。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/bad.json) · Two equal net amounts leave the total unchanged when the wrong message is used for an order.<br>两笔净额相同，订单引用错了消息，总额仍然吻合。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+Local EVM contracts with test assets. Trust the chosen domains, event extraction and attestation. This replay does not establish consensus or authenticate public transactions.<br>
+限本地 EVM 合约和测试资产。信任域配置、事件采集与外部证明，未核验链共识或认证公共交易。
+
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · 5 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Add one base unit to the first net posting.<br>首笔入账净额增加一个最小单位。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+CCTP.sound : ∀ {t : CCTP.Trace}, CCTP.check t = true → CCTP.Valid t
+
+Replay.checked : CCTP.check Replay.sample = true
+
+Replay.result : CCTP.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with journal := Replay.sample.journal.modify 0 (fun p => { p with net := p.net + 1 }) }
+```
+
+</details>
+
+<details><summary>cctp · CCTP.sound</summary>
+
+Follow CCTP v2 messages from a source burn to the destination mint and net posting. Two equal net amounts leave the total unchanged when the wrong message is used for an order.<br>
+从源端销毁跟踪 CCTP v2 消息，核对目标端铸造和净额入账。两笔净额相同，订单引用错了消息，总额仍然吻合。
+
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Add one base unit to the first net posting.<br>首笔入账净额增加一个最小单位。
+
+```lean
+CCTP.sound : ∀ {t : CCTP.Trace}, CCTP.check t = true → CCTP.Valid t
+
+Replay.checked : CCTP.check Replay.sample = true
+
+Replay.result : CCTP.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+Local EVM contracts with test assets. Trust the chosen domains, event extraction and attestation. This replay does not establish consensus or authenticate public transactions.<br>
+限本地 EVM 合约和测试资产。信任域配置、事件采集与外部证明，未核验链共识或认证公共交易。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-async-nav
+
+[`b9234b55d`](https://github.com/shencebebetterme/lean-async-nav/tree/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba) · [中文](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/README.zh-CN.md) · New · 新建 · 4 modules · 227 declarations
+
+**Featured replay · 首页案例** `async-nav` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/bad.json) · [Scope](evidence/PREMISES.md#async-nav) · [前提](evidence/PREMISES.zh-CN.md#async-nav)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-async-nav --https
+python3 factory.py --root ../one-checkout \
+  certify lean-async-nav --profile async-nav
+```
+
+**Library scope · 项目用途**
+
+Reconcile subscription and redemption requests with Lagoon settlement epochs and vault cash flows.<br>
+对照 Lagoon 结算轮次及金库资产流，核验申购与赎回请求。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/bad.json) · Looking up the latest valuation at claim time misattributes four requests even though the recipients, amounts and balances all agree.<br>领取时关联最新净值，四笔请求被归到错误轮次，收款人、金额和余额却都相同。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+Local EVM and test tokens. Trust supplied asset valuations, contract identities and recorded movements. This experiment does not price the underlying portfolio or establish solvency.<br>
+本地 EVM 与测试代币。信任给定资产估值、合约身份与转移记录。未对底层资产组合定价或证明偿付能力。
+
+[`AsyncNAV.sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · 5 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Set the valuation cutoff to zero.<br>将估值截止点改成零。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+AsyncNAV.sound : ∀ {t : AsyncNAV.Trace}, AsyncNAV.check t = true → AsyncNAV.Valid t
+
+Replay.checked : AsyncNAV.check Replay.sample = true
+
+Replay.result : AsyncNAV.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with cutoff := 0 }
+```
+
+</details>
+
+<details><summary>async-nav · AsyncNAV.sound</summary>
+
+Reconcile subscription and redemption requests with Lagoon settlement epochs and vault cash flows. Looking up the latest valuation at claim time misattributes four requests even though the recipients, amounts and balances all agree.<br>
+对照 Lagoon 结算轮次及金库资产流，核验申购与赎回请求。领取时关联最新净值，四笔请求被归到错误轮次，收款人、金额和余额却都相同。
+
+[`AsyncNAV.sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Set the valuation cutoff to zero.<br>将估值截止点改成零。
+
+```lean
+AsyncNAV.sound : ∀ {t : AsyncNAV.Trace}, AsyncNAV.check t = true → AsyncNAV.Valid t
+
+Replay.checked : AsyncNAV.check Replay.sample = true
+
+Replay.result : AsyncNAV.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+Local EVM and test tokens. Trust supplied asset valuations, contract identities and recorded movements. This experiment does not price the underlying portfolio or establish solvency.<br>
+本地 EVM 与测试代币。信任给定资产估值、合约身份与转移记录。未对底层资产组合定价或证明偿付能力。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-paid-inference
+
+[`b0f368004`](https://github.com/shencebebetterme/lean-paid-inference/tree/b0f3680049bac3fb5923e46874380de56a51efb1) · [中文](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/README.zh-CN.md) · New · 新建 · 5 modules · 141 declarations
+
+**Featured replay · 首页案例** `paid-inference` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/bad.json) · [Scope](evidence/PREMISES.md#paid-inference) · [前提](evidence/PREMISES.zh-CN.md#paid-inference)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-paid-inference --https
+python3 factory.py --root ../one-checkout \
+  certify lean-paid-inference --profile paid-inference
+```
+
+**Library scope · 项目用途**
+
+Reconcile x402 authorizations and settlements with ONNX executions and streamed responses.<br>
+核对 x402 授权、结算、ONNX 执行及流式结果交付。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/bad.json) · A client retries two paid jobs after disconnecting. Both charges are correct, but the recovered streams return the results of the opposite jobs.<br>断线后同一客户重试两个任务，收费正确，恢复的流却把两份任务结果对调了。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+Local HTTP, EVM test tokens and a CPU inference model. Trust authorization verification, event collection and job identity. No real funds or independent proof of model accuracy.<br>
+本地 HTTP、EVM 测试代币和 CPU 推理模型。信任授权校验、事件采集与任务标识。未使用真实资金，未验证模型准确率。
+
+[`PaidInference.sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · 5 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Add one base unit to the recorded revenue.<br>将实收总额增加一个最小单位。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+PaidInference.sound : ∀ {t : PaidInference.Trace}, PaidInference.check t = true → PaidInference.Valid t
+
+Replay.checked : PaidInference.check Replay.sample = true
+
+Replay.result : PaidInference.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with collected := Replay.sample.collected + 1 }
+```
+
+</details>
+
+<details><summary>paid-inference · PaidInference.sound</summary>
+
+Reconcile x402 authorizations and settlements with ONNX executions and streamed responses. A client retries two paid jobs after disconnecting. Both charges are correct, but the recovered streams return the results of the opposite jobs.<br>
+核对 x402 授权、结算、ONNX 执行及流式结果交付。断线后同一客户重试两个任务，收费正确，恢复的流却把两份任务结果对调了。
+
+[`PaidInference.sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Add one base unit to the recorded revenue.<br>将实收总额增加一个最小单位。
+
+```lean
+PaidInference.sound : ∀ {t : PaidInference.Trace}, PaidInference.check t = true → PaidInference.Valid t
+
+Replay.checked : PaidInference.check Replay.sample = true
+
+Replay.result : PaidInference.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+Local HTTP, EVM test tokens and a CPU inference model. Trust authorization verification, event collection and job identity. No real funds or independent proof of model accuracy.<br>
+本地 HTTP、EVM 测试代币和 CPU 推理模型。信任授权校验、事件采集与任务标识。未使用真实资金，未验证模型准确率。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+## Storage, billing & industrial data · 存储、计费与工业数据
+
+### lean-iceberg
+
+[`8b7da2bc3`](https://github.com/shencebebetterme/lean-iceberg/tree/8b7da2bc31a2e26d07a694e6f38279d18d8f305c) · [中文](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/README.zh-CN.md) · New · 新建 · 1 modules · 100 declarations
+
+**Featured replay · 首页案例** `iceberg` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/bad.json) · [Scope](evidence/PREMISES.md#iceberg) · [前提](evidence/PREMISES.zh-CN.md#iceberg)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-iceberg --https
+python3 factory.py --root ../one-checkout \
+  certify lean-iceberg --profile iceberg
+```
+
+**Library scope · 项目用途**
+
+Check Iceberg v2 position deletes against source Parquet file identities and positions.<br>
+从 Parquet 文件和原始行号核对 Iceberg v2 的位置删除。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/bad.json) · Pushing a filter into PyIceberg 0.10.0 changes the first two positions from 3, 4 to 2, 3. Both pages contain the values 8, 8.<br>PyIceberg 0.10.0 下推过滤条件后，前两个位置从 3、4 变为 2、3。两页的值都是 8、8。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+One snapshot and a fixed predicate. Trust the manifest and Parquet readers, including the original row positions. Equality deletes and concurrent commits are outside the proof.<br>
+限指定快照与谓词，信任清单和 Parquet 解码所得的原始行号。未覆盖等值删除和并发提交。
+
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · 6 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Discard the returned page.<br>清空已返回的页面。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+Iceberg.sound : ∀ {t : Iceberg.Trace}, Iceberg.check t = true → Iceberg.Valid t
+
+Replay.checked : Iceberg.check Replay.sample = true
+
+Replay.result : Iceberg.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with page := [] }
+```
+
+</details>
+
+<details><summary>iceberg · Iceberg.sound</summary>
+
+Check Iceberg v2 position deletes against source Parquet file identities and positions. Pushing a filter into PyIceberg 0.10.0 changes the first two positions from 3, 4 to 2, 3. Both pages contain the values 8, 8.<br>
+从 Parquet 文件和原始行号核对 Iceberg v2 的位置删除。PyIceberg 0.10.0 下推过滤条件后，前两个位置从 3、4 变为 2、3。两页的值都是 8、8。
+
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Discard the returned page.<br>清空已返回的页面。
+
+```lean
+Iceberg.sound : ∀ {t : Iceberg.Trace}, Iceberg.check t = true → Iceberg.Valid t
+
+Replay.checked : Iceberg.check Replay.sample = true
+
+Replay.result : Iceberg.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+One snapshot and a fixed predicate. Trust the manifest and Parquet readers, including the original row positions. Equality deletes and concurrent commits are outside the proof.<br>
+限指定快照与谓词，信任清单和 Parquet 解码所得的原始行号。未覆盖等值删除和并发提交。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-ai-metering
+
+[`dff0571be`](https://github.com/shencebebetterme/lean-ai-metering/tree/dff0571be71dc0d352cfb8c7a926c517c71f2615) · [中文](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/README.zh-CN.md) · New · 新建 · 2 modules · 116 declarations
+
+**Featured replay · 首页案例** `ai-metering` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/bad.json) · [Scope](evidence/PREMISES.md#ai-metering) · [前提](evidence/PREMISES.zh-CN.md#ai-metering)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-ai-metering --https
+python3 factory.py --root ../one-checkout \
+  certify lean-ai-metering --profile ai-metering
+```
+
+**Library scope · 项目用途**
+
+Match streaming attempts and usage to customer charges after an interrupted response.<br>
+流式响应中断后，把各次尝试和用量与客户账单逐项对应。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/bad.json) · An incorrect join preserves the invoice total but assigns charges to the wrong tenant.<br>关联键用错，账单总额未变，费用却分给了错误的租户。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+Local streaming responses and a fixed tariff. Trust provider usage and the request registry. Absent observations cannot establish a zero cost. No live customer billing.<br>
+本地流式请求与固定费率。信任服务商用量和请求登记，缺失用量不能推出零成本。未触及真实客户账单。
+
+[`AIMetering.sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · 7 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Drop the customer ledger.<br>清空客户账本。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+AIMetering.sound : ∀ {t : AIMetering.Trace}, AIMetering.check t = true → AIMetering.Valid t
+
+Replay.checked : AIMetering.check Replay.sample = true
+
+Replay.result : AIMetering.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with ledger := [] }
+```
+
+</details>
+
+<details><summary>ai-metering · AIMetering.sound</summary>
+
+Match streaming attempts and usage to customer charges after an interrupted response. An incorrect join preserves the invoice total but assigns charges to the wrong tenant.<br>
+流式响应中断后，把各次尝试和用量与客户账单逐项对应。关联键用错，账单总额未变，费用却分给了错误的租户。
+
+[`AIMetering.sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Drop the customer ledger.<br>清空客户账本。
+
+```lean
+AIMetering.sound : ∀ {t : AIMetering.Trace}, AIMetering.check t = true → AIMetering.Valid t
+
+Replay.checked : AIMetering.check Replay.sample = true
+
+Replay.result : AIMetering.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+Local streaming responses and a fixed tariff. Trust provider usage and the request registry. Absent observations cannot establish a zero cost. No live customer billing.<br>
+本地流式请求与固定费率。信任服务商用量和请求登记，缺失用量不能推出零成本。未触及真实客户账单。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-cdc
+
+[`8538ff70c`](https://github.com/shencebebetterme/lean-cdc/tree/8538ff70c57351a2916b2fbd23fd24515c1a7219) · [中文](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/README.zh-CN.md) · New · 新建 · 1 modules · 144 declarations
+
+**Featured replay · 首页案例** `cdc` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/bad.json) · [Scope](evidence/PREMISES.md#cdc) · [前提](evidence/PREMISES.zh-CN.md#cdc)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-cdc --https
+python3 factory.py --root ../one-checkout \
+  certify lean-cdc --profile cdc
+```
+
+**Library scope · 项目用途**
+
+Reconcile PostgreSQL logical replication with the transformed inventory after each delivery.<br>
+逐次对照 PostgreSQL 逻辑复制与转换后的库存。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/bad.json) · Replaying an old commit changes two tenants' stocks from 30 and 70 to 50 and 50. The total stays 105 and the final tables agree.<br>重复应用旧提交，两个租户的库存从 30、70 变成 50、50，总量仍是 105，最终表也相同。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+One pgoutput stream with the supplied transaction boundaries, key transform, materialized cuts and writes. Trust decoding and completeness. No guarantee about arbitrary SQL or failover.<br>
+限一条 pgoutput 流及给定事务边界、键映射、落表截面和写入记录。信任解码与记录完整性，未覆盖任意 SQL 或主备切换。
+
+[`CDC.sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · 7 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Remove the replication sessions.<br>清空复制会话。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+CDC.sound : ∀ {t : CDC.Trace}, CDC.check t = true → CDC.Valid t
+
+Replay.checked : CDC.check Replay.sample = true
+
+Replay.result : CDC.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with sessions := [] }
+```
+
+</details>
+
+<details><summary>cdc · CDC.sound</summary>
+
+Reconcile PostgreSQL logical replication with the transformed inventory after each delivery. Replaying an old commit changes two tenants' stocks from 30 and 70 to 50 and 50. The total stays 105 and the final tables agree.<br>
+逐次对照 PostgreSQL 逻辑复制与转换后的库存。重复应用旧提交，两个租户的库存从 30、70 变成 50、50，总量仍是 105，最终表也相同。
+
+[`CDC.sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Remove the replication sessions.<br>清空复制会话。
+
+```lean
+CDC.sound : ∀ {t : CDC.Trace}, CDC.check t = true → CDC.Valid t
+
+Replay.checked : CDC.check Replay.sample = true
+
+Replay.result : CDC.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+One pgoutput stream with the supplied transaction boundaries, key transform, materialized cuts and writes. Trust decoding and completeness. No guarantee about arbitrary SQL or failover.<br>
+限一条 pgoutput 流及给定事务边界、键映射、落表截面和写入记录。信任解码与记录完整性，未覆盖任意 SQL 或主备切换。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-fix
+
+[`4db0b7189`](https://github.com/shencebebetterme/lean-fix/tree/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c) · [中文](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/README.zh-CN.md) · New · 新建 · 3 modules · 137 declarations
+
+**Featured replay · 首页案例** `fix` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/bad.json) · [Scope](evidence/PREMISES.md#fix) · [前提](evidence/PREMISES.zh-CN.md#fix)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-fix --https
+python3 factory.py --root ../one-checkout \
+  certify lean-fix --profile fix
+```
+
+**Library scope · 项目用途**
+
+Trace FIX execution corrections and resends from QuickFIX/J to a booking ledger.<br>
+跟踪 QuickFIX/J 的 FIX 成交更正与重发，核对成交账本。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/bad.json) · A correction removes fill 7001 instead of 7002. Final quantity 10 and gross value 10,900 in hundredths still agree.<br>更正误撤成交 7001，保留了本应撤销的 7002。最终数量仍为 10，按百分之一计价的总额仍为 10,900。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+Synthetic FIX sessions and a local SQLite book. Trust message parsing, session and callback observations. This profile does not model all order types or an exchange matching engine.<br>
+合成 FIX 会话与本地 SQLite 账本。信任报文解析、会话与回调记录，未覆盖所有订单类型或交易所撮合引擎。
+
+[`FIX.sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · 7 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Discard all booking frames.<br>清空全部入账记录。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+FIX.sound : ∀ {t : FIX.Trace}, FIX.check t = true → FIX.Valid t
+
+Replay.checked : FIX.check Replay.sample = true
+
+Replay.result : FIX.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with frames := [] }
+```
+
+</details>
+
+<details><summary>fix · FIX.sound</summary>
+
+Trace FIX execution corrections and resends from QuickFIX/J to a booking ledger. A correction removes fill 7001 instead of 7002. Final quantity 10 and gross value 10,900 in hundredths still agree.<br>
+跟踪 QuickFIX/J 的 FIX 成交更正与重发，核对成交账本。更正误撤成交 7001，保留了本应撤销的 7002。最终数量仍为 10，按百分之一计价的总额仍为 10,900。
+
+[`FIX.sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Discard all booking frames.<br>清空全部入账记录。
+
+```lean
+FIX.sound : ∀ {t : FIX.Trace}, FIX.check t = true → FIX.Valid t
+
+Replay.checked : FIX.check Replay.sample = true
+
+Replay.result : FIX.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+Synthetic FIX sessions and a local SQLite book. Trust message parsing, session and callback observations. This profile does not model all order types or an exchange matching engine.<br>
+合成 FIX 会话与本地 SQLite 账本。信任报文解析、会话与回调记录，未覆盖所有订单类型或交易所撮合引擎。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
+```
+
+Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>
+Lean 证明两份通过记录的取值不同。末尾加换行、压紧 JSON 或递归倒序排列对象键，都保持第一份记录的类型化取值。实测反例使原验收条件和原结论同时失效。
+
+</details>
+
+### lean-rosbag
+
+[`dbb6afc4e`](https://github.com/shencebebetterme/lean-rosbag/tree/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38) · [中文](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/README.zh-CN.md) · New · 新建 · 6 modules · 121 declarations
+
+**Featured replay · 首页案例** `rosbag` · [Rejected input · 反例](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/bad.json) · [Scope](evidence/PREMISES.md#rosbag) · [前提](evidence/PREMISES.zh-CN.md#rosbag)
+
+```sh
+python3 factory.py --root ../one-checkout \
+  clone lean-rosbag --https
+python3 factory.py --root ../one-checkout \
+  certify lean-rosbag --profile rosbag
+```
+
+**Library scope · 项目用途**
+
+Check calibration identity when replaying ROS 2 recordings from SQLite through MCAP.<br>
+核对 ROS 2 记录从 SQLite 转入 MCAP 后各测量点使用的标定版本。
+
+**Library demo · 库内演示**
+
+[`sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · [`examples/baseline.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/baseline.json)
+
+```sh
+python3 -S scripts/verify.py examples/baseline.json
+```
+
+Exit 0 · 退出码 0 · `"accepted": true`
+
+[Counterexample · 反例](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/bad.json) · Sorting ties by topic assigns point 6 to transform 1 instead of 5. All five world readings remain equal.<br>同时间戳按话题排序，测量点 6 错用了变换 1，应使用变换 5。五个世界坐标读数都相同。
+
+```sh
+python3 -S scripts/verify.py examples/bad.json
+```
+
+Expected exit 1 · 预期退出码 1 · `"accepted": false`
+
+**L5 scope · L5 适用范围** · [Source check · 来源核对](evidence/SOURCES.md)
+
+Synthetic point and transform messages under an explicit tie policy. Trust CDR decoding, topic identity and logging. Physical calibration and robot control are outside this replay.<br>
+限给定同时间戳策略与合成测量点、变换消息。信任 CDR 解码、话题标识与采集。不涉及物理标定或机器人控制。
+
+[`ROSBag.sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · 13 certificate declarations · 证书定理声明
+
+[`examples/baseline.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/baseline.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/baseline.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/baseline.json --verify "$out"/Proof.lean
+```
+
+Exit 0 · 退出码 0
+
+**Kernel control · 内核反例** Change the first applied calibration ID.<br>修改首个读数所用的标定编号。
+
+<details><summary>Compiled statements and edit · 编译后的命题与改动</summary>
+
+```lean
+ROSBag.sound : ∀ {t : ROSBag.Trace}, ROSBag.check t = true → ROSBag.Valid t
+
+Replay.checked : ROSBag.check Replay.sample = true
+
+Replay.result : ROSBag.Valid Replay.sample
+```
+
+This edit refutes both the checked fact and the named result. 内核证明同一改动使已验事实和结论都不成立。
+
+```lean
+def changed := { Replay.sample with readings := Replay.sample.readings.modify 0 fun r => { r with calibration := r.calibration + 1 } }
+```
+
+</details>
+
+<details><summary>rosbag · ROSBag.sound</summary>
+
+Check calibration identity when replaying ROS 2 recordings from SQLite through MCAP. Sorting ties by topic assigns point 6 to transform 1 instead of 5. All five world readings remain equal.<br>
+核对 ROS 2 记录从 SQLite 转入 MCAP 后各测量点使用的标定版本。同时间戳按话题排序，测量点 6 错用了变换 1，应使用变换 5。五个世界坐标读数都相同。
+
+[`ROSBag.sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · [Audit · 核验](evidence/profiles.json)
+
+[`examples/good.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/good.json) · [`examples/alternate.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/alternate.json) · [`examples/bad.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/bad.json)
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/good.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/good.json --verify "$out"/Proof.lean
+```
+
+Issue · 发证 0 · Verify · 核验 0
+
+**Kernel control · 内核反例** Change the first applied calibration ID.<br>修改首个读数所用的标定编号。
+
+```lean
+ROSBag.sound : ∀ {t : ROSBag.Trace}, ROSBag.check t = true → ROSBag.Valid t
+
+Replay.checked : ROSBag.check Replay.sample = true
+
+Replay.result : ROSBag.Valid Replay.sample
+```
+
+**Assumptions and limits · 前提与边界**
+
+Synthetic point and transform messages under an explicit tie policy. Trust CDR decoding, topic identity and logging. Physical calibration and robot control are outside this replay.<br>
+限给定同时间戳策略与合成测量点、变换消息。信任 CDR 解码、话题标识与采集。不涉及物理标定或机器人控制。
+
+**Second observation · 第二份独立记录**
+
+```sh
+out=$(mktemp -d) &&
+python3 -S scripts/verify.py examples/alternate.json --write "$out"/Proof.lean &&
+python3 -S scripts/verify.py examples/alternate.json --verify "$out"/Proof.lean
+```
+
+**Recorded failure · 实测反例** Exit 1 · 退出码 1 · `"accepted": false`
+
+```sh
+out=$(mktemp -d) &&
+{ status=0
+python3 -S scripts/verify.py examples/bad.json --write "$out"/Proof.lean || status=$?
+test "$status" -eq 1
+} &&
+python3 -S scripts/verify.py examples/bad.json --verify "$out"/Proof.lean
 ```
 
 Lean proves the accepted records differ. Adding a newline, compacting JSON or reversing object keys recursively preserves the first typed value. The recorded fault refutes both the original check and the named conclusion.<br>

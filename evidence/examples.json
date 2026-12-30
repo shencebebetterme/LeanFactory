@@ -454,6 +454,227 @@
       "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
       "signal": "\"accepted\": true",
       "theorem": "both_encoders"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 80,
+      "name": "lean-weight-sync",
+      "proof": "WeightSync.lean",
+      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 203,
+      "name": "lean-iceberg",
+      "proof": "Iceberg.lean",
+      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 163,
+      "name": "lean-stablecoin-ledger",
+      "proof": "StablecoinLedger.lean",
+      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 52,
+      "name": "lean-kv-cache",
+      "proof": "KVCache/Replay.lean",
+      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 7,
+      "name": "lean-tensor-layout",
+      "proof": "TensorLayout.lean",
+      "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 117,
+      "name": "lean-ai-metering",
+      "proof": "AIMetering.lean",
+      "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 100,
+      "name": "lean-nccl-trace",
+      "proof": "NCCLTrace.lean",
+      "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 145,
+      "name": "lean-cctp",
+      "proof": "CCTP/Settlement.lean",
+      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 23,
+      "name": "lean-async-nav",
+      "proof": "AsyncNAV.lean",
+      "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 35,
+      "name": "lean-paid-inference",
+      "proof": "PaidInference.lean",
+      "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 297,
+      "name": "lean-cdc",
+      "proof": "CDC.lean",
+      "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 94,
+      "name": "lean-fix",
+      "proof": "FIX.lean",
+      "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
+    },
+    {
+      "command": "python3 -S scripts/verify.py examples/baseline.json",
+      "counterexample": {
+        "command": "python3 -S scripts/verify.py examples/bad.json",
+        "example": "examples/bad.json",
+        "exit": 1,
+        "signal": "\"accepted\": false"
+      },
+      "example": "examples/baseline.json",
+      "exit": 0,
+      "line": 55,
+      "name": "lean-rosbag",
+      "proof": "ROSBag/Policy.lean",
+      "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+      "signal": "\"accepted\": true",
+      "theorem": "sound"
     }
   ],
   "toolchain": "leanprover/lean4:v4.35.0",

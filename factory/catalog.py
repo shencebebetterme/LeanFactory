@@ -10,6 +10,7 @@ from .contrasts import contrasts
 from .derivations.review import pages as premise_pages
 from .guide import COUNTERS, ENTRIES, INTEGRATIONS, ROUTES, TOPICS, validate_entries
 from .joint_views import joint_views
+from .industrial_views import industrial_views
 from .pair_cases import PAIRS
 from .projects import HERE, OWNER, TOOLCHAIN, Failure, read_lock, read_json
 from .settlement import observations
@@ -338,6 +339,7 @@ def directory(rows: dict) -> str:
     template = (HERE / "directory/page.html").read_text()
     data = dict(projects=list(rows.values()), topics=TOPICS, groups=GROUPS, tables=gallery(),
                 settlement=observations(), recordings=recordings(), joins=joint_views(),
+                industrial=industrial_views(),
                 version=TOOLCHAIN.split(":v")[-1],
                 routes={k: asdict(v) for k, v in ROUTES.items()},
                 base=f"https://github.com/{OWNER}/LeanFactory")

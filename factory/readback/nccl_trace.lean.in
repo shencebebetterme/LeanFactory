@@ -1,0 +1,11 @@
+open Lean
+
+deriving instance Lean.ToJson for NCCLTrace.Key, NCCLTrace.Call, NCCLTrace.Event,
+  NCCLTrace.Segment, NCCLTrace.Bucket
+
+def exportRecord (s : NCCLTrace.Trace) : Json :=
+  let backend := match s.backend with
+    | .gloo => "gloo"
+    | .nccl => "nccl"
+  Json.mkObj [("backend", toJson backend), ("calls", toJson s.calls),
+              ("events", toJson s.events), ("buckets", toJson s.buckets)]

@@ -32,14 +32,14 @@ python3 -m factory.readback --root .. --jobs 4 --verify "$out/proofs"
 
 ## 各层分别检查什么
 
-- [执行程序](../factory/readback/runner.py)覆盖 24 条命令的 **96 份原记录和 64 份派生输入**。原件与 Git 对象和[复采清单](recapture.json)核对，再从原件重新生成变体并逐条签发证书。证书摘要必须与[原记录](profiles.json)或[派生记录](variants.json)一致。每个项目选取一条已有路径。
-- 独立的 Python 投影生成[只含数据的 Lean 表达式](../factory/readback/literal.py)。各条 `aligned` 定理均用 `rfl` 证明。[编译后检查](../factory/readback/inspect.lean.in)要求等式左端精确指向对应记录，右端不能引用样本模块或对照模块的声明。支付记录各有三项独立参数，Arrow 另有来源文件摘要，共增加 12 个等式。**172 条等式**中有 168 条无公理依赖。混合 LoRA 的四条沿用输入定义已有的 `propext`、`Classical.choice` 和 `Quot.sound`。
-- 在每条命令内，对任意两份不同输入都证明记录不相等，共 **694 条不等式**，每对只计算一次。Python 找一个可以区分二者的字段，[Lean 证明](../factory/readback/alignment.lean.in)通过函数保等性和内核计算验证差异。即使输出相同，仍能找出位置、字段或顺序上的区别。结论限于所列样本，不能据此推断所有可能的输入都能唯一还原。
-- [复验程序](../factory/readback/proof.py)用 `lean --trust=0` 编译 `Samples.lean` 和 `Alignment.lean`，通过 `leanchecker` 重放，再执行 `Inspect.lean`。两个模块中定理的传递依赖均受上述三项标准公理的限制。随后单独运行 `Readback.lean` 将结果保存到 `projections.json`。每份读回值都只能匹配同一命令中它自己的输入投影，保留数组顺序和类型。共核对 146,827 个标量，计入布尔值、整数、字符串和空值，不计对象键。
+- [执行程序](../factory/readback/runner.py)覆盖 37 条命令的 **142 份原记录和 64 份派生输入**。原件与 Git 对象和[复采清单](recapture.json)核对，再从原件重新生成变体并逐条签发证书。证书摘要必须与[原记录](profiles.json)或[派生记录](variants.json)一致。每个项目选取一条已有路径。
+- 独立的 Python 投影生成[只含数据的 Lean 表达式](../factory/readback/literal.py)。各条 `aligned` 定理均用 `rfl` 证明。[编译后检查](../factory/readback/inspect.lean.in)要求等式左端精确指向对应记录，右端不能引用样本模块或对照模块的声明。支付记录各有三项独立参数，Arrow 另有来源文件摘要，共增加 12 个等式。**218 条等式**中有 214 条无公理依赖。混合 LoRA 的四条沿用输入定义已有的 `propext`、`Classical.choice` 和 `Quot.sound`。
+- 在每条命令内，对任意两份不同输入都证明记录不相等，共 **756 条不等式**，每对只计算一次。Python 找一个可以区分二者的字段，[Lean 证明](../factory/readback/alignment.lean.in)通过函数保等性和内核计算验证差异。即使输出相同，仍能找出位置、字段或顺序上的区别。结论限于所列样本，不能据此推断所有可能的输入都能唯一还原。
+- [复验程序](../factory/readback/proof.py)用 `lean --trust=0` 编译 `Samples.lean` 和 `Alignment.lean`，通过 `leanchecker` 重放，再执行 `Inspect.lean`。两个模块中定理的传递依赖均受上述三项标准公理的限制。随后单独运行 `Readback.lean` 将结果保存到 `projections.json`。每份读回值都只能匹配同一命令中它自己的输入投影，保留数组顺序和类型。共核对 190,588 个标量，计入布尔值、整数、字符串和空值，不计对象键。
 
 ## 逐项范围
 
-每行第一个链接打开独立的 Python 投影及重建程序，第二个打开 Lean 读回代码。仍需信任 JSON 解析、从原始字段到模型值的映射、工具链及观测完整性。内核检查与重建表达式的等式，运行时导出与文件摘要另行核对。除表中说明的字段外，格式标识、软件版本和 JSON 的原始写法在模型外。这份补充报告及其 441 个生成文件与[标准证明 ZIP](README.md)分别复验。
+每行第一个链接打开独立的 Python 投影及重建程序，第二个打开 Lean 读回代码。仍需信任 JSON 解析、从原始字段到模型值的映射、工具链及观测完整性。内核检查与重建表达式的等式，运行时导出与文件摘要另行核对。除表中说明的字段外，格式标识、软件版本和 JSON 的原始写法在模型外。这份补充报告及其 598 个生成文件与[标准证明 ZIP](README.md)分别复验。
 
 | 命令 | Lean | 输入 | 等式 | 不等式 | 标量 | 覆盖和边界 |
 |---|---|---:|---:|---:|---:|---|
@@ -67,4 +67,17 @@ python3 -m factory.readback --root .. --jobs 4 --verify "$out/proofs"
 | [vectored](../factory/readback/vectored.py) | [读回](../factory/readback/vectored.lean.in) | 3 | 3 | 3 | 12593 | 公开载荷、文件、偏移、写入向量及读取后的缓冲区。保留空向量和填充，操作系统行为在模型外。 |
 | [vnni](../factory/readback/vnni.py) | [读回](../factory/readback/vnni.lean.in) | 5 | 5 | 10 | 1336 | 物理字节、累加器、偶数和奇数通道及观测结果。版本号在模型外。 |
 | [wallet-delivery](../factory/readback/wallet_delivery.py) | [读回](../factory/readback/wallet_delivery.lean.in) | 3 | 3 | 3 | 1127 | 交易、收据、日志、等待和余额。定宽十六进制字段转为整数，钱包格式标识另查。 |
-| **总计** | | **160** | **172** | **694** | **146,827** | 24 个项目 |
+| [weight-sync](../factory/readback/weight_sync.py) | [读回](../factory/readback/weight_sync.lean.in) | 3 | 3 | 3 | 1247 | 各版 BF16 源矩阵、进程切片、启用确认、采样区间和探针结果。 |
+| [iceberg](../factory/readback/iceberg.py) | [读回](../factory/readback/iceberg.lean.in) | 3 | 3 | 3 | 185 | 快照和文件序号、位置删除、任务、加载的掩码、两种读取器的扫描结果和有序页。 |
+| [stablecoin-ledger](../factory/readback/stablecoin_ledger.py) | [读回](../factory/readback/stablecoin_ledger.lean.in) | 3 | 3 | 3 | 932 | 链策略、账户登记、历次区块历史、通知、入账批次和余额。 |
+| [kv-cache](../factory/readback/kv_cache.py) | [读回](../factory/readback/kv_cache.lean.in) | 5 | 5 | 10 | 4472 | 布局、声明的投影、事件次序、物理页租约、前向权重、缓存字与分数。浮点观测按已记录的定点数处理。 |
+| [tensor-layout](../factory/readback/tensor_layout.py) | [读回](../factory/readback/tensor_layout.lean.in) | 3 | 3 | 3 | 30678 | 批量形状、原始缩放值、打包字节、归属、设备布局偏移和打包的 FP4 数据。 |
+| [ai-metering](../factory/readback/ai_metering.py) | [读回](../factory/readback/ai_metering.lean.in) | 4 | 4 | 6 | 199 | 供应商与零售价、逐次请求尝试、用量结单与客户分录。 |
+| [nccl-trace](../factory/readback/nccl_trace.py) | [读回](../factory/readback/nccl_trace.lean.in) | 4 | 4 | 6 | 624 | 通信调用与追踪事件、进程组、梯度桶坐标、名称和梯度值。 |
+| [cctp](../factory/readback/cctp.py) | [读回](../factory/readback/cctp.lean.in) | 3 | 3 | 3 | 270 | 部署路径、销毁、目标端回执、完整 nonce、重试及订单分录。 |
+| [async-nav](../factory/readback/async_nav.py) | [读回](../factory/readback/async_nav.lean.in) | 3 | 3 | 3 | 1185 | 期初持仓、逐期请求与结算、截点及期末持仓。 |
+| [paid-inference](../factory/readback/paid_inference.py) | [读回](../factory/readback/paid_inference.lean.in) | 5 | 5 | 10 | 664 | 请求、支付授权、转账、交付结果、模型数据和服务端账本。 |
+| [cdc](../factory/readback/cdc.py) | [读回](../factory/readback/cdc.lean.in) | 3 | 3 | 3 | 423 | 初始行、已提交事务变更、投递顺序、检查点、目标写入与快照。 |
+| [fix](../factory/readback/fix.py) | [读回](../factory/readback/fix.lean.in) | 3 | 3 | 3 | 534 | 已投递报告与消息序号、成交引用、回调、有效成交及账本汇总。 |
+| [rosbag](../factory/readback/rosbag.py) | [读回](../factory/readback/rosbag.lean.in) | 4 | 4 | 6 | 2348 | 两端消息顺序、传感器与变换编号、解码后的测量值和报告坐标。 |
+| **总计** | | **206** | **218** | **756** | **190,588** | 37 个项目 |

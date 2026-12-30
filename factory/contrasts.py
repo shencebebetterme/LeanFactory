@@ -83,6 +83,14 @@ def contrasts(rows):
     text = (HERE / "factory/contrasts.md.in").read_text()
     if not BOUNDARIES.keys() <= cases.keys():
         raise Failure("boundary tests reference an unknown profile")
+    # Each command has two 3×3 replay tables. A command with k extra cases
+    # also has a (k + 1)×(k + 1) table including the original certification.
+    sizes = [1 + len(list(signed_cases(k, PAIRS[k]))) for k in cases]
+    other = [size for size in sizes if size > 1]
+    values = dict(FORMATS=3*n, SOURCES=n + len(other), CHECKS=18*n + sum(x*x for x in other),
+                  TRIOS=n, SWAPS=6*n, REJECTED=12*n + sum(x*(x-1) for x in other))
+    for tag, value in values.items():
+        text = text.replace(f"@@{tag}@@", str(value))
     return (text.replace("@@STATS@@", stats).replace("@@TABLE@@", "\n".join(lines))
             .replace("@@BOUNDARIES@@", "\n".join(boundaries)).replace("@@EXTRA@@", "\n".join(extra))
             .replace("@@COUNT@@", str(count)).replace("@@RELATED@@", "\n".join(related)))

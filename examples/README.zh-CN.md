@@ -1,6 +1,6 @@
 # 一个字节怎样改变专家路由
 
-[English](README.md) · [完整记录](../evidence/handoff.json) · [训练重放](training.zh-CN.md)
+[English](README.md) · [完整记录](../evidence/handoff.json) · [训练重放](training.zh-CN.md) · [13 个工业案例](industrial.zh-CN.md)
 
 设四个输入字节是 a、b、c、d，令 s = a + b。[示例路由器](router.json) 对三个专家的打分依次是 127s、64s + c 和 d。最高分获选，同分时选编号较小的专家。
 

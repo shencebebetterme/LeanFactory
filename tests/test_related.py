@@ -21,14 +21,14 @@ class Related(unittest.TestCase):
         extra = [r["pair"]["related"] for r in rows.values() if "related" in r.get("pair", {})]
         items = [x for group in extra for x in group["items"]]
         replays = [x for group in extra for x in group["replays"]]
-        self.assertEqual((len(extra), len(items), len(replays)), (8, 24, 156))
-        self.assertEqual(sum(r["exit"] == 2 for r in replays), 124)
-        self.assertEqual(sum(not x["resultHolds"] for x in items), 19)
-        self.assertEqual(sum(x["issued"] for x in items), 21)
+        self.assertEqual((len(extra), len(items), len(replays)), (13, 31, 186))
+        self.assertEqual(sum(r["exit"] == 2 for r in replays), 142)
+        self.assertEqual(sum(not x["resultHolds"] for x in items), 25)
+        self.assertEqual(sum(x["issued"] for x in items), 27)
         self.assertEqual({x["path"] for x in items if x["verified"] and x["resultHolds"]},
                          {"examples/kv/skipped.json", "examples/kv/wrong.json"})
         modules = [m for r in rows.values() for m in r.get("standalone", {}).values()]
-        self.assertEqual((len(modules), sum(m["dependencyChecked"] for m in modules)), (151, 99))
+        self.assertEqual((len(modules), sum(m["dependencyChecked"] for m in modules)), (223, 152))
 
     def test_independent_capture_and_proof_records(self):
         original = read_json(HERE / "evidence/profiles.json")

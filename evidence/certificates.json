@@ -1281,6 +1281,630 @@
       "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
       "truncated": 2,
       "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "c6cfacf45fd020eb0ec4d71311a3cda976600929fe318c4411d32b72c3712e07",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "WeightSync.lean",
+        "line": 80,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "WeightSync.Valid Replay.sample",
+        "rule": "WeightSync.sound",
+        "ruleType": "\u2200 {t : WeightSync.Trace}, WeightSync.check t = true \u2192 WeightSync.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "WeightSync.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "f992f641d0a8d406b3aa2a36af12d8645d0710392d625cdd448277bd8115342f",
+          "alternateSHA256": "2113e4a11283fe51567daddc7d813caeedd8c880c245b805373a532c2b572619",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "f2015847adeb87fa3efc0f637f33c9cc6d6d4d3084523628f8b5dfbe126315e9"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-weight-sync",
+      "proof": {
+        "bytes": 2129,
+        "leanchecker": true,
+        "sha256": "ed67770f08eb5ab507422eb7b5912ad877ce2116db398578c15632aabbaaacdc",
+        "theorems": 5
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "91bb54182e7799a5ab2804151ee2caf625960502056a52faaa5dd19494922903",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "Iceberg.lean",
+        "line": 203,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "Iceberg.Valid Replay.sample",
+        "rule": "Iceberg.sound",
+        "ruleType": "\u2200 {t : Iceberg.Trace}, Iceberg.check t = true \u2192 Iceberg.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "Iceberg.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "2387d7ac402cd71f258a7c83827006dbf113034d03356377bc166749de656f18",
+          "alternateSHA256": "a23b4a290adcc2abd8ff69fe8666065d5d250931abfe48d2926de16587b4aa12",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "7dfe18bd3bc98aa8685a514e2aa94ed1d2c5ad486b14524de0709083a1d3cb34"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-iceberg",
+      "proof": {
+        "bytes": 1476,
+        "leanchecker": true,
+        "sha256": "39dd4db90c96a0498472da9fd440e0494b8d1b731acfa16058b4abeef7ce8cdc",
+        "theorems": 6
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "6461226a8e1097d335abeb231217905dcd0ec542ceea3a6be826b9dde117d2ce",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "StablecoinLedger.lean",
+        "line": 163,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "StablecoinLedger.Valid Replay.sample",
+        "rule": "StablecoinLedger.sound",
+        "ruleType": "\u2200 {t : StablecoinLedger.Trace}, StablecoinLedger.check t = true \u2192 StablecoinLedger.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "StablecoinLedger.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "ca31d95bd5f4d1e801ac873eac48b670a50552f56774848efc12c6ed098f704a",
+          "alternateSHA256": "37dfae37f57fb28629f73cc53945e966b2efce65ff4af1879803937828c89960",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "67d50afbff884b7c504089d1198408d262982f28984a550ab5d82d16419d67cf"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-stablecoin-ledger",
+      "proof": {
+        "bytes": 3123,
+        "leanchecker": true,
+        "sha256": "26513dff52d410caff69dc7adde0d4191601bd274b575b1727efdbecc8cadbc9",
+        "theorems": 7
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "e234f56a61ee7038f48f67960cf5d6ffe25c4c5adae9884d398201559c0214b0",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "KVCache/Replay.lean",
+        "line": 52,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "KVCache.Valid Replay.sample",
+        "rule": "KVCache.sound",
+        "ruleType": "\u2200 {t : KVCache.Trace}, KVCache.check t = true \u2192 KVCache.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "KVCache.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "1c3053659373409e3b0b9e09eacab12ca06a23bfe780ab8a6d245bffa004a07c",
+          "alternateSHA256": "ef336cba3693860c4393dcc588e70ca71344b97454cb2c581b815813a143daca",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "3934484658452203645c5f1ac53807ab40deec5bca9ae9c33b24dce9ad354bc2"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-kv-cache",
+      "proof": {
+        "bytes": 6237,
+        "leanchecker": true,
+        "sha256": "efcdd0971c5b57a70b3a1db0e987b6b99059f7b6c44be19ad843ac220ed281f9",
+        "theorems": 7
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "fb2b8c58d41a934ed55cf2b40953fecfe0e1ddc37e92eb89586c7f242d796ba2",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "TensorLayout.lean",
+        "line": 7,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "TensorLayout.Valid Replay.sample",
+        "rule": "TensorLayout.sound",
+        "ruleType": "\u2200 {t : TensorLayout.Trace}, TensorLayout.check t = true \u2192 TensorLayout.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "TensorLayout.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "1279f681fef348b371ea439c91f42bfd54e3c6b6f41600ded9bd9d93c306982f",
+          "alternateSHA256": "a9dbf794a674f8f8b5ec8efdaff7af70b7b51d0e034926b4c5e532c9a9f1e63e",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "73122f4c15b4aa0bb457c9cc5f9d62764d0a102616065117e427da777f8e23fc"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-tensor-layout",
+      "proof": {
+        "bytes": 29746,
+        "leanchecker": true,
+        "sha256": "205bb8fc3eaf1644f58465ee3d81c8dbf5222942c55d383f01bd249effb11b9b",
+        "theorems": 9
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "065a828069bcbaafd10480130d8e0fce7dc60b3afc722b2770075a3c6ba84abf",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "AIMetering.lean",
+        "line": 117,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "AIMetering.Valid Replay.sample",
+        "rule": "AIMetering.sound",
+        "ruleType": "\u2200 {t : AIMetering.Trace}, AIMetering.check t = true \u2192 AIMetering.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "AIMetering.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "b8d71364e7e53fb1ac7b75b2e7ac28feeffdb798e2586eb919b576977d769c97",
+          "alternateSHA256": "9959fccf4f595c9518d1b183d1fb74043982fb709973963e1b24cd931d92a599",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "617bc7617c70461c028750fd70114da41c64bc07b32ad3c2d5fdc6275f4c1730"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-ai-metering",
+      "proof": {
+        "bytes": 1376,
+        "leanchecker": true,
+        "sha256": "5665126352381ed2626652327ac5f9e56954f18b2d02b8fff73126ad7317a8b2",
+        "theorems": 7
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "6ca061f4cf996f1e9231132db921b6bcafaee5df11aefb2dded3306a9d189a4e",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "NCCLTrace.lean",
+        "line": 100,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "NCCLTrace.Valid Replay.sample",
+        "rule": "NCCLTrace.sound",
+        "ruleType": "\u2200 {t : NCCLTrace.Trace}, NCCLTrace.check t = true \u2192 NCCLTrace.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "NCCLTrace.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "3afd9a8fd67a52d2bf90a9d5bf75a327d9c74679e158e5c457049383dceafabb",
+          "alternateSHA256": "9f396f524e32e64297e91d84cfce53ebd8be1df703d3bfacb0b062e01ab8899a",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "53497d33f7dec7e03c634704860a9d53ecc771af90836900159fdaf4befd3b41"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-nccl-trace",
+      "proof": {
+        "bytes": 1275,
+        "leanchecker": true,
+        "sha256": "758da300ac9e6ee32493ecee89ad405ca1bcce88162215280e4ea1aaf96cd350",
+        "theorems": 12
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "373ace51803c168f189261b15854d7c05f54c1f28f020273adb58f7d55eb2cf9",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "CCTP/Settlement.lean",
+        "line": 145,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "CCTP.Valid Replay.sample",
+        "rule": "CCTP.sound",
+        "ruleType": "\u2200 {t : CCTP.Trace}, CCTP.check t = true \u2192 CCTP.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "CCTP.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "a61bbd8f538916d62f35f9081d97251bffb7227232fc6196cadce50147bb1543",
+          "alternateSHA256": "2b9cf3d3ce1d1cfab81bb3406bf545d75d5f719a202e1252457dd146c3d49185",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "4f4e7a3c136bae5c536e3a47e0a0a664513df9a56233811d6c8e3b22cb3b3463"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-cctp",
+      "proof": {
+        "bytes": 4426,
+        "leanchecker": true,
+        "sha256": "bcd113f9fe9662d0549b93497b32edf8dff0387d232c2b6ebdb42c09bd3e4f6f",
+        "theorems": 5
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "463022eb219b17c4d192f9c4fb8bd997c5fcc03f68078ad870f7bfc1f8823f1e",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "AsyncNAV.lean",
+        "line": 23,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "AsyncNAV.Valid Replay.sample",
+        "rule": "AsyncNAV.sound",
+        "ruleType": "\u2200 {t : AsyncNAV.Trace}, AsyncNAV.check t = true \u2192 AsyncNAV.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "AsyncNAV.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "5ef7fb8f32b09701ea4ecb7580bfb869114a04f6adb073ac763dee8e7f09f1fb",
+          "alternateSHA256": "73be13a6cd6417f74552ef9fb11ea115d3a3a6fadcafc01487f502eeb946aa8f",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "22f1b349c4529c49d1263c5304015324b1efc80c2df05bf6f358e37eb408b058"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-async-nav",
+      "proof": {
+        "bytes": 3655,
+        "leanchecker": true,
+        "sha256": "46c79e2e8bf0e56c429121d5b77decc7d73086ce29f6fc517d30726d167fe8ec",
+        "theorems": 5
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "0585c64fe1bf32ee4654b2e760163cfe5cce0ba5d3d4c2c363670d4da31c7ee8",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "PaidInference.lean",
+        "line": 35,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "PaidInference.Valid Replay.sample",
+        "rule": "PaidInference.sound",
+        "ruleType": "\u2200 {t : PaidInference.Trace}, PaidInference.check t = true \u2192 PaidInference.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "PaidInference.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "228cd28e253df7aa1b263b0a23f62e28cc91548de7c63b5e3b7051be897edcda",
+          "alternateSHA256": "954631ad5acafecf744f2c6d462e4ee23c2861b6245dde4d404521f8b11d4fd1",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "213fe75fe7a35c3f3727b87dcd955988602bad9d5a37d7da9e97659bd2b836b0"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-paid-inference",
+      "proof": {
+        "bytes": 1758,
+        "leanchecker": true,
+        "sha256": "a4a6a84bce1e706be70b9504f7b25f2cd893daf572d07f928ce2e50993eed73c",
+        "theorems": 5
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "5296fe089c9372d053ec0d640c04c41199d15e010604f36e9a273982d3a5eea9",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "CDC.lean",
+        "line": 297,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "CDC.Valid Replay.sample",
+        "rule": "CDC.sound",
+        "ruleType": "\u2200 {t : CDC.Trace}, CDC.check t = true \u2192 CDC.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "CDC.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "ad9822132af7a0a13def9ddcaf187683ff289eae6462505fbf17d471fbb0314e",
+          "alternateSHA256": "7f4bfc167e36f4a7c90cca3309c37f23a0927666a797b4fdb0aefccec36a94b0",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "696f0189d1df50aafe472c19feaacbb639dcd61c58c1b8cb8f2a773236ffedee"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-cdc",
+      "proof": {
+        "bytes": 2048,
+        "leanchecker": true,
+        "sha256": "6c7be75b914563e1dd0dd85b2dba708597751fe5ed2a3ef51fc35f734f425bee",
+        "theorems": 7
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "57ad21556108d13450a9648caff2ea127bf82c68118953512532adb6ec7b6077",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "FIX.lean",
+        "line": 94,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "FIX.Valid Replay.sample",
+        "rule": "FIX.sound",
+        "ruleType": "\u2200 {t : FIX.Trace}, FIX.check t = true \u2192 FIX.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "FIX.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "8fd98a11d2da2db1b99cd0d28ea3a5af198dae776e693e1fbced7aeca636e4de",
+          "alternateSHA256": "97e1f91be71574aa96a5732ac91b0981cc0aa9aa7255e3372f0ee505b981e61f",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "0caa5183d0a3f844d4e9bb05b77517d1e6452f0e31feb7a16f80ba5932d41cdf"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-fix",
+      "proof": {
+        "bytes": 1179,
+        "leanchecker": true,
+        "sha256": "f2ada84ebb40559dc51021ee14a583b1a0da9b05831336dc5d744871c43b0ec0",
+        "theorems": 7
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+      "truncated": 2,
+      "verified": 0
+    },
+    {
+      "appendedSource": 2,
+      "commands": "out=$(mktemp -d) &&\npython3 -S scripts/verify.py examples/baseline.json --write \"$out\"/Proof.lean &&\npython3 -S scripts/verify.py examples/baseline.json --verify \"$out\"/Proof.lean",
+      "control": {
+        "leanchecker": true,
+        "refuted": "Replay.checked",
+        "resultRefuted": "Replay.result",
+        "sha256": "0a73e9679df72fbcbdaff32c83d186b9b77f80354a24d77e80754db3aed8b83f",
+        "target": "Replay.sample",
+        "theorems": 4
+      },
+      "dependency": {
+        "file": "ROSBag/Policy.lean",
+        "line": 55,
+        "record": "Replay.sample",
+        "result": "Replay.result",
+        "resultType": "ROSBag.Valid Replay.sample",
+        "rule": "ROSBag.sound",
+        "ruleType": "\u2200 {t : ROSBag.Trace}, ROSBag.check t = true \u2192 ROSBag.Valid t",
+        "witness": "Replay.checked",
+        "witnessType": "ROSBag.check Replay.sample = true"
+      },
+      "diagnostic": "\"accepted\": false",
+      "inputs": [
+        {
+          "alternateProofOnOriginal": 2,
+          "alternateProofSHA256": "2735ef5dadc92ff3c11bdb33125ed4b40af930147af5373afcf6718af5896d4b",
+          "alternateSHA256": "5de0a5c006e1f23a4f3a29de0927eaefe31939fd030d5b3dfa8f739d630ef424",
+          "mutation": "append LF",
+          "originalProofOnAlternate": 2,
+          "path": "examples/baseline.json",
+          "sha256": "524ca993acf8390abd59861bb3545ab0974fa181cd023b0fe43071c94301325a"
+        }
+      ],
+      "mismatch": "certificate mismatch",
+      "name": "lean-rosbag",
+      "proof": {
+        "bytes": 4870,
+        "leanchecker": true,
+        "sha256": "61c20e83e0731ae191f0f70f160636173ed1da09a6c49fce896bade2f5afc04c",
+        "theorems": 13
+      },
+      "rejected": 1,
+      "relocated": 0,
+      "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+      "truncated": 2,
+      "verified": 0
     }
   ],
   "toolchain": "leanprover/lean4:v4.35.0"

@@ -52,8 +52,8 @@ class CrosscheckTests(unittest.TestCase):
             good += sum(c.verify_status == 0 for _, _, c, _ in group)
             width += 2 * len(group) + 3
             cells += (2 * len(group) + 3) ** 2
-        self.assertEqual((total, good, width, cells), (96, 51, 264, 3208))
-        self.assertEqual(bodies, 364)
+        self.assertEqual((total, good, width, cells), (142, 78, 395, 4557))
+        self.assertEqual(bodies, 488)
 
     def test_distinct_body_with_a_matching_digest(self):
         case = PAIRS["vnni"].case

@@ -1,0 +1,4 @@
+deriving instance Lean.ToJson for WeightSync.Shape, WeightSync.Part, WeightSync.Copy,
+  WeightSync.Worker, WeightSync.Frame, WeightSync.Trace
+
+def exportRecord (t : WeightSync.Trace) : Lean.Json := Lean.toJson t

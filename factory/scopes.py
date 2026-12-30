@@ -1,6 +1,7 @@
 """Reviewed boundaries for the L5 paths. An entry covers a single named capability."""
 from dataclasses import dataclass
 
+from .industrial import STUDIES
 from .pair_cases import PAIRS
 
 
@@ -260,3 +261,7 @@ PAIR_LIMITS = {
         "positions and payload transport. It excludes OS internals and payload meaning.",
         "假定公开字节的顺序文件操作记录完整。证明核对位置与内容传输，不覆盖操作系统实现或载荷含义。"),
 }
+
+for name, study in STUDIES.items():
+    SCOPES[name] = Scope(*study.limits)
+    PAIR_LIMITS[name.removeprefix("lean-")] = Scope(*study.limits)

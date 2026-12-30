@@ -1,0 +1,51 @@
+{
+  "audit": {
+    "leanchecker": true,
+    "modules": 2,
+    "proofSHA256": "a8b92b757314160ddbffbcbeb338a78ab072acfeacfd1c6324b7eb1f61c79e59",
+    "recordsSHA256": "3270a8646e4f4afe76d0b17e22f8bf2df941893b2c2ff0af769000ced2a99ea5",
+    "theorems": 75
+  },
+  "inputs": {
+    "PagesFault": {
+      "exit": 1,
+      "inputSHA256": "9614560b4843c17e732ea81e8e7a906f893c17f37b03a4723c50710b9d81beaf",
+      "path": "examples/bad.json",
+      "project": "lean-kv-cache",
+      "proofSHA256": "88496297b4dcdd8f9e05f9bc866c3c0086b02c461fcdc3e35b999b50edf0af1d"
+    },
+    "PagesGood": {
+      "exit": 0,
+      "inputSHA256": "bb54eb3befae0f0962018c463e9f357c0a119a24865125b528070eb6f47986dd",
+      "path": "examples/good.json",
+      "project": "lean-kv-cache",
+      "proofSHA256": "41c1891571b6032f805f6890a167c441cbb837264d8ff71f5d8244c9e208a8d4"
+    },
+    "PagesStale": {
+      "exit": 1,
+      "inputSHA256": "195f0a63da4652de94a46064f6d4f75e06eb622a7f71671c628a9fc982842d24",
+      "path": "examples/stale.json",
+      "project": "lean-kv-cache",
+      "proofSHA256": "392db966f4abee0a85921372df378d5178e750815034d64dfe9438a628523e43"
+    },
+    "WeightsFault": {
+      "exit": 1,
+      "inputSHA256": "2f22c01b5862375ba2069f94f38d9fe261ecd0f7633eb84f66de5a3c7cee2d12",
+      "path": "examples/bad.json",
+      "project": "lean-weight-sync",
+      "proofSHA256": "250606f3ea5fd87a7751009eb0d9b4cd46a6844aef204f88fa4d8186b4871bad"
+    },
+    "WeightsGood": {
+      "exit": 0,
+      "inputSHA256": "6e16210d6e4a232277eda974960eedc20dc9a0d7a8ebf2a24da07cc2d6db27b0",
+      "path": "examples/good.json",
+      "project": "lean-weight-sync",
+      "proofSHA256": "93e520283d4ff23d92df2a78868b35a4fa3dfabbc8ebe17e4c6ac74df76aa16f"
+    }
+  },
+  "revisions": {
+    "lean-kv-cache": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "lean-weight-sync": "1bcc569654850e805458f6e7bcb3c18fe351507b"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

@@ -185,9 +185,9 @@ class Replays(unittest.TestCase):
                     self.assertEqual(row[field], src[field])
                 self.assertEqual(row["proofSHA256"], src["certificate"]["sha256"])
                 derived.append(row["exit"])
-        self.assertEqual((len(originals), sum(originals), len(derived), sum(derived)), (96, 45, 64, 32))
-        self.assertEqual((distinctions, leaves), (694, 146827))
-        self.assertEqual(sum(r["equalities"] for r in signed.values()), 172)
+        self.assertEqual((len(originals), sum(originals), len(derived), sum(derived)), (142, 64, 64, 32))
+        self.assertEqual((distinctions, leaves), (756, 190588))
+        self.assertEqual(sum(r["equalities"] for r in signed.values()), 218)
 
     def test_bilingual_readback_tables(self):
         data = read_json(HERE / "evidence/readback.json")

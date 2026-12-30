@@ -259,7 +259,7 @@ class PublishedCalculations(unittest.TestCase):
         controls = read_json(HERE / "factory/recompute/controls.json")
         self.assertEqual(set(report), set(manifest))
         self.assertEqual(set(report), set(controls))
-        self.assertEqual(len(report), 24)
+        self.assertEqual(len(report), 37)
         for key, item in report.items():
             with self.subTest(key=key):
                 implementation = import_module("factory.recompute." + key.replace("-", "_"))
@@ -283,8 +283,8 @@ class PublishedCalculations(unittest.TestCase):
 
     def test_recorded_differences(self):
         report = read_json(HERE / "evidence/recompute.json")
-        self.assertEqual(sum(item["inputs"] for item in report.values()), 160)
-        for name, n in (("pairs", 694), ("differentExits", 376), ("oneChange", 13), ("oneChangeDifferentExits", 11)):
+        self.assertEqual(sum(item["inputs"] for item in report.values()), 206)
+        for name, n in (("pairs", 756), ("differentExits", 416), ("oneChange", 15), ("oneChangeDifferentExits", 13)):
             self.assertEqual(sum(x["comparisons"][name] for x in report.values()), n)
         self.assertEqual(report["workers"]["facts"]["jobs"], 89)
         self.assertEqual(report["kv-decode"]["facts"]["equalEventsDespiteRefusal"], [7, 8, 10, 12, 16])

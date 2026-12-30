@@ -5,7 +5,11 @@ substitution as the one in the witness. Universal claims get concrete
 instantiations. The domain assumptions of that instance must still hold.
 """
 
+from .industrial import STUDIES
+
+
 RESULT_PROOFS = {
+    **{name: study.deny for name, study in STUDIES.items()},
     "lean-collectives": """intro h
   have slot := (h.2.2.2.2.2 0 (by decide +kernel) 0 (by decide +kernel)).2
   have s : Collectives.Sums (changed.eventsAt 0) 0 [-153] := slot.2.2.2.2.2.2

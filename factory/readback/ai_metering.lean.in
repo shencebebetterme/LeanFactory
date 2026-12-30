@@ -1,0 +1,4 @@
+deriving instance Lean.ToJson for AIMetering.Rate, AIMetering.Usage,
+  AIMetering.Attempt, AIMetering.Expense, AIMetering.Charge, AIMetering.Trace
+
+def exportRecord (t : AIMetering.Trace) : Lean.Json := Lean.toJson t

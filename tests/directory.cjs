@@ -23,7 +23,7 @@ async function layouts(page) {
     for (const lang of ["zh-Hans", "en"]) {
       assert.equal(await page.locator("html").getAttribute("lang"),lang);
       assert.equal(await page.locator(".project[open]").count(),1);
-      assert.equal(await page.locator("#steps button").count(),9);
+      assert.equal(await page.locator("#steps button").count(),12);
       const lines=await page.locator("#steps button").evaluateAll(buttons=>{
         const rows=new Map();
         for (const b of buttons) {
@@ -32,8 +32,8 @@ async function layouts(page) {
         }
         return Array.from(rows.values()).join("+");
       });
-      assert.ok(["9","5+4"].includes(lines),[width,lang,lines].join(", "));
-      for (let tab=0;tab<9;tab++) {
+      assert.ok(["6+6","4+4+4"].includes(lines),[width,lang,lines].join(", "));
+      for (let tab=0;tab<12;tab++) {
         await page.locator("#steps button").nth(tab).click();
         const overflow = await page.evaluate(() =>
           [...document.querySelectorAll("html, .top, .hero, .bar, .search, .topics, .project, summary, .body, .snippet, .explore, #plot, .panelbottom")]
@@ -306,6 +306,53 @@ async function handoffs(page) {
   }
 }
 
+async function industrialCases(page) {
+  const facts=JSON.parse(readFileSync(join(root,"evidence/recompute.json")));
+  const credit=JSON.parse(readFileSync(join(root,"examples/forwarding/records/comparison.json")));
+  const cases=[
+    ["sync","Sync",5,0,"Rollout.lean"],
+    ["iceberg","Iceberg",3,1,"Iceberg.lean"],
+    ["credit","Credit",4,1,"Credit.lean"]
+  ];
+  for(const [slug,label,n,min,proof] of cases) {
+    await page.goto(url+"?lang=en&case="+slug);
+    assert.equal(await page.locator("#steps [aria-pressed=true]").textContent(),label);
+    assert.ok((await page.locator("#case-link").getAttribute("href")).includes(proof));
+    assert.ok((await page.locator("#joint").getAttribute("href")).endsWith("/examples/industrial.md"));
+    const cells=page.locator("#plot span");
+    assert.equal(await cells.count(),n);
+    for (let i=0;i<n;i++) {
+      await cells.nth(i).click();
+      const summary=await page.locator("#value").getAttribute("aria-valuetext");
+      assert.equal(await page.inputValue("#value"),String(i+min));
+      assert.equal(await page.locator("#plot span.cursor").count(),1);
+      assert.ok((await cells.nth(i).getAttribute("class")).includes("cursor"));
+      const changed=(await cells.nth(i).getAttribute("class")).includes("diff");
+      if (slug==="sync"){
+        const row=facts["weight-sync"].facts.runs[2];
+        const error=row.differences.find(r=>r.version===row.tokens[i]);
+        assert.equal(changed,!!error);
+        assert.ok(summary.includes("v"+row.tokens[i]));
+        if(error)assert.ok(summary.includes(error.expected+" → "+error.received));
+      }else if(slug==="iceberg"){
+        const run=facts.iceberg.facts.runs[i];
+        assert.ok(summary.includes("Positions "+run.page.map(x=>x[1]).join(", ")));
+        assert.ok(summary.includes("Amounts "+run.amounts.join(", ")));
+        assert.equal(changed,run.resurrected.length>0);
+      }else{
+        const row=credit.bad.mismatches[i%2];
+        assert.equal(changed,i>=2);
+        assert.ok(summary.includes("Order "+row.order));
+        assert.ok(summary.includes("Expected "+row.expectedPayer.slice(0,6)));
+        assert.ok(summary.includes("Paid by "+(changed?row.actualPayer:row.expectedPayer).slice(0,6)));
+      }
+    }
+    await page.click("#language");
+    assert.ok((await page.locator("#joint").getAttribute("href")).endsWith("/examples/industrial.zh-CN.md"));
+    assert.equal(await page.inputValue("#value"),String(n+min-1));
+  }
+}
+
 async function main() {
   const b=await chromium.launch({executablePath:process.env.CHROMIUM});
   try {
@@ -321,6 +368,7 @@ async function main() {
     await experiments(page);
     await implementations(page);
     await handoffs(page);
+    await industrialCases(page);
     if (process.argv.includes("--previews")) {
       await page.setViewportSize({width:1180,height:900});
       for (const lang of ["zh","en"]) {
@@ -330,7 +378,7 @@ async function main() {
       }
     }
     assert.deepEqual(issues,[]);
-    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 318 observations offline.");
+    console.log("Verified 7 viewport widths, both languages, all project links, filters, copy, keyboard and 330 observations offline.");
   } finally {await b.close();}
 }
 main().catch(error=>{console.error(error); process.exitCode=1;});

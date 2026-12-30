@@ -1,0 +1,44 @@
+{
+  "cctp": "916e4856c402afbc9e358824a4958af91d1acc14",
+  "ledger": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+  "bridgeSha256": "0fcad18b2982ab83101984a8f5bd63471e2bd79b2ad067a96697d6aad40ac92b",
+  "callsSha256": "ffe223ab9de7545433fa4d55f274d803c744d31efd1090ca6352889df3ff6575",
+  "journalSha256": "acf16545c56771de4bb39de192177b4564fd12a22b7165affe115e6d423fdd5f",
+  "burned": 2000027,
+  "fees": 27,
+  "credited": 2000000,
+  "synthetic": [
+    "block grouping",
+    "block and transaction identifiers",
+    "log index",
+    "empty successor at height 104",
+    "two-confirmation policy"
+  ],
+  "good": {
+    "merchantAccepted": true,
+    "posted": [
+      1000000,
+      1000000
+    ],
+    "mismatches": []
+  },
+  "bad": {
+    "merchantAccepted": true,
+    "posted": [
+      1000000,
+      1000000
+    ],
+    "mismatches": [
+      {
+        "order": 4101,
+        "expectedPayer": "0x22d491bde2303f2f43325b2108d26f1eaba1e32b",
+        "actualPayer": "0xe11ba2b4d45eaed5996cd0823791e0c93114882d"
+      },
+      {
+        "order": 4102,
+        "expectedPayer": "0xe11ba2b4d45eaed5996cd0823791e0c93114882d",
+        "actualPayer": "0x22d491bde2303f2f43325b2108d26f1eaba1e32b"
+      }
+    ]
+  }
+}

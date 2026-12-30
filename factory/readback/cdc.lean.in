@@ -1,0 +1,5 @@
+-- The two optional tuple images distinguish inserts, deletes and key moves.
+deriving instance Lean.ToJson for CDC.Row, CDC.Cell, CDC.Change, CDC.Commit,
+  CDC.Cut, CDC.Delivery, CDC.Session, CDC.Trace
+
+def exportRecord (s : CDC.Trace) : Lean.Json := Lean.toJson s

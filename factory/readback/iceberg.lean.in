@@ -1,0 +1,6 @@
+-- Data and delete paths were resolved to independent ordinal dictionaries.
+-- Read nullable amounts and every physical position, including filtered rows.
+deriving instance Lean.ToJson for Iceberg.DataFile, Iceberg.DeleteFile, Iceberg.Task,
+  Iceberg.Row, Iceberg.Trace
+
+def exportRecord (s : Iceberg.Trace) : Lean.Json := Lean.toJson s

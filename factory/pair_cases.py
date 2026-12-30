@@ -1,6 +1,8 @@
 """Independent runtime observations and the typed interventions they motivate."""
-from .anchors import link
-from .controls import Control
+from .anchors import ANCHORS, link
+from .controls import CONTROLS, Control
+from .industrial import REJECT, STUDIES, VERIFY
+from .industrial_observations import OBSERVED
 from .paired import Pair
 
 
@@ -704,3 +706,12 @@ theorem consistentProbes : changed.probes = ModelConversion.Deploy.replay change
         distinct=by_field("payload.length"),
         deny="exact FactoryFault.VectoredReplay.refusal"),
 }
+
+for name, study in STUDIES.items():
+    label = name.removeprefix("lean-")
+    PAIRS[label] = Pair(
+        name, VERIFY, *ex("good", "alternate", "bad"), REJECT, ANCHORS[name],
+        *OBSERVED[label], study.capture,
+        " ".join((study.task[0], study.finding[0])), study.task[1] + study.finding[1],
+        CONTROLS[name], study.deny, captures=ex(*study.supplemental),
+        deny="exact FactoryFault.Replay.refuted")

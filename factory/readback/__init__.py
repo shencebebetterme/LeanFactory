@@ -1,5 +1,8 @@
 """Check compiled records against independent projections of the pinned JSON inputs."""
 
+from importlib import import_module
+
+from ..industrial import STUDIES
 from . import (
     batchnorm, continuation, custody, groups, intent_batch,
     kv_decode, lifetime, mixed, mxfp4_shards, narrow,
@@ -35,3 +38,7 @@ MODELS = {
     "vnni": vnni,
     "wallet-delivery": wallet_delivery,
 }
+
+for name in STUDIES:
+    label = name.removeprefix("lean-")
+    MODELS[label] = import_module("." + label.replace("-", "_"), __name__)

@@ -77,10 +77,10 @@ class PublishedPaths(unittest.TestCase):
         groups = runner.selection(self.catalog)
         self.assertEqual(groups.keys(), self.lock.keys())
         self.assertEqual(set(self.data), {k for keys in groups.values() for k in keys})
-        self.assertEqual(len(self.data), 123)
-        self.assertEqual(sum(len(r["inputs"]) for r in self.data.values()), 138)
+        self.assertEqual(len(self.data), 163)
+        self.assertEqual(sum(len(r["inputs"]) for r in self.data.values()), 178)
         forms = Counter(r["form"] for r in self.data.values())
-        self.assertEqual(forms, dict(application=110, conjunct=4, equivalence=1, projection=1,
+        self.assertEqual(forms, dict(application=150, conjunct=4, equivalence=1, projection=1,
                                      membership=1, existential=1, decomposition=2, rewrite=3))
         for name, keys in groups.items():
             for key in keys:

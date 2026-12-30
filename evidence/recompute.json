@@ -1,4 +1,250 @@
 {
+  "ai-metering": {
+    "comparisons": {
+      "differentExits": 4,
+      "example": {
+        "changes": [
+          {
+            "before": {
+              "amount": 3200000,
+              "attempt": 11,
+              "usage": {
+                "cached": 0,
+                "completion": 48,
+                "prompt": 1408,
+                "total": 1456
+              }
+            },
+            "path": "/statement/2"
+          }
+        ],
+        "count": 1,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          4
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Related1"
+        ],
+        "theorem": "apart1_4"
+      },
+      "firstDifferencesSHA256": "c4fb1dc2493dad2ee75bca7eb1561b906f749d12865060610e368dc707756216",
+      "oneChange": 1,
+      "oneChangeDifferentExits": 1,
+      "pairs": 6
+    },
+    "controls": {
+      "charge-wrong-attempt": {
+        "diagnosis": "delivery verdict",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "uncached-overcharge": {
+        "diagnosis": "provider amount",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "6f44c5c87ee3fd1de51533709aeb37d199847da41d3f989d41619d5c8ffee42d",
+    "facts": {
+      "runs": [
+        {
+          "billed": 3360000,
+          "differences": [],
+          "expected": 3360000,
+          "observedCost": 5440000,
+          "observedUndeliveredCost": 3200000,
+          "pending": []
+        },
+        {
+          "billed": 6336000,
+          "differences": [],
+          "expected": 6336000,
+          "observedCost": 5792000,
+          "observedUndeliveredCost": 1568000,
+          "pending": []
+        },
+        {
+          "billed": 3360000,
+          "differences": [
+            {
+              "charged": 12,
+              "delivered": 13,
+              "delta": -480000,
+              "request": 101,
+              "tenant": 7
+            },
+            {
+              "charged": 13,
+              "delivered": 12,
+              "delta": 480000,
+              "request": 102,
+              "tenant": 9
+            }
+          ],
+          "expected": 3360000,
+          "observedCost": 5440000,
+          "observedUndeliveredCost": 3200000,
+          "pending": []
+        },
+        {
+          "billed": 3360000,
+          "differences": [],
+          "expected": 3360000,
+          "observedCost": 2240000,
+          "observedUndeliveredCost": 0,
+          "pending": [
+            11
+          ]
+        }
+      ]
+    },
+    "inputs": 4,
+    "project": "lean-ai-metering",
+    "readbackSHA256": "49283b599ed58187d003efdc4a1c02e5d7e384f0dd15728a443fde9dc2b69617",
+    "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615"
+  },
+  "async-nav": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 4,
+            "before": 2,
+            "path": "/rounds/0/redemptions/orders/0/booking/epoch"
+          }
+        ],
+        "count": 16,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "31c1a3430dab5d705167d5c8c52ba091b3efaae834f225213ca9ebd2d7053de3",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "proposal-precedes-observation": {
+        "diagnosis": "NAV strike chronology",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "shift-one-unit-between-redeemers": {
+        "diagnosis": "claim differs from frozen floor",
+        "editedReadback": true,
+        "edits": 16,
+        "index": 2,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "587fce9d95d2a0181ca1cac0075fa5cf5a8dd28c4eaf65ad6132d1706e2c57c0",
+    "facts": {
+      "alternate": {
+        "cashDust": 1,
+        "cashIn": 38000054,
+        "cashPaid": 22886665,
+        "closingValue": 397119952,
+        "nav": [
+          989839927,
+          1025180950
+        ],
+        "openingValue": 400000000,
+        "revaluation": -2880048,
+        "shareDust": 1,
+        "sharesIn": 23000000000000000360,
+        "sharesPaid": 38361403699528815695,
+        "stale": []
+      },
+      "bad": {
+        "cashDust": 1,
+        "cashIn": 90800168,
+        "cashPaid": 33923844,
+        "closingValue": 441200046,
+        "nav": [
+          1024000001,
+          1085900170
+        ],
+        "openingValue": 400000000,
+        "revaluation": 41200046,
+        "shareDust": 1,
+        "sharesIn": 33000000000000000930,
+        "sharesPaid": 88354940236498381425,
+        "stale": [
+          {
+            "booked": 5,
+            "expected": 3,
+            "paid": 29394582979795788125,
+            "repriced": 28928989397413020942,
+            "request": 37
+          },
+          {
+            "booked": 5,
+            "expected": 3,
+            "paid": 39257881798519831448,
+            "repriced": 38636059136980611236,
+            "request": 38
+          },
+          {
+            "booked": 4,
+            "expected": 2,
+            "paid": 17408000,
+            "repriced": 17688170,
+            "request": 39
+          },
+          {
+            "booked": 4,
+            "expected": 2,
+            "paid": 8192000,
+            "repriced": 8323845,
+            "request": 40
+          }
+        ]
+      },
+      "good": {
+        "cashDust": 1,
+        "cashIn": 90800168,
+        "cashPaid": 33923844,
+        "closingValue": 441200046,
+        "nav": [
+          1024000001,
+          1085900170
+        ],
+        "openingValue": 400000000,
+        "revaluation": 41200046,
+        "shareDust": 1,
+        "sharesIn": 33000000000000000930,
+        "sharesPaid": 88354940236498381425,
+        "stale": []
+      }
+    },
+    "inputs": 3,
+    "project": "lean-async-nav",
+    "readbackSHA256": "fe9d76d519a8683b7de3a8b0912a111c7c7fba2430bb19ae5a74e5b20a60a9fd",
+    "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba"
+  },
   "batchnorm": {
     "comparisons": {
       "differentExits": 2,
@@ -71,6 +317,306 @@
     "project": "lean-ai-labs",
     "readbackSHA256": "91c9b4a46a6c3ec118af299de67344af16395fb0db12408f0f31ca44513dd218",
     "revision": "e194a367848575ab1649397b5c38721dad634e11"
+  },
+  "cctp": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 1285139217279159167779615858304196084828273412141,
+            "before": 198846140085582528055991518683990937356436890411,
+            "path": "/journal/0/beneficiary"
+          }
+        ],
+        "count": 4,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "df76b3a149971f765e2c45c594b132aec6736cfbef48eeecdb47395a0197dc40",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "expired-at-delivery": {
+        "diagnosis": "receipt has expired",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "raise-fee-keep-supply": {
+        "diagnosis": "executed fee exceeds authorized cap",
+        "editedReadback": true,
+        "edits": 10,
+        "index": 2,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "3c6b94a063ead82fcd5fe032f35830254a2d23bce60e3815273c7f87d5b3c30a",
+    "facts": {
+      "alternate": {
+        "arrival": [
+          86,
+          87
+        ],
+        "burned": 806,
+        "fees": 40,
+        "low64": [
+          17
+        ],
+        "misassigned": [],
+        "nonces": 2,
+        "posted": 766,
+        "replayReverts": 2
+      },
+      "bad": {
+        "arrival": [
+          4102,
+          4101
+        ],
+        "burned": 2000027,
+        "fees": 27,
+        "low64": [
+          17
+        ],
+        "misassigned": [
+          {
+            "journalOrder": 4101,
+            "receivedHook": 4102
+          },
+          {
+            "journalOrder": 4102,
+            "receivedHook": 4101
+          }
+        ],
+        "nonces": 2,
+        "posted": 2000000,
+        "replayReverts": 2
+      },
+      "good": {
+        "arrival": [
+          4102,
+          4101
+        ],
+        "burned": 2000027,
+        "fees": 27,
+        "low64": [
+          17
+        ],
+        "misassigned": [],
+        "nonces": 2,
+        "posted": 2000000,
+        "replayReverts": 2
+      }
+    },
+    "inputs": 3,
+    "project": "lean-cctp",
+    "readbackSHA256": "cb942bec048875fa40c97b4ff1f936f6aaa11d11be8ecc86d9c00593e7901251",
+    "revision": "916e4856c402afbc9e358824a4958af91d1acc14"
+  },
+  "cdc": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 50,
+            "before": 30,
+            "path": "/sessions/1/deliveries/0/cut/rows/0/units"
+          }
+        ],
+        "count": 4,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "fa074683c908a04be10e10784a0504ea1e89dc1533472538c90cd1c37783caef",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "cdc-invisible-checkpoint-write": {
+        "diagnosis": "CDC trigger delta inconsistent with sink writes",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 2,
+        "projectionMatched": true
+      },
+      "cdc-masked-tenant-drift": {
+        "diagnosis": "CDC keyed rows inconsistent with delivery and trigger count",
+        "editedReadback": true,
+        "edits": 4,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "b1f37a7fa9897a84c503eb9d628909048a9e2454c343957c95a0725ebfd63b63",
+    "facts": {
+      "commonFinalRows": [
+        [
+          1,
+          7,
+          30
+        ],
+        [
+          2,
+          7,
+          65
+        ],
+        [
+          2,
+          17,
+          5
+        ],
+        [
+          3,
+          7,
+          5
+        ]
+      ],
+      "keyMoves": [
+        [
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            17
+          ]
+        ]
+      ],
+      "reinserted": [
+        [
+          2,
+          7
+        ]
+      ],
+      "runs": [
+        {
+          "confirmed": [
+            0,
+            3
+          ],
+          "delivered": [
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "divergent": [],
+          "duplicateWritesAt": [],
+          "policy": "guarded",
+          "triggerWrites": [
+            3,
+            3,
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "confirmed": [
+            1,
+            1,
+            3
+          ],
+          "delivered": [
+            1,
+            2,
+            3,
+            2,
+            3
+          ],
+          "divergent": [],
+          "duplicateWritesAt": [],
+          "policy": "guarded",
+          "triggerWrites": [
+            3,
+            3,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "confirmed": [
+            0,
+            3
+          ],
+          "delivered": [
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "divergent": [
+            {
+              "delivery": 3,
+              "rowCount": 3,
+              "sourceRank": 2,
+              "tenantSkuExpectedActual": [
+                [
+                  1,
+                  7,
+                  30,
+                  50
+                ],
+                [
+                  2,
+                  7,
+                  70,
+                  50
+                ]
+              ],
+              "total": 105
+            }
+          ],
+          "duplicateWritesAt": [
+            3,
+            4
+          ],
+          "policy": "blind",
+          "triggerWrites": [
+            3,
+            3,
+            3,
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    "inputs": 3,
+    "project": "lean-cdc",
+    "readbackSHA256": "ed4057eab4111c3e91b3ff35dacd4b847954e254b53264102165e8e6e18eabbb",
+    "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219"
   },
   "continuation": {
     "comparisons": {
@@ -283,6 +829,261 @@
     "readbackSHA256": "c6a60f872e5e2bfc0ac5fd8d6afcf81c139ea9589e51a503e7f17ab085ef1adc",
     "revision": "7e46af4df9fb794a7af451ad9e8e66d4a4c6c432"
   },
+  "fix": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 7002,
+            "before": 7001,
+            "path": "/frames/3/book/0/exec"
+          }
+        ],
+        "count": 4,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "1dc8c97132d1e6f433018be608d62d4fe748640facc339bdbee484ad943e49ef",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "redeliver-suppressed-correction": {
+        "diagnosis": "PossDup callback redelivered",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 2,
+        "projectionMatched": true
+      },
+      "retired-lot-at-equal-price": {
+        "diagnosis": "booking identity verdict",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "2134eaa34bb1fda2bf77261d51a271d51cf42c5e1881437c4e8a22a13aab73db",
+    "facts": {
+      "equalAllPrefixTotals": true,
+      "firstFaultExec": 7003,
+      "firstFaultSeq": 5,
+      "identicalDelivery": true,
+      "runs": [
+        {
+          "differences": [],
+          "finalIDs": [
+            7001,
+            7005
+          ],
+          "originals": 6,
+          "prefixQuantityAndValue": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4000
+            ],
+            [
+              8,
+              8000
+            ],
+            [
+              10,
+              10600
+            ],
+            [
+              10,
+              10600
+            ],
+            [
+              4,
+              4000
+            ],
+            [
+              10,
+              10900
+            ]
+          ],
+          "resends": [
+            4
+          ],
+          "retirements": [
+            [
+              7003,
+              7002
+            ],
+            [
+              7004,
+              7003
+            ]
+          ]
+        },
+        {
+          "differences": [],
+          "finalIDs": [
+            8007
+          ],
+          "originals": 8,
+          "prefixQuantityAndValue": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              4800
+            ],
+            [
+              12,
+              10800
+            ],
+            [
+              9,
+              8100
+            ],
+            [
+              12,
+              11400
+            ],
+            [
+              12,
+              11400
+            ],
+            [
+              6,
+              5400
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              2175
+            ]
+          ],
+          "resends": [
+            5,
+            3
+          ],
+          "retirements": [
+            [
+              8003,
+              8001
+            ],
+            [
+              8004,
+              8003
+            ],
+            [
+              8005,
+              8002
+            ],
+            [
+              8006,
+              8004
+            ]
+          ]
+        },
+        {
+          "differences": [
+            {
+              "index": 3,
+              "missing": 7001,
+              "stale": 7002
+            },
+            {
+              "index": 4,
+              "missing": 7001,
+              "stale": 7002
+            },
+            {
+              "index": 5,
+              "missing": 7001,
+              "stale": 7002
+            },
+            {
+              "index": 6,
+              "missing": 7001,
+              "stale": 7002
+            }
+          ],
+          "finalIDs": [
+            7002,
+            7005
+          ],
+          "originals": 6,
+          "prefixQuantityAndValue": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4000
+            ],
+            [
+              8,
+              8000
+            ],
+            [
+              10,
+              10600
+            ],
+            [
+              10,
+              10600
+            ],
+            [
+              4,
+              4000
+            ],
+            [
+              10,
+              10900
+            ]
+          ],
+          "resends": [
+            4
+          ],
+          "retirements": [
+            [
+              7003,
+              7002
+            ],
+            [
+              7004,
+              7003
+            ]
+          ]
+        }
+      ]
+    },
+    "inputs": 3,
+    "project": "lean-fix",
+    "readbackSHA256": "a43aaacd33e3d5300376c25dd182f3c494578e3fdda8ef9a6f7052e9ac861471",
+    "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c"
+  },
   "groups": {
     "comparisons": {
       "differentExits": 30,
@@ -382,6 +1183,228 @@
     "project": "lean-parquet",
     "readbackSHA256": "8d2317751520ebe560a72c034944c0fcb7e12a733e96b27e2d3408f74e9c904e",
     "revision": "37e96f3da6a4a5e53770e781884398dc962c0303"
+  },
+  "iceberg": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "before": [
+              0,
+              1
+            ],
+            "path": "/loaded/0"
+          }
+        ],
+        "count": 9,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          2,
+          3
+        ],
+        "tags": [
+          "Peer",
+          "Refused"
+        ],
+        "theorem": "apart2_3"
+      },
+      "firstDifferencesSHA256": "87378655b7b72f2d9e7a14d9c81b02f116ec757ed8a486c64071fbec88fd56bd",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "lost-mixed-delete": {
+        "diagnosis": "task attachments disagree with loaded positions",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "same-value-wrong-ordinal": {
+        "diagnosis": "ordered page differs from scan prefix",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 2,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "3db57497f913d7dceddb28e74c182aa00ba04650b1cb85571e4dd1858317bdd4",
+    "facts": {
+      "runs": [
+        {
+          "amounts": [
+            8,
+            8
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "openedDeleteFiles": [
+            0
+          ],
+          "page": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "resurrected": [],
+          "scheduled": [
+            "data/part-0.parquet",
+            "data/part-1.parquet"
+          ]
+        },
+        {
+          "amounts": [
+            8,
+            8
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "openedDeleteFiles": [
+            0
+          ],
+          "page": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "positions": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "resurrected": [],
+          "scheduled": [
+            "data/part-1.parquet"
+          ]
+        },
+        {
+          "amounts": [
+            8,
+            8
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "openedDeleteFiles": [],
+          "page": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "positions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "resurrected": [
+            [
+              1,
+              2
+            ]
+          ],
+          "scheduled": [
+            "data/part-1.parquet"
+          ]
+        }
+      ],
+      "sameSequence": 2,
+      "snapshot": 202
+    },
+    "inputs": 3,
+    "project": "lean-iceberg",
+    "readbackSHA256": "4e1a4185bbe8b13ffb46405a32c79eb5fe6f146db71451f327f8e52d39a04304",
+    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c"
   },
   "intent-batch": {
     "comparisons": {
@@ -544,6 +1567,601 @@
     "project": "lean-erc7683",
     "readbackSHA256": "61d6cf0d81c502621cc8fbe1de4886571cfa3896a4c73756458d7a0a77f56727",
     "revision": "f7f2d0ba7ae826062a64639b9a6acc5629692547"
+  },
+  "kv-cache": {
+    "comparisons": {
+      "differentExits": 6,
+      "example": {
+        "changes": [
+          {
+            "after": 16072,
+            "before": 15944,
+            "path": "/events/7/frame/up/4/1"
+          }
+        ],
+        "count": 1,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          5
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Related2"
+        ],
+        "theorem": "apart1_5"
+      },
+      "firstDifferencesSHA256": "a9b62b3bdb33620106c7be1179968f67fc25c5b2ddea256d85b8bbf45f54996f",
+      "oneChange": 1,
+      "oneChangeDifferentExits": 1,
+      "pairs": 10
+    },
+    "controls": {
+      "read-parent-instead-of-private-copy": {
+        "diagnosis": "KV read outside assigned block",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "reuse-pre-reset-generation": {
+        "diagnosis": "KV allocation generation",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "5e9ce36543b8992dd62f48edb8ca32fc1d86ccf64729e1622eaebd66dd0e1cc8",
+    "facts": {
+      "changedGatheredR2R4": [
+        {
+          "channel": 0,
+          "cold": 1160,
+          "layer": 1,
+          "observed": -156,
+          "position": 0,
+          "side": "K",
+          "slot": 120
+        },
+        {
+          "channel": 1,
+          "cold": 6539,
+          "layer": 1,
+          "observed": 2614,
+          "position": 0,
+          "side": "K",
+          "slot": 120
+        },
+        {
+          "channel": 2,
+          "cold": 43165,
+          "layer": 1,
+          "observed": 36789,
+          "position": 0,
+          "side": "K",
+          "slot": 120
+        },
+        {
+          "channel": 3,
+          "cold": 22626,
+          "layer": 1,
+          "observed": 30276,
+          "position": 0,
+          "side": "K",
+          "slot": 120
+        },
+        {
+          "channel": 0,
+          "cold": 2322,
+          "layer": 1,
+          "observed": -8,
+          "position": 0,
+          "side": "V",
+          "slot": 124
+        },
+        {
+          "channel": 1,
+          "cold": 44692,
+          "layer": 1,
+          "observed": 38026,
+          "position": 0,
+          "side": "V",
+          "slot": 124
+        },
+        {
+          "channel": 2,
+          "cold": 43609,
+          "layer": 1,
+          "observed": 36454,
+          "position": 0,
+          "side": "V",
+          "slot": 124
+        },
+        {
+          "channel": 3,
+          "cold": -39291,
+          "layer": 1,
+          "observed": -44085,
+          "position": 0,
+          "side": "V",
+          "slot": 124
+        }
+      ],
+      "changedProjectionWords": [
+        {
+          "gate": [
+            17
+          ],
+          "up": [
+            17
+          ]
+        },
+        {
+          "gate": [
+            17
+          ],
+          "up": [
+            17
+          ]
+        },
+        {
+          "gate": [
+            17
+          ],
+          "up": [
+            17
+          ]
+        },
+        {
+          "gate": [
+            17
+          ],
+          "up": [
+            17
+          ]
+        },
+        {
+          "gate": [
+            17
+          ],
+          "up": [
+            17
+          ]
+        }
+      ],
+      "equalGatheredWordsR1R3": 256,
+      "equalLogitsR1R3": 36,
+      "gatheredL1R2R4": 40212,
+      "logitL1R2R4": 3739,
+      "maxAbsLogitR2R4": 649,
+      "replays": [
+        {
+          "copies": [
+            [
+              6,
+              5
+            ]
+          ],
+          "firstBad": null,
+          "forwardVersions": [
+            7,
+            7,
+            8
+          ],
+          "gatheredWords": 256,
+          "greedyChanges": 0,
+          "greedyTokens": [
+            [
+              4,
+              4
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "logitChanges": 0,
+          "logitDifferences": [],
+          "logits": 36,
+          "parameterDifferences": [],
+          "projectionShape": [
+            8,
+            4
+          ],
+          "projectionWords": 192,
+          "reads": 16,
+          "stale": [],
+          "vocabSize": 12,
+          "writes": 11
+        },
+        {
+          "copies": [
+            [
+              6,
+              5
+            ]
+          ],
+          "firstBad": null,
+          "forwardVersions": [
+            7,
+            7,
+            8
+          ],
+          "gatheredWords": 256,
+          "greedyChanges": 0,
+          "greedyTokens": [
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "logitChanges": 0,
+          "logitDifferences": [],
+          "logits": 36,
+          "parameterDifferences": [],
+          "projectionShape": [
+            8,
+            4
+          ],
+          "projectionWords": 192,
+          "reads": 16,
+          "stale": [],
+          "vocabSize": 12,
+          "writes": 11
+        },
+        {
+          "copies": [
+            [
+              6,
+              5
+            ]
+          ],
+          "firstBad": 6,
+          "forwardVersions": [
+            7,
+            7,
+            8
+          ],
+          "gatheredWords": 256,
+          "greedyChanges": 0,
+          "greedyTokens": [
+            [
+              4,
+              4
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "logitChanges": 0,
+          "logitDifferences": [],
+          "logits": 36,
+          "parameterDifferences": [],
+          "projectionShape": [
+            8,
+            4
+          ],
+          "projectionWords": 192,
+          "reads": 16,
+          "stale": [
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 0,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 112,
+              "storedVersion": 7
+            },
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 1,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 113,
+              "storedVersion": 7
+            },
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 2,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 114,
+              "storedVersion": 7
+            },
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 3,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 115,
+              "storedVersion": 7
+            }
+          ],
+          "vocabSize": 12,
+          "writes": 7
+        },
+        {
+          "copies": [
+            [
+              6,
+              5
+            ]
+          ],
+          "firstBad": 6,
+          "forwardVersions": [
+            7,
+            7,
+            8
+          ],
+          "gatheredWords": 256,
+          "greedyChanges": 0,
+          "greedyTokens": [
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "logitChanges": 12,
+          "logitDifferences": [
+            {
+              "delta": 216,
+              "event": 6,
+              "observed": 77940,
+              "reference": 77724,
+              "request": 12,
+              "token": 0
+            },
+            {
+              "delta": 420,
+              "event": 6,
+              "observed": -59680,
+              "reference": -60100,
+              "request": 12,
+              "token": 1
+            },
+            {
+              "delta": 599,
+              "event": 6,
+              "observed": -3637,
+              "reference": -4236,
+              "request": 12,
+              "token": 2
+            },
+            {
+              "delta": -445,
+              "event": 6,
+              "observed": -45718,
+              "reference": -45273,
+              "request": 12,
+              "token": 3
+            },
+            {
+              "delta": -57,
+              "event": 6,
+              "observed": -43882,
+              "reference": -43825,
+              "request": 12,
+              "token": 4
+            },
+            {
+              "delta": 147,
+              "event": 6,
+              "observed": 5784,
+              "reference": 5637,
+              "request": 12,
+              "token": 5
+            },
+            {
+              "delta": 344,
+              "event": 6,
+              "observed": 29352,
+              "reference": 29008,
+              "request": 12,
+              "token": 6
+            },
+            {
+              "delta": 421,
+              "event": 6,
+              "observed": -47094,
+              "reference": -47515,
+              "request": 12,
+              "token": 7
+            },
+            {
+              "delta": 649,
+              "event": 6,
+              "observed": -3806,
+              "reference": -4455,
+              "request": 12,
+              "token": 8
+            },
+            {
+              "delta": -346,
+              "event": 6,
+              "observed": -58642,
+              "reference": -58296,
+              "request": 12,
+              "token": 9
+            },
+            {
+              "delta": -86,
+              "event": 6,
+              "observed": 4367,
+              "reference": 4453,
+              "request": 12,
+              "token": 10
+            },
+            {
+              "delta": 9,
+              "event": 6,
+              "observed": -104554,
+              "reference": -104563,
+              "request": 12,
+              "token": 11
+            }
+          ],
+          "logits": 36,
+          "parameterDifferences": [],
+          "projectionShape": [
+            8,
+            4
+          ],
+          "projectionWords": 192,
+          "reads": 16,
+          "stale": [
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 0,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 112,
+              "storedVersion": 7
+            },
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 1,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 113,
+              "storedVersion": 7
+            },
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 2,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 114,
+              "storedVersion": 7
+            },
+            {
+              "block": 7,
+              "born": 1,
+              "event": 6,
+              "position": 3,
+              "request": 12,
+              "requestedVersion": 8,
+              "slot": 115,
+              "storedVersion": 7
+            }
+          ],
+          "vocabSize": 12,
+          "writes": 7
+        },
+        {
+          "copies": [
+            [
+              6,
+              5
+            ]
+          ],
+          "firstBad": 7,
+          "forwardVersions": [
+            7,
+            7,
+            8
+          ],
+          "gatheredWords": 256,
+          "greedyChanges": 0,
+          "greedyTokens": [
+            [
+              4,
+              4
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "logitChanges": 0,
+          "logitDifferences": [],
+          "logits": 36,
+          "parameterDifferences": [
+            {
+              "col": 1,
+              "event": 7,
+              "installed": 15944,
+              "observed": 16072,
+              "previousVersion": 7,
+              "projection": "up",
+              "request": 12,
+              "row": 4,
+              "version": 8
+            }
+          ],
+          "projectionShape": [
+            8,
+            4
+          ],
+          "projectionWords": 192,
+          "reads": 16,
+          "stale": [],
+          "vocabSize": 12,
+          "writes": 11
+        }
+      ],
+      "singleParameterR1R5": {
+        "col": 1,
+        "event": 7,
+        "installed": 15944,
+        "observed": 16072,
+        "previousVersion": 7,
+        "projection": "up",
+        "request": 12,
+        "row": 4,
+        "version": 8
+      }
+    },
+    "inputs": 5,
+    "project": "lean-kv-cache",
+    "readbackSHA256": "8fd4b7df3be68291c1eb493701aac6349369828812e3c8082e9224af0bc33fc0",
+    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551"
   },
   "kv-decode": {
     "comparisons": {
@@ -994,6 +2612,158 @@
     "readbackSHA256": "a6a5d452ad086b0e5acf439da90d5172388839ed9739769ca6559411426dfcc0",
     "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480"
   },
+  "nccl-trace": {
+    "comparisons": {
+      "differentExits": 4,
+      "example": {
+        "changes": [
+          {
+            "after": 11,
+            "before": 5,
+            "path": "/buckets/2/reduced/0"
+          }
+        ],
+        "count": 22,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "d2b5997e4ca2285c49a1742b530ecf52335ef6bc5c2fe4e51ba73f1981369f39",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 6
+    },
+    "controls": {
+      "alias-local-process-group": {
+        "diagnosis": "ambiguous rank-local process group ID",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "swap-equal-total-results-on-both-ranks": {
+        "diagnosis": "observed gradients disagree with flat all-reduce",
+        "editedReadback": true,
+        "edits": 4,
+        "index": 3,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "f41b4025024d2737f3a7e883c0f5aaf2c3ba068b69dae7d945f9cfa70d273415",
+    "facts": {
+      "differences": [
+        {
+          "expected": [
+            5,
+            7,
+            16,
+            12
+          ],
+          "group": 2,
+          "observed": [
+            11,
+            10,
+            10,
+            9
+          ],
+          "order": [
+            "left",
+            "right"
+          ],
+          "rank": 1,
+          "sequence": 4,
+          "wrongSlots": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "expected": [
+            16,
+            12,
+            5,
+            7
+          ],
+          "group": 2,
+          "observed": [
+            11,
+            10,
+            10,
+            9
+          ],
+          "order": [
+            "right",
+            "left"
+          ],
+          "rank": 2,
+          "sequence": 4,
+          "wrongSlots": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "identicalRecorderProjection": true,
+      "maskedWrongNamedWords": 0,
+      "selectedCalls": [
+        2,
+        4,
+        2,
+        2
+      ],
+      "sharedGroup2LocalIDs": [
+        {
+          "pgId": 2,
+          "rank": 1,
+          "recordId": 7
+        },
+        {
+          "pgId": 1,
+          "rank": 2,
+          "recordId": 3
+        }
+      ],
+      "totalsByCall": [
+        [
+          28,
+          40
+        ],
+        [
+          28,
+          36,
+          40,
+          48
+        ],
+        [
+          28,
+          40
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "wrongNamedWords": 8
+    },
+    "inputs": 4,
+    "project": "lean-nccl-trace",
+    "readbackSHA256": "f3280a38a43dbcb139a975f79f4ec947e9f01ab572c272cb1cb5897918488e04",
+    "revision": "36139c6dce4747c8015063c5dee66378bed0d176"
+  },
   "nested": {
     "comparisons": {
       "differentExits": 2,
@@ -1191,6 +2961,169 @@
     "project": "lean-collectives",
     "readbackSHA256": "790fe591a2be217747d93e73af40ed1f97f5857d7bf8ac0f115d5258aa8bc487",
     "revision": "bdbca11a4524680da9047789a8194b87769707af"
+  },
+  "paid-inference": {
+    "comparisons": {
+      "differentExits": 6,
+      "example": {
+        "changes": [
+          {
+            "after": {
+              "auth": {
+                "identifier": 7075,
+                "nonce": 2,
+                "terms": {
+                  "amount": 29000,
+                  "asset": 1208395617399915603638681241249971412183497260709,
+                  "chain": 31337,
+                  "merchant": 198846140085582528055991518683990937356436890411,
+                  "payer": 827641930419614124039720421795580660909102123457
+                },
+                "verified": true
+              },
+              "reply": {
+                "block": 14,
+                "done": true,
+                "job": 1,
+                "label": 1,
+                "scores": [
+                  6131,
+                  7325,
+                  7229
+                ]
+              },
+              "request": {
+                "features": [
+                  66,
+                  30,
+                  44,
+                  14
+                ],
+                "id": 7075
+              }
+            },
+            "path": "/attempts/1"
+          }
+        ],
+        "count": 3,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          4,
+          5
+        ],
+        "tags": [
+          "Related1",
+          "Related2"
+        ],
+        "theorem": "apart4_5"
+      },
+      "firstDifferencesSHA256": "3f2ea027f27f69ed951c0ecac7c3d3ae31c31002b70958864204ef28213ec85d",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 10
+    },
+    "controls": {
+      "consistent-wrong-score": {
+        "diagnosis": "centroid scores",
+        "editedReadback": true,
+        "edits": 6,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "retry-identifier": {
+        "diagnosis": "payment identifier",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "0f93e5d440cd41ad3c063cae74a8f6a36b8c69b8969ec8786304ff74bcdea9ad",
+    "facts": {
+      "equalEnvelopeAndBodyMultiset": [
+        [
+          1,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "authorizations": 4,
+          "collected": 58000,
+          "completed": [
+            7000,
+            7005
+          ],
+          "crossedBodies": [],
+          "executions": 2,
+          "payments": 2,
+          "pending": [],
+          "wrongDebits": []
+        },
+        {
+          "authorizations": 4,
+          "collected": 58000,
+          "completed": [
+            7075,
+            7100
+          ],
+          "crossedBodies": [],
+          "executions": 2,
+          "payments": 2,
+          "pending": [],
+          "wrongDebits": []
+        },
+        {
+          "authorizations": 4,
+          "collected": 58000,
+          "completed": [
+            7000,
+            7005
+          ],
+          "crossedBodies": [
+            7000,
+            7005
+          ],
+          "executions": 2,
+          "payments": 2,
+          "pending": [],
+          "wrongDebits": []
+        },
+        {
+          "authorizations": 1,
+          "collected": 29000,
+          "completed": [],
+          "crossedBodies": [],
+          "executions": 1,
+          "payments": 1,
+          "pending": [
+            7075
+          ],
+          "wrongDebits": []
+        },
+        {
+          "authorizations": 2,
+          "collected": 58000,
+          "completed": [
+            7075
+          ],
+          "crossedBodies": [],
+          "executions": 1,
+          "payments": 2,
+          "pending": [],
+          "wrongDebits": [
+            7075
+          ]
+        }
+      ]
+    },
+    "inputs": 5,
+    "project": "lean-paid-inference",
+    "readbackSHA256": "9f6625d1faf96c2d6883bcd49b493e2011583a2e6690f24d486b9989f94f3161",
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1"
   },
   "pixels": {
     "comparisons": {
@@ -1630,6 +3563,150 @@
     "readbackSHA256": "d4979de17482ba4a61d879eba1198853f9d6356b0e5e1290cce15fd8d1990b83",
     "revision": "55da2831869fc86c88d838c9ef527ea38a32caf7"
   },
+  "rosbag": {
+    "comparisons": {
+      "differentExits": 4,
+      "example": {
+        "changes": [
+          {
+            "after": 1,
+            "before": 2,
+            "path": "/readings/2/calibration"
+          }
+        ],
+        "count": 68,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          2,
+          3
+        ],
+        "tags": [
+          "Peer",
+          "Refused"
+        ],
+        "theorem": "apart2_3"
+      },
+      "firstDifferencesSHA256": "6fbd0f0e33eba1c0cbc0f309771382fa8feae837cb12acd4454d2109a40a646a",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 6
+    },
+    "controls": {
+      "mask-stale-pose-with-intended-parent": {
+        "diagnosis": "ROSBag consumer parent",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 3,
+        "projectionMatched": true
+      },
+      "transform-disagrees-with-cdr": {
+        "diagnosis": "ROSBag CDR coordinates",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "7b4e1c25036e3b40eb7296c3ac441617857f01f3eaa9cfb69aaa5fe7eb667593",
+    "facts": {
+      "probeExpectedX": 11,
+      "probeObservedX": 13,
+      "replays": [
+        {
+          "cdrBytes": 560,
+          "conflicts": [],
+          "equalPositions": 5,
+          "messages": 8,
+          "positionChanges": [],
+          "tiedRows": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "cdrBytes": 560,
+          "conflicts": [],
+          "equalPositions": 5,
+          "messages": 8,
+          "positionChanges": [],
+          "tiedRows": [
+            5,
+            7,
+            6
+          ]
+        },
+        {
+          "cdrBytes": 560,
+          "conflicts": [
+            {
+              "point": 6,
+              "replay": 1,
+              "source": 5,
+              "xyz": [
+                12,
+                3,
+                1
+              ]
+            }
+          ],
+          "equalPositions": 5,
+          "messages": 8,
+          "positionChanges": [],
+          "tiedRows": [
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "cdrBytes": 560,
+          "conflicts": [
+            {
+              "point": 6,
+              "replay": 1,
+              "source": 5,
+              "xyz": [
+                13,
+                3,
+                1
+              ]
+            }
+          ],
+          "equalPositions": 4,
+          "messages": 8,
+          "positionChanges": [
+            {
+              "expected": [
+                11,
+                3,
+                1
+              ],
+              "observed": [
+                13,
+                3,
+                1
+              ],
+              "point": 6
+            }
+          ],
+          "tiedRows": [
+            6,
+            7,
+            5
+          ]
+        }
+      ],
+      "sameSourceFirstThree": true
+    },
+    "inputs": 4,
+    "project": "lean-rosbag",
+    "readbackSHA256": "00f39317e2c69635e00d9b53036362551a496f96f019e7a22987ff99ea1edecb",
+    "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38"
+  },
   "settlement-retry": {
     "comparisons": {
       "differentExits": 2,
@@ -1703,6 +3780,226 @@
     "project": "lean-agent-payments",
     "readbackSHA256": "f43cfcab03611e0552d61549e05a3720d1cd035a0b50ba1397d6c1472a08808b",
     "revision": "d0be7ae8690969621a36015470974f78eb755cb9"
+  },
+  "stablecoin-ledger": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 4101,
+            "before": 4102,
+            "path": "/frames/1/batch/0/orderId"
+          }
+        ],
+        "count": 4,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "13f20a57746db9daecd81262503ca3016a125eb71ae01a8b8ef8422142fc56e0",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "early-credit": {
+        "diagnosis": "posted balance",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "wrong-invoice": {
+        "diagnosis": "order amount",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "4027e1cca8e45779eb6e8fe7584ee7a76a32d5a5997d070c1f9fbb5e8ad9130c",
+    "facts": {
+      "runs": [
+        {
+          "changedBatches": [],
+          "final": [
+            750000,
+            1000000
+          ],
+          "qualified": [
+            0,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "changedBatches": [],
+          "final": [
+            750000,
+            1000000
+          ],
+          "qualified": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "changedBatches": [
+            {
+              "frame": 1,
+              "missing": 2
+            },
+            {
+              "frame": 2,
+              "missing": 2
+            }
+          ],
+          "final": [
+            750000,
+            1000000
+          ],
+          "qualified": [
+            0,
+            2,
+            2,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "inputs": 3,
+    "project": "lean-stablecoin-ledger",
+    "readbackSHA256": "ea8f0f2e692f53322f1a4e8eb01c2700b1e326d8177654e51c26f096c853a915",
+    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c"
+  },
+  "tensor-layout": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 129,
+            "before": 0,
+            "path": "/owners/24"
+          }
+        ],
+        "count": 1406,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "8cc5200049807f0c55a5209a18782bf3bce5f3aba18e5daf4feb396a5da5d84b",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "erase-batch-boundary": {
+        "diagnosis": "owner tags fit neither measured swizzle",
+        "editedReadback": true,
+        "edits": 4,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "swap-source-scales": {
+        "diagnosis": "packed bytes do not follow tagged source scales",
+        "editedReadback": true,
+        "edits": 3,
+        "index": 2,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "b16573b1c7bfd2ad334ca16fb3445a838ab46a4615c16e52b45cc67fc92f736d",
+    "facts": {
+      "cases": [
+        {
+          "byteSum": 53376,
+          "changedCoefficients": 0,
+          "changedScales": 0,
+          "firstCoefficient1024": null,
+          "flat": false,
+          "nonzeroRowsOnOnes": 96,
+          "occupiedPadding": 0,
+          "scaleBytes": 1024,
+          "shape": [
+            2,
+            96,
+            64
+          ],
+          "wrongLiveTags": 0
+        },
+        {
+          "byteSum": 10512,
+          "changedCoefficients": 0,
+          "changedScales": 0,
+          "firstCoefficient1024": null,
+          "flat": true,
+          "nonzeroRowsOnOnes": 33,
+          "occupiedPadding": 0,
+          "scaleBytes": 1024,
+          "shape": [
+            1,
+            33,
+            80
+          ],
+          "wrongLiveTags": 0
+        },
+        {
+          "byteSum": 53376,
+          "changedCoefficients": 5376,
+          "changedScales": 384,
+          "firstCoefficient1024": [
+            1,
+            0,
+            0,
+            1024,
+            2048
+          ],
+          "flat": true,
+          "nonzeroRowsOnOnes": 96,
+          "occupiedPadding": 128,
+          "scaleBytes": 1024,
+          "shape": [
+            2,
+            96,
+            64
+          ],
+          "wrongLiveTags": 384
+        }
+      ]
+    },
+    "inputs": 3,
+    "project": "lean-tensor-layout",
+    "readbackSHA256": "187a1e130a9394b8471564565be924ceab00a9812179ad6ccb70d80943b833f1",
+    "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d"
   },
   "ties": {
     "comparisons": {
@@ -2106,6 +4403,120 @@
     "project": "lean-wallet-calls",
     "readbackSHA256": "94637906db234e7328da31baf5e4ea35d4d72450d1b0b1393c91ade73d58203e",
     "revision": "c3071bcc39471a8faed146315b0601436099ef97"
+  },
+  "weight-sync": {
+    "comparisons": {
+      "differentExits": 2,
+      "example": {
+        "changes": [
+          {
+            "after": 16072,
+            "before": 15944,
+            "path": "/frames/1/workers/1/fused/4/1"
+          }
+        ],
+        "count": 2,
+        "exits": [
+          0,
+          1
+        ],
+        "records": [
+          1,
+          3
+        ],
+        "tags": [
+          "FactoryReplay",
+          "Refused"
+        ],
+        "theorem": "apart1_3"
+      },
+      "firstDifferencesSHA256": "2713a31ac9421d56f7824e61e2e88c55eb13af2b415c71cb47075b8b171fd406",
+      "oneChange": 0,
+      "oneChangeDifferentExits": 0,
+      "pairs": 3
+    },
+    "controls": {
+      "release-gap": {
+        "diagnosis": "interval coverage",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      },
+      "stale-ack": {
+        "diagnosis": "rank acknowledgement",
+        "editedReadback": true,
+        "edits": 2,
+        "index": 1,
+        "projectionMatched": true
+      }
+    },
+    "controlsSHA256": "f50ae8bd42f46b65b5595eb8fe33cb57870f61b71fbcc415bb53d7ba850a9e63",
+    "facts": {
+      "runs": [
+        {
+          "differences": [],
+          "outputs": 80,
+          "tokens": [
+            7,
+            7,
+            7,
+            7,
+            8
+          ],
+          "versions": [
+            7,
+            8
+          ],
+          "weights": 128
+        },
+        {
+          "differences": [],
+          "outputs": 48,
+          "tokens": [
+            11,
+            14,
+            14
+          ],
+          "versions": [
+            11,
+            14
+          ],
+          "weights": 128
+        },
+        {
+          "differences": [
+            {
+              "col": 1,
+              "expected": 15944,
+              "part": "up",
+              "previous": true,
+              "rank": 1,
+              "received": 16072,
+              "row": 4,
+              "version": 8
+            }
+          ],
+          "outputs": 80,
+          "tokens": [
+            7,
+            7,
+            7,
+            7,
+            8
+          ],
+          "versions": [
+            7,
+            8
+          ],
+          "weights": 128
+        }
+      ]
+    },
+    "inputs": 3,
+    "project": "lean-weight-sync",
+    "readbackSHA256": "0e82a0aca58de8902b65b45608293ce604665fa5785b34f05ee6ef093930e868",
+    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b"
   },
   "window": {
     "comparisons": {

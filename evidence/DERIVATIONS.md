@@ -1,6 +1,6 @@
 # Which evidence does the theorem use?
 
-[中文](DERIVATIONS.zh-CN.md) · [Premises by project](PREMISES.md) · [All 123 results](derivations.json) · [Input readback](READBACK.md) · [Changing the input](VARIANTS.md)
+[中文](DERIVATIONS.zh-CN.md) · [Premises by project](PREMISES.md) · [All 163 results](derivations.json) · [Input readback](READBACK.md) · [Changing the input](VARIANTS.md)
 
 A witness can appear in a proof without contributing to its result. In [the small examples](../tests/derivations/FactoryReplay.lean), `pairSelect` builds a pair containing a use of the library rule, then returns the other member. `pairLive` returns the first member. Both prove the same true equality and pass the kernel. Only the second proof uses the registered witness to obtain the result.
 
@@ -28,13 +28,13 @@ python3 -S -m factory.derivations --root .. --jobs 4 --check --out "$out/routes.
 cmp evidence/derivations.json "$out/routes.json"
 ```
 
-The [runner](../factory/derivations/runner.py) builds the selected projects, [regenerates each input and certificate](../factory/derivations/sources.py) and runs its verifier. It compiles the emitted source with `--trust=0`, checks axiom dependencies, inspects the compiled terms and runs `leanchecker`. The statement, witness and library rule are checked against the existing certificate and profile reports. With `--check`, the full key set and each selected entry must match [the published record](derivations.json). The command accepts one or more project names and defaults to all 24. Omit `--out` to print JSON. A file must be new. Exit 0 means the requested checks passed, 1 means a check or data operation failed, and 2 indicates invalid use.
+The [runner](../factory/derivations/runner.py) builds the selected projects, [regenerates each input and certificate](../factory/derivations/sources.py) and runs its verifier. It compiles the emitted source with `--trust=0`, checks axiom dependencies, inspects the compiled terms and runs `leanchecker`. The statement, witness and library rule are checked against the existing certificate and profile reports. With `--check`, the full key set and each selected entry must match [the published record](derivations.json). The command accepts one or more project names and defaults to all 37. Omit `--out` to print JSON. A file must be new. Exit 0 means the requested checks passed, 1 means a check or data operation failed, and 2 indicates invalid use.
 
-There are 138 ordered input references across 123 results. The [24 primary cases](certificates.json) and [16 other individual cases](profiles.json) contribute 40. The [160 records](readback.json) for 24 paired commands contribute 83 more, retaining their original R numbers. The other 77 records exercise refusal paths and lack this successful command's proof structure. They remain in the readback experiment. Of the 123 entries here, 122 issued with exit 0. The wallet case `viem-blocked` issued evidence of a policy refusal with exit 1. All 123 verifiers exited 0.
+There are 178 ordered input references across 163 results. The [37 primary cases](certificates.json) and [16 other individual cases](profiles.json) contribute 53. The [206 records](readback.json) for 37 paired commands contribute 110 more, retaining their original R numbers. The other 96 records exercise refusal paths and lack this successful command's proof structure. They remain in the readback experiment. Of the 163 entries here, 162 issued with exit 0. The wallet case `viem-blocked` issued evidence of a policy refusal with exit 1. All 163 verifiers exited 0.
 
 | Compiled form | Count | What the auditor follows |
 | --- | ---: | --- |
-| `application` | 110 | The rule consumes the witness at a parameter of the required type. The applied rule gives the declared result. |
+| `application` | 150 | The rule consumes the witness at a parameter of the required type. The applied rule gives the declared result. |
 | `conjunct` | 4 | The first part of the wallet result contains this application. Other witness references are also recorded. |
 | `rewrite` | 3 | An observed output replaces a computation. Check the equality, its direction, the predicate, the instantiated rule and the public target. |
 | `decomposition` | 2 | Both Qwen results unpack a rule into three equalities. Check each rewrite at its own position before the closed arithmetic step. |

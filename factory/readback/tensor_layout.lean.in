@@ -1,0 +1,18 @@
+open Lean
+
+deriving instance Lean.ToJson for TensorLayout.Shape
+
+-- Export all bits, restoring any zero bytes at the high end of an image.
+private def physicalBytes (value width : Nat) : Json :=
+  let n := max width (value.log2 / 8 + 1)
+  toJson ((List.range n).map fun i => (value >>> (8 * i)) % 256)
+
+def exportRecord (t : TensorLayout.Trace) : Json :=
+  let live := t.shape.liveCount
+  let capacity := t.shape.size
+  Json.mkObj [("shape", toJson t.shape),
+    ("source", physicalBytes t.source live),
+    ("packed", physicalBytes t.packed capacity),
+    ("owners", physicalBytes t.owners (2 * capacity)),
+    ("offsets", physicalBytes t.offsets (2 * capacity)),
+    ("qdata", physicalBytes t.qdata (8 * live))]

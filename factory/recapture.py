@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from . import peft
 from .certificates import CASES, invoke, issue, kernel_audit, sha
 from .comparisons import EXTRA, compare
+from .industrial import BASELINE, STUDIES
 from .pair_cases import PAIRS
 from .paired import capture_pair
 from .related import related_source
@@ -56,7 +57,7 @@ PRIMARY = {
           for suffix in ("", "-bad")),
     ),
 }
-FILES = {**PRIMARY, **EXTRA}
+FILES = {**PRIMARY, **EXTRA, **{name: (BASELINE,) for name in STUDIES}}
 for spec in PAIRS.values():
     FILES[spec.project] += spec.files
 CORE = tuple(PRIMARY)
@@ -171,10 +172,8 @@ def recapture(root, venvs, project):
                 if report.get("verified") is not True or report["diff"]["mismatch_count"] != 90 * code:
                     raise Failure("Arrow writeback differs from its replay")
             proof = wine / "proof-aligned/Proof.lean"
-        else:
+        elif name not in STUDIES:
             raise Failure("missing recapture implementation")
-        if proof is None:
-            proof = issue(folder, case, [folder / path for path in case.files], work / "emit")
         pairs = {}
         for label, spec in PAIRS.items():
             if spec.project == name:
@@ -182,6 +181,16 @@ def recapture(root, venvs, project):
                 if proofs:
                     manifest["relatedSHA256"] = sha(related_source(label, spec, proofs).encode())
                 pairs[label] = manifest
+        if name in STUDIES:
+            # The four files come from one run. Issue on the newly acquired
+            # baseline, and compare the input both before and after replay.
+            label = name.removeprefix("lean-")
+            fresh = work / label / "fresh" / Path(BASELINE).name
+            match(BASELINE, fresh.read_bytes())
+            proof = issue(folder, case, [fresh], work / "emit")
+            match(BASELINE, fresh.read_bytes())
+        if proof is None:
+            proof = issue(folder, case, [folder / path for path in case.files], work / "emit")
         if compared.keys() != set(FILES[name]) or len(compared) != len(FILES[name]):
             raise Failure(f"incomplete comparisons for {name}")
         source = proof.read_bytes()
@@ -200,7 +209,8 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=2)
     scope = cli.add_mutually_exclusive_group()
-    scope.add_argument("--all", action="store_true", help="include all 24 comparisons and the Qwen CPU run")
+    scope.add_argument("--all", action="store_true", help="include all comparisons and the Qwen CPU run")
+    scope.add_argument("--industrial", action="store_true", help="only the industrial recording studies")
     scope.add_argument("--project", action="append", choices=NAMES,
                        help="only recapture this project, repeat to select several")
     cli.add_argument("--check", action="store_true", help="require the committed results for this selection")
@@ -213,8 +223,9 @@ def main():
                       OPENBLAS_NUM_THREADS="1", GLOO_SOCKET_IFNAME="lo")
     projects = {p.name: p for p in read_lock()}
     names = NAMES if args.all else CORE
-    if args.project:
-        names = tuple(name for name in NAMES if name in args.project)
+    selected = STUDIES if args.industrial else args.project
+    if selected:
+        names = tuple(name for name in NAMES if name in selected)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         jobs = [pool.submit(recapture, root, venvs, projects[name]) for name in names]
         result = dict(toolchain=TOOLCHAIN, projects=[job.result() for job in jobs])

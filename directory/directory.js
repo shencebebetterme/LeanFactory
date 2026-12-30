@@ -8,7 +8,7 @@ const params = new URLSearchParams(location.search);
 const ui = {
   en: params.get("lang") === "en",
   topic: "all", route: "", text: "",
-  active: new Map([["anvil",6],["scan",7],["branch",8]]).get(params.get("case")) ?? 5,
+  active: new Map([["anvil",6],["scan",7],["branch",8],["sync",9],["iceberg",10],["credit",11]]).get(params.get("case")) ?? 5,
   selected: new Set()
 };
 const t = (en, zh) => ui.en ? en : zh;
@@ -165,6 +165,46 @@ const cases = [
         t(" · Units ", " · 数量 ") + w.actual.units :
         t("Original transactions found ", "找回原交易 ") + w.originalsFound + " / " + w.slots),
     proof: data.base + "/blob/main/examples/Branch.lean"
+  },
+  {
+    name: ["Sync", "权重"],
+    title: ["Was the new release fully installed?", "版本号更新了，权重全部就位了吗？"],
+    min: 0, initial: 4, label: ["Token", "词元"], domain: data.industrial.sync,
+    legend: ["Version by token · In yellow, expected → loaded BF16 bits",
+             "按采样位置查看版本 · 黄色标出差异，发布值 → 实际加载值"],
+    key: d => d.word ? "diff" : "group",
+    mark: d => "v"+d.version,
+    format: d => d.word ?
+      "v"+d.version+" · rank "+d.word.rank+" · "+d.word.part+"["+d.word.row+","+d.word.col+"]  "+
+        d.word.expected+" → "+d.word.received :
+      "v"+d.version+t(" · Both projections match", " · 两个投影均一致"),
+    description: d => t("All "+d.outputs+" test outputs still match", "全部 "+d.outputs+" 项测试输出仍相同"),
+    proof: data.base+"/blob/main/examples/Rollout.lean"
+  },
+  {
+    name: ["Iceberg", "湖仓"],
+    title: ["Did a deleted row return?", "金额一样，被删的行又回来了吗？"],
+    min: 1, initial: 3, label: ["Read", "读取"], domain: data.industrial.lake,
+    legend: ["PyIceberg · Filter after scan / push down / push down",
+             "PyIceberg · 扫描后过滤 / 下推 / 下推"],
+    key: d => d.returned.length ? "diff" : "group",
+    mark: (_,i) => ["0.10.0","0.12.0","0.10.0"][i],
+    format: d => t("Positions ", "物理位置 ")+d.positions.join(", ")+t("  ·  Amounts ", "  ·  金额 ")+d.amounts.join(", "),
+    description: d => d.returned.length ?
+      t("Deleted position "+d.returned.join(", ")+" returned", "已删除的位置 "+d.returned.join("、")+" 再次出现") :
+      t("Opened "+d.masks+" delete file", "实际打开 "+d.masks+" 个删除文件"),
+    proof: project("lean-iceberg").certificate.profiles.find(r=>r.label==="iceberg").proofUrl
+  },
+  {
+    name: ["Credit", "入账"],
+    title: ["Both ledgers pass. Who paid each order?", "两套账都通过了，付款人对得上吗？"],
+    min: 1, initial: 3, label: ["Entry", "分录"], domain: data.industrial.payments,
+    legend: ["Same token · Original registry / swapped IDs", "同一代币 · 前两笔为原登记，后两笔互换订单编号"],
+    key: d => d.paidBy===d.expected ? "group" : "diff",
+    mark: d => d.order+" "+verdict(d.paidBy===d.expected),
+    format: d => t("Order ", "订单 ")+d.order+t("  ·  Credited ", "  ·  入账 ")+d.amount.toLocaleString("en-US"),
+    description: d => t("Expected ", "应付方 ")+d.expected.slice(0,6)+"…"+t("  ·  Paid by ", "  ·  实付方 ")+d.paidBy.slice(0,6)+"…",
+    proof: data.base+"/blob/main/examples/Credit.lean"
   }
 ];
 const inputs = cases.map(c => c.initial);
@@ -184,6 +224,8 @@ function inspect() {
 function renderExperiment() {
   const c = cases[ui.active];
   $("explore-title").textContent = pick(c.title);
+  const section = ui.active >= 9 ? "examples/industrial" : "integrations/README";
+  $("joint").href = data.base + "/blob/main/" + section + t(".md", ".zh-CN.md");
   $("case-link").textContent = t("Proof ↗", "证明 ↗");
   $("case-link").href = c.proof;
   Array.from($("steps").children).forEach((el,i) => {
@@ -418,7 +460,6 @@ function translate() {
   $("home").href = data.base;
   $("lab").href = t("index.html?lang=en","index.html");
   $("audit").href = data.base + "/tree/main/evidence";
-  $("joint").href = data.base + "/blob/main/integrations/" + t("README.md","README.zh-CN.md");
   $("stats").textContent = projects.length + t(" PROJECTS", " 个项目") + "   /   " +
     Object.keys(data.topics).length + t(" TOPICS", " 个主题") + "   /   LEAN " + data.version;
   renderExperiment();

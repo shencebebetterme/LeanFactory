@@ -4,7 +4,7 @@
 
 可按项目或命令查阅。每一项分别说明对输入直接核对的事实、应用库定理得到的推论，以及仍需信任的条件。链接指向锁定提交和审阅前提时所用的源码行。
 
-**64 条路径用到了 61 个不同的库定理。** 两个 Qwen 案例共用计数定理。钱包允许和拒绝两种情况共用一条回退规则。两份 MXFP4 证书用了同一转换请求的不同编码。64 个起始案例按参数顺序共有 79 次输入引用，涉及 78 份不同的文件。[123 份编译后的证明记录](derivations.json)还包含其他实测记录与派生输入。
+**90 条路径用到了 74 个不同的库定理。** 两个 Qwen 案例共用计数定理。新增工业案例中，每个项目都对基准样本和另外两份成功记录使用同一条规则。各起始案例按参数顺序共有 105 次输入引用，涉及 104 份不同的文件。[163 份编译后的证明记录](derivations.json)还包含其他实测记录与派生输入。
 
 直接比对可以确立一次运行的等式。投影有时只取出已验证命题中的一项。若要判断是否支持更强的说法，应把对应定义和最终定理放在一起读。内核检查形式命题，运行时事件与记录值之间的对应仍需实测证据。
 
@@ -34,6 +34,19 @@
 | [lean-crypto-tactics](#lean-crypto-tactics) | [pixels](#pixels) |
 | [lean-ml-dsa-codec](#lean-ml-dsa-codec) | [public-transfer](#public-transfer) |
 | [lean-ml-kem-ntt](#lean-ml-kem-ntt) | [vectored](#vectored) |
+| [lean-weight-sync](#lean-weight-sync) | [weight-sync](#weight-sync) |
+| [lean-iceberg](#lean-iceberg) | [iceberg](#iceberg) |
+| [lean-stablecoin-ledger](#lean-stablecoin-ledger) | [stablecoin-ledger](#stablecoin-ledger) |
+| [lean-kv-cache](#lean-kv-cache) | [kv-cache](#kv-cache) |
+| [lean-tensor-layout](#lean-tensor-layout) | [tensor-layout](#tensor-layout) |
+| [lean-ai-metering](#lean-ai-metering) | [ai-metering](#ai-metering) |
+| [lean-nccl-trace](#lean-nccl-trace) | [nccl-trace](#nccl-trace) |
+| [lean-cctp](#lean-cctp) | [cctp](#cctp) |
+| [lean-async-nav](#lean-async-nav) | [async-nav](#async-nav) |
+| [lean-paid-inference](#lean-paid-inference) | [paid-inference](#paid-inference) |
+| [lean-cdc](#lean-cdc) | [cdc](#cdc) |
+| [lean-fix](#lean-fix) | [fix](#fix) |
+| [lean-rosbag](#lean-rosbag) | [rosbag](#rosbag) |
 
 ## 复验一个结果
 
@@ -555,3 +568,211 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 - **已核前提** (`VectoredReplay.checked`) 检查器给 800 字节载荷加上两字节大端长度头，逐次核对写入偏移、向量和返回计数。独立读回的文件须等于实际写入的字节，每次读取还须符合剩余文件长度、缓冲区容量和未用区标记。
 - **推论** (`VectoredReplay.result`) 对调用前缀归纳可得每段已传输字节都与原帧相应位置一致。由此推出文件和读回结果都等于整帧，解帧会恢复原载荷并保留任意后续字节。
 - **边界** 信任 Linux 调用记录和字节解析。模型只覆盖单个普通文件上的顺序成功读写，未用区标记仅说明最终字节值。
+
+## lean-weight-sync
+
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 对一版投影的 64 个 BF16 字，核对两个进程的融合缓冲区和这段采样区间。
+- **推论** (`Replay.result`) 按进程和块内偏移划分行，推出行的唯一归属和源矩阵的逐项还原。由连续区间得到每个已记录 token 位置的版本归属。
+- **边界** 限 CPU 工作进程和给定融合投影。信任训练端的字、进程顺序与前向采集，未覆盖未观测的层或 GPU 执行。
+
+### weight-sync
+
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 核对两次发布、进程确认、本地 gate 与 up 切片以及采样区间。探针只覆盖给定输入。
+- **推论** (`Replay.result`) 按进程和块内偏移划分行，推出行的唯一归属和源矩阵的逐项还原。由连续区间得到每个已记录 token 位置的版本归属。
+- **边界** 限 CPU 工作进程和给定融合投影。信任训练端的字、进程顺序与前向采集，未覆盖未观测的层或 GPU 执行。
+
+## lean-iceberg
+
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 在快照 303 中核对文件序号、后续提交的位置删除、扫描计划、完整返回结果与有序页面。
+- **推论** (`Replay.result`) 全量扫描按含重复次数的排列等价，同时符合任务计划和快照规则。按物理行身份排序后，页面必须逐项等于对应前缀。
+- **边界** 限指定快照与谓词，信任清单和 Parquet 解码所得的原始行号。未覆盖等值删除和并发提交。
+
+### iceberg
+
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 快照 202 中，数据文件和位置删除的序号相同。把加载的删除标记、全量命中和两行首页与独立文件清单及 DuckDB 观测核对。
+- **推论** (`Replay.result`) 全量扫描按含重复次数的排列等价，同时符合任务计划和快照规则。按物理行身份排序后，页面必须逐项等于对应前缀。
+- **边界** 限指定快照与谓词，信任清单和 Parquet 解码所得的原始行号。未覆盖等值删除和并发提交。
+
+## lean-stablecoin-ledger
+
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 策略要求一次确认，核对两笔达标转账、一个原子批次和两个已记账余额。通知列表可以为空。
+- **推论** (`Replay.result`) 核对重复出现的区块哈希对应同一内容。对各次提交归纳，保留上次达标行和累计分录。撤销离开的行并加入新行后，按任意日志和订单筛选的净额都一致，已移除日志净额为零。
+- **边界** 本地测试代币与 SQLite 分录。信任给定规范链、账户登记与采集结果，未证明链的最终性或银行结算。
+
+### stablecoin-ledger
+
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 按两次确认策略检查五个历史截面，涉及重复通知、替换区块和部分退款。逐批核对 SQLite 已提交分录与达标集合的变化。
+- **推论** (`Replay.result`) 核对重复出现的区块哈希对应同一内容。对各次提交归纳，保留上次达标行和累计分录。撤销离开的行并加入新行后，按任意日志和订单筛选的净额都一致，已移除日志净额为零。
+- **边界** 本地测试代币与 SQLite 分录。信任给定规范链、账户登记与采集结果，未证明链的最终性或银行结算。
+
+## lean-kv-cache
+
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 在版本 7 下检查一次分叉、两次释放和随后的前缀命中，核对三次运行的物理读写和页租约。
+- **推论** (`Replay.result`) 逐次将前向过程读到的投影维度与权重字对照声明，并回放各段前缀，证明每个事件在当时的状态下合法。沿复用页回溯到写入者，得到相同版本、适配器与前缀。加载后的首次运行不能沿用旧前缀。
+- **边界** 对 CPU 缓存记录应用版本隔离策略。信任块访问记录与版本分配，未判断模型质量或未采集的设备读写。
+
+### kv-cache
+
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 跟踪清空缓存以及从版本 7 到 8 的切换。检查三次运行的适配器、当前版本与缓存页历史是否相容。
+- **推论** (`Replay.result`) 逐次将前向过程读到的投影维度与权重字对照声明，并回放各段前缀，证明每个事件在当时的状态下合法。沿复用页回溯到写入者，得到相同版本、适配器与前缀。加载后的首次运行不能沿用旧前缀。
+- **边界** 对 CPU 缓存记录应用版本隔离策略。信任块访问记录与版本分配，未判断模型质量或未采集的设备读写。
+
+## lean-tensor-layout
+
+[`TensorLayout.sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout/Audit.lean#L66) · [`baseline.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 对两个 128 × 64 矩阵，在行数刚好填满分块时核对每个缩放因子的地址与字节。
+- **推论** (`Replay.result`) 对每个物理槽求逆得到覆盖范围内的逻辑坐标。代回正向地址后，范围内各槽的字节及来源都符合要求，包括填充位置。
+- **边界** 核对主机端布局与给定缩放值，信任操作数和形状的选择。未执行 GPU 内核，未证明数值误差界或任一库有普遍缺陷。
+
+### tensor-layout
+
+[`TensorLayout.sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout/Audit.lean#L66) · [`good.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 对两个 96 × 64 矩阵，在 1,024 字节的物理布局中核对 768 个缩放组及其填充。
+- **推论** (`Replay.result`) 对每个物理槽求逆得到覆盖范围内的逻辑坐标。代回正向地址后，范围内各槽的字节及来源都符合要求，包括填充位置。
+- **边界** 核对主机端布局与给定缩放值，信任操作数和形状的选择。未执行 GPU 内核，未证明数值误差界或任一库有普遍缺陷。
+
+## lean-ai-metering
+
+[`AIMetering.sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering/Model.lean#L164) · [`baseline.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 核对一次已交付的调用，按给定的服务商费率和零售费率以整数纳美元分别计价。
+- **推论** (`Replay.result`) 由尝试编号的唯一性与收费行出现次数相同，推出每次物理尝试对应一笔成本，且每个已交付请求恰好扣一次款，未交付请求不扣款。两项合计随之成立。
+- **边界** 本地流式请求与固定费率。信任服务商用量和请求登记，缺失用量不能推出零成本。未触及真实客户账单。
+
+### ai-metering
+
+[`AIMetering.sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering/Model.lean#L164) · [`good.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 核对三次尝试，其中一次中断的流没有最终用量事件。检查服务商明细、重试关联和租户扣款。若缺失相应的服务商明细，该次尝试仍待核实。
+- **推论** (`Replay.result`) 由尝试编号的唯一性与收费行出现次数相同，推出每次物理尝试对应一笔成本，且每个已交付请求恰好扣一次款，未交付请求不扣款。两项合计随之成立。
+- **边界** 本地流式请求与固定费率。信任服务商用量和请求登记，缺失用量不能推出零成本。未触及真实客户账单。
+
+## lean-nccl-trace
+
+[`NCCLTrace.sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L92) · [`baseline.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 把一个双进程集合通信与两个梯度桶对应，核对每个槽的参数及偏移、输入字和归约字。
+- **推论** (`Replay.result`) 对任意记录坐标，由槽位一致和组成员齐全，把通信缓冲区的求和转为按参数名的求和。在指定精确网格上，归约结果乘以组大小即为该和。
+- **边界** 限 CPU Gloo 实测操作与参数元数据。假定采集和参数标识可信，未证明 GPU 执行、通信进度或 NCCL 实现。
+
+### nccl-trace
+
+[`NCCLTrace.sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L92) · [`good.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 检查成员有交集的两个进程组。先按通信键、组成员、大小和有序参数槽对齐梯度桶，再检查归约。
+- **推论** (`Replay.result`) 对任意记录坐标，由槽位一致和组成员齐全，把通信缓冲区的求和转为按参数名的求和。在指定精确网格上，归约结果乘以组大小即为该和。
+- **边界** 限 CPU Gloo 实测操作与参数元数据。假定采集和参数标识可信，未证明 GPU 执行、通信进度或 NCCL 实现。
+
+## lean-cctp
+
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 核对一笔零实收费的标准转账，从源端扣减跟踪到目标测试代币余额和商户入账。
+- **推论** (`Replay.result`) 用唯一性和排列关系证明每次销毁都对应唯一回执和分录。逐笔的费用分解推出扣减总额等于入账总额加实收费用。
+- **边界** 限本地 EVM 合约和测试资产。信任域配置、事件采集与外部证明，未核验链共识或认证公共交易。
+
+### cctp
+
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`good.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 两笔不同的销毁对应两笔相等的铸造净额。核对消息体、实收费用、确认等级、订单号、nonce 和余额变化。
+- **推论** (`Replay.result`) 用唯一性和排列关系证明每次销毁都对应唯一回执和分录。逐笔的费用分解推出扣减总额等于入账总额加实收费用。
+- **边界** 限本地 EVM 合约和测试资产。信任域配置、事件采集与外部证明，未核验链共识或认证公共交易。
+
+## lean-async-nav
+
+[`AsyncNAV.sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L10) · [`baseline.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 检查一笔申购和一笔赎回的期初余额、结算估值、请求及领取时发生的转移。
+- **推论** (`Replay.result`) 原轮次估值决定每笔向下取整的分配。对各轮等式求和，推出现金、份额与计入重估后资产的平衡关系，并给出舍入余量上界。
+- **边界** 本地 EVM 与测试代币。信任给定资产估值、合约身份与转移记录。未对底层资产组合定价或证明偿付能力。
+
+### async-nav
+
+[`AsyncNAV.sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L10) · [`good.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 检查两轮、四笔申购和四笔赎回。核对账上轮次与原结算轮次，并计入留存现金和份额。
+- **推论** (`Replay.result`) 原轮次估值决定每笔向下取整的分配。对各轮等式求和，推出现金、份额与计入重估后资产的平衡关系，并给出舍入余量上界。
+- **边界** 本地 EVM 与测试代币。信任给定资产估值、合约身份与转移记录。未对底层资产组合定价或证明偿付能力。
+
+## lean-paid-inference
+
+[`PaidInference.sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L25) · [`baseline.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 对固定价格的服务，核对一次支付意图、授权、实际结算、存储的执行结果和流式应答。
+- **推论** (`Replay.result`) 通过任务和结算标识把每份已完成响应对应到自身保存的结果。实收金额可按已交付和待交付意图分解，因此通过的记录仍可能含有未交付任务。
+- **边界** 本地 HTTP、EVM 测试代币和 CPU 推理模型。信任授权校验、事件采集与任务标识。未使用真实资金，未验证模型准确率。
+
+### paid-inference
+
+[`PaidInference.sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L25) · [`good.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 跟踪两个任务、四次授权和流中断。把已付费任务及保存的推理结果与恢复后交付的响应逐一匹配。
+- **推论** (`Replay.result`) 通过任务和结算标识把每份已完成响应对应到自身保存的结果。实收金额可按已交付和待交付意图分解，因此通过的记录仍可能含有未交付任务。
+- **边界** 本地 HTTP、EVM 测试代币和 CPU 推理模型。信任授权校验、事件采集与任务标识。未使用真实资金，未验证模型准确率。
+
+## lean-cdc
+
+[`CDC.sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L247) · [`baseline.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 在库存键变换后，对照源端事务核验初始物化结果以及连续三次提交。
+- **推论** (`Replay.result`) 按投递序列归纳，把游标关联到源事务前缀。新提交对应精确的写入次数。重发提交必须保持上个完整截面，且不触发任何写入。
+- **边界** 限一条 pgoutput 流及给定事务边界、键映射、落表截面和写入记录。信任解码与记录完整性，未覆盖任意 SQL 或主备切换。
+
+### cdc
+
+[`CDC.sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L247) · [`good.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 提交 2 的检查点之后，服务器在提交 3 前重发提交 1、2。逐次核对独立读取的落表状态和触发写入次数。
+- **推论** (`Replay.result`) 按投递序列归纳，把游标关联到源事务前缀。新提交对应精确的写入次数。重发提交必须保持上个完整截面，且不触发任何写入。
+- **边界** 限一条 pgoutput 流及给定事务边界、键映射、落表截面和写入记录。信任解码与记录完整性，未覆盖任意 SQL 或主备切换。
+
+## lean-fix
+
+[`FIX.sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX/Model.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 跟踪委托确认和单笔成交，逐帧核对报告标识、数量与账上成交总额。
+- **推论** (`Replay.result`) 在任意截面由已接受的前缀还原有效成交。重发应保持原有账本且没有新回调，更正必须撤销其引用的那笔成交。
+- **边界** 合成 FIX 会话与本地 SQLite 账本。信任报文解析、会话与回调记录，未覆盖所有订单类型或交易所撮合引擎。
+
+### fix
+
+[`FIX.sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX/Model.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 检查七帧会话中的更正和重发。将仍有效的成交编号集合与独立记录的回调及账本核对。
+- **推论** (`Replay.result`) 在任意截面由已接受的前缀还原有效成交。重发应保持原有账本且没有新回调，更正必须撤销其引用的那笔成交。
+- **边界** 合成 FIX 会话与本地 SQLite 账本。信任报文解析、会话与回调记录，未覆盖所有订单类型或交易所撮合引擎。
+
+## lean-rosbag
+
+[`ROSBag.sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L34) · [`baseline.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/baseline.json)
+
+- **已核前提** (`Replay.checked`) 在时间戳各不相同的 ROS 2 记录里对照 SQLite 原始顺序和 MCAP 回放，逐点核验传输、报告读数与源标定。
+- **推论** (`Replay.result`) 分别在两种顺序中还原最后一个匹配的位姿，证明其编号、时间戳和各次读数相符。不改变必要关联的独立消息可以重排。
+- **边界** 限给定同时间戳策略与合成测量点、变换消息。信任 CDR 解码、话题标识与采集。不涉及物理标定或机器人控制。
+
+### rosbag
+
+[`ROSBag.sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L34) · [`good.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/good.json)
+
+- **已核前提** (`Replay.checked`) 跟踪两个传感器在同一时间戳的记录经过 MCAP 转换后的顺序。按给定并列策略，测量点须使用最近适用的变换。
+- **推论** (`Replay.result`) 分别在两种顺序中还原最后一个匹配的位姿，证明其编号、时间戳和各次读数相符。不改变必要关联的独立消息可以重排。
+- **边界** 限给定同时间戳策略与合成测量点、变换消息。信任 CDR 解码、话题标识与采集。不涉及物理标定或机器人控制。

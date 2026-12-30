@@ -1,6 +1,6 @@
 # 定理实际使用了哪份证据？
 
-[English](DERIVATIONS.md) · [逐项审阅前提](PREMISES.zh-CN.md) · [123 条记录](derivations.json) · [从证书读回输入](READBACK.zh-CN.md) · [改变输入](VARIANTS.zh-CN.md)
+[English](DERIVATIONS.md) · [逐项审阅前提](PREMISES.zh-CN.md) · [163 条记录](derivations.json) · [从证书读回输入](READBACK.zh-CN.md) · [改变输入](VARIANTS.zh-CN.md)
 
 [这组小例子](../tests/derivations/FactoryReplay.lean)里，`pairSelect` 先构造了一对证明，第一份应用了库定理，最后却返回第二份。`pairLive` 返回第一份。两者证明了同一个真等式，都通过内核检查。只有后者通过登记的见证得到了结果。
 
@@ -28,13 +28,13 @@ python3 -S -m factory.derivations --root .. --jobs 4 --check --out "$out/routes.
 cmp evidence/derivations.json "$out/routes.json"
 ```
 
-[复验程序](../factory/derivations/runner.py)构建所选项目，[从锁定输入重新生成证书](../factory/derivations/sources.py)，并调用相应的验证器。它用 `--trust=0` 编译签发的源码，核对公理依赖，检查编译后的证明项，再运行 `leanchecker`。程序还会把结论、见证和库定理的类型与已有报告逐一比对。开启 `--check` 后，[发布记录](derivations.json)必须包含完整的键集合，每个选中条目也必须匹配。可以指定一个或多个项目，默认运行全部 24 项。省略 `--out` 时向标准输出写入 JSON，指定文件时请使用新路径。退出 0 表示所选检查通过，1 表示检查或数据操作失败，2 表示用法错误。
+[复验程序](../factory/derivations/runner.py)构建所选项目，[从锁定输入重新生成证书](../factory/derivations/sources.py)，并调用相应的验证器。它用 `--trust=0` 编译签发的源码，核对公理依赖，检查编译后的证明项，再运行 `leanchecker`。程序还会把结论、见证和库定理的类型与已有报告逐一比对。开启 `--check` 后，[发布记录](derivations.json)必须包含完整的键集合，每个选中条目也必须匹配。可以指定一个或多个项目，默认运行全部 37 项。省略 `--out` 时向标准输出写入 JSON，指定文件时请使用新路径。退出 0 表示所选检查通过，1 表示检查或数据操作失败，2 表示用法错误。
 
-共 123 个结果，按参数顺序记录了 138 次输入引用。[24 个主案例](certificates.json)和[16 个单项补充案例](profiles.json)贡献 40 份。其余 83 份来自 24 条配对命令的 [160 份输入](readback.json)，保留原来的 R 编号。另 77 份触发拒绝，不具备相同的通过证明结构，仍参加读回实验。123 份中有 122 份签发时退出 0。钱包的 `viem-blocked` 在策略拒绝时退出 1，并为这次拒绝签发证据。123 次复验均退出 0。
+共 163 个结果，按参数顺序记录了 178 次输入引用。[37 个主案例](certificates.json)和[16 个单项补充案例](profiles.json)贡献 53 份。其余 110 份来自 37 条配对命令的 [206 份输入](readback.json)，保留原来的 R 编号。另 96 份触发拒绝，不具备相同的通过证明结构，仍参加读回实验。163 份中有 162 份签发时退出 0。钱包的 `viem-blocked` 在策略拒绝时退出 1，并为这次拒绝签发证据。163 次复验均退出 0。
 
 | 编译后的形式 | 数量 | 具体核对内容 |
 | --- | ---: | --- |
-| `application` | 110 | 库定理在指定类型的参数位置使用见证，代入后得到公开结论。 |
+| `application` | 150 | 库定理在指定类型的参数位置使用见证，代入后得到公开结论。 |
 | `conjunct` | 4 | 钱包结论的第一项包含上述应用，同时记录其他见证引用的位置。 |
 | `rewrite` | 3 | 用观测输出替换计算值，核对等式、方向、谓词、代入后的库定理以及公开目标。 |
 | `decomposition` | 2 | 两份 Qwen 证明都拆出三个等式，逐一核对改写位置，再交给内核核对剩余的闭合算术。 |

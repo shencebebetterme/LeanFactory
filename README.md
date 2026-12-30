@@ -1,10 +1,10 @@
 # LeanFactory
 
-[中文](README.zh-CN.md) · [Projects](#browse-by-topic) · [Joint experiments](#joint-experiments) · [Run guide](PROJECTS.md) · [Research (中文)](DIRECTIONS.zh-CN.md) · [Apache-2.0](LICENSE)
+[中文](README.zh-CN.md) · [Projects](#browse-by-topic) · [Joint experiments](#joint-experiments) · [Run guide](PROJECTS.md) · [Research (中文)](DIRECTIONS.zh-CN.md) · [Apache-2.0](LICENSE) · [13 industrial cases](examples/industrial.md)
 
 <!-- begin generated directory -->
 
-**24 Lean 4 libraries** for AI infrastructure, data pipelines, Ethereum and cryptographic implementations. [Replay 64 checks locally](evidence/README.md).
+**37 Lean 4 libraries** for AI infrastructure, data pipelines, Ethereum and cryptographic implementations. [Replay 90 checks locally](evidence/README.md).
 
 > **Both DataFusion queries scanned 11 rows. One missed row ID 3.**
 
@@ -32,7 +32,7 @@ python3 factory.py --root ../one-checkout \
 
 ## Browse by topic
 
-[Training & teaching](#training--teaching) · [Data & weights](#data--weights) · [Inference & compilers](#inference--compilers) · [Wallets & Web3](#wallets--web3) · [Implementation correctness](#implementation-correctness)
+[Training & teaching](#training--teaching) · [Data & weights](#data--weights) · [Inference & compilers](#inference--compilers) · [Wallets & Web3](#wallets--web3) · [Storage, billing & industrial data](#storage,-billing--industrial-data) · [Implementation correctness](#implementation-correctness)
 
 Each project compares [two accepted inputs and one rejection](evidence/COMPARISONS.md). Open a project for a walkthrough, **Input** for the rejected record or **Scope** for the assumptions.
 
@@ -45,6 +45,8 @@ Each project compares [two accepted inputs and one rejection](evidence/COMPARISO
 | **[lean-seq-packing](https://github.com/shencebebetterme/lean-seq-packing/tree/cd3bff7443a3f9d7897119067fc2aaa8f0211a97)**<br>[Run](PROJECTS.md#lean-seq-packing) · [Input](https://github.com/shencebebetterme/lean-seq-packing/blob/cd3bff7443a3f9d7897119067fc2aaa8f0211a97/examples/kv/stale.json) · [Scope](evidence/PREMISES.md#kv-decode) | **Follow Llama DynamicCache through left padding, a row swap, chunked decoding and compaction.**<br>Skipping the last layer's swap changes 40 of 80 logits but preserves all ten greedy choices. |
 | **[lean-lora](https://github.com/shencebebetterme/lean-lora/tree/875e25e44dca918b471f59b521c8c7cc9a35cdc0)**<br>[Run](PROJECTS.md#lean-lora) · [Input](https://github.com/shencebebetterme/lean-lora/blob/875e25e44dca918b471f59b521c8c7cc9a35cdc0/examples/mixed-bad.json) · [Scope](evidence/PREMISES.md#mixed) | **Check PEFT mixed adapters and the active stack on one linear layer.**<br>Two misrouted rows preserve all 60 measured outputs. A basis input separates the rational maps, giving 3/2 versus 7/2. |
 | **[lean-resharding](https://github.com/shencebebetterme/lean-resharding/tree/3a463d860c070260e4dcf848d63b313bfe4921a6)**<br>[Run](PROJECTS.md#lean-resharding) · [Input](https://github.com/shencebebetterme/lean-resharding/blob/3a463d860c070260e4dcf848d63b313bfe4921a6/examples/continuation/rng-drift.json) · [Scope](evidence/PREMISES.md#continuation) | **Resume a materialized sampler, CPU dropout, StepLR and AdamW under shared deterministic operations.**<br>One stray random draw changes all 17 updated values on the first step. |
+| **[lean-weight-sync](https://github.com/shencebebetterme/lean-weight-sync/tree/1bcc569654850e805458f6e7bcb3c18fe351507b)**<br>[Run](PROJECTS.md#lean-weight-sync) · [Input](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/bad.json) · [Scope](evidence/PREMISES.md#weight-sync) | **Follow BF16 gate and up projections from training through tensor-parallel loading to sampling.**<br>One rank retains part of the previous release despite a new version label. |
+| **[lean-nccl-trace](https://github.com/shencebebetterme/lean-nccl-trace/tree/36139c6dce4747c8015063c5dee66378bed0d176)**<br>[Run](PROJECTS.md#lean-nccl-trace) · [Input](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/bad.json) · [Scope](evidence/PREMISES.md#nccl-trace) | **Compare PyTorch Flight Recorder collectives with DDP gradient bucket membership.**<br>Changing the parameter order on one rank moves gradients between parameters. Both sums are 40. |
 
 ### Data & weights
 
@@ -65,6 +67,8 @@ Each project compares [two accepted inputs and one rejection](evidence/COMPARISO
 | **[lean-quantization](https://github.com/shencebebetterme/lean-quantization/tree/a879c06724a2625516683b784b7ccac313d7aac3)**<br>[Run](PROJECTS.md#lean-quantization) · [Input](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/omitted.json) · [Scope](evidence/PREMISES.md#qdq-axis) | **Check ONNX per-axis INT8 QDQ across Transpose.**<br>Omitting the new axis changes 12 of 18 codes while every calibration output agrees. A second input exposes seven changed values in ORT CPU. |
 | **[lean-quant-audit](https://github.com/shencebebetterme/lean-quant-audit/tree/f0189bc9d044d8d8f13e84469170fe7aa7c205be)**<br>[Run](PROJECTS.md#lean-quant-audit) · [Input](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni-bad-count.json) · [Scope](evidence/PREMISES.md#vnni) | **Check both VNNI accumulators against a packed U8 × S8 projection and compare with ONNX Runtime CPU.**<br>Counting 37 logical bytes instead of 48 physical bytes in the cross term adds 21,131 to the result. |
 | **[lean-moe-routing](https://github.com/shencebebetterme/lean-moe-routing/tree/1dfb99c121947d89104201c2a5a2b1c347bb621e)**<br>[Run](PROJECTS.md#lean-moe-routing) · [Input](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers-bad.json) · [Scope](evidence/PREMISES.md#workers) | **Check each expert's local inputs, weights and ReLU activations against an integer reference.**<br>A wrong read survives three Gloo exchanges and leaves every combined value unchanged. |
+| **[lean-kv-cache](https://github.com/shencebebetterme/lean-kv-cache/tree/39d346822e029fb05160fdc11a0cf902d68f9551)**<br>[Run](PROJECTS.md#lean-kv-cache) · [Input](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/bad.json) · [Scope](evidence/PREMISES.md#kv-cache) | **Check which release populated each physical page read during a Llama prefix hit.**<br>A masked weight change leaves the logits unchanged even when the request reads a stale prefix. |
+| **[lean-tensor-layout](https://github.com/shencebebetterme/lean-tensor-layout/tree/63251338b9d0fa69a773517a5e3f7480ca70e58d)**<br>[Run](PROJECTS.md#lean-tensor-layout) · [Input](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/bad.json) · [Scope](evidence/PREMISES.md#tensor-layout) | **Compare TorchAO NVFP4 scale bytes with the batched addresses reported by CUTLASS.**<br>Flattening matrices before padding can preserve the byte count while moving the second batch's scales. |
 
 ### Wallets & Web3
 
@@ -76,6 +80,20 @@ Each project compares [two accepted inputs and one rejection](evidence/COMPARISO
 | **[lean-agent-payments](https://github.com/shencebebetterme/lean-agent-payments/tree/d0be7ae8690969621a36015470974f78eb755cb9)**<br>[Run](PROJECTS.md#lean-agent-payments) · [Input](https://github.com/shencebebetterme/lean-agent-payments/blob/d0be7ae8690969621a36015470974f78eb755cb9/examples/settlement-duplicate.json) · [Scope](evidence/PREMISES.md#settlement-retry) | **Check both SQLite journals after each process exit.**<br>A retry after a split commit records 103 cents against 74 reserved and a 100-cent cap. These are local test balances. |
 | **[lean-erc-vaults](https://github.com/shencebebetterme/lean-erc-vaults/tree/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432)**<br>[Run](PROJECTS.md#lean-erc-vaults) · [Input](https://github.com/shencebebetterme/lean-erc-vaults/blob/7e46af4df9fb794a7af451ad9e8e66d4a4c6c432/examples/custody-double-refund.evm.json) · [Scope](evidence/PREMISES.md#custody) | **Reconcile all 22 prefixes of a Centrifuge deposit and cancellation with token transfers.**<br>A test escrow duplicates a refund while the token supply still balances. |
 | **[lean-eth-requests](https://github.com/shencebebetterme/lean-eth-requests/tree/55da2831869fc86c88d838c9ef527ea38a32caf7)**<br>[Run](PROJECTS.md#lean-eth-requests) · [Input](https://github.com/shencebebetterme/lean-eth-requests/blob/55da2831869fc86c88d838c9ef527ea38a32caf7/examples/fork-stale.json) · [Scope](evidence/PREMISES.md#request-fork) | **Revert and replay a Prague queue in EthereumJS.**<br>Reusing a cached source for slot 3 cites orphan block 20 instead of 30, even with identical EVM log, return and live storage bytes. |
+| **[lean-stablecoin-ledger](https://github.com/shencebebetterme/lean-stablecoin-ledger/tree/2bdce568e025b35701201ef26a9be06e42b82b1c)**<br>[Run](PROJECTS.md#lean-stablecoin-ledger) · [Input](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/bad.json) · [Scope](evidence/PREMISES.md#stablecoin-ledger) | **Reconcile ERC-20 receipts with merchant accounts across a fork, retries and a refund.**<br>Matching deposits by amount alone credits the wrong order while preserving the total. |
+| **[lean-cctp](https://github.com/shencebebetterme/lean-cctp/tree/916e4856c402afbc9e358824a4958af91d1acc14)**<br>[Run](PROJECTS.md#lean-cctp) · [Input](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/bad.json) · [Scope](evidence/PREMISES.md#cctp) | **Follow CCTP v2 messages from a source burn to the destination mint and net posting.**<br>Two equal net amounts leave the total unchanged when the wrong message is used for an order. |
+| **[lean-async-nav](https://github.com/shencebebetterme/lean-async-nav/tree/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba)**<br>[Run](PROJECTS.md#lean-async-nav) · [Input](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/bad.json) · [Scope](evidence/PREMISES.md#async-nav) | **Reconcile subscription and redemption requests with Lagoon settlement epochs and vault cash flows.**<br>Looking up the latest valuation at claim time misattributes four requests even though the recipients, amounts and balances all agree. |
+| **[lean-paid-inference](https://github.com/shencebebetterme/lean-paid-inference/tree/b0f3680049bac3fb5923e46874380de56a51efb1)**<br>[Run](PROJECTS.md#lean-paid-inference) · [Input](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/bad.json) · [Scope](evidence/PREMISES.md#paid-inference) | **Reconcile x402 authorizations and settlements with ONNX executions and streamed responses.**<br>A client retries two paid jobs after disconnecting. Both charges are correct, but the recovered streams return the results of the opposite jobs. |
+
+### Storage, billing & industrial data
+
+| Project | What to check and what the recording revealed |
+|---|---|
+| **[lean-iceberg](https://github.com/shencebebetterme/lean-iceberg/tree/8b7da2bc31a2e26d07a694e6f38279d18d8f305c)**<br>[Run](PROJECTS.md#lean-iceberg) · [Input](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/bad.json) · [Scope](evidence/PREMISES.md#iceberg) | **Check Iceberg v2 position deletes against source Parquet file identities and positions.**<br>Pushing a filter into PyIceberg 0.10.0 changes the first two positions from 3, 4 to 2, 3. Both pages contain the values 8, 8. |
+| **[lean-ai-metering](https://github.com/shencebebetterme/lean-ai-metering/tree/dff0571be71dc0d352cfb8c7a926c517c71f2615)**<br>[Run](PROJECTS.md#lean-ai-metering) · [Input](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/bad.json) · [Scope](evidence/PREMISES.md#ai-metering) | **Match streaming attempts and usage to customer charges after an interrupted response.**<br>An incorrect join preserves the invoice total but assigns charges to the wrong tenant. |
+| **[lean-cdc](https://github.com/shencebebetterme/lean-cdc/tree/8538ff70c57351a2916b2fbd23fd24515c1a7219)**<br>[Run](PROJECTS.md#lean-cdc) · [Input](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/bad.json) · [Scope](evidence/PREMISES.md#cdc) | **Reconcile PostgreSQL logical replication with the transformed inventory after each delivery.**<br>Replaying an old commit changes two tenants' stocks from 30 and 70 to 50 and 50. The total stays 105 and the final tables agree. |
+| **[lean-fix](https://github.com/shencebebetterme/lean-fix/tree/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c)**<br>[Run](PROJECTS.md#lean-fix) · [Input](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/bad.json) · [Scope](evidence/PREMISES.md#fix) | **Trace FIX execution corrections and resends from QuickFIX/J to a booking ledger.**<br>A correction removes fill 7001 instead of 7002. Final quantity 10 and gross value 10,900 in hundredths still agree. |
+| **[lean-rosbag](https://github.com/shencebebetterme/lean-rosbag/tree/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38)**<br>[Run](PROJECTS.md#lean-rosbag) · [Input](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/bad.json) · [Scope](evidence/PREMISES.md#rosbag) | **Check calibration identity when replaying ROS 2 recordings from SQLite through MCAP.**<br>Sorting ties by topic assigns point 6 to transform 1 instead of 5. All five world readings remain equal. |
 
 ### Implementation correctness
 
@@ -88,6 +106,7 @@ Each project compares [two accepted inputs and one rejection](evidence/COMPARISO
 <details>
 <summary>Reading routes</summary>
 
+- **Replay framework, storage and ledger handoffs** · `industrial`<br>[weight-sync](https://github.com/shencebebetterme/lean-weight-sync/tree/1bcc569654850e805458f6e7bcb3c18fe351507b) → [iceberg](https://github.com/shencebebetterme/lean-iceberg/tree/8b7da2bc31a2e26d07a694e6f38279d18d8f305c) → [stablecoin-ledger](https://github.com/shencebebetterme/lean-stablecoin-ledger/tree/2bdce568e025b35701201ef26a9be06e42b82b1c) → [kv-cache](https://github.com/shencebebetterme/lean-kv-cache/tree/39d346822e029fb05160fdc11a0cf902d68f9551) → [tensor-layout](https://github.com/shencebebetterme/lean-tensor-layout/tree/63251338b9d0fa69a773517a5e3f7480ca70e58d) → [ai-metering](https://github.com/shencebebetterme/lean-ai-metering/tree/dff0571be71dc0d352cfb8c7a926c517c71f2615) → [nccl-trace](https://github.com/shencebebetterme/lean-nccl-trace/tree/36139c6dce4747c8015063c5dee66378bed0d176) → [cctp](https://github.com/shencebebetterme/lean-cctp/tree/916e4856c402afbc9e358824a4958af91d1acc14) → [async-nav](https://github.com/shencebebetterme/lean-async-nav/tree/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba) → [paid-inference](https://github.com/shencebebetterme/lean-paid-inference/tree/b0f3680049bac3fb5923e46874380de56a51efb1) → [cdc](https://github.com/shencebebetterme/lean-cdc/tree/8538ff70c57351a2916b2fbd23fd24515c1a7219) → [fix](https://github.com/shencebebetterme/lean-fix/tree/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c) → [rosbag](https://github.com/shencebebetterme/lean-rosbag/tree/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38)
 - **Recheck a packed Llama batch and a local ERC-20 delivery** · `replay`<br>[lora](https://github.com/shencebebetterme/lean-lora/tree/875e25e44dca918b471f59b521c8c7cc9a35cdc0) → [safetensors](https://github.com/shencebebetterme/lean-safetensors/tree/db72acaf03d928368b5cb6b8701448b3f37b4b3a) → [resharding](https://github.com/shencebebetterme/lean-resharding/tree/3a463d860c070260e4dcf848d63b313bfe4921a6) → [seq-packing](https://github.com/shencebebetterme/lean-seq-packing/tree/cd3bff7443a3f9d7897119067fc2aaa8f0211a97) → [wallet-calls](https://github.com/shencebebetterme/lean-wallet-calls/tree/c3071bcc39471a8faed146315b0601436099ef97) → [erc7683](https://github.com/shencebebetterme/lean-erc7683/tree/f7f2d0ba7ae826062a64639b9a6acc5629692547)
 - **From gradient normalization to expert dispatch and return** · `parallel`<br>[seq-packing](https://github.com/shencebebetterme/lean-seq-packing/tree/cd3bff7443a3f9d7897119067fc2aaa8f0211a97) → [collectives](https://github.com/shencebebetterme/lean-collectives/tree/bdbca11a4524680da9047789a8194b87769707af) → [moe-routing](https://github.com/shencebebetterme/lean-moe-routing/tree/1dfb99c121947d89104201c2a5a2b1c347bb621e)
 - **Follow Parquet row IDs through filtering and nested Arrow writes** · `scan`<br>[parquet](https://github.com/shencebebetterme/lean-parquet/tree/37e96f3da6a4a5e53770e781884398dc962c0303) → [apache-arrow](https://github.com/shencebebetterme/lean-apache-arrow/tree/820932ae8be8b2901b7ad816e5bc03951f316969)
@@ -129,6 +148,19 @@ Each project links to one theorem. The [run guide](PROJECTS.md) lists the comman
 - **[crypto-tactics](https://github.com/shencebebetterme/lean-crypto-tactics/tree/62fcb78a0751371bc6312fa494864990cc8db1a9)** · [`check_iff`](https://github.com/shencebebetterme/lean-crypto-tactics/blob/62fcb78a0751371bc6312fa494864990cc8db1a9/CryptoAutomation/Shuffle.lean#L22)<br>Read Clang’s shuffle mask and prove that every value crosses to the other eight-byte half.
 - **[ml-dsa-codec](https://github.com/shencebebetterme/lean-ml-dsa-codec/tree/5ba819704375f8e404eeeda48ab3a66efc5f546d)** · [`canonical`](https://github.com/shencebebetterme/lean-ml-dsa-codec/blob/5ba819704375f8e404eeeda48ab3a66efc5f546d/MlDsa/Rust.lean#L146)<br>Show that re-encoding a successfully parsed ML-DSA signature recovers every input byte.
 - **[ml-kem-ntt](https://github.com/shencebebetterme/lean-ml-kem-ntt/tree/738b058da222fd13c5f7d97b96f6639873cb8931)** · [`both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L18)<br>Compare recorded RustCrypto public bytes with two ML-KEM packing models.
+- **[weight-sync](https://github.com/shencebebetterme/lean-weight-sync/tree/1bcc569654850e805458f6e7bcb3c18fe351507b)** · [`sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80)<br>Follow BF16 gate and up projections from training through tensor-parallel loading to sampling.
+- **[iceberg](https://github.com/shencebebetterme/lean-iceberg/tree/8b7da2bc31a2e26d07a694e6f38279d18d8f305c)** · [`sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203)<br>Check Iceberg v2 position deletes against source Parquet file identities and positions.
+- **[stablecoin-ledger](https://github.com/shencebebetterme/lean-stablecoin-ledger/tree/2bdce568e025b35701201ef26a9be06e42b82b1c)** · [`sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163)<br>Reconcile ERC-20 receipts with merchant accounts across a fork, retries and a refund.
+- **[kv-cache](https://github.com/shencebebetterme/lean-kv-cache/tree/39d346822e029fb05160fdc11a0cf902d68f9551)** · [`sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52)<br>Check which release populated each physical page read during a Llama prefix hit.
+- **[tensor-layout](https://github.com/shencebebetterme/lean-tensor-layout/tree/63251338b9d0fa69a773517a5e3f7480ca70e58d)** · [`sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7)<br>Compare TorchAO NVFP4 scale bytes with the batched addresses reported by CUTLASS.
+- **[ai-metering](https://github.com/shencebebetterme/lean-ai-metering/tree/dff0571be71dc0d352cfb8c7a926c517c71f2615)** · [`sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117)<br>Match streaming attempts and usage to customer charges after an interrupted response.
+- **[nccl-trace](https://github.com/shencebebetterme/lean-nccl-trace/tree/36139c6dce4747c8015063c5dee66378bed0d176)** · [`sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100)<br>Compare PyTorch Flight Recorder collectives with DDP gradient bucket membership.
+- **[cctp](https://github.com/shencebebetterme/lean-cctp/tree/916e4856c402afbc9e358824a4958af91d1acc14)** · [`sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145)<br>Follow CCTP v2 messages from a source burn to the destination mint and net posting.
+- **[async-nav](https://github.com/shencebebetterme/lean-async-nav/tree/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba)** · [`sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23)<br>Reconcile subscription and redemption requests with Lagoon settlement epochs and vault cash flows.
+- **[paid-inference](https://github.com/shencebebetterme/lean-paid-inference/tree/b0f3680049bac3fb5923e46874380de56a51efb1)** · [`sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35)<br>Reconcile x402 authorizations and settlements with ONNX executions and streamed responses.
+- **[cdc](https://github.com/shencebebetterme/lean-cdc/tree/8538ff70c57351a2916b2fbd23fd24515c1a7219)** · [`sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297)<br>Reconcile PostgreSQL logical replication with the transformed inventory after each delivery.
+- **[fix](https://github.com/shencebebetterme/lean-fix/tree/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c)** · [`sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94)<br>Trace FIX execution corrections and resends from QuickFIX/J to a booking ledger.
+- **[rosbag](https://github.com/shencebebetterme/lean-rosbag/tree/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38)** · [`sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55)<br>Check calibration identity when replaying ROS 2 recordings from SQLite through MCAP.
 
 </details>
 
@@ -138,6 +170,14 @@ Each project links to one theorem. The [run guide](PROJECTS.md) lists the comman
 
 ## Run one route
 
+[Run the 13 industrial cases or check your own recordings](examples/industrial.md). Select `industrial` to try them together. Start with weight synchronization, Iceberg deletes or merchant reconciliation.
+
+To replay just these 13 projects, run the following in the hub with a fresh output directory. The script clones the pinned versions over HTTPS. Append `--local` to reuse clean siblings.
+
+```sh
+JOBS=4 ./scripts/reproduce-industrial.sh ../industrial-review
+```
+
 Use Git, Bash, Python 3.11+, a C compiler and [Lean 4.35.0](lean-toolchain). Start in this repository. The commands below use a new workspace and public HTTPS clones. After the toolchain is installed and the repositories are cloned, the default checks run offline.
 
 ```sh
@@ -146,7 +186,7 @@ python3 factory.py --root ../work clone --https finetune
 python3 factory.py --root ../work --jobs 1 demo finetune
 ```
 
-Use a repository name, a route from **Reading routes**, a topic (`training`, `data`, `inference`, `web3` or `implementation`) or a release group (`new`, `extended` or `existing`). No selector means every project. A single route is listed in reading order. Use `--jobs 1` to run it in that order.
+Use a repository name, a route from **Reading routes**, a topic (`training`, `data`, `inference`, `web3`, `systems` or `implementation`) or a release group (`new`, `extended` or `existing`). No selector means every project. A single route is listed in reading order. Use `--jobs 1` to run it in that order.
 
 - `clone` leaves existing checkouts intact and rejects a mismatched commit or dirty tree. Without `--https` it uses SSH. The default root is the parent directory.
 - `demo` builds each selected package and checks the documented commands, exit codes and diagnostic text. New and extended projects include a rejected input.
@@ -171,9 +211,9 @@ To test whether any two recordings of a command can trade certificates, run `pyt
 |---|---|
 | Can equal outputs hide a bug? | [PEFT and wallet cases](evidence/CONTROL_CASES.md). One weight bit preserved the sampled output and changed 56 of 125 CPU probes. Two wallet records with identical receipts assigned the same log to different calls. |
 | Does rejection always refute the claim? | [Change the input](evidence/VARIANTS.md). Nine of 32 rejected variants still satisfy the original conclusion. |
-| Did the proof use my input? | [Read back 160 inputs across 24 projects](evidence/READBACK.md). Lean distinguishes every pair of different inputs to the same command by at least one observable. |
-| Which assumptions remain? | [Inspect all 64 paths](evidence/PREMISES.md). Each entry separates input checks, their consequences and facts that still require trust. |
-| Did the theorem actually use the evidence? | [Reissue 123 certificates](evidence/DERIVATIONS.md) and inspect the compiled proof terms. Seven examples show how a valid proof can mention a witness and a library rule yet ignore both. |
+| Did the proof use my input? | [Read back 206 inputs across 37 projects](evidence/READBACK.md). Lean distinguishes every pair of different inputs to the same command by at least one observable. |
+| Which assumptions remain? | [Inspect all 90 paths](evidence/PREMISES.md). Each entry separates input checks, their consequences and facts that still require trust. |
+| Did the theorem actually use the evidence? | [Reissue 163 certificates](evidence/DERIVATIONS.md) and inspect the compiled proof terms. Seven examples show how a valid proof can mention a witness and a library rule yet ignore both. |
 
 [Recompute selected facts independently](evidence/RECOMPUTE.md) with Git and Python. The two cache records below have identical logits and differ at one read position.
 
@@ -184,7 +224,9 @@ python3 -S -m factory.recompute --root ../one-checkout --check --diff R15 R16 kv
 
 ## Joint experiments
 
-Nine experiments connect independent libraries. The [validation record](evidence/README.md) gives the scope of each check.
+[Industrial proofs](examples/industrial.md#joint-proofs) trace training releases into inference and reconcile bridge receipts with merchant postings.
+
+Eleven experiments connect independent libraries. The [validation record](evidence/README.md) gives the scope of each check.
 
 ### From a file row to a write address
 
@@ -203,8 +245,10 @@ flowchart TD
 
 [Redirect the writes from row 16 to row 3](examples/Scan.lean) and all eight values still match. Checking the row and slot exposes the four wrong addresses.
 
-### Eight more experiments
+### Ten more experiments
 
+- [Training releases and the cache](examples/Rollout.lean) matches every consumed projection word to a training release. A single stale word after a reset leaves all scores unchanged.
+- [Bridge to merchant](examples/forwarding/README.md) follows two payments on the same destination token. The local books both pass after swapping two order IDs, and the joint proof identifies both wrong assignments.
 - [PyTorch training](integrations/README.md) · Both LoRA checkpoints passed the same probe, yet their losses were 3.121 and 3.984. Trace the difference from restored weights to a packed Llama batch.
 - [Local Ethereum payments](integrations/README.md) · Both receipts reported success. Check the transfer logs to see why only 999 of the requested 1,000 units arrived on the second chain.
 - [Wallet delivery after a fork](examples/branch.md) follows three Anvil confirmations and two independent receipt queries per branch. A replacement credits item 8 with the three units intended for item 9. All receipts succeed and the total is still 13.
@@ -222,7 +266,7 @@ flowchart TD
 ./scripts/reproduce.sh ../proof-run --https
 ```
 
-Choose a fresh output directory. This command tests the hub, builds every [pin](projects.json), checks proof and example links, compares [twelve offline reports](evidence/README.md) byte for byte and runs every project's offline suite. It uses `--lean` for the two RustCrypto projects. Use `--local` to reuse clean sibling checkouts. The complete run targets Linux with standard command-line utilities, including `sha256sum`. No hosted workflow is required.
+Choose a fresh output directory. This command tests the hub, builds every [pin](projects.json), checks proof and example links, compares [fourteen offline reports](evidence/README.md) byte for byte and runs every project's offline suite. It uses `--lean` for the two RustCrypto projects. Use `--local` to reuse clean sibling checkouts. The complete run targets Linux with standard command-line utilities, including `sha256sum`. No hosted workflow is required.
 
 ### Read the generated proof files offline
 

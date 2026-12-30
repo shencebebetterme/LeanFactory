@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from . import branch
+from . import branch, joins
 from .anchors import ANCHORS
 from .certificates import audit_source, dependency_check, invoke, sha
 from .controls import CONTROLS, intervention_check
@@ -17,6 +17,7 @@ from .json_forms import FORMS
 from .pair_cases import PAIRS
 from .observations import OBSERVATIONS
 from .related import related_source, related_audit
+from .crosscheck import recordings
 from .paired import contrast_source, contrast_audit
 from .projects import HERE, Failure, check_revision, command, read_lock
 from .scan import SOURCES, assemble
@@ -25,7 +26,7 @@ from .scorecard import additional, certificates, check_json_sources, reports
 
 READER = HERE / "reader"
 RECORDS = ("coverage", "examples", "certificates", "profiles", "handoff", "gallery",
-           "settlement", "exchange", "scan", "branch", "reorg", "implementation")
+           "settlement", "exchange", "scan", "branch", "reorg", "implementation", "rollout", "credit")
 
 
 def relative(path: str):
@@ -129,6 +130,72 @@ def scan_assets(root, payload, entries):
     for item in entries:
         if item["key"] in SOURCES:
             item["scan"] = dict(cases=source, proof=proof, file=file)
+
+
+def forwarding_assets(record, payload):
+    extra = record["forwarding"]
+    if (set(extra["files"]) != set(joins.ARCHIVE) or
+            set(extra["proofs"]) != {"Merchant" + suffix for suffix in joins.PAYMENTS}):
+        raise Failure("incomplete merchant evidence")
+    files = {}
+    for file, expected in extra["files"].items():
+        path = "inputs/forwarding/" + file
+        payload[path] = checked(joins.FORWARD, "records/" + file, expected)
+        files[file] = path
+    proofs = {}
+    for alias, source in extra["proofs"].items():
+        path = f"proofs/credit/{alias}.lean"
+        body = source.encode()
+        row = record["inputs"][alias]
+        if (row["source"] != "LeanFactory" or row["proofSHA256"] != sha(body) or
+                not body.startswith(f"-- input-sha256 {row['inputSHA256']}\n".encode())):
+            raise Failure(f"changed joint certificate at {alias}")
+        payload[path] = body
+        proofs[alias] = path
+    return dict(files=files, proofs=proofs)
+
+
+def joint_assets(payload, entries):
+    """Rebuild each shared module from the paired proofs already in the archive."""
+    pins = {p.name: p.revision for p in read_lock()}
+    for name, domains in joins.JOINS.items():
+        folder = name.lower()
+        record = json.loads(payload[f"evidence/{folder}.json"])
+        projects = {key: PAIRS[key].project for key in domains.values()}
+        if record["revisions"] != {p: pins[p] for p in projects.values()}:
+            raise Failure(f"{name} revisions differ from the project lock")
+        sources = {}
+        forwarding = forwarding_assets(record, payload) if name == "Credit" else None
+        for domain, label in domains.items():
+            for suffix, case in joins.cases(label):
+                alias = domain + suffix
+                relative, = case.files
+                project = projects[label]
+                meta = dict(project=project, path=relative, exit=case.emit_status)
+                if suffix in joins.PAYMENTS:
+                    data = payload[forwarding["files"][joins.PAYMENTS[suffix]]]
+                    body = payload[forwarding["proofs"][alias]]
+                    meta["source"] = "LeanFactory"
+                else:
+                    data = payload[f"inputs/{project}/{relative}"]
+                    filename, = [ns for ns, path, _, _ in recordings(label, PAIRS[label]) if path == relative]
+                    body = payload[f"proofs/{label}/{filename}.lean"]
+                if record["inputs"][alias] != dict(meta, inputSHA256=sha(data), proofSHA256=sha(body)):
+                    raise Failure(f"joint input differs at {name}/{alias}")
+                sources[alias] = body
+        combined = joins.assemble(name, sources).encode()
+        if sources.keys() != record["inputs"].keys() or sha(combined) != record["audit"]["recordsSHA256"]:
+            raise Failure(f"joint record module differs at {name}")
+        records = f"proofs/{folder}/{name}Records.lean"
+        proof = f"proofs/{folder}/{name}.lean"
+        payload[records] = combined
+        payload[proof] = checked(HERE, f"examples/{name}.lean", record["audit"]["proofSHA256"])
+        for item in entries:
+            key = item["key"]
+            if key in projects:
+                other, = projects.keys() - {key}
+                item["joint"] = dict(name=name, other=projects[other], proof=proof,
+                                     cases=records, count=len(sources), forwarding=forwarding)
 
 
 def branch_assets(run, root, payload, entries):
@@ -276,9 +343,11 @@ def collect(run: Path, root: Path, revision: str) -> dict[str, bytes]:
         raise Failure(f"inconsistent archive contents: {counts}")
     scan_assets(root, payload, entries)
     branch_assets(run, root, payload, entries)
+    joint_assets(payload, entries)
     readme = (READER / "README.md.in").read_text()
-    for key, value in {"HUBREV": revision, "NPATH": paths, "NLEAN": files + 4,
-                       "NPAIR": len(PAIRS), "NDATA": samples + 9, "NDERIVED": len(FORMS) * len(PAIRS) + 2}.items():
+    for key, value in {"HUBREV": revision, "NPATH": paths, "NREPO": len(primary),
+                       "NLEAN": sum(x.startswith("proofs/") for x in payload),
+                       "NPAIR": len(PAIRS), "NDATA": sum(x.startswith("inputs/") for x in payload), "NDERIVED": len(FORMS) * len(PAIRS) + 2}.items():
         readme = readme.replace(key, str(value))
     payload["README.md"] = readme.encode()
     payload["index.html"] = render(revision, entries, payload)
@@ -324,7 +393,7 @@ def verify_zip(candidate: Path, payload: dict[str, bytes]) -> bool:
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--run", type=Path, required=True, help="complete output of scripts/reproduce.sh")
-    cli.add_argument("--root", type=Path, help="parent of the 24 pinned checkouts, default RUN/work")
+    cli.add_argument("--root", type=Path, help="parent of the pinned checkouts, default RUN/work")
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, help="fresh directory for the reader and ZIP")
     mode.add_argument("--verify", type=Path, metavar="ZIP", help="compare exact bytes with a trusted replay")

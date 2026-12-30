@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 
 from . import peft
 from .anchors import ANCHORS, Anchor
+from .industrial import BASELINE, FAULT, REJECT, STUDIES, VERIFY
 from .controls import CONTROLS, RESULT_PROOFS, Control, control_source, intervention_check
 from .projects import AUDIT, HERE, TOOLCHAIN, Failure, Project, check_revision, command, modules, parse_json, read_lock
 
@@ -186,6 +187,11 @@ CASES = {
     "lean-ml-dsa-codec": single("signature", "signature44.txt", "truncated.txt", '"decoded": false'),
     "lean-ml-kem-ntt": single("encoding", "encoding2.json", "changed-tail.json", '"first": 799'),
 }
+
+
+for name in STUDIES:
+    CASES[name] = Case((BASELINE,), VERIFY + " {0} --write {proof}", VERIFY + " {0} --verify {proof}",
+                       f"{VERIFY} {FAULT}", REJECT)
 
 
 def sha(raw: bytes) -> str:

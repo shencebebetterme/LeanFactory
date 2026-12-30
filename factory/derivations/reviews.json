@@ -1022,5 +1022,421 @@
       "argument": "Induction over call prefixes places each transferred byte at its position in the original frame. The file and readback therefore equal the full frame, and parsing recovers the payload while preserving any subsequent bytes.",
       "limit": "The proof trusts Linux call records and byte parsing. It covers successful sequential operations on one regular file, and the unused-space marker establishes only the final byte value."
     }
+  },
+  "lean-weight-sync": {
+    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "proofSHA256": "ed67770f08eb5ab507422eb7b5912ad877ce2116db398578c15632aabbaaacdc",
+    "source": "WeightSync.lean",
+    "line": 72,
+    "zh": {
+      "premise": "对一版投影的 64 个 BF16 字，核对两个进程的融合缓冲区和这段采样区间。",
+      "argument": "按进程和块内偏移划分行，推出行的唯一归属和源矩阵的逐项还原。由连续区间得到每个已记录 token 位置的版本归属。",
+      "limit": "限 CPU 工作进程和给定融合投影。信任训练端的字、进程顺序与前向采集，未覆盖未观测的层或 GPU 执行。"
+    },
+    "en": {
+      "premise": "Check one release with 64 BF16 words against both local fused buffers and the recorded interval of sampling.",
+      "argument": "Partition the rows by rank and offset to establish unique ownership and exact source reconstruction. Contiguous intervals assign each recorded token position to one release.",
+      "limit": "CPU workers and a bounded fused projection. Trust the captured trainer words, rank order and forward observations. No guarantee about unobserved layers or GPU execution."
+    }
+  },
+  "weight-sync": {
+    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "proofSHA256": "93e520283d4ff23d92df2a78868b35a4fa3dfabbc8ebe17e4c6ac74df76aa16f",
+    "source": "WeightSync.lean",
+    "line": 72,
+    "zh": {
+      "premise": "核对两次发布、进程确认、本地 gate 与 up 切片以及采样区间。探针只覆盖给定输入。",
+      "argument": "按进程和块内偏移划分行，推出行的唯一归属和源矩阵的逐项还原。由连续区间得到每个已记录 token 位置的版本归属。",
+      "limit": "限 CPU 工作进程和给定融合投影。信任训练端的字、进程顺序与前向采集，未覆盖未观测的层或 GPU 执行。"
+    },
+    "en": {
+      "premise": "Check the two releases, rank acknowledgements, local gate and up slices, and sampling intervals. The probes cover only the supplied inputs.",
+      "argument": "Partition the rows by rank and offset to establish unique ownership and exact source reconstruction. Contiguous intervals assign each recorded token position to one release.",
+      "limit": "CPU workers and a bounded fused projection. Trust the captured trainer words, rank order and forward observations. No guarantee about unobserved layers or GPU execution."
+    }
+  },
+  "lean-iceberg": {
+    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "proofSHA256": "39dd4db90c96a0498472da9fd440e0494b8d1b731acfa16058b4abeef7ce8cdc",
+    "source": "Iceberg.lean",
+    "line": 186,
+    "zh": {
+      "premise": "在快照 303 中核对文件序号、后续提交的位置删除、扫描计划、完整返回结果与有序页面。",
+      "argument": "全量扫描按含重复次数的排列等价，同时符合任务计划和快照规则。按物理行身份排序后，页面必须逐项等于对应前缀。",
+      "limit": "限指定快照与谓词，信任清单和 Parquet 解码所得的原始行号。未覆盖等值删除和并发提交。"
+    },
+    "en": {
+      "premise": "Check the file sequence numbers, later position delete, scan plan, complete output and ordered page in snapshot 303.",
+      "argument": "The scan must match both the attached task plan and the snapshot rule up to permutation, including multiplicity. The page is an exact prefix after sorting by physical identity.",
+      "limit": "One snapshot and a fixed predicate. Trust the manifest and Parquet readers, including the original row positions. Equality deletes and concurrent commits are outside the proof."
+    }
+  },
+  "iceberg": {
+    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "proofSHA256": "e4ff2664e1d0983e92b5fd74d6fc7f1090138d019284499ecc1b9c2a33995b66",
+    "source": "Iceberg.lean",
+    "line": 186,
+    "zh": {
+      "premise": "快照 202 中，数据文件和位置删除的序号相同。把加载的删除标记、全量命中和两行首页与独立文件清单及 DuckDB 观测核对。",
+      "argument": "全量扫描按含重复次数的排列等价，同时符合任务计划和快照规则。按物理行身份排序后，页面必须逐项等于对应前缀。",
+      "limit": "限指定快照与谓词，信任清单和 Parquet 解码所得的原始行号。未覆盖等值删除和并发提交。"
+    },
+    "en": {
+      "premise": "In snapshot 202 a data file and a position delete share a sequence number. Check the loaded mask, full scan and two-row page against the independent inventory and DuckDB observations.",
+      "argument": "The scan must match both the attached task plan and the snapshot rule up to permutation, including multiplicity. The page is an exact prefix after sorting by physical identity.",
+      "limit": "One snapshot and a fixed predicate. Trust the manifest and Parquet readers, including the original row positions. Equality deletes and concurrent commits are outside the proof."
+    }
+  },
+  "lean-stablecoin-ledger": {
+    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "proofSHA256": "26513dff52d410caff69dc7adde0d4191601bd274b575b1727efdbecc8cadbc9",
+    "source": "StablecoinLedger.lean",
+    "line": 55,
+    "zh": {
+      "premise": "策略要求一次确认，核对两笔达标转账、一个原子批次和两个已记账余额。通知列表可以为空。",
+      "argument": "核对重复出现的区块哈希对应同一内容。对各次提交归纳，保留上次达标行和累计分录。撤销离开的行并加入新行后，按任意日志和订单筛选的净额都一致，已移除日志净额为零。",
+      "limit": "本地测试代币与 SQLite 分录。信任给定规范链、账户登记与采集结果，未证明链的最终性或银行结算。"
+    },
+    "en": {
+      "premise": "With one confirmation, check the two qualified transfers, one atomic batch and the two posted balances. The notification list can be empty.",
+      "argument": "Check that repeated block hashes retain the same contents. Induct over cuts, carrying the prior qualified rows and cumulative journal. Removing old entries and adding new ones preserves the selected net for any log and order, so a removed log contributes zero.",
+      "limit": "A local test token and SQLite journal. The supplied canonical history, account registry and recordings are trusted. This check does not establish chain finality or bank settlement."
+    }
+  },
+  "stablecoin-ledger": {
+    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "proofSHA256": "c6bb8bf86f9bbcd38da193706c557dd9a1d1e38dbad07903d5f6ca71e3bcc432",
+    "source": "StablecoinLedger.lean",
+    "line": 55,
+    "zh": {
+      "premise": "按两次确认策略检查五个历史截面，涉及重复通知、替换区块和部分退款。逐批核对 SQLite 已提交分录与达标集合的变化。",
+      "argument": "核对重复出现的区块哈希对应同一内容。对各次提交归纳，保留上次达标行和累计分录。撤销离开的行并加入新行后，按任意日志和订单筛选的净额都一致，已移除日志净额为零。",
+      "limit": "本地测试代币与 SQLite 分录。信任给定规范链、账户登记与采集结果，未证明链的最终性或银行结算。"
+    },
+    "en": {
+      "premise": "Check five successive cuts of a two-confirmation history with replayed notifications, replacement blocks and a partial refund. Compare each committed SQLite batch with the change to the qualified set.",
+      "argument": "Check that repeated block hashes retain the same contents. Induct over cuts, carrying the prior qualified rows and cumulative journal. Removing old entries and adding new ones preserves the selected net for any log and order, so a removed log contributes zero.",
+      "limit": "A local test token and SQLite journal. The supplied canonical history, account registry and recordings are trusted. This check does not establish chain finality or bank settlement."
+    }
+  },
+  "lean-kv-cache": {
+    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "proofSHA256": "efcdd0971c5b57a70b3a1db0e987b6b99059f7b6c44be19ad843ac220ed281f9",
+    "source": "KVCache/Replay.lean",
+    "line": 19,
+    "zh": {
+      "premise": "在版本 7 下检查一次分叉、两次释放和随后的前缀命中，核对三次运行的物理读写和页租约。",
+      "argument": "逐次将前向过程读到的投影维度与权重字对照声明，并回放各段前缀，证明每个事件在当时的状态下合法。沿复用页回溯到写入者，得到相同版本、适配器与前缀。加载后的首次运行不能沿用旧前缀。",
+      "limit": "对 CPU 缓存记录应用版本隔离策略。信任块访问记录与版本分配，未判断模型质量或未采集的设备读写。"
+    },
+    "en": {
+      "premise": "Check version 7 across a fork, two frees and a subsequent prefix hit. Inspect the physical reads, writes and leases of all three runs.",
+      "argument": "Check the declared projection shapes and words against each observed forward pass, and replay each prefix to establish legality at every event. Tracing a reused page back to its writer gives the same release, adapter and prefix. The first run after loading cannot reuse an old prefix.",
+      "limit": "A recorded CPU cache under a version isolation policy. Trust the block observations and version assignments. Output quality and unobserved device memory accesses are external."
+    }
+  },
+  "kv-cache": {
+    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "proofSHA256": "41c1891571b6032f805f6890a167c441cbb837264d8ff71f5d8244c9e208a8d4",
+    "source": "KVCache/Replay.lean",
+    "line": 19,
+    "zh": {
+      "premise": "跟踪清空缓存以及从版本 7 到 8 的切换。检查三次运行的适配器、当前版本与缓存页历史是否相容。",
+      "argument": "逐次将前向过程读到的投影维度与权重字对照声明，并回放各段前缀，证明每个事件在当时的状态下合法。沿复用页回溯到写入者，得到相同版本、适配器与前缀。加载后的首次运行不能沿用旧前缀。",
+      "limit": "对 CPU 缓存记录应用版本隔离策略。信任块访问记录与版本分配，未判断模型质量或未采集的设备读写。"
+    },
+    "en": {
+      "premise": "Follow the reset and the switch from version 7 to 8. Check that the three runs use the active adapter and release with a compatible page history.",
+      "argument": "Check the declared projection shapes and words against each observed forward pass, and replay each prefix to establish legality at every event. Tracing a reused page back to its writer gives the same release, adapter and prefix. The first run after loading cannot reuse an old prefix.",
+      "limit": "A recorded CPU cache under a version isolation policy. Trust the block observations and version assignments. Output quality and unobserved device memory accesses are external."
+    }
+  },
+  "lean-tensor-layout": {
+    "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+    "proofSHA256": "205bb8fc3eaf1644f58465ee3d81c8dbf5222942c55d383f01bd249effb11b9b",
+    "source": "TensorLayout/Audit.lean",
+    "line": 66,
+    "zh": {
+      "premise": "对两个 128 × 64 矩阵，在行数刚好填满分块时核对每个缩放因子的地址与字节。",
+      "argument": "对每个物理槽求逆得到覆盖范围内的逻辑坐标。代回正向地址后，范围内各槽的字节及来源都符合要求，包括填充位置。",
+      "limit": "核对主机端布局与给定缩放值，信任操作数和形状的选择。未执行 GPU 内核，未证明数值误差界或任一库有普遍缺陷。"
+    },
+    "en": {
+      "premise": "For two 128 by 64 matrices, check every observed scale address and byte under a whole-tile row extent.",
+      "argument": "Invert a physical slot to obtain a covered logical coordinate. Substituting its forward address proves that every in-range slot contains the required byte and owner, including padding.",
+      "limit": "The host layout and the recorded scale values. Trust the selected operand and shape. No GPU kernel, numerical error bound or general claim of a defect in either library."
+    }
+  },
+  "tensor-layout": {
+    "revision": "63251338b9d0fa69a773517a5e3f7480ca70e58d",
+    "proofSHA256": "2f1b5bc27397b9cb1da1ac06e9c3b303fc6813b74f17a8b6396072ef4000f06d",
+    "source": "TensorLayout/Audit.lean",
+    "line": 66,
+    "zh": {
+      "premise": "对两个 96 × 64 矩阵，在 1,024 字节的物理布局中核对 768 个缩放组及其填充。",
+      "argument": "对每个物理槽求逆得到覆盖范围内的逻辑坐标。代回正向地址后，范围内各槽的字节及来源都符合要求，包括填充位置。",
+      "limit": "核对主机端布局与给定缩放值，信任操作数和形状的选择。未执行 GPU 内核，未证明数值误差界或任一库有普遍缺陷。"
+    },
+    "en": {
+      "premise": "For two 96 by 64 matrices, compare 768 scale groups and the padding at a physical length of 1,024 bytes.",
+      "argument": "Invert a physical slot to obtain a covered logical coordinate. Substituting its forward address proves that every in-range slot contains the required byte and owner, including padding.",
+      "limit": "The host layout and the recorded scale values. Trust the selected operand and shape. No GPU kernel, numerical error bound or general claim of a defect in either library."
+    }
+  },
+  "lean-ai-metering": {
+    "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+    "proofSHA256": "5665126352381ed2626652327ac5f9e56954f18b2d02b8fff73126ad7317a8b2",
+    "source": "AIMetering/Model.lean",
+    "line": 164,
+    "zh": {
+      "premise": "核对一次已交付的调用，按给定的服务商费率和零售费率以整数纳美元分别计价。",
+      "argument": "由尝试编号的唯一性与收费行出现次数相同，推出每次物理尝试对应一笔成本，且每个已交付请求恰好扣一次款，未交付请求不扣款。两项合计随之成立。",
+      "limit": "本地流式请求与固定费率。信任服务商用量和请求登记，缺失用量不能推出零成本。未触及真实客户账单。"
+    },
+    "en": {
+      "premise": "Check one delivered attempt under the recorded provider and retail tariffs. Provider cost and customer debit are separately priced in integer nanoUSD.",
+      "argument": "Unique attempt identifiers and equality of charge multiplicities imply one expense per physical attempt and one customer debit exactly for each delivered logical request. This also gives the two totals.",
+      "limit": "Local streaming responses and a fixed tariff. Trust provider usage and the request registry. Absent observations cannot establish a zero cost. No live customer billing."
+    }
+  },
+  "ai-metering": {
+    "revision": "dff0571be71dc0d352cfb8c7a926c517c71f2615",
+    "proofSHA256": "65406fc28c517917ebe14cbfba9dfd098a34b0b84730b493e5aa128f7c471e7a",
+    "source": "AIMetering/Model.lean",
+    "line": 164,
+    "zh": {
+      "premise": "核对三次尝试，其中一次中断的流没有最终用量事件。检查服务商明细、重试关联和租户扣款。若缺失相应的服务商明细，该次尝试仍待核实。",
+      "argument": "由尝试编号的唯一性与收费行出现次数相同，推出每次物理尝试对应一笔成本，且每个已交付请求恰好扣一次款，未交付请求不扣款。两项合计随之成立。",
+      "limit": "本地流式请求与固定费率。信任服务商用量和请求登记，缺失用量不能推出零成本。未触及真实客户账单。"
+    },
+    "en": {
+      "premise": "Review three attempts, including an interrupted stream without a final usage event. Check the provider statement, retry linkage and tenant debits. An absent provider row would leave the attempt open.",
+      "argument": "Unique attempt identifiers and equality of charge multiplicities imply one expense per physical attempt and one customer debit exactly for each delivered logical request. This also gives the two totals.",
+      "limit": "Local streaming responses and a fixed tariff. Trust provider usage and the request registry. Absent observations cannot establish a zero cost. No live customer billing."
+    }
+  },
+  "lean-nccl-trace": {
+    "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+    "proofSHA256": "758da300ac9e6ee32493ecee89ad405ca1bcce88162215280e4ea1aaf96cd350",
+    "source": "NCCLTrace.lean",
+    "line": 92,
+    "zh": {
+      "premise": "把一个双进程集合通信与两个梯度桶对应，核对每个槽的参数及偏移、输入字和归约字。",
+      "argument": "对任意记录坐标，由槽位一致和组成员齐全，把通信缓冲区的求和转为按参数名的求和。在指定精确网格上，归约结果乘以组大小即为该和。",
+      "limit": "限 CPU Gloo 实测操作与参数元数据。假定采集和参数标识可信，未证明 GPU 执行、通信进度或 NCCL 实现。"
+    },
+    "en": {
+      "premise": "Match one two-member collective to its two buckets, including the parameter and offset at each slot and the measured input and reduced words.",
+      "argument": "For any recorded coordinate, matching slots and complete group membership turn the wire sum into a sum over the named parameter. Multiplying the result by the member count recovers that sum on the exact grid.",
+      "limit": "The captured CPU Gloo operations and parameter metadata. Trace collection and parameter identity are assumed. GPU execution, progress and NCCL internals are outside the claim."
+    }
+  },
+  "nccl-trace": {
+    "revision": "36139c6dce4747c8015063c5dee66378bed0d176",
+    "proofSHA256": "8b8c7649e99d46d78c071784ab88f64b2e36a1e199cd5b62118dd42e97f7f677",
+    "source": "NCCLTrace.lean",
+    "line": 92,
+    "zh": {
+      "premise": "检查成员有交集的两个进程组。先按通信键、组成员、大小和有序参数槽对齐梯度桶，再检查归约。",
+      "argument": "对任意记录坐标，由槽位一致和组成员齐全，把通信缓冲区的求和转为按参数名的求和。在指定精确网格上，归约结果乘以组大小即为该和。",
+      "limit": "限 CPU Gloo 实测操作与参数元数据。假定采集和参数标识可信，未证明 GPU 执行、通信进度或 NCCL 实现。"
+    },
+    "en": {
+      "premise": "Check two groups with overlapping membership. Align buckets by collective key, group incidence, size and ordered parameter slots before checking the reduction.",
+      "argument": "For any recorded coordinate, matching slots and complete group membership turn the wire sum into a sum over the named parameter. Multiplying the result by the member count recovers that sum on the exact grid.",
+      "limit": "The captured CPU Gloo operations and parameter metadata. Trace collection and parameter identity are assumed. GPU execution, progress and NCCL internals are outside the claim."
+    }
+  },
+  "lean-cctp": {
+    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "proofSHA256": "bcd113f9fe9662d0549b93497b32edf8dff0387d232c2b6ebdb42c09bd3e4f6f",
+    "source": "CCTP/Settlement.lean",
+    "line": 50,
+    "zh": {
+      "premise": "核对一笔零实收费的标准转账，从源端扣减跟踪到目标测试代币余额和商户入账。",
+      "argument": "用唯一性和排列关系证明每次销毁都对应唯一回执和分录。逐笔的费用分解推出扣减总额等于入账总额加实收费用。",
+      "limit": "限本地 EVM 合约和测试资产。信任域配置、事件采集与外部证明，未核验链共识或认证公共交易。"
+    },
+    "en": {
+      "premise": "Check one standard transfer with no collected fee, from the source debit through the local destination token balance and the merchant posting.",
+      "argument": "Uniqueness and permutation establish a unique linked receipt and posting per burn. The exact fee split then implies total debits equal total posted units plus collected fees.",
+      "limit": "Local EVM contracts with test assets. Trust the chosen domains, event extraction and attestation. This replay does not establish consensus or authenticate public transactions."
+    }
+  },
+  "cctp": {
+    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "proofSHA256": "803fa4ab36e87cacf1ce77065193e1468378fa0277a4fe5ab6e01153e49077b9",
+    "source": "CCTP/Settlement.lean",
+    "line": 50,
+    "zh": {
+      "premise": "两笔不同的销毁对应两笔相等的铸造净额。核对消息体、实收费用、确认等级、订单号、nonce 和余额变化。",
+      "argument": "用唯一性和排列关系证明每次销毁都对应唯一回执和分录。逐笔的费用分解推出扣减总额等于入账总额加实收费用。",
+      "limit": "限本地 EVM 合约和测试资产。信任域配置、事件采集与外部证明，未核验链共识或认证公共交易。"
+    },
+    "en": {
+      "premise": "Check two mints with equal net proceeds from distinct burns. Match message bodies, executed fees, finality levels, order IDs, nonces and recorded balance deltas.",
+      "argument": "Uniqueness and permutation establish a unique linked receipt and posting per burn. The exact fee split then implies total debits equal total posted units plus collected fees.",
+      "limit": "Local EVM contracts with test assets. Trust the chosen domains, event extraction and attestation. This replay does not establish consensus or authenticate public transactions."
+    }
+  },
+  "lean-async-nav": {
+    "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+    "proofSHA256": "46c79e2e8bf0e56c429121d5b77decc7d73086ce29f6fc517d30726d167fe8ec",
+    "source": "AsyncNAV.lean",
+    "line": 10,
+    "zh": {
+      "premise": "检查一笔申购和一笔赎回的期初余额、结算估值、请求及领取时发生的转移。",
+      "argument": "原轮次估值决定每笔向下取整的分配。对各轮等式求和，推出现金、份额与计入重估后资产的平衡关系，并给出舍入余量上界。",
+      "limit": "本地 EVM 与测试代币。信任给定资产估值、合约身份与转移记录。未对底层资产组合定价或证明偿付能力。"
+    },
+    "en": {
+      "premise": "Follow one subscription and one redemption. Check the initial balances, settlement valuation, requests and the transfers recorded at claim time.",
+      "argument": "The original valuation fixes each rounded allocation. Summing the round equations yields cash, supply and marked asset conservation, with bounds on the rounding residuals.",
+      "limit": "Local EVM and test tokens. Trust supplied asset valuations, contract identities and recorded movements. This experiment does not price the underlying portfolio or establish solvency."
+    }
+  },
+  "async-nav": {
+    "revision": "b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba",
+    "proofSHA256": "10fb2d5107e9c805aaa4c8aad5bdecee2e7113e7e7048e67df67f94941a63da8",
+    "source": "AsyncNAV.lean",
+    "line": 10,
+    "zh": {
+      "premise": "检查两轮、四笔申购和四笔赎回。核对账上轮次与原结算轮次，并计入留存现金和份额。",
+      "argument": "原轮次估值决定每笔向下取整的分配。对各轮等式求和，推出现金、份额与计入重估后资产的平衡关系，并给出舍入余量上界。",
+      "limit": "本地 EVM 与测试代币。信任给定资产估值、合约身份与转移记录。未对底层资产组合定价或证明偿付能力。"
+    },
+    "en": {
+      "premise": "Follow two rounds with four subscriptions and four redemptions. Compare the reported epochs against the original strikes, including residual cash and shares.",
+      "argument": "The original valuation fixes each rounded allocation. Summing the round equations yields cash, supply and marked asset conservation, with bounds on the rounding residuals.",
+      "limit": "Local EVM and test tokens. Trust supplied asset valuations, contract identities and recorded movements. This experiment does not price the underlying portfolio or establish solvency."
+    }
+  },
+  "lean-paid-inference": {
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+    "proofSHA256": "a4a6a84bce1e706be70b9504f7b25f2cd893daf572d07f928ce2e50993eed73c",
+    "source": "PaidInference.lean",
+    "line": 25,
+    "zh": {
+      "premise": "对固定价格的服务，核对一次支付意图、授权、实际结算、存储的执行结果和流式应答。",
+      "argument": "通过任务和结算标识把每份已完成响应对应到自身保存的结果。实收金额可按已交付和待交付意图分解，因此通过的记录仍可能含有未交付任务。",
+      "limit": "本地 HTTP、EVM 测试代币和 CPU 推理模型。信任授权校验、事件采集与任务标识。未使用真实资金，未验证模型准确率。"
+    },
+    "en": {
+      "premise": "Check one payment intent, authorization, settlement, stored execution and streamed result for a fixed-price service.",
+      "argument": "The job and settlement identities connect each completed response to its own stored result. The collected units split between delivered and pending intents, so a valid trace may still have undelivered work.",
+      "limit": "Local HTTP, EVM test tokens and a CPU inference model. Trust authorization verification, event collection and job identity. No real funds or independent proof of model accuracy."
+    }
+  },
+  "paid-inference": {
+    "revision": "b0f3680049bac3fb5923e46874380de56a51efb1",
+    "proofSHA256": "387cdb125c91263a5ef2f82a6f216fd4295716ac04edd2118cb937e8b32678d8",
+    "source": "PaidInference.lean",
+    "line": 25,
+    "zh": {
+      "premise": "跟踪两个任务、四次授权和流中断。把已付费任务及保存的推理结果与恢复后交付的响应逐一匹配。",
+      "argument": "通过任务和结算标识把每份已完成响应对应到自身保存的结果。实收金额可按已交付和待交付意图分解，因此通过的记录仍可能含有未交付任务。",
+      "limit": "本地 HTTP、EVM 测试代币和 CPU 推理模型。信任授权校验、事件采集与任务标识。未使用真实资金，未验证模型准确率。"
+    },
+    "en": {
+      "premise": "Follow four authorizations across two jobs and a stream interruption. Match each paid job and its recorded result to the response delivered on recovery.",
+      "argument": "The job and settlement identities connect each completed response to its own stored result. The collected units split between delivered and pending intents, so a valid trace may still have undelivered work.",
+      "limit": "Local HTTP, EVM test tokens and a CPU inference model. Trust authorization verification, event collection and job identity. No real funds or independent proof of model accuracy."
+    }
+  },
+  "lean-cdc": {
+    "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+    "proofSHA256": "6c7be75b914563e1dd0dd85b2dba708597751fe5ed2a3ef51fc35f734f425bee",
+    "source": "CDC.lean",
+    "line": 247,
+    "zh": {
+      "premise": "在库存键变换后，对照源端事务核验初始物化结果以及连续三次提交。",
+      "argument": "按投递序列归纳，把游标关联到源事务前缀。新提交对应精确的写入次数。重发提交必须保持上个完整截面，且不触发任何写入。",
+      "limit": "限一条 pgoutput 流及给定事务边界、键映射、落表截面和写入记录。信任解码与记录完整性，未覆盖任意 SQL 或主备切换。"
+    },
+    "en": {
+      "premise": "Compare the initial materialization and three successive commits with the source transactions after the inventory key transform.",
+      "argument": "Induction on deliveries relates the cursor to its source prefix. Fresh commits apply the exact change cost. Redeliveries must preserve the full prior cut and trigger zero writes.",
+      "limit": "One pgoutput stream with the supplied transaction boundaries, key transform, materialized cuts and writes. Trust decoding and completeness. No guarantee about arbitrary SQL or failover."
+    }
+  },
+  "cdc": {
+    "revision": "8538ff70c57351a2916b2fbd23fd24515c1a7219",
+    "proofSHA256": "04c23fb2ff9cd7da0e3fc9d983fda78b228dfc0dbf54da7b0923ef8336e21560",
+    "source": "CDC.lean",
+    "line": 247,
+    "zh": {
+      "premise": "提交 2 的检查点之后，服务器在提交 3 前重发提交 1、2。逐次核对独立读取的落表状态和触发写入次数。",
+      "argument": "按投递序列归纳，把游标关联到源事务前缀。新提交对应精确的写入次数。重发提交必须保持上个完整截面，且不触发任何写入。",
+      "limit": "限一条 pgoutput 流及给定事务边界、键映射、落表截面和写入记录。信任解码与记录完整性，未覆盖任意 SQL 或主备切换。"
+    },
+    "en": {
+      "premise": "After the checkpoint at commit 2, the server redelivers commits 1 and 2 before commit 3. Check every observed cut and the number of triggered writes.",
+      "argument": "Induction on deliveries relates the cursor to its source prefix. Fresh commits apply the exact change cost. Redeliveries must preserve the full prior cut and trigger zero writes.",
+      "limit": "One pgoutput stream with the supplied transaction boundaries, key transform, materialized cuts and writes. Trust decoding and completeness. No guarantee about arbitrary SQL or failover."
+    }
+  },
+  "lean-fix": {
+    "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+    "proofSHA256": "f2ada84ebb40559dc51021ee14a583b1a0da9b05831336dc5d744871c43b0ec0",
+    "source": "FIX/Model.lean",
+    "line": 186,
+    "zh": {
+      "premise": "跟踪委托确认和单笔成交，逐帧核对报告标识、数量与账上成交总额。",
+      "argument": "在任意截面由已接受的前缀还原有效成交。重发应保持原有账本且没有新回调，更正必须撤销其引用的那笔成交。",
+      "limit": "合成 FIX 会话与本地 SQLite 账本。信任报文解析、会话与回调记录，未覆盖所有订单类型或交易所撮合引擎。"
+    },
+    "en": {
+      "premise": "Follow the acknowledgement and a single fill, checking the reported identifiers, quantity and booked gross value after each frame.",
+      "argument": "At every possible cut, replay the accepted prefix to reconstruct the active fills. A resend keeps the prior book and has no new callback. A correction must retire the referenced execution.",
+      "limit": "Synthetic FIX sessions and a local SQLite book. Trust message parsing, session and callback observations. This profile does not model all order types or an exchange matching engine."
+    }
+  },
+  "fix": {
+    "revision": "4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c",
+    "proofSHA256": "e1d2a549b249706b3487bc1b803d691ffa5997cb35171139426c07b29185de0c",
+    "source": "FIX/Model.lean",
+    "line": 186,
+    "zh": {
+      "premise": "检查七帧会话中的更正和重发。将仍有效的成交编号集合与独立记录的回调及账本核对。",
+      "argument": "在任意截面由已接受的前缀还原有效成交。重发应保持原有账本且没有新回调，更正必须撤销其引用的那笔成交。",
+      "limit": "合成 FIX 会话与本地 SQLite 账本。信任报文解析、会话与回调记录，未覆盖所有订单类型或交易所撮合引擎。"
+    },
+    "en": {
+      "premise": "Check the correction and replay in a seven-frame session. Compare the expected set of still-active execution IDs with the independently recorded booking callbacks and book.",
+      "argument": "At every possible cut, replay the accepted prefix to reconstruct the active fills. A resend keeps the prior book and has no new callback. A correction must retire the referenced execution.",
+      "limit": "Synthetic FIX sessions and a local SQLite book. Trust message parsing, session and callback observations. This profile does not model all order types or an exchange matching engine."
+    }
+  },
+  "lean-rosbag": {
+    "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+    "proofSHA256": "61c20e83e0731ae191f0f70f160636173ed1da09a6c49fce896bade2f5afc04c",
+    "source": "ROSBag/Policy.lean",
+    "line": 34,
+    "zh": {
+      "premise": "在时间戳各不相同的 ROS 2 记录里对照 SQLite 原始顺序和 MCAP 回放，逐点核验传输、报告读数与源标定。",
+      "argument": "分别在两种顺序中还原最后一个匹配的位姿，证明其编号、时间戳和各次读数相符。不改变必要关联的独立消息可以重排。",
+      "limit": "限给定同时间戳策略与合成测量点、变换消息。信任 CDR 解码、话题标识与采集。不涉及物理标定或机器人控制。"
+    },
+    "en": {
+      "premise": "Compare a ROS 2 SQLite recording with its MCAP replay when timestamps are distinct. Check the transport, reported readings and source calibration at each point.",
+      "argument": "Reconstruct the last matching pose in both orders and prove that its ID and timestamp support each reading. Independent packets may move if they leave every required binding unchanged.",
+      "limit": "Synthetic point and transform messages under an explicit tie policy. Trust CDR decoding, topic identity and logging. Physical calibration and robot control are outside this replay."
+    }
+  },
+  "rosbag": {
+    "revision": "dbb6afc4e5f02b3fae5666961567f9eaf16b8c38",
+    "proofSHA256": "2cd75680c3838e5c281819fc102657397940dcdea4cab4b996318c45ed4b590a",
+    "source": "ROSBag/Policy.lean",
+    "line": 34,
+    "zh": {
+      "premise": "跟踪两个传感器在同一时间戳的记录经过 MCAP 转换后的顺序。按给定并列策略，测量点须使用最近适用的变换。",
+      "argument": "分别在两种顺序中还原最后一个匹配的位姿，证明其编号、时间戳和各次读数相符。不改变必要关联的独立消息可以重排。",
+      "limit": "限给定同时间戳策略与合成测量点、变换消息。信任 CDR 解码、话题标识与采集。不涉及物理标定或机器人控制。"
+    },
+    "en": {
+      "premise": "Follow a timestamp shared by two sensors through the MCAP conversion. A point must use its most recent applicable transform under the specified tie policy.",
+      "argument": "Reconstruct the last matching pose in both orders and prove that its ID and timestamp support each reading. Independent packets may move if they leave every required binding unchanged.",
+      "limit": "Synthetic point and transform messages under an explicit tie policy. Trust CDR decoding, topic identity and logging. Physical calibration and robot control are outside this replay."
+    }
   }
 }

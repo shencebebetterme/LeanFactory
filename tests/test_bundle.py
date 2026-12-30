@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from factory.bundle import RECORDS, archive, checked, collect, main, modules, render, sha, verify_zip, write
+from factory.bundle import RECORDS, archive, checked, collect, forwarding_assets, main, modules, render, sha, verify_zip, write
 from factory.projects import HERE, Failure
 from factory.pair_cases import PAIRS
 from factory.observations import OBSERVATIONS
@@ -21,7 +21,7 @@ class Bundle(unittest.TestCase):
         main, live = reports()
         paths = [(name, "primary", row) for name, row in main.items()]
         paths += [(row["project"], label, row) for label, row in additional(live).items()]
-        self.assertEqual(len(paths), 40 + len(PAIRS))
+        self.assertEqual(len(paths), 53 + len(PAIRS))
         count = 0
         for name, label, evidence in paths:
             expected = dict(modules(name, label, evidence))
@@ -46,7 +46,7 @@ class Bundle(unittest.TestCase):
                 self.assertEqual(expected["Peer.lean"], evidence["pair"]["proofSHA256"])
                 self.assertEqual(expected["Formatted.lean"], evidence["inputs"][0]["alternateProofSHA256"])
             count += len(expected)
-        self.assertEqual(count, 167 + 11 * len(PAIRS) + len(OBSERVATIONS) +
+        self.assertEqual(count, 219 + 11 * len(PAIRS) + len(OBSERVATIONS) +
                          2 * len({k for k, path in OBSERVATIONS}))
 
     def test_symlinks_and_mismatches(self):
@@ -70,7 +70,7 @@ class Bundle(unittest.TestCase):
     def test_changed_report_cannot_supply_instructions(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.assertEqual(len(RECORDS), 12)
+            self.assertEqual(len(RECORDS), 14)
             for record in RECORDS:
                 name = record + ".json"
                 raw = (HERE / "evidence" / name).read_bytes()
@@ -78,6 +78,23 @@ class Bundle(unittest.TestCase):
                 with self.subTest(name=name), self.assertRaisesRegex(Failure, "bytes differ"):
                     collect(root, root, "a" * 40)
                 (root / name).write_bytes(raw)
+
+    def test_forwarding_rejects_changed_or_extra_evidence(self):
+        report = json.loads((HERE / "evidence/credit.json").read_text())
+        files = {}
+        manifest = forwarding_assets(report, files)
+        self.assertEqual(set(files), set(manifest["files"].values()) | set(manifest["proofs"].values()))
+        extra = report["forwarding"]
+        extra["proofs"]["unrelated"] = "stale proof"
+        with self.assertRaisesRegex(Failure, "incomplete merchant evidence"):
+            forwarding_assets(report, {})
+        del extra["proofs"]["unrelated"]
+        extra["proofs"]["MerchantForward"] += " "
+        with self.assertRaisesRegex(Failure, "changed joint certificate"):
+            forwarding_assets(report, {})
+        extra["files"]["forward.json"] = "0" * 64
+        with self.assertRaisesRegex(Failure, "bytes differ"):
+            forwarding_assets(report, {})
 
     def test_inert_html(self):
         term = "</script><script>window.unwanted = true</script>"

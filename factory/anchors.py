@@ -1,6 +1,8 @@
 """Mandatory direct dependencies of concrete, generated proof terms."""
 from dataclasses import dataclass
 
+from .industrial import STUDIES
+
 
 @dataclass(frozen=True)
 class Anchor:
@@ -53,3 +55,6 @@ ANCHORS = {
     "lean-ml-kem-ntt": link("Recorded", "result", "wire", "encoded",
                             "MlKem.Object.PackingReplay.both_encoders"),
 }
+
+for name, study in STUDIES.items():
+    ANCHORS[name] = link("Replay", "result", "sample", "checked", study.library + ".sound")

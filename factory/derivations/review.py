@@ -53,17 +53,21 @@ def pages(cards: dict) -> dict[str, str]:
     cases = [row for group in groups.values() for row in group.values()]
     rules = Counter(item["case"]["rule"] for item in cases)
     files = [i["url"] for row in cases for i in row["inputs"]]
-    if (len(cases), len(rules), len(files), len(set(files)), len(evidence)) != (64, 61, 79, 78, 123):
+    counts = len(cases), len(rules), len(files), len(set(files)), len(evidence)
+    # Keep an independent check on the published counts for this release.
+    if counts != (90, 74, 105, 104, 163):
         raise Failure("review the scope of the premise guide")
-    return {"evidence/PREMISES.md": render(groups, False),
-            "evidence/PREMISES.zh-CN.md": render(groups, True)}
+    return {"evidence/PREMISES.md": render(groups, False, counts),
+            "evidence/PREMISES.zh-CN.md": render(groups, True, counts)}
 
 
 def link(label: str, url: str) -> str:
     return f"[{label}]({url})"
 
 
-def render(groups: dict, zh: bool) -> str:
+def render(groups: dict, zh: bool, counts: tuple[int, ...]) -> str:
+    paths, rules, refs, files, proofs = counts
+
     def choose(en, cn):
         return cn if zh else en
 
@@ -80,14 +84,14 @@ def render(groups: dict, zh: bool) -> str:
                "to the exact commits and lines.",
                "可按项目或命令查阅。每一项分别说明对输入直接核对的事实、应用库定理得到的推论，以及仍需信任的条件。"
                "链接指向锁定提交和审阅前提时所用的源码行。"), "",
-        choose("**64 paths use 61 distinct library theorems.** The two Qwen cases use one counting rule. "
-               "The allowed and blocked wallet cases use one fallback rule. Two MXFP4 certificates use "
-               "different encodings of the same conversion request. Across the 64 starting examples, "
-               "79 input references point to 78 distinct files. The [123 compiled proofs](derivations.json) "
-               "also cover additional recordings and generated variations.",
-               "**64 条路径用到了 61 个不同的库定理。** 两个 Qwen 案例共用计数定理。钱包允许和拒绝两种情况共用一条回退规则。"
-               "两份 MXFP4 证书用了同一转换请求的不同编码。64 个起始案例按参数顺序共有 79 次输入引用，涉及 78 份不同的文件。"
-               "[123 份编译后的证明记录](derivations.json)还包含其他实测记录与派生输入。"), "",
+        choose(f"**{paths} paths use {rules} distinct library theorems.** The two Qwen cases use one "
+               "counting rule. Each industrial study checks its baseline and two further successful "
+               f"runs under the same rule. The starting cases have {refs} references to {files} distinct "
+               f"input files. The [{proofs} compiled proofs](derivations.json) also cover additional "
+               "recordings and generated variations.",
+               f"**{paths} 条路径用到了 {rules} 个不同的库定理。** 两个 Qwen 案例共用计数定理。新增工业案例中，每个项目"
+               f"都对基准样本和另外两份成功记录使用同一条规则。各起始案例按参数顺序共有 {refs} 次输入引用，涉及 {files} 份"
+               f"不同的文件。[{proofs} 份编译后的证明记录](derivations.json)还包含其他实测记录与派生输入。"), "",
         choose("A direct comparison can establish an equality on a run. A projection may only select one fact "
                "from a larger checked statement. To assess a stronger claim, read the linked definition and "
                "theorem together. The kernel checks the formal statement. The mapping from a runtime event "

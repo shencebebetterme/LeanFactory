@@ -8,7 +8,7 @@ For this example the answer is yes. Lean proves that the checkpoint passes its o
 
 ## Three questions per record
 
-Each of eight commands has four successful and four refused variants. These are new inputs derived from pinned recordings. Each has a fresh certificate. They exercise eight of the existing 64 paths. The tables separate the command’s verdict from the two propositions checked in Lean.
+Each of eight commands has four successful and four refused variants. These are new inputs derived from pinned recordings. Each has a fresh certificate. They exercise eight of the 90 paths. The tables separate the command’s verdict from the two propositions checked in Lean.
 
 | Expected and observed CLI exit | Original witness | Original conclusion | Cases |
 |---|---|---|---:|

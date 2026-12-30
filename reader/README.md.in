@@ -2,7 +2,8 @@
 
 打开 [index.html](index.html)，可离线检索、阅读或导出原始字节。默认案例是四进程 Gloo。错误的环形通信仍给出相同的总和，但中间传递已违反语义。每条路径列出通用定理、已验事实、结论和同一改动下的反证。
 
-- 24 个仓库使用 [projects.json](projects.json) 的提交，总仓版本为 [HUBREV](https://github.com/shencebebetterme/LeanFactory/tree/HUBREV)。
+- NREPO 个仓库使用 [projects.json](projects.json) 的提交，总仓版本为 [HUBREV](https://github.com/shencebebetterme/LeanFactory/tree/HUBREV)。
+- 选择 `weight-sync` 或 `kv-cache`，可读取[推理权重交接](proofs/rollout/Rollout.lean)及其[五份记录](proofs/rollout/RolloutRecords.lean)。选择 `cctp` 或 `stablecoin-ledger`，可查看[跨链入账条件](proofs/credit/Credit.lean)及其[六份记录](proofs/credit/CreditRecords.lean)。两份实验分别核对实际消费的矩阵与版本顺序、订单条款、资产身份与实际转付。
 - `proofs/` 下的目录以仓库名或补充路径名命名。每组包括原证书、反证和两份审计模块。七个 CPU 故障另含 `Rejected.lean`。
 - `inputs/` 保留仓库相对路径。全部 NPATH 条路径共含 NDATA 份输入文件，包括故障记录。其中 NDERIVED 份从锁定记录重建，其余每份文件都与锁定的 Git 对象逐字节比对。
 - [主路径](evidence/certificates.json)、[补充路径](evidence/profiles.json)和[来源核对](evidence/recapture.json)列出每份证明的摘要、错配测试与实测证据。两条 MXFP4 复验使用相同的输入文件。
@@ -24,9 +25,9 @@ The `wallet-delivery` and `receipt-window` entries share an [Anvil proof](proofs
 
 ## A refusal with a true result · 检查拒绝而原结论成立
 
-[漏掉一层重排](index.html#kv-decode/related/4/4)后，证明仍能保证事件流与逐请求解码相等。另一个命题证明该层路由错误。看 [VNNI 权重交换](index.html#vnni/related/1/1)时，可以选择第二份配套输入，观察相同输出如何变成相差 6,885。点击“定位此格”保存当前行列的链接。八条路径允许在“更多实测”下检查配套输入。
+[漏掉一层重排](index.html#kv-decode/related/4/4)后，证明仍能保证事件流与逐请求解码相等。另一个命题证明该层路由错误。看 [VNNI 权重交换](index.html#vnni/related/1/1)时，可以选择第二份配套输入，观察相同输出如何变成相差 6,885。点击“定位此格”保存当前行列的链接。13 条路径允许在“更多实测”下检查配套输入。
 
-[Skipping a gather](index.html?lang=en#kv-decode/related/4/4) preserves per-request stream equality and violates routing. In the [VNNI swap](index.html?lang=en#vnni/related/1/1), a second input changes matching outputs into a gap of 6,885. The **Further results** view covers eight commands. Use **Link to cell** to bookmark an input and proof pairing.
+[Skipping a gather](index.html?lang=en#kv-decode/related/4/4) preserves per-request stream equality and violates routing. In the [VNNI swap](index.html?lang=en#vnni/related/1/1), a second input changes matching outputs into a gap of 6,885. The **Further results** view covers 13 commands. Use **Link to cell** to bookmark an input and proof pairing.
 
 `RelatedN.lean` 是配套记录的证书，`FactoryRelated.lean` 和 `RelatedAudit.lean` 核对主命题应用到这些记录后的真假。Each extra recording has an individual certificate. The two combined modules prove and audit the original statements on each recording. The result for an input is independent of the cell selected in its row. A mismatched certificate returns 2.
 
@@ -50,7 +51,7 @@ python3 factory.py --root ../all-checkouts certify --artifacts ../all-proofs --r
 
 To rebuild the reader from a full run in the same clean hub checkout, use the commands below. Leave both output paths unused. The bundle verifies files without compiling supplied Lean text.
 
-在干净的总仓检出里使用两个新目录，即可全量复验并重新生成阅读页。打包时核对十二份报告、锁定输入、证书与审计源码，不执行所给目录中的 Lean 代码。来源核对记录随包附上，重新采集需要另装依赖。
+在干净的总仓检出里使用两个新目录，即可全量复验并重新生成阅读页。打包时核对十四份报告、锁定输入、证书与审计源码，不执行所给目录中的 Lean 代码。来源核对记录随包附上，重新采集需要另装依赖。
 
 ```sh
 ./scripts/reproduce.sh ../proof-run --https
@@ -64,7 +65,7 @@ Check a received ZIP by supplying its path to `--verify` in a trusted checkout o
 
 Open [index.html](index.html) offline and choose English. The reader embeds all NLEAN Lean sources and NDATA input paths. The default case shows a faulty four-rank Gloo trace with unchanged final sums. Open the general rule, the witness and the result to inspect their assumptions. Each control refutes the witness and the result at the same edited value. For NPAIR paths the reader compares two successes and a real recorded failure. The table marks fields missing from the displayed metrics with a dash. The packager reproduces NDERIVED derived inputs from pinned records. All other inputs matched their pinned Git objects and working files. The committed [source notes](https://github.com/shencebebetterme/LeanFactory/blob/HUBREV/evidence/SOURCES.md) explain optional upstream runs.
 
-The archive includes public samples, proofs, the twelve matched reports and a separate record of optional source checks. Packaging rechecks those twelve reports, Git inputs and the proof files. It does not establish which commands were run or repeat the optional source checks. Checking them requires the pinned libraries and Lean toolchain. It excludes model weights, build caches and external dependencies. Run `sha256sum -c SHA256SUMS` inside the extracted folder for an integrity check. For independent verification, regenerate the files from trusted checkouts using the commands above. The checksum list does not establish provenance.
+The archive includes public samples, proofs, the fourteen matched reports and a separate record of optional source checks. Packaging rechecks those fourteen reports, Git inputs and the proof files. It does not establish which commands were run or repeat the optional source checks. Checking them requires the pinned libraries and Lean toolchain. It excludes model weights, build caches and external dependencies. Run `sha256sum -c SHA256SUMS` inside the extracted folder for an integrity check. For independent verification, regenerate the files from trusted checkouts using the commands above. The checksum list does not establish provenance.
 
 The L5 assessment applies to each listed command and result. The kernel checks parsed values. Capture, parsing, file matching, external implementations and unmodeled environments retain the assumptions shown for each case. The exit statuses for issuing and verifying a refusal can differ.
 

@@ -141,4 +141,35 @@ OBSERVATIONS: dict[tuple[str, str], Observation] = {
         1, dict(_SWAP, replay=False, output=7791, onnx=906, delta=6885),
         "Setting input byte 0 to zero exposes the swap. C returns 7,791 and ONNX returns 906, a gap of 6,885.",
         "将第 0 个输入字节从 255 改为 0 后，同一权重交换使 C 输出 7,791，ONNX 输出 906，相差 6,885。"),
+    ("kv-cache", "examples/drift.json"): Observation(
+        1, dict(accepted=False, reason="version_reuse", firstBad=6, logitChanges=12),
+        "Changing the first token exposes the stale prefix. All twelve final logits differ.",
+        "改变首个 token 后，旧前缀导致末轮全部 12 个 logit 不同。"),
+    ("kv-cache", "examples/stale.json"): Observation(
+        1, dict(accepted=False, reason="projection_words", firstBad=7, logitChanges=0),
+        "After reset one forward reads up[4,1] from version 7. All 36 logits still agree.",
+        "清空缓存后一次前向仍读到版本 7 的 up[4,1]，36 个 logit 全部吻合。"),
+    ("ai-metering", "examples/pending.json"): Observation(
+        1, dict(accepted=False, status="pending", pending=[11], providerObservedNanoUSD=2240000,
+                retailPostedNanoUSD=3360000, shifted=[]),
+        "Attempt 11 is missing from the provider statement. The customer debits match but the cost cannot close.",
+        "服务商明细缺失第 11 次尝试。客户扣款正确，成本仍待核实。"),
+    ("nccl-trace", "examples/masked.json"): Observation(
+        1, dict(accepted=False, reason="parameter_order", namedMean=True, layoutMatch=False,
+                wrongNamedWords=0, totals=[16, 16, 24, 24]),
+        "Equal derivatives hide the parameter swap. Every observed gradient agrees while slot names differ.",
+        "相等的导数掩盖了参数次序互换。每个梯度值都相符，槽位名称仍错配。"),
+    ("paid-inference", "examples/pending.json"): Observation(
+        0, dict(accepted=True, pendingIds=[7075], doneIds=[], charges=1, runs=1, collected=29000),
+        "One authorized, paid job is still waiting for delivery. Accounting for pending work is valid.",
+        "一个已授权且已收费的任务仍待交付。记录正确保留了这笔待办。"),
+    ("paid-inference", "examples/duplicate.json"): Observation(
+        1, dict(accepted=False, charges=2, runs=1, collected=58000, chargeCountMismatch=[7075]),
+        "A valid new nonce pays for job 7075 a second time. Only one execution was stored.",
+        "任务 7075 使用另一个有效 nonce 再次付款，实际只保存了一次执行。"),
+    ("rosbag", "examples/drift.json"): Observation(
+        1, dict(accepted=False, valuesMatch=False, consumerMatches=True, transport=True, timely=True,
+                conflicts=[dict(point=6, applied=1, expected=5, sourceXYZ=[11, 3, 1], replayXYZ=[13, 3, 1])]),
+        "Moving the input point by one exposes the earlier transform. Expected x is 11 and replay returns 13.",
+        "输入坐标移动一个单位后，旧变换导致 x 的实测值为 13，预期值为 11。"),
 }

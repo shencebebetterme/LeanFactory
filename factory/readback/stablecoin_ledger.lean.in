@@ -1,0 +1,5 @@
+deriving instance Lean.ToJson for StablecoinLedger.Key, StablecoinLedger.Posting,
+  StablecoinLedger.Order, StablecoinLedger.Policy, StablecoinLedger.Transfer, StablecoinLedger.Block,
+  StablecoinLedger.Frame, StablecoinLedger.Trace
+
+def exportRecord (t : StablecoinLedger.Trace) : Lean.Json := Lean.toJson t

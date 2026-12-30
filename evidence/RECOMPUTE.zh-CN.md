@@ -1,6 +1,6 @@
 # 用记录中的数值独立复算
 
-[English](RECOMPUTE.md) · [复算结果](recompute.json) · [Lean 读回](READBACK.zh-CN.md) · [48 个错误注入用例](../factory/recompute/controls.json)
+[English](RECOMPUTE.md) · [复算结果](recompute.json) · [Lean 读回](READBACK.zh-CN.md) · [74 个错误注入用例](../factory/recompute/controls.json)
 
 钱包交付的总额可能正确，入账条目却有误。两种 LoRA 派发可能在一批输入上结果相同，换一个基向量就能区分。下表每条命令都从记录中选取具体数值独立计算，再在内存中同步修改输入和投影，检验计算过程能否抓住错误。
 
@@ -30,15 +30,15 @@ cmp "$out/source.json" "$out/compiled.json"
 cmp evidence/recompute.json "$out/source.json"
 ```
 
-- [子仓模式](../factory/recompute/sources.py)检查 Git 版本、原文件字节与已发布的摘要，从 96 份原件中重新生成 64 个变体。JSON 字段投影与读回实验共用。变体生成器需要启用 Python 的断言。
-- `--readback` 依据可信总仓核对目录中的全部文件，再使用选中的记录。只读取数据，不执行目录中的代码，包括扩展名为 `.lean` 的文件。全量目录有 441 个文件，也可以使用包含所有指定命令的部分目录，或在更大的目录中只选若干命令。若需重新签发和内核复验，执行 `python3 -m factory.readback --root .. --verify "$out/proofs"`。
+- [子仓模式](../factory/recompute/sources.py)检查 Git 版本、原文件字节与已发布的摘要，从 142 份原件中重新生成 64 个变体。JSON 字段投影与读回实验共用。变体生成器需要启用 Python 的断言。
+- `--readback` 依据可信总仓核对目录中的全部文件，再使用选中的记录。只读取数据，不执行目录中的代码，包括扩展名为 `.lean` 的文件。全量目录有 598 个文件，也可以使用包含所有指定命令的部分目录，或在更大的目录中只选若干命令。若需重新签发和内核复验，执行 `python3 -m factory.readback --root .. --verify "$out/proofs"`。
 - 两种模式的[复算程序](../factory/recompute/replay.py)都会先对原有记录进行计算。随后在文件摘要检查之后，为每条命令分别注入两种错误。每种都在独立副本里同时修改输入和读回值。修改后的输入必须仍能投影出修改后的读回值，随后复算必须因指定原因拒绝。这样可以单独测试计算环节。这些改动不参与签发，也不计入证明数量。
 - `--check` 还会与[发布的结果](recompute.json)逐项比对。默认将 JSON 写到标准输出。使用 `--out` 时必须指定新文件。退出码 0 表示所选检查均符合预期，包括预期的拒绝。退出码 1 表示检查失败或数据出错，2 表示用法错误。
 - `--diff Rn Rm` 需要选一条命令，按指定方向列出前八处差异。用 `--limit N` 调整显示上限。位置按 JSON Pointer 表示，数组下标从零开始。缺失的一侧省略相应成员，以便与空值 null 区分。对象按键排序，数组逐下标比较，缺失子树计一处。首个差异可能与 Lean 证明选用的字段不同。
 
 ## 复算能说明什么
 
-每行分别链接独立的 Python 计算和首份证书使用的库定理。编号在各条命令内独立计数。694 对记录中有 376 对退出码不同。13 对投影仅在一处有差异，其中 11 对的退出码不同。
+每行分别链接独立的 Python 计算和首份证书使用的库定理。编号在各条命令内独立计数。756 对记录中有 416 对退出码不同。15 对投影仅在一处有差异，其中 13 对的退出码不同。
 
 这些计算针对固定样本，沿用已发布的输入、字段约定和采集完整性假设。它们不重新执行框架，也没有认证任意新输入。发现记录不一致时仍须查明来源。另见[字段边界](READBACK.zh-CN.md)、[采集方法](SOURCES.md)和[证书对照](COMPARISONS.md)。
 
@@ -68,3 +68,16 @@ cmp evidence/recompute.json "$out/source.json"
 | [wallet-delivery](../factory/recompute/wallet_delivery.py) | [Wallet.Delivery.sound](https://github.com/shencebebetterme/lean-wallet-calls/blob/c3071bcc39471a8faed146315b0601436099ef97/Wallet/DeliveryProof.lean#L277) | 3 | Anvil 原采集 R2 和 R3 的最终总额均为 13，第二笔回执刷新后深度为 4，缓存深度为 5。R3 的调用数据、事件和计数器都指向条目 8 的 3 个单位，钱包请求的是条目 9。 |
 | [window](../factory/recompute/window.py) | [StableHLO.Window.sound](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Window.lean#L553) | 11 | 重算实采 R3 的两种矩阵布局，18 处来源不同，26 个值却全相同，在内存中把补丁中心加一后出现四处差异，各自总和仍相等。派生 R5 仅在写行起点为 −3、−2、−1 时错位。 |
 | [workers](../factory/recompute/workers.py) | [Moe.Workers.Trace.sound](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Workers.lean#L494) | 13 | 原采集 R1 和 R3 中，任务 5 在 ReLU 前的首项分别为 −10 和 −9，返回值均为 −11。派生 R7 和 R13 分别违反接收偏移和门控权重要求，仍满足原结果命题。 |
+| [weight-sync](../factory/recompute/weight_sync.py) | [WeightSync.sound](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) | 3 | 按发布顺序重新组装两份投影。R3 的 128 个 BF16 字中有一处错误，80 项探针输出却与 R1 一致。 |
+| [iceberg](../factory/recompute/iceberg.py) | [Iceberg.sound](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) | 3 | 在未过滤的文件上按原始位置删除。序号相同时，R3 返回位置 2、3，正确结果为 3、4。两页的金额都是 8、8。 |
+| [stablecoin-ledger](../factory/recompute/stablecoin_ledger.py) | [StablecoinLedger.sound](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) | 3 | 逐次还原已确认日志和应入账、应冲正分录。R3 交换两笔订单后，每个截面的账户余额仍与原来一致。 |
+| [kv-cache](../factory/recompute/kv_cache.py) | [KVCache.sound](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) | 5 | 还原缓存页的写入者并核对使用时的权重。R3 读取旧前缀却不改变输出，R4 的末步 12 项分数全部变化，R5 只有 up[4,1] 这一个旧字。 |
+| [tensor-layout](../factory/recompute/tensor_layout.py) | [TensorLayout.sound](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) | 3 | 逐批解码 FP4 系数与缩放地址。R3 有 384 个缩放值错位，5,376 个系数变化，192 个行和仍一致。 |
+| [ai-metering](../factory/recompute/ai_metering.py) | [AIMetering.sound](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) | 4 | 分别按尝试和已完成请求重算价格。R3 将 480,000 纳美元错记给另一租户，R4 的缺失用量保留待定。 |
+| [nccl-trace](../factory/recompute/nccl_trace.py) | [NCCLTrace.sound](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) | 4 | 按 DDP 名称和传输位置分别归约。故障例中两种总和都为 40，R4 在次序不一致时仍保留相同的逐参数值。 |
+| [cctp](../factory/recompute/cctp.py) | [CCTP.sound](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) | 3 | 重算净额并追溯每笔分录。两份等额回执有不同的消息身份，R2 还覆盖了 nonce 低 64 位相同的情况。 |
+| [async-nav](../factory/recompute/async_nav.py) | [AsyncNAV.sound](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) | 3 | 由已记录的持仓重算价格，将每次领取追溯到定价期并计算舍入尾差。R3 有四笔领取引用错误的期次。 |
+| [paid-inference](../factory/recompute/paid_inference.py) | [PaidInference.sound](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) | 5 | 按意图匹配扣款和模型结果。互换交付归属仍保留相同的响应体集合。R4 和 R5 覆盖交付中断与重复扣款。 |
+| [cdc](../factory/recompute/cdc.py) | [CDC.sound](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) | 3 | 逐个已保存的事务边界重放源表。R3 在检查点 2 将 30、70 记成 50、50，最终行仍与原来相同。 |
+| [fix](../factory/recompute/fix.py) | [FIX.sound](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) | 3 | 按被引用的成交编号执行更正，重发不重复入账。R3 从序号 5 开始偏离，每一步的汇总仍相同。 |
+| [rosbag](../factory/recompute/rosbag.py) | [ROSBag.sound](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) | 4 | 为各点查找最近匹配的变换。R3 所有坐标都相同，第 6 号点却用了另一变换。R4 的探针得到 13，预期为 11。 |

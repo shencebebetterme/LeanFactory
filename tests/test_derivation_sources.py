@@ -23,7 +23,7 @@ class Issuers(unittest.TestCase):
     def test_selection(self):
         paired = [row for ref in self.catalog.readback.values() for row in ref["inputs"] if row["exit"] == 0]
         self.assertEqual((len(self.catalog.primary), len(PROFILES.keys() - PAIRS.keys()), len(paired)),
-                         (24, 16, 83))
+                         (37, 16, 110))
 
     def test_metadata_links(self):
         changed = deepcopy(self.catalog.readback)

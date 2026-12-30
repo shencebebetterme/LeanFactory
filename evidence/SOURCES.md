@@ -2,17 +2,17 @@
 
 [Audit · 审计](README.md) · [Capture results · 采集记录](recapture.json) · [Driver · 采集程序](../factory/recapture.py)
 
-The offline reproduction checks the files in Git. The default optional run goes back to ten producers. The extended run covers all 24 projects. Use clean checkouts at [the pinned commits](../projects.json). The first ten require eight isolated Python environments and two local EVM toolchains. No public chain, GPU or credentials are required. Each producer writes to a temporary directory or checks its own output in memory against the saved fixture. A different output fails the run. Do not update the fixtures until you understand the difference.
+The offline reproduction checks the files in Git. The default optional run goes back to ten producers. The extended run covers all 37 projects. Use clean checkouts at [the pinned commits](../projects.json). The first ten require eight isolated Python environments and two local EVM toolchains. No public chain, GPU or credentials are required. Each producer writes to a temporary directory or checks its own output in memory against the saved fixture. A different output fails the run. Do not update the fixtures until you understand the difference.
 
-离线流程验证 Git 中的文件。默认复采十个实际来源，扩展模式对照全部 24 个项目。首组使用[锁定版本](../projects.json)、八套独立的 Python 环境和两套本地 EVM 工具。不需要公链、GPU 或凭据。采集器写入临时目录，或在内存中将实测结果与原样例比对。差异会导致失败，应先查明原因再更新样例。
+离线流程验证 Git 中的文件。默认复采十个实际来源，扩展模式对照全部 37 个项目。首组使用[锁定版本](../projects.json)、八套独立的 Python 环境和两套本地 EVM 工具。不需要公链、GPU 或凭据。采集器写入临时目录，或在内存中将实测结果与原样例比对。差异会导致失败，应先查明原因再更新样例。
 
 Use the same environments for the optional [derived-input measurements](VARIANTS.md). [受控变体的框架对照](VARIANTS.zh-CN.md)复用下面的环境。派生输入和原记录分别计数。
 
 ## Paired observations · 三份记录对照
 
-For the [paired paths](COMPARISONS.md) the driver also runs the capture commands in the [registry](../factory/pair_cases.py), compares all the new files, and issues two success certificates and one refusal from each fresh recording set. Eight of those commands also issue and verify proofs on 24 more fresh inputs. Their exit codes, selected fields, input digests and proof digests must agree with [profiles.json](profiles.json). The live run also reissues 72 format variants and independently reconstructs all 24 `FactoryContrast.lean` and eight `FactoryRelated.lean` modules from fresh certificates. The offline audit compares both sets of digests. The separate Parquet file and six block ranges feed the scan and fork cases. Source matching checks reproducibility of the observations and exporter. Decoding, runtime behavior and model assumptions remain outside this comparison.
+For the [paired paths](COMPARISONS.md) the driver also runs the capture commands in the [registry](../factory/pair_cases.py), compares all the new files, and issues two success certificates and one refusal from each fresh recording set. Thirteen of those commands also issue and verify proofs on 31 more fresh inputs. Their exit codes, selected fields, input digests and proof digests must agree with [profiles.json](profiles.json). The live run also reissues 111 format variants and independently reconstructs all 37 `FactoryContrast.lean` and 13 `FactoryRelated.lean` modules from fresh certificates. The offline audit compares both sets of digests. The separate Parquet file and six block ranges feed the scan and fork cases. Source matching checks reproducibility of the observations and exporter. Decoding, runtime behavior and model assumptions remain outside this comparison.
 
-[对照路径](COMPARISONS.md)还会按[命令表](../factory/pair_cases.py)复采，逐字节核对全部相关文件，并从新记录重签两份正例和一份拒绝证书。其中八条命令还从 24 份新采集的配套记录签发证书并复验。审计将退出码、关键字段、输入摘要和证书摘要与[路径报告](profiles.json)交叉核对。复采还会从新输入重签 72 份格式变体，并从新证书重建全部 24 份 `FactoryContrast.lean` 和 8 份 `FactoryRelated.lean`，逐份与离线审计的摘要核对。另一个 Parquet 文件和六份区块区间记录用于扫描和分叉联合证明。采集结果可复现，仍需信任输入解码、运行时和模型假设。
+[对照路径](COMPARISONS.md)还会按[命令表](../factory/pair_cases.py)复采，逐字节核对全部相关文件，并从新记录重签两份正例和一份拒绝证书。其中 13 条命令还从 31 份新采集的配套记录签发证书并复验。审计将退出码、关键字段、输入摘要和证书摘要与[路径报告](profiles.json)交叉核对。复采还会从新输入重签 111 份格式变体，并从新证书重建全部 37 份 `FactoryContrast.lean` 和 13 份 `FactoryRelated.lean`，逐份与离线审计的摘要核对。另一个 Parquet 文件和六份区块区间记录用于扫描和分叉联合证明。采集结果可复现，仍需信任输入解码、运行时和模型假设。
 
 ## One project · 只跑一个项目
 
@@ -84,11 +84,11 @@ This first group accounts for 86 files and 189 declarations in the ten primary c
 
 首组核对 86 份文件，审计十份主证书中的 189 条声明。表中前七项生成的证书与对应[离线证书](certificates.json)逐字节一致。后三项使用同一库定理，另验带文件来源的样例。文件列表包含采集程序内部完成的比对。这些记录说明在指定环境下可以复现。内核验证提取后的值，采集、解析与运行时实现仍在证明之外。
 
-## Additional source checks · 其余十四项
+## Fourteen additional producer checks · 第二组十四项
 
-The full comparison adds eight Python environments, Rust 1.94.0 via rustup, a C compiler, standard Linux build tools and four more npm installs. The local Anvil runner uses the npm binary. On Linux x86-64 with glibc older than 2.35, run `python3 integration/evm/prepare-libc.py` in the wallet clone **after** its npm install. It prepares a private loader for this test. The AP2 runner fetches its pinned SDK, the GGML test downloads three hash-checked upstream files and Cargo may fetch locked crates. Set `GGML_SOURCE` to an absolute local checkout to reuse the same sources.
+The second group adds eight Python environments, Rust 1.94.0 via rustup, a C compiler, standard Linux build tools and four more npm installs. The local Anvil runner uses the npm binary. On Linux x86-64 with glibc older than 2.35, run `python3 integration/evm/prepare-libc.py` in the wallet clone **after** its npm install. It prepares a private loader for this test. The AP2 runner fetches its pinned SDK, the GGML test downloads three hash-checked upstream files and Cargo may fetch locked crates. Set `GGML_SOURCE` to an absolute local checkout to reuse the same sources.
 
-完整对照另需八套 Python 环境、由 rustup 管理的 Rust 1.94.0、C 编译器、常用 Linux 构建工具和四套 npm 依赖。若 Linux x86-64 主机的 glibc 低于 2.35，在钱包项目安装 npm 依赖后执行 `python3 integration/evm/prepare-libc.py`，仅为测试准备私有加载器。AP2 使用固定提交的 SDK，GGML 下载三份校验摘要的上游文件，也可通过 `GGML_SOURCE` 指向本地源码的绝对路径。Cargo 可能下载锁定的依赖。
+第二组另需八套 Python 环境、由 rustup 管理的 Rust 1.94.0、C 编译器、常用 Linux 构建工具和四套 npm 依赖。若 Linux x86-64 主机的 glibc 低于 2.35，在钱包项目安装 npm 依赖后执行 `python3 integration/evm/prepare-libc.py`，仅为测试准备私有加载器。AP2 使用固定提交的 SDK，GGML 下载三份校验摘要的上游文件，也可通过 `GGML_SOURCE` 指向本地源码的绝对路径。Cargo 可能下载锁定的依赖。
 
 The new VNNI sweep runs GCC 11.5.0 and ONNX Runtime on an x86-64 host with AVX-512F, VL and VNNI. The shard capture reuses the sequence packing environment for PyTorch 2.8, Transformers and Safetensors. The pixel comparison runs the Lean toolchain's Clang. The public record checks use Python's SQLite module and Linux `preadv` and `pwritev`. The short write is induced by lowering and restoring the capture process's soft file-size limit. These live requirements do not apply to the offline audit.
 
@@ -133,8 +133,6 @@ done
 # Use the wallet compatibility step above here if needed.
 "$envs/lean-safetensors/.venv/bin/python" "$root/lean-safetensors/examples/qwen_int8.py" \
   --fetch "$envs/lean-safetensors/qwen-int8"
-python3 -m factory.recapture --all --root "$root" --venvs "$envs" --jobs 2 --out ../all-sources.json
-cmp evidence/recapture.json ../all-sources.json
 ```
 
 | Project · 项目 | Procedure · 核对方式 |
@@ -154,6 +152,48 @@ cmp evidence/recapture.json ../all-sources.json
 | [ML-KEM](../PROJECTS.md#lean-ml-kem-ntt) | Reconstruct three public serialization records and compare 3,552 bytes to the saved ACVP preview. 用已保存的公开向量核对三个字节序列。 |
 | [Qwen](../PROJECTS.md#lean-safetensors) | Run both graph layouts and interventions. Re-extract two complete BF16 rows and the corresponding ONNX I8 columns. 从原模型重新生成两份报告和两行记录并逐字节核对。 |
 
-Across both groups, [the report](recapture.json) records 201 files and 328 declarations in the primary certificates. In 21 cases the producer comparison is followed by an identical offline proof. Three file-backed cases have different proof bytes. Some inputs are specified by the test itself, such as a query, policy, requested operation, or public standard vector. Independent decoding or re-execution tests the relationship between those inputs and the observed result. It does not establish the authenticity of third-party files. Counts for this optional report overlap with the [offline run](certificates.json).
+## Industrial producers · 第三组十三项
 
-两组共记录 201 份文件和 328 条主证书声明。21 项在来源对照后生成的证明与离线版完全相同，另有三项带文件的证明不同。查询、策略、请求操作或公开标准向量等可由测试直接给定。独立解码或重新执行检验这些输入与实测结果的关系，不能认证第三方文件的来源。可选对照与离线证书计数有重叠，不能相加。
+[Run the cases](../examples/industrial.md) · [工业案例与接入方法](../examples/industrial.zh-CN.md)
+
+Set `root` to the parent of the pinned projects. Follow the two linked setup guides in each row as alternatives in English or Chinese. Install dependencies inside each checkout for this group. Use separate Python environments to keep different Torch versions isolated. The CPU and EVM replays use loopback, temporary databases and test assets. No external credentials are needed.
+
+设 `root` 为固定版本项目的父目录。按各行的中英文说明在项目内准备独立依赖。不同项目所需的 Torch 版本不同，分别保留各自的 `.venv`。表中最后一列的专项测试在对应子仓根目录执行，部分还会运行额外实验。这些测试的全部输出不计入 59 份主格式记录。
+
+| Setup · 准备 | Extra requirements · 补充依赖 | Child suite · 子仓专项测试 |
+|---|---|---|
+| [lean-weight-sync](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/README.md) · [中文](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/README.zh-CN.md) | vLLM CPU, PyTorch 2.11 CPU, Transformers, shared memory. The extended run needs pinned verl and Qwen configuration files. 扩展测试另取两个锁定文件。 | `scripts/check.sh --upstream` |
+| [lean-iceberg](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/README.md) · [中文](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/README.zh-CN.md) | Two isolated Python environments including `.venv/legacy`, DuckDB Iceberg extension. 新旧两套读取器。 | `scripts/check.sh --live` |
+| [lean-stablecoin-ledger](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/README.md) · [中文](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/README.zh-CN.md) | Node and Ganache. The separate Circle comparison uses a checked archive. 另可对照 Circle 合约。 | `scripts/check.sh --capture` |
+| [lean-kv-cache](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/README.md) · [中文](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/README.zh-CN.md) | Torch 2.9.1 CPU and Transformers. 在 CPU 运行分页缓存。 | `PYTHON=.venv/bin/python scripts/check.sh --framework` |
+| [lean-tensor-layout](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/README.md) · [中文](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/README.zh-CN.md) | TorchAO, CUTLASS headers and a host C++ compiler. 主机端地址计算。 | `scripts/check.sh --live` |
+| [lean-ai-metering](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/README.md) · [中文](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/README.zh-CN.md) | Local SSE server and SQLite. 仅使用本地响应与固定价格表。 | `scripts/check.sh --live` |
+| [lean-nccl-trace](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/README.md) · [中文](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/README.zh-CN.md) | Torch 2.16 CPU and Gloo over loopback. 无需 GPU。 | `scripts/check.sh --live` |
+| [lean-cctp](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/README.md) · [中文](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/README.zh-CN.md) | Node 24, npm and `npm run fetch` for pinned upstream contracts. 在进程内执行合约。 | `scripts/check.sh --evm` |
+| [lean-async-nav](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/README.md) · [中文](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/README.zh-CN.md) | Node, npm and `scripts/fetch.sh`. Lagoon BUSL 1.1 sources are fetched separately for non-production use. 源码不随仓发布。 | `scripts/check.sh --evm` |
+| [lean-paid-inference](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/README.md) · [中文](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/README.zh-CN.md) | ONNX Runtime, Node, npm and `python3 -S scripts/prepare.py`. 本地测试代币与服务。 | `scripts/check.sh --capture` |
+| [lean-cdc](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/README.md) · [中文](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/README.zh-CN.md) | An unprivileged Linux user, C compiler, Make and `scripts/build-postgres.sh`. 隔离数据库与本地套接字。 | `scripts/check.sh --live` |
+| [lean-fix](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/README.md) · [中文](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/README.zh-CN.md) | JDK and `.venv/bin/python scripts/fetch.py` for QuickFIX/J. 在本地会话中重放。 | `scripts/check.sh --live` |
+| [lean-rosbag](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/README.md) · [中文](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/README.zh-CN.md) | Python rosbags and MCAP support. 本地文件对，无需连接机器人。 | `PYTHON=.venv/bin/python scripts/check.sh --framework` |
+
+When only this group is installed, run the first command below. It checks the selected 59 files and their regenerated certificates against the corresponding part of [the manifest](recapture.json). The second command also captures the transfers on the same CCTP target instance for the [joint payment proof](../examples/forwarding/README.md). The forwarding experiment stores its own [raw record](../examples/forwarding/records/forward.json).
+
+仅复采这组时，第一条命令核对 59 个文件及其重新签发的证书。第二条另外在同一个 CCTP 目标代币合约上实测转付，见[跨链到商户](../examples/forwarding/README.zh-CN.md)。需要先在两个子仓完成 `lake build`。
+
+```sh
+python3 -m factory.recapture --industrial --root "$root" --venvs "$root" --jobs 2 --check --out ../industrial-sources.json
+./examples/forwarding/check.sh "$root/lean-cctp" "$root/lean-stablecoin-ledger" --live
+```
+
+For a full recapture, first prepare all three groups. If the first two groups use an external environment directory, add the ten third-group Python environments there under the same project names. Projects using Node still read their dependencies from the respective checkouts.
+
+全量复采需先准备三组依赖。若第一、二组的 Python 环境建在独立目录，则让 `$envs/项目名/.venv` 指向第三组对应的十个 Python 环境。Node 依赖仍放在各自子仓下。所有环境均位于项目内时，设置 `envs=$root`。
+
+```sh
+python3 -m factory.recapture --all --root "$root" --venvs "$envs" --jobs 2 --out ../all-sources.json
+cmp evidence/recapture.json ../all-sources.json
+```
+
+Across all three groups, [the report](recapture.json) records 260 files and 423 declarations in the primary certificates. In 34 cases the producer comparison is followed by an identical offline proof. Three file-backed cases have different proof bytes. Some inputs are specified by the test itself, such as a query, policy, requested operation, or public standard vector. Independent decoding or re-execution tests the relationship between those inputs and the observed result. It does not establish the authenticity of third-party files. Counts for this optional report overlap with the [offline run](certificates.json).
+
+三组共记录 260 份文件和 423 条主证书声明。34 项在来源对照后生成的证明与离线版完全相同，另有三项带文件的证明不同。查询、策略、请求操作或公开标准向量等可由测试直接给定。独立解码或重新执行检验这些输入与实测结果的关系，不能认证第三方文件的来源。可选对照与离线证书计数有重叠，不能相加。

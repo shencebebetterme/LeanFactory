@@ -10,6 +10,7 @@ from pathlib import PurePosixPath
 import re
 import shlex
 
+from .industrial import ACCEPT, BASELINE, FAULT, REJECT, STUDIES, VERIFY
 from .projects import Failure, Project
 
 
@@ -38,6 +39,7 @@ TOPICS = {
     "data": ("Data & weights", "数据与权重"),
     "inference": ("Inference & compilers", "编译与推理"),
     "web3": ("Wallets & Web3", "钱包与 Web3"),
+    "systems": ("Storage, billing & industrial data", "存储、计费与工业数据"),
     "implementation": ("Implementation correctness", "实现正确性"),
 }
 
@@ -329,7 +331,14 @@ INTEGRATIONS = {
                        "回执和执行日志保持不变，请求数据却被改写。")),
 }
 
+for name, study in STUDIES.items():
+    ENTRIES[name] = Entry(study.topic, study.proof, "sound", BASELINE,
+                          f"{VERIFY} {BASELINE}", *study.task, signal=ACCEPT)
+    COUNTERS[name] = Counterexample(f"{VERIFY} {FAULT}", 1, REJECT, *study.finding)
+
 ROUTES = {
+    "industrial": Route("Replay framework, storage and ledger handoffs",
+                        "复验框架、数据存储和账本之间的交接", tuple(STUDIES)),
     "replay": Route("Recheck a packed Llama batch and a local ERC-20 delivery",
                     "重放 Llama 打包训练和本地 ERC-20 交付",
                     ("lean-lora", "lean-safetensors", "lean-resharding", "lean-seq-packing",

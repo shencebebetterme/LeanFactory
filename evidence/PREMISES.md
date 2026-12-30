@@ -4,7 +4,7 @@
 
 Start with a project or command. Each entry separates the facts checked on the input, the inference made by the theorem and the assumptions that remain. Source links point to the exact commits and lines.
 
-**64 paths use 61 distinct library theorems.** The two Qwen cases use one counting rule. The allowed and blocked wallet cases use one fallback rule. Two MXFP4 certificates use different encodings of the same conversion request. Across the 64 starting examples, 79 input references point to 78 distinct files. The [123 compiled proofs](derivations.json) also cover additional recordings and generated variations.
+**90 paths use 74 distinct library theorems.** The two Qwen cases use one counting rule. Each industrial study checks its baseline and two further successful runs under the same rule. The starting cases have 105 references to 104 distinct input files. The [163 compiled proofs](derivations.json) also cover additional recordings and generated variations.
 
 A direct comparison can establish an equality on a run. A projection may only select one fact from a larger checked statement. To assess a stronger claim, read the linked definition and theorem together. The kernel checks the formal statement. The mapping from a runtime event to a recorded value still needs evidence.
 
@@ -34,6 +34,19 @@ A direct comparison can establish an equality on a run. A projection may only se
 | [lean-crypto-tactics](#lean-crypto-tactics) | [pixels](#pixels) |
 | [lean-ml-dsa-codec](#lean-ml-dsa-codec) | [public-transfer](#public-transfer) |
 | [lean-ml-kem-ntt](#lean-ml-kem-ntt) | [vectored](#vectored) |
+| [lean-weight-sync](#lean-weight-sync) | [weight-sync](#weight-sync) |
+| [lean-iceberg](#lean-iceberg) | [iceberg](#iceberg) |
+| [lean-stablecoin-ledger](#lean-stablecoin-ledger) | [stablecoin-ledger](#stablecoin-ledger) |
+| [lean-kv-cache](#lean-kv-cache) | [kv-cache](#kv-cache) |
+| [lean-tensor-layout](#lean-tensor-layout) | [tensor-layout](#tensor-layout) |
+| [lean-ai-metering](#lean-ai-metering) | [ai-metering](#ai-metering) |
+| [lean-nccl-trace](#lean-nccl-trace) | [nccl-trace](#nccl-trace) |
+| [lean-cctp](#lean-cctp) | [cctp](#cctp) |
+| [lean-async-nav](#lean-async-nav) | [async-nav](#async-nav) |
+| [lean-paid-inference](#lean-paid-inference) | [paid-inference](#paid-inference) |
+| [lean-cdc](#lean-cdc) | [cdc](#cdc) |
+| [lean-fix](#lean-fix) | [fix](#fix) |
+| [lean-rosbag](#lean-rosbag) | [rosbag](#rosbag) |
 
 ## Reproduce a result
 
@@ -555,3 +568,211 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 - **Checked premise** (`VectoredReplay.checked`) The checker prefixes the 800-byte payload with a two-byte big-endian length and checks each write’s offset, vectors and return count. An independent file read must match the bytes written, and each read must respect the remaining file length, buffer capacity and unused-space marker.
 - **Result** (`VectoredReplay.result`) Induction over call prefixes places each transferred byte at its position in the original frame. The file and readback therefore equal the full frame, and parsing recovers the payload while preserving any subsequent bytes.
 - **Scope** The proof trusts Linux call records and byte parsing. It covers successful sequential operations on one regular file, and the unused-space marker establishes only the final byte value.
+
+## lean-weight-sync
+
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Check one release with 64 BF16 words against both local fused buffers and the recorded interval of sampling.
+- **Result** (`Replay.result`) Partition the rows by rank and offset to establish unique ownership and exact source reconstruction. Contiguous intervals assign each recorded token position to one release.
+- **Scope** CPU workers and a bounded fused projection. Trust the captured trainer words, rank order and forward observations. No guarantee about unobserved layers or GPU execution.
+
+### weight-sync
+
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Check the two releases, rank acknowledgements, local gate and up slices, and sampling intervals. The probes cover only the supplied inputs.
+- **Result** (`Replay.result`) Partition the rows by rank and offset to establish unique ownership and exact source reconstruction. Contiguous intervals assign each recorded token position to one release.
+- **Scope** CPU workers and a bounded fused projection. Trust the captured trainer words, rank order and forward observations. No guarantee about unobserved layers or GPU execution.
+
+## lean-iceberg
+
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Check the file sequence numbers, later position delete, scan plan, complete output and ordered page in snapshot 303.
+- **Result** (`Replay.result`) The scan must match both the attached task plan and the snapshot rule up to permutation, including multiplicity. The page is an exact prefix after sorting by physical identity.
+- **Scope** One snapshot and a fixed predicate. Trust the manifest and Parquet readers, including the original row positions. Equality deletes and concurrent commits are outside the proof.
+
+### iceberg
+
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) In snapshot 202 a data file and a position delete share a sequence number. Check the loaded mask, full scan and two-row page against the independent inventory and DuckDB observations.
+- **Result** (`Replay.result`) The scan must match both the attached task plan and the snapshot rule up to permutation, including multiplicity. The page is an exact prefix after sorting by physical identity.
+- **Scope** One snapshot and a fixed predicate. Trust the manifest and Parquet readers, including the original row positions. Equality deletes and concurrent commits are outside the proof.
+
+## lean-stablecoin-ledger
+
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) With one confirmation, check the two qualified transfers, one atomic batch and the two posted balances. The notification list can be empty.
+- **Result** (`Replay.result`) Check that repeated block hashes retain the same contents. Induct over cuts, carrying the prior qualified rows and cumulative journal. Removing old entries and adding new ones preserves the selected net for any log and order, so a removed log contributes zero.
+- **Scope** A local test token and SQLite journal. The supplied canonical history, account registry and recordings are trusted. This check does not establish chain finality or bank settlement.
+
+### stablecoin-ledger
+
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Check five successive cuts of a two-confirmation history with replayed notifications, replacement blocks and a partial refund. Compare each committed SQLite batch with the change to the qualified set.
+- **Result** (`Replay.result`) Check that repeated block hashes retain the same contents. Induct over cuts, carrying the prior qualified rows and cumulative journal. Removing old entries and adding new ones preserves the selected net for any log and order, so a removed log contributes zero.
+- **Scope** A local test token and SQLite journal. The supplied canonical history, account registry and recordings are trusted. This check does not establish chain finality or bank settlement.
+
+## lean-kv-cache
+
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Check version 7 across a fork, two frees and a subsequent prefix hit. Inspect the physical reads, writes and leases of all three runs.
+- **Result** (`Replay.result`) Check the declared projection shapes and words against each observed forward pass, and replay each prefix to establish legality at every event. Tracing a reused page back to its writer gives the same release, adapter and prefix. The first run after loading cannot reuse an old prefix.
+- **Scope** A recorded CPU cache under a version isolation policy. Trust the block observations and version assignments. Output quality and unobserved device memory accesses are external.
+
+### kv-cache
+
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Follow the reset and the switch from version 7 to 8. Check that the three runs use the active adapter and release with a compatible page history.
+- **Result** (`Replay.result`) Check the declared projection shapes and words against each observed forward pass, and replay each prefix to establish legality at every event. Tracing a reused page back to its writer gives the same release, adapter and prefix. The first run after loading cannot reuse an old prefix.
+- **Scope** A recorded CPU cache under a version isolation policy. Trust the block observations and version assignments. Output quality and unobserved device memory accesses are external.
+
+## lean-tensor-layout
+
+[`TensorLayout.sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout/Audit.lean#L66) · [`baseline.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) For two 128 by 64 matrices, check every observed scale address and byte under a whole-tile row extent.
+- **Result** (`Replay.result`) Invert a physical slot to obtain a covered logical coordinate. Substituting its forward address proves that every in-range slot contains the required byte and owner, including padding.
+- **Scope** The host layout and the recorded scale values. Trust the selected operand and shape. No GPU kernel, numerical error bound or general claim of a defect in either library.
+
+### tensor-layout
+
+[`TensorLayout.sound`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout.lean#L7) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/TensorLayout/Audit.lean#L66) · [`good.json`](https://github.com/shencebebetterme/lean-tensor-layout/blob/63251338b9d0fa69a773517a5e3f7480ca70e58d/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) For two 96 by 64 matrices, compare 768 scale groups and the padding at a physical length of 1,024 bytes.
+- **Result** (`Replay.result`) Invert a physical slot to obtain a covered logical coordinate. Substituting its forward address proves that every in-range slot contains the required byte and owner, including padding.
+- **Scope** The host layout and the recorded scale values. Trust the selected operand and shape. No GPU kernel, numerical error bound or general claim of a defect in either library.
+
+## lean-ai-metering
+
+[`AIMetering.sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering/Model.lean#L164) · [`baseline.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Check one delivered attempt under the recorded provider and retail tariffs. Provider cost and customer debit are separately priced in integer nanoUSD.
+- **Result** (`Replay.result`) Unique attempt identifiers and equality of charge multiplicities imply one expense per physical attempt and one customer debit exactly for each delivered logical request. This also gives the two totals.
+- **Scope** Local streaming responses and a fixed tariff. Trust provider usage and the request registry. Absent observations cannot establish a zero cost. No live customer billing.
+
+### ai-metering
+
+[`AIMetering.sound`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering.lean#L117) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/AIMetering/Model.lean#L164) · [`good.json`](https://github.com/shencebebetterme/lean-ai-metering/blob/dff0571be71dc0d352cfb8c7a926c517c71f2615/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Review three attempts, including an interrupted stream without a final usage event. Check the provider statement, retry linkage and tenant debits. An absent provider row would leave the attempt open.
+- **Result** (`Replay.result`) Unique attempt identifiers and equality of charge multiplicities imply one expense per physical attempt and one customer debit exactly for each delivered logical request. This also gives the two totals.
+- **Scope** Local streaming responses and a fixed tariff. Trust provider usage and the request registry. Absent observations cannot establish a zero cost. No live customer billing.
+
+## lean-nccl-trace
+
+[`NCCLTrace.sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L92) · [`baseline.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Match one two-member collective to its two buckets, including the parameter and offset at each slot and the measured input and reduced words.
+- **Result** (`Replay.result`) For any recorded coordinate, matching slots and complete group membership turn the wire sum into a sum over the named parameter. Multiplying the result by the member count recovers that sum on the exact grid.
+- **Scope** The captured CPU Gloo operations and parameter metadata. Trace collection and parameter identity are assumed. GPU execution, progress and NCCL internals are outside the claim.
+
+### nccl-trace
+
+[`NCCLTrace.sound`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L100) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/NCCLTrace.lean#L92) · [`good.json`](https://github.com/shencebebetterme/lean-nccl-trace/blob/36139c6dce4747c8015063c5dee66378bed0d176/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Check two groups with overlapping membership. Align buckets by collective key, group incidence, size and ordered parameter slots before checking the reduction.
+- **Result** (`Replay.result`) For any recorded coordinate, matching slots and complete group membership turn the wire sum into a sum over the named parameter. Multiplying the result by the member count recovers that sum on the exact grid.
+- **Scope** The captured CPU Gloo operations and parameter metadata. Trace collection and parameter identity are assumed. GPU execution, progress and NCCL internals are outside the claim.
+
+## lean-cctp
+
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Check one standard transfer with no collected fee, from the source debit through the local destination token balance and the merchant posting.
+- **Result** (`Replay.result`) Uniqueness and permutation establish a unique linked receipt and posting per burn. The exact fee split then implies total debits equal total posted units plus collected fees.
+- **Scope** Local EVM contracts with test assets. Trust the chosen domains, event extraction and attestation. This replay does not establish consensus or authenticate public transactions.
+
+### cctp
+
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`good.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Check two mints with equal net proceeds from distinct burns. Match message bodies, executed fees, finality levels, order IDs, nonces and recorded balance deltas.
+- **Result** (`Replay.result`) Uniqueness and permutation establish a unique linked receipt and posting per burn. The exact fee split then implies total debits equal total posted units plus collected fees.
+- **Scope** Local EVM contracts with test assets. Trust the chosen domains, event extraction and attestation. This replay does not establish consensus or authenticate public transactions.
+
+## lean-async-nav
+
+[`AsyncNAV.sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L10) · [`baseline.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Follow one subscription and one redemption. Check the initial balances, settlement valuation, requests and the transfers recorded at claim time.
+- **Result** (`Replay.result`) The original valuation fixes each rounded allocation. Summing the round equations yields cash, supply and marked asset conservation, with bounds on the rounding residuals.
+- **Scope** Local EVM and test tokens. Trust supplied asset valuations, contract identities and recorded movements. This experiment does not price the underlying portfolio or establish solvency.
+
+### async-nav
+
+[`AsyncNAV.sound`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L23) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/AsyncNAV.lean#L10) · [`good.json`](https://github.com/shencebebetterme/lean-async-nav/blob/b9234b55dcf823b7a6c9b58c59be1c66c8e9e6ba/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Follow two rounds with four subscriptions and four redemptions. Compare the reported epochs against the original strikes, including residual cash and shares.
+- **Result** (`Replay.result`) The original valuation fixes each rounded allocation. Summing the round equations yields cash, supply and marked asset conservation, with bounds on the rounding residuals.
+- **Scope** Local EVM and test tokens. Trust supplied asset valuations, contract identities and recorded movements. This experiment does not price the underlying portfolio or establish solvency.
+
+## lean-paid-inference
+
+[`PaidInference.sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L25) · [`baseline.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Check one payment intent, authorization, settlement, stored execution and streamed result for a fixed-price service.
+- **Result** (`Replay.result`) The job and settlement identities connect each completed response to its own stored result. The collected units split between delivered and pending intents, so a valid trace may still have undelivered work.
+- **Scope** Local HTTP, EVM test tokens and a CPU inference model. Trust authorization verification, event collection and job identity. No real funds or independent proof of model accuracy.
+
+### paid-inference
+
+[`PaidInference.sound`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L35) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/PaidInference.lean#L25) · [`good.json`](https://github.com/shencebebetterme/lean-paid-inference/blob/b0f3680049bac3fb5923e46874380de56a51efb1/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Follow four authorizations across two jobs and a stream interruption. Match each paid job and its recorded result to the response delivered on recovery.
+- **Result** (`Replay.result`) The job and settlement identities connect each completed response to its own stored result. The collected units split between delivered and pending intents, so a valid trace may still have undelivered work.
+- **Scope** Local HTTP, EVM test tokens and a CPU inference model. Trust authorization verification, event collection and job identity. No real funds or independent proof of model accuracy.
+
+## lean-cdc
+
+[`CDC.sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L247) · [`baseline.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Compare the initial materialization and three successive commits with the source transactions after the inventory key transform.
+- **Result** (`Replay.result`) Induction on deliveries relates the cursor to its source prefix. Fresh commits apply the exact change cost. Redeliveries must preserve the full prior cut and trigger zero writes.
+- **Scope** One pgoutput stream with the supplied transaction boundaries, key transform, materialized cuts and writes. Trust decoding and completeness. No guarantee about arbitrary SQL or failover.
+
+### cdc
+
+[`CDC.sound`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L297) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/CDC.lean#L247) · [`good.json`](https://github.com/shencebebetterme/lean-cdc/blob/8538ff70c57351a2916b2fbd23fd24515c1a7219/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) After the checkpoint at commit 2, the server redelivers commits 1 and 2 before commit 3. Check every observed cut and the number of triggered writes.
+- **Result** (`Replay.result`) Induction on deliveries relates the cursor to its source prefix. Fresh commits apply the exact change cost. Redeliveries must preserve the full prior cut and trigger zero writes.
+- **Scope** One pgoutput stream with the supplied transaction boundaries, key transform, materialized cuts and writes. Trust decoding and completeness. No guarantee about arbitrary SQL or failover.
+
+## lean-fix
+
+[`FIX.sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX/Model.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Follow the acknowledgement and a single fill, checking the reported identifiers, quantity and booked gross value after each frame.
+- **Result** (`Replay.result`) At every possible cut, replay the accepted prefix to reconstruct the active fills. A resend keeps the prior book and has no new callback. A correction must retire the referenced execution.
+- **Scope** Synthetic FIX sessions and a local SQLite book. Trust message parsing, session and callback observations. This profile does not model all order types or an exchange matching engine.
+
+### fix
+
+[`FIX.sound`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX.lean#L94) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/FIX/Model.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-fix/blob/4db0b71894b0b5b250ddc4a02d80c7a3cf8a259c/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Check the correction and replay in a seven-frame session. Compare the expected set of still-active execution IDs with the independently recorded booking callbacks and book.
+- **Result** (`Replay.result`) At every possible cut, replay the accepted prefix to reconstruct the active fills. A resend keeps the prior book and has no new callback. A correction must retire the referenced execution.
+- **Scope** Synthetic FIX sessions and a local SQLite book. Trust message parsing, session and callback observations. This profile does not model all order types or an exchange matching engine.
+
+## lean-rosbag
+
+[`ROSBag.sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L34) · [`baseline.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/baseline.json)
+
+- **Checked premise** (`Replay.checked`) Compare a ROS 2 SQLite recording with its MCAP replay when timestamps are distinct. Check the transport, reported readings and source calibration at each point.
+- **Result** (`Replay.result`) Reconstruct the last matching pose in both orders and prove that its ID and timestamp support each reading. Independent packets may move if they leave every required binding unchanged.
+- **Scope** Synthetic point and transform messages under an explicit tie policy. Trust CDR decoding, topic identity and logging. Physical calibration and robot control are outside this replay.
+
+### rosbag
+
+[`ROSBag.sound`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L55) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/ROSBag/Policy.lean#L34) · [`good.json`](https://github.com/shencebebetterme/lean-rosbag/blob/dbb6afc4e5f02b3fae5666961567f9eaf16b8c38/examples/good.json)
+
+- **Checked premise** (`Replay.checked`) Follow a timestamp shared by two sensors through the MCAP conversion. A point must use its most recent applicable transform under the specified tie policy.
+- **Result** (`Replay.result`) Reconstruct the last matching pose in both orders and prove that its ID and timestamp support each reading. Independent packets may move if they leave every required binding unchanged.
+- **Scope** Synthetic point and transform messages under an explicit tie policy. Trust CDR decoding, topic identity and logging. Physical calibration and robot control are outside this replay.

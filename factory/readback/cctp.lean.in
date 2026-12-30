@@ -1,0 +1,6 @@
+-- All hex fields occupy at most 384 bytes, so natural numbers fit the
+-- normal Python decimal conversion limit with no truncation.
+deriving instance Lean.ToJson for CCTP.Route, CCTP.Burn, CCTP.Receipt,
+  CCTP.Outcome, CCTP.Retry, CCTP.Posting, CCTP.Trace
+
+def exportRecord (t : CCTP.Trace) : Lean.Json := Lean.toJson t

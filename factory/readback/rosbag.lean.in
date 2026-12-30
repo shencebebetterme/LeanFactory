@@ -1,0 +1,4 @@
+deriving instance Lean.ToJson for ROSBag.Vec, ROSBag.Kind, ROSBag.Packet,
+  ROSBag.Reading, ROSBag.Trace
+
+def exportRecord (t : ROSBag.Trace) : Lean.Json := Lean.toJson t

@@ -28,7 +28,9 @@ function setAddress(){
 function directory(scroll){
  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
  shown=data.entries.filter(e=>{
-   const text=[e.name,e.label,e.zh,e.en,e.dep.rule,e.dep.result,e.dep.witness,e.change.zh,e.change.en,e.pair?.diagnostic,e.pair?.limits.en,e.pair?.limits.zh,...e.inputs,...(e.related?.items||[]).flatMap(x=>[x.en,x.zh,JSON.stringify(x.observation)]),...(e.forms?.inputs||[]),...Object.values(e.branch?.files||{}),e.scan?.file].join(" ").toLowerCase();
+   const text=[e.name,e.label,e.zh,e.en,e.dep.rule,e.dep.result,e.dep.witness,e.change.zh,e.change.en,e.pair?.diagnostic,e.pair?.limits.en,e.pair?.limits.zh,...e.inputs,...(e.related?.items||[]).flatMap(x=>[x.en,x.zh,JSON.stringify(x.observation)]),...(e.forms?.inputs||[]),...Object.values(e.branch?.files||{}),e.scan?.file,
+     e.joint?.proof,e.joint?.cases,...Object.values(e.joint?.forwarding?.files||{}),
+     ...Object.values(e.joint?.forwarding?.proofs||{})].join(" ").toLowerCase();
    return words.every(w=>text.includes(w));
  });
  $("count").textContent=tr("显示 "+shown.length+" / "+total+" 条路径","Showing "+shown.length+" of "+total+" paths");
@@ -243,6 +245,22 @@ function show(){
    add("inputs",r.forms.inputs[2],tr("A 的键序反转版","Reordered A")+" · Reordered.json");
  }
  $("cli").textContent="python3 factory.py --root ../work clone "+r.name+" --https\npython3 factory.py --root ../work certify "+r.name+" --profile "+r.label+" --artifacts ../proofs-"+r.key+" --report ../"+r.key+".json";
+ if(r.joint){
+   const {name,proof,cases,other,count,forwarding}=r.joint;
+   const title=name==="Rollout"?tr("权重与缓存","Weights and cache"):tr("跨链入账","Bridge credit");
+   add("tabs",proof,title);
+   add("tabs",cases,count+tr(" 份记录"," recordings"));
+   if(forwarding){
+     add("tabs",forwarding.proofs.MerchantForward,tr("转付入账","Merchant payment"));
+     add("tabs",forwarding.proofs.MerchantReassigned,tr("订单互换","Swapped orders"));
+     for(const [file,path] of Object.entries(forwarding.files)){
+       add("inputs",path,tr("商户转付","Merchant")+" · "+file);
+     }
+   }
+   $("cli").textContent+="\n\n# "+tr("两仓联合复验","Replay both projects")+
+     "\npython3 factory.py --root ../work clone "+other+" --https"+
+     "\npython3 -m factory.joins "+name+" --root ../work";
+ }
  if(r.scan){
    add("tabs",r.scan.proof,tr("跨仓定理","Scan to writeback"));
    add("tabs",r.scan.cases,tr("六份记录","Six recordings"));

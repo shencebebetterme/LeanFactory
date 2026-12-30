@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from .anchors import ANCHORS
+from .industrial import STUDIES
 from .projects import HERE
 from .peft import one_bit_source
 from .refutations import RESULT_PROOFS
@@ -144,6 +145,10 @@ theorem retainedAccounting : Intents.PrefixAccounting swapped.order swapped.even
         "Drop the final byte of a public encoding.", "移除公开编码的最后一字节。",
         "@.dropLast"),
 }
+
+
+for name, study in STUDIES.items():
+    CONTROLS[name] = Control(*study.intervention, study.edit)
 
 
 def control_source(name):

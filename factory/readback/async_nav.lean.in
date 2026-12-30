@@ -1,0 +1,6 @@
+deriving instance Lean.ToJson for AsyncNAV.Venue, AsyncNAV.Balances, AsyncNAV.Position,
+  AsyncNAV.Cursor, AsyncNAV.Transfer, AsyncNAV.Mark, AsyncNAV.Status, AsyncNAV.Claim,
+  AsyncNAV.Booking,
+  AsyncNAV.Order, AsyncNAV.Batch, AsyncNAV.Round, AsyncNAV.Trace
+
+def exportRecord (t : AsyncNAV.Trace) : Lean.Json := Lean.toJson t
