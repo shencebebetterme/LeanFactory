@@ -13204,7 +13204,7 @@
       "project": "lean-weight-sync",
       "proofSHA256": "93e520283d4ff23d92df2a78868b35a4fa3dfabbc8ebe17e4c6ac74df76aa16f",
       "rejection": null,
-      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+      "revision": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -13634,7 +13634,7 @@
       "project": "lean-iceberg",
       "proofSHA256": "e4ff2664e1d0983e92b5fd74d6fc7f1090138d019284499ecc1b9c2a33995b66",
       "rejection": null,
-      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+      "revision": "aae04b61071303d7ac5c54eb661c441b9be17116",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -14032,7 +14032,7 @@
       "project": "lean-stablecoin-ledger",
       "proofSHA256": "c6bb8bf86f9bbcd38da193706c557dd9a1d1e38dbad07903d5f6ca71e3bcc432",
       "rejection": null,
-      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+      "revision": "1074b1eae2fa5b598a7611bdb405cebb888cf927",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -14521,7 +14521,7 @@
       "project": "lean-kv-cache",
       "proofSHA256": "41c1891571b6032f805f6890a167c441cbb837264d8ff71f5d8244c9e208a8d4",
       "rejection": null,
-      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+      "revision": "98cad7d03fc9b451787174b1c2d4ccf403c134fc",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -16239,7 +16239,7 @@
       "project": "lean-cctp",
       "proofSHA256": "803fa4ab36e87cacf1ce77065193e1468378fa0277a4fe5ab6e01153e49077b9",
       "rejection": null,
-      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+      "revision": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637",
       "stale": 2,
       "standalone": {
         "Compact.lean": {

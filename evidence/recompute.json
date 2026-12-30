@@ -424,8 +424,8 @@
     },
     "inputs": 3,
     "project": "lean-cctp",
-    "readbackSHA256": "cb942bec048875fa40c97b4ff1f936f6aaa11d11be8ecc86d9c00593e7901251",
-    "revision": "916e4856c402afbc9e358824a4958af91d1acc14"
+    "readbackSHA256": "38beb3fd52fd0e11114671dffa6279463c9da47f321497bb65c3946650aa52c3",
+    "revision": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637"
   },
   "cdc": {
     "comparisons": {
@@ -1403,8 +1403,8 @@
     },
     "inputs": 3,
     "project": "lean-iceberg",
-    "readbackSHA256": "4e1a4185bbe8b13ffb46405a32c79eb5fe6f146db71451f327f8e52d39a04304",
-    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c"
+    "readbackSHA256": "dea3aefd59603fb47dc0c1791ebaec61941845116109142219088286a7c00fce",
+    "revision": "aae04b61071303d7ac5c54eb661c441b9be17116"
   },
   "intent-batch": {
     "comparisons": {
@@ -2160,8 +2160,8 @@
     },
     "inputs": 5,
     "project": "lean-kv-cache",
-    "readbackSHA256": "8fd4b7df3be68291c1eb493701aac6349369828812e3c8082e9224af0bc33fc0",
-    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551"
+    "readbackSHA256": "cf784e1c8811993b8510434d64e0733f32df6756af87f21b8886f6e81582691f",
+    "revision": "98cad7d03fc9b451787174b1c2d4ccf403c134fc"
   },
   "kv-decode": {
     "comparisons": {
@@ -3887,8 +3887,8 @@
     },
     "inputs": 3,
     "project": "lean-stablecoin-ledger",
-    "readbackSHA256": "ea8f0f2e692f53322f1a4e8eb01c2700b1e326d8177654e51c26f096c853a915",
-    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c"
+    "readbackSHA256": "c959832bb530fd3e3a540827dd12393a20e34abbf705e71aeac8f296fe6439ca",
+    "revision": "1074b1eae2fa5b598a7611bdb405cebb888cf927"
   },
   "tensor-layout": {
     "comparisons": {
@@ -4515,8 +4515,8 @@
     },
     "inputs": 3,
     "project": "lean-weight-sync",
-    "readbackSHA256": "0e82a0aca58de8902b65b45608293ce604665fa5785b34f05ee6ef093930e868",
-    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b"
+    "readbackSHA256": "d19ef5dcfb254ef78febdfde27fd9b0a7c8bdb6e00288a7b5b8dbc473c0d5e52",
+    "revision": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492"
   },
   "window": {
     "comparisons": {

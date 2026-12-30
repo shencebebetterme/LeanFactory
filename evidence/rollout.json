@@ -44,8 +44,8 @@
     }
   },
   "revisions": {
-    "lean-kv-cache": "39d346822e029fb05160fdc11a0cf902d68f9551",
-    "lean-weight-sync": "1bcc569654850e805458f6e7bcb3c18fe351507b"
+    "lean-kv-cache": "98cad7d03fc9b451787174b1c2d4ccf403c134fc",
+    "lean-weight-sync": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492"
   },
   "toolchain": "leanprover/lean4:v4.35.0"
 }

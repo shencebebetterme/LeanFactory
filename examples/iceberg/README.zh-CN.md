@@ -50,7 +50,7 @@ python3 -BS -m factory.iceberg_grid --root ../lakehouse --jobs 4 --verify ../gri
 
 [采集与复验程序](../../factory/iceberg_grid.py)按快照、查询、读取方式展开 [60 份记录](records.jsonl)。每组依次为 `post`、`old`、`new`。Q05 包含子仓的四份主样本，另有 56 份记录。每份对照都调用子仓原版 `scripts/compare.py`，将新签发的两个证书和比较定理放入 `Compare.lean`。40 份证明共同编译为 `VisibilityRecords`，再编译 `Visibility`。两模块都经过公理依赖检查和 `leanchecker` 复验。851 条声明包含重复使用的对照、私有及自动生成引理。所有 8 个预期拒绝均得到反证时，整组复验返回 0。
 
-按[子仓重采说明](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/README.zh-CN.md)在 `lean-iceberg` 中准备 `.venv` 和 `.venv/legacy` 后，可重新建表运行三种读取。执行环境、采集完整性和原始文件到记录的转换仍需信任。此实验只覆盖给定的无分区表、位置删除、谓词与排序。
+按[子仓重采说明](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/README.zh-CN.md)在 `lean-iceberg` 中准备 `.venv` 和 `.venv/legacy` 后，可重新建表运行三种读取。执行环境、采集完整性和原始文件到记录的转换仍需信任。此实验只覆盖给定的无分区表、位置删除、谓词与排序。
 
 ```sh
 python3 -BS -m factory.iceberg_grid --root ../lakehouse --live --jobs 4 --verify ../grid

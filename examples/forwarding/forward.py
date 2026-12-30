@@ -14,8 +14,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-CCTP = "916e4856c402afbc9e358824a4958af91d1acc14"
-LEDGER = "2bdce568e025b35701201ef26a9be06e42b82b1c"
+CCTP = "9fd4e85d32d2a01bcb0083da1b2512a0fe117637"
+LEDGER = "1074b1eae2fa5b598a7611bdb405cebb888cf927"
 TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 # The application registration exists independently of the bridge receipt order.
 ORDERS = (

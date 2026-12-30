@@ -571,7 +571,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-weight-sync
 
-[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/baseline.json)
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L80) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L72) · [`baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/examples/baseline.json)
 
 - **已核前提** (`Replay.checked`) 对一版投影的 64 个 BF16 字，核对两个进程的融合缓冲区和这段采样区间。
 - **推论** (`Replay.result`) 按进程和块内偏移划分行，推出行的唯一归属和源矩阵的逐项还原。由连续区间得到每个已记录 token 位置的版本归属。
@@ -579,7 +579,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### weight-sync
 
-[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/good.json)
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L80) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L72) · [`good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/examples/good.json)
 
 - **已核前提** (`Replay.checked`) 核对两次发布、进程确认、本地 gate 与 up 切片以及采样区间。探针只覆盖给定输入。
 - **推论** (`Replay.result`) 按进程和块内偏移划分行，推出行的唯一归属和源矩阵的逐项还原。由连续区间得到每个已记录 token 位置的版本归属。
@@ -587,7 +587,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-iceberg
 
-[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/baseline.json)
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L203) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/examples/baseline.json)
 
 - **已核前提** (`Replay.checked`) 在快照 303 中核对文件序号、后续提交的位置删除、扫描计划、完整返回结果与有序页面。
 - **推论** (`Replay.result`) 全量扫描按含重复次数的排列等价，同时符合任务计划和快照规则。按物理行身份排序后，页面必须逐项等于对应前缀。
@@ -595,7 +595,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### iceberg
 
-[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/good.json)
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L203) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/examples/good.json)
 
 - **已核前提** (`Replay.checked`) 快照 202 中，数据文件和位置删除的序号相同。把加载的删除标记、全量命中和两行首页与独立文件清单及 DuckDB 观测核对。
 - **推论** (`Replay.result`) 全量扫描按含重复次数的排列等价，同时符合任务计划和快照规则。按物理行身份排序后，页面必须逐项等于对应前缀。
@@ -603,7 +603,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-stablecoin-ledger
 
-[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/baseline.json)
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L163) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L55) · [`baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/examples/baseline.json)
 
 - **已核前提** (`Replay.checked`) 策略要求一次确认，核对两笔达标转账、一个原子批次和两个已记账余额。通知列表可以为空。
 - **推论** (`Replay.result`) 核对重复出现的区块哈希对应同一内容。对各次提交归纳，保留上次达标行和累计分录。撤销离开的行并加入新行后，按任意日志和订单筛选的净额都一致，已移除日志净额为零。
@@ -611,7 +611,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### stablecoin-ledger
 
-[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/good.json)
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L163) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L55) · [`good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/examples/good.json)
 
 - **已核前提** (`Replay.checked`) 按两次确认策略检查五个历史截面，涉及重复通知、替换区块和部分退款。逐批核对 SQLite 已提交分录与达标集合的变化。
 - **推论** (`Replay.result`) 核对重复出现的区块哈希对应同一内容。对各次提交归纳，保留上次达标行和累计分录。撤销离开的行并加入新行后，按任意日志和订单筛选的净额都一致，已移除日志净额为零。
@@ -619,7 +619,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-kv-cache
 
-[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/baseline.json)
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L52) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L19) · [`baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/examples/baseline.json)
 
 - **已核前提** (`Replay.checked`) 在版本 7 下检查一次分叉、两次释放和随后的前缀命中，核对三次运行的物理读写和页租约。
 - **推论** (`Replay.result`) 逐次将前向过程读到的投影维度与权重字对照声明，并回放各段前缀，证明每个事件在当时的状态下合法。沿复用页回溯到写入者，得到相同版本、适配器与前缀。加载后的首次运行不能沿用旧前缀。
@@ -627,7 +627,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### kv-cache
 
-[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/good.json)
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L52) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L19) · [`good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/examples/good.json)
 
 - **已核前提** (`Replay.checked`) 跟踪清空缓存以及从版本 7 到 8 的切换。检查三次运行的适配器、当前版本与缓存页历史是否相容。
 - **推论** (`Replay.result`) 逐次将前向过程读到的投影维度与权重字对照声明，并回放各段前缀，证明每个事件在当时的状态下合法。沿复用页回溯到写入者，得到相同版本、适配器与前缀。加载后的首次运行不能沿用旧前缀。
@@ -683,7 +683,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-cctp
 
-[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/baseline.json)
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L145) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L50) · [`baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/examples/baseline.json)
 
 - **已核前提** (`Replay.checked`) 核对一笔零实收费的标准转账，从源端扣减跟踪到目标测试代币余额和商户入账。
 - **推论** (`Replay.result`) 用唯一性和排列关系证明每次销毁都对应唯一回执和分录。逐笔的费用分解推出扣减总额等于入账总额加实收费用。
@@ -691,7 +691,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### cctp
 
-[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`good.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/good.json)
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L145) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L50) · [`good.json`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/examples/good.json)
 
 - **已核前提** (`Replay.checked`) 两笔不同的销毁对应两笔相等的铸造净额。核对消息体、实收费用、确认等级、订单号、nonce 和余额变化。
 - **推论** (`Replay.result`) 用唯一性和排列关系证明每次销毁都对应唯一回执和分录。逐笔的费用分解推出扣减总额等于入账总额加实收费用。

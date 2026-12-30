@@ -468,7 +468,7 @@
       "line": 80,
       "name": "lean-weight-sync",
       "proof": "WeightSync.lean",
-      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+      "revision": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492",
       "signal": "\"accepted\": true",
       "theorem": "sound"
     },
@@ -485,7 +485,7 @@
       "line": 203,
       "name": "lean-iceberg",
       "proof": "Iceberg.lean",
-      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+      "revision": "aae04b61071303d7ac5c54eb661c441b9be17116",
       "signal": "\"accepted\": true",
       "theorem": "sound"
     },
@@ -502,7 +502,7 @@
       "line": 163,
       "name": "lean-stablecoin-ledger",
       "proof": "StablecoinLedger.lean",
-      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+      "revision": "1074b1eae2fa5b598a7611bdb405cebb888cf927",
       "signal": "\"accepted\": true",
       "theorem": "sound"
     },
@@ -519,7 +519,7 @@
       "line": 52,
       "name": "lean-kv-cache",
       "proof": "KVCache/Replay.lean",
-      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+      "revision": "98cad7d03fc9b451787174b1c2d4ccf403c134fc",
       "signal": "\"accepted\": true",
       "theorem": "sound"
     },
@@ -587,7 +587,7 @@
       "line": 145,
       "name": "lean-cctp",
       "proof": "CCTP/Settlement.lean",
-      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+      "revision": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637",
       "signal": "\"accepted\": true",
       "theorem": "sound"
     },

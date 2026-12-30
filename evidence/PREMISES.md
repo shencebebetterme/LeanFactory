@@ -571,7 +571,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-weight-sync
 
-[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/baseline.json)
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L80) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L72) · [`baseline.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/examples/baseline.json)
 
 - **Checked premise** (`Replay.checked`) Check one release with 64 BF16 words against both local fused buffers and the recorded interval of sampling.
 - **Result** (`Replay.result`) Partition the rows by rank and offset to establish unique ownership and exact source reconstruction. Contiguous intervals assign each recorded token position to one release.
@@ -579,7 +579,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### weight-sync
 
-[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L80) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/WeightSync.lean#L72) · [`good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/1bcc569654850e805458f6e7bcb3c18fe351507b/examples/good.json)
+[`WeightSync.sound`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L80) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/WeightSync.lean#L72) · [`good.json`](https://github.com/shencebebetterme/lean-weight-sync/blob/a22c1e2903c391c7e5f3aa5f31c4e4673a152492/examples/good.json)
 
 - **Checked premise** (`Replay.checked`) Check the two releases, rank acknowledgements, local gate and up slices, and sampling intervals. The probes cover only the supplied inputs.
 - **Result** (`Replay.result`) Partition the rows by rank and offset to establish unique ownership and exact source reconstruction. Contiguous intervals assign each recorded token position to one release.
@@ -587,7 +587,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-iceberg
 
-[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/baseline.json)
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L203) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L186) · [`baseline.json`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/examples/baseline.json)
 
 - **Checked premise** (`Replay.checked`) Check the file sequence numbers, later position delete, scan plan, complete output and ordered page in snapshot 303.
 - **Result** (`Replay.result`) The scan must match both the attached task plan and the snapshot rule up to permutation, including multiplicity. The page is an exact prefix after sorting by physical identity.
@@ -595,7 +595,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### iceberg
 
-[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L203) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/Iceberg.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/examples/good.json)
+[`Iceberg.sound`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L203) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/Iceberg.lean#L186) · [`good.json`](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/examples/good.json)
 
 - **Checked premise** (`Replay.checked`) In snapshot 202 a data file and a position delete share a sequence number. Check the loaded mask, full scan and two-row page against the independent inventory and DuckDB observations.
 - **Result** (`Replay.result`) The scan must match both the attached task plan and the snapshot rule up to permutation, including multiplicity. The page is an exact prefix after sorting by physical identity.
@@ -603,7 +603,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-stablecoin-ledger
 
-[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/baseline.json)
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L163) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L55) · [`baseline.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/examples/baseline.json)
 
 - **Checked premise** (`Replay.checked`) With one confirmation, check the two qualified transfers, one atomic batch and the two posted balances. The notification list can be empty.
 - **Result** (`Replay.result`) Check that repeated block hashes retain the same contents. Induct over cuts, carrying the prior qualified rows and cumulative journal. Removing old entries and adding new ones preserves the selected net for any log and order, so a removed log contributes zero.
@@ -611,7 +611,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### stablecoin-ledger
 
-[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L163) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/StablecoinLedger.lean#L55) · [`good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/2bdce568e025b35701201ef26a9be06e42b82b1c/examples/good.json)
+[`StablecoinLedger.sound`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L163) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/StablecoinLedger.lean#L55) · [`good.json`](https://github.com/shencebebetterme/lean-stablecoin-ledger/blob/1074b1eae2fa5b598a7611bdb405cebb888cf927/examples/good.json)
 
 - **Checked premise** (`Replay.checked`) Check five successive cuts of a two-confirmation history with replayed notifications, replacement blocks and a partial refund. Compare each committed SQLite batch with the change to the qualified set.
 - **Result** (`Replay.result`) Check that repeated block hashes retain the same contents. Induct over cuts, carrying the prior qualified rows and cumulative journal. Removing old entries and adding new ones preserves the selected net for any log and order, so a removed log contributes zero.
@@ -619,7 +619,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-kv-cache
 
-[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/baseline.json)
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L52) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L19) · [`baseline.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/examples/baseline.json)
 
 - **Checked premise** (`Replay.checked`) Check version 7 across a fork, two frees and a subsequent prefix hit. Inspect the physical reads, writes and leases of all three runs.
 - **Result** (`Replay.result`) Check the declared projection shapes and words against each observed forward pass, and replay each prefix to establish legality at every event. Tracing a reused page back to its writer gives the same release, adapter and prefix. The first run after loading cannot reuse an old prefix.
@@ -627,7 +627,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### kv-cache
 
-[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L52) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/KVCache/Replay.lean#L19) · [`good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/39d346822e029fb05160fdc11a0cf902d68f9551/examples/good.json)
+[`KVCache.sound`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L52) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/KVCache/Replay.lean#L19) · [`good.json`](https://github.com/shencebebetterme/lean-kv-cache/blob/98cad7d03fc9b451787174b1c2d4ccf403c134fc/examples/good.json)
 
 - **Checked premise** (`Replay.checked`) Follow the reset and the switch from version 7 to 8. Check that the three runs use the active adapter and release with a compatible page history.
 - **Result** (`Replay.result`) Check the declared projection shapes and words against each observed forward pass, and replay each prefix to establish legality at every event. Tracing a reused page back to its writer gives the same release, adapter and prefix. The first run after loading cannot reuse an old prefix.
@@ -683,7 +683,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-cctp
 
-[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/baseline.json)
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L145) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L50) · [`baseline.json`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/examples/baseline.json)
 
 - **Checked premise** (`Replay.checked`) Check one standard transfer with no collected fee, from the source debit through the local destination token balance and the merchant posting.
 - **Result** (`Replay.result`) Uniqueness and permutation establish a unique linked receipt and posting per burn. The exact fee split then implies total debits equal total posted units plus collected fees.
@@ -691,7 +691,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### cctp
 
-[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L145) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/CCTP/Settlement.lean#L50) · [`good.json`](https://github.com/shencebebetterme/lean-cctp/blob/916e4856c402afbc9e358824a4958af91d1acc14/examples/good.json)
+[`CCTP.sound`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L145) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/CCTP/Settlement.lean#L50) · [`good.json`](https://github.com/shencebebetterme/lean-cctp/blob/9fd4e85d32d2a01bcb0083da1b2512a0fe117637/examples/good.json)
 
 - **Checked premise** (`Replay.checked`) Check two mints with equal net proceeds from distinct burns. Match message bodies, executed fees, finality levels, order IDs, nonces and recorded balance deltas.
 - **Result** (`Replay.result`) Uniqueness and permutation establish a unique linked receipt and posting per burn. The exact fee split then implies total debits equal total posted units plus collected fees.

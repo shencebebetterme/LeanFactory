@@ -171,31 +171,31 @@
     },
     {
       "dirty": false,
-      "modules": 8,
+      "modules": 10,
       "name": "lean-weight-sync",
-      "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
-      "theorems": 292
-    },
-    {
-      "dirty": false,
-      "modules": 1,
-      "name": "lean-iceberg",
-      "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
-      "theorems": 100
+      "revision": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492",
+      "theorems": 424
     },
     {
       "dirty": false,
       "modules": 4,
-      "name": "lean-stablecoin-ledger",
-      "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
-      "theorems": 167
+      "name": "lean-iceberg",
+      "revision": "aae04b61071303d7ac5c54eb661c441b9be17116",
+      "theorems": 331
     },
     {
       "dirty": false,
-      "modules": 7,
+      "modules": 5,
+      "name": "lean-stablecoin-ledger",
+      "revision": "1074b1eae2fa5b598a7611bdb405cebb888cf927",
+      "theorems": 311
+    },
+    {
+      "dirty": false,
+      "modules": 14,
       "name": "lean-kv-cache",
-      "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
-      "theorems": 299
+      "revision": "98cad7d03fc9b451787174b1c2d4ccf403c134fc",
+      "theorems": 601
     },
     {
       "dirty": false,
@@ -220,10 +220,10 @@
     },
     {
       "dirty": false,
-      "modules": 5,
+      "modules": 10,
       "name": "lean-cctp",
-      "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
-      "theorems": 214
+      "revision": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637",
+      "theorems": 510
     },
     {
       "dirty": false,

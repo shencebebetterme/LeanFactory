@@ -10,8 +10,8 @@
 
 | 参数 | 固定提交 |
 |---|---|
-| `CCTP` | `916e4856c402afbc9e358824a4958af91d1acc14` |
-| `LEDGER` | `2bdce568e025b35701201ef26a9be06e42b82b1c` |
+| `CCTP` | `9fd4e85d32d2a01bcb0083da1b2512a0fe117637` |
+| `LEDGER` | `1074b1eae2fa5b598a7611bdb405cebb888cf927` |
 
 ```sh
 CCTP=/absolute/path/to/lean-cctp

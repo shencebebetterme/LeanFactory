@@ -50,7 +50,7 @@ python3 -BS -m factory.iceberg_grid --root ../lakehouse --jobs 4 --verify ../gri
 
 The [driver](../../factory/iceberg_grid.py) expands [60 recordings](records.jsonl) by snapshot and query, then by mode in the order `post`, `old`, `new`. Four of the Q05 files are the child's core fixtures, leaving 56 additional scans. The original `scripts/compare.py` issues a fresh `Compare.lean` with two input certificates and the comparison proof. All 40 comparisons enter `VisibilityRecords`, imported by `Visibility`. Both modules undergo a transitive axiom audit and `leanchecker` replay. The 851 declarations include repeated reference certificates, private lemmas and generated lemmas. The command exits 0 when the suite matches expectations, including all eight refutations.
 
-To collect again, install [both child environments](https://github.com/shencebebetterme/lean-iceberg/blob/8b7da2bc31a2e26d07a694e6f38279d18d8f305c/README.md) as `.venv` and `.venv/legacy`. The live check rebuilds both tables and compares fresh output with the offline run. It assumes the capture environment, coverage and record conversion are trustworthy. Scope is limited to these unpartitioned tables, position deletes, filters and ordering.
+To collect again, install [both child environments](https://github.com/shencebebetterme/lean-iceberg/blob/aae04b61071303d7ac5c54eb661c441b9be17116/README.md) as `.venv` and `.venv/legacy`. The live check rebuilds both tables and compares fresh output with the offline run. It assumes the capture environment, coverage and record conversion are trustworthy. Scope is limited to these unpartitioned tables, position deletes, filters and ordering.
 
 ```sh
 python3 -BS -m factory.iceberg_grid --root ../lakehouse --live --jobs 4 --verify ../grid

@@ -1024,7 +1024,7 @@
     }
   },
   "lean-weight-sync": {
-    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "revision": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492",
     "proofSHA256": "ed67770f08eb5ab507422eb7b5912ad877ce2116db398578c15632aabbaaacdc",
     "source": "WeightSync.lean",
     "line": 72,
@@ -1040,7 +1040,7 @@
     }
   },
   "weight-sync": {
-    "revision": "1bcc569654850e805458f6e7bcb3c18fe351507b",
+    "revision": "a22c1e2903c391c7e5f3aa5f31c4e4673a152492",
     "proofSHA256": "93e520283d4ff23d92df2a78868b35a4fa3dfabbc8ebe17e4c6ac74df76aa16f",
     "source": "WeightSync.lean",
     "line": 72,
@@ -1056,7 +1056,7 @@
     }
   },
   "lean-iceberg": {
-    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "revision": "aae04b61071303d7ac5c54eb661c441b9be17116",
     "proofSHA256": "39dd4db90c96a0498472da9fd440e0494b8d1b731acfa16058b4abeef7ce8cdc",
     "source": "Iceberg.lean",
     "line": 186,
@@ -1072,7 +1072,7 @@
     }
   },
   "iceberg": {
-    "revision": "8b7da2bc31a2e26d07a694e6f38279d18d8f305c",
+    "revision": "aae04b61071303d7ac5c54eb661c441b9be17116",
     "proofSHA256": "e4ff2664e1d0983e92b5fd74d6fc7f1090138d019284499ecc1b9c2a33995b66",
     "source": "Iceberg.lean",
     "line": 186,
@@ -1088,7 +1088,7 @@
     }
   },
   "lean-stablecoin-ledger": {
-    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "revision": "1074b1eae2fa5b598a7611bdb405cebb888cf927",
     "proofSHA256": "26513dff52d410caff69dc7adde0d4191601bd274b575b1727efdbecc8cadbc9",
     "source": "StablecoinLedger.lean",
     "line": 55,
@@ -1104,7 +1104,7 @@
     }
   },
   "stablecoin-ledger": {
-    "revision": "2bdce568e025b35701201ef26a9be06e42b82b1c",
+    "revision": "1074b1eae2fa5b598a7611bdb405cebb888cf927",
     "proofSHA256": "c6bb8bf86f9bbcd38da193706c557dd9a1d1e38dbad07903d5f6ca71e3bcc432",
     "source": "StablecoinLedger.lean",
     "line": 55,
@@ -1120,7 +1120,7 @@
     }
   },
   "lean-kv-cache": {
-    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "revision": "98cad7d03fc9b451787174b1c2d4ccf403c134fc",
     "proofSHA256": "efcdd0971c5b57a70b3a1db0e987b6b99059f7b6c44be19ad843ac220ed281f9",
     "source": "KVCache/Replay.lean",
     "line": 19,
@@ -1136,7 +1136,7 @@
     }
   },
   "kv-cache": {
-    "revision": "39d346822e029fb05160fdc11a0cf902d68f9551",
+    "revision": "98cad7d03fc9b451787174b1c2d4ccf403c134fc",
     "proofSHA256": "41c1891571b6032f805f6890a167c441cbb837264d8ff71f5d8244c9e208a8d4",
     "source": "KVCache/Replay.lean",
     "line": 19,
@@ -1248,7 +1248,7 @@
     }
   },
   "lean-cctp": {
-    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "revision": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637",
     "proofSHA256": "bcd113f9fe9662d0549b93497b32edf8dff0387d232c2b6ebdb42c09bd3e4f6f",
     "source": "CCTP/Settlement.lean",
     "line": 50,
@@ -1264,7 +1264,7 @@
     }
   },
   "cctp": {
-    "revision": "916e4856c402afbc9e358824a4958af91d1acc14",
+    "revision": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637",
     "proofSHA256": "803fa4ab36e87cacf1ce77065193e1468378fa0277a4fe5ab6e01153e49077b9",
     "source": "CCTP/Settlement.lean",
     "line": 50,

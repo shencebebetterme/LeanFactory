@@ -9,7 +9,7 @@
   "forwarding": {
     "files": {
       "bad.json": "4de07ff5a3383bf6cb9ced30546a7ec4fd7b3e886ca5ba4c70ce5372e18b0a56",
-      "comparison.json": "2214dbd5548d18bf630136f253b4b481cc7b844e044a6f5f4dd6a4f45603038a",
+      "comparison.json": "6fd49aa3266b53c5ee33b8eaea16debcfd7fbfd68163a157c1095bdc1ca70456",
       "forward.json": "fb9468d4b2924d4a8dff9f31dfa209ac9521e2deb9d5a499c8c7f53911b86ac2",
       "good.json": "5638796c5fdae416baeda239fe4f8bdf83c4944bc6040e3950b9fd667ae7001b"
     },
@@ -65,8 +65,8 @@
     }
   },
   "revisions": {
-    "lean-cctp": "916e4856c402afbc9e358824a4958af91d1acc14",
-    "lean-stablecoin-ledger": "2bdce568e025b35701201ef26a9be06e42b82b1c"
+    "lean-cctp": "9fd4e85d32d2a01bcb0083da1b2512a0fe117637",
+    "lean-stablecoin-ledger": "1074b1eae2fa5b598a7611bdb405cebb888cf927"
   },
   "toolchain": "leanprover/lean4:v4.35.0"
 }
