@@ -33,7 +33,7 @@ def located(item, tx, block, index, field):
 
 def selection(doc):
     required = {"schema", "source", "destination"}
-    require(type(doc) is dict and required <= doc.keys() <= required | {"sourceAnchor", "destinationTip"}
+    require(type(doc) is dict and required <= doc.keys() <= required | {"sourceAnchor", "sourceTip", "destinationTip"}
             and type(doc["schema"]) is int and doc["schema"] == 1, "invalid transaction selection")
     for side in ("source", "destination"):
         hashes = doc[side]
@@ -44,8 +44,9 @@ def selection(doc):
         require(type(source) is dict and source.keys() == {"height", "hash"}, "invalid source anchor")
         natural(source["height"])
         word(source["hash"])
-    if "destinationTip" in doc:
-        natural(doc["destinationTip"])
+    for key in ("sourceTip", "destinationTip"):
+        if key in doc:
+            natural(doc[key])
     return doc
 
 
@@ -75,7 +76,8 @@ def branches(doc, deployment, policy):
     successors = max(natural(policy["confirmations"], 16, minimum=1) - 1,
                      natural(deployment["destinationDepth"], 16, minimum=1))
     return (Branch("source", sid, word(route["burnToken"], 20), list(map(word, doc["source"])),
-                   natural(deployment["sourceDepth"], 16, minimum=1), [], doc.get("sourceAnchor")),
+                   natural(deployment["sourceDepth"], 16, minimum=1), [], doc.get("sourceAnchor"),
+                   doc.get("sourceTip")),
             Branch("destination", tid, word(route["mintToken"], 20), list(map(word, doc["destination"])),
                    successors, accounts, anchor, doc.get("destinationTip")))
 
@@ -93,7 +95,7 @@ def acquire(rpc, spec, bulk=False, canonical=False):
     stop = max(numbers) + spec.depth if spec.tip is None else spec.tip
     require(0 <= start < min(numbers) and stop >= max(numbers), "calls outside the requested window")
     if stop < max(numbers) + spec.depth:
-        raise Pending("merchant cut has insufficient successors")
+        raise Pending(f"{spec.name} cut has insufficient successors")
     require(stop - start <= (32 if spec.accounts else 64), "requested block window too wide")
     anchor = header(rpc, start)
     if spec.anchor:

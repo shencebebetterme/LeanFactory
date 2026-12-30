@@ -27,15 +27,39 @@ python3 -BS -m integrations.rpc.check --root "$root"
 
 `collection.json` 保存采集方式、交易选择摘要、审批材料摘要、判定阶段和退出码。完成入账核验后，`inputs/credit` 与 `plan.json` 可在离线环境重放。打开 `review/report.html` 核对订单、毛额、费用、净额、同单同日志的实际入账和确认数。只有通过时 `review/cases/credit/result.json` 才包含可登记的 `credits`。发布前请使用[历史登记库](../REGISTRY.zh-CN.md)核对重复 nonce 和转账。
 
+## 从已有归档提取交易清单
+
+带 [Iris 的案例](../credit/sample-iris)或已有 RPC 归档可用 `selection`。这个命令只向新目录写入 **`transactions.json`**，同时输出 `selectionOnly`、输入中是否有 `iris/`、归档清单摘要 `inputSHA256` 和交易清单摘要 `selectionSHA256`。请保留原始归档、独立审批材料和账簿。此步骤检查输入布局并生成候选清单，不执行 Lean 核验、订单审批或 Iris 复验。`plan` 和 `capture` 会拒绝带 Iris 的案例，防止遗漏归档。
+
+```sh
+set -eu
+work=$(mktemp -d)
+sample=integrations/credit/sample-iris
+python3 -BS -m integrations.rpc selection "$sample" --out "$work/selection"
+mkdir -p "$work/books/bridge" "$work/books/merchant"
+cp "$sample/bridge/journal.json" "$work/books/bridge/"
+cp "$sample/merchant/policy.json" "$sample/merchant/journal.csv" \
+  "$sample/merchant/balances.csv" "$work/books/merchant/"
+python3 -BS -m integrations.rpc.reconcile --root .. --books "$work/books" \
+  --transactions "$work/selection/transactions.json" --iris "$sample/iris" \
+  --recorded "$sample" --canonical --bulk --out "$work/plain"
+```
+
+接入自有批次时，把 [PostgreSQL 导出的四个文件](../postgres/README.zh-CN.md)作为 `--books`。先与订单登记簿独立核对交易哈希并审批清单，再用 `--iris` 复验原始注册配置、订单和响应，保留之前的轮询记录。Hook 路径使用 `--deployment`。也可将同一份已审批清单交给 `integrations.postgres.reconcile`，重新读取单次已提交的 SQL 观察。
+
+`selection` 支持完整的单次观察案例，也支持仅含 `bridge/source.json`、`bridge/destination.json` 和可选 `merchant/views.json` 的归档。按[分支格式](../credit/README.zh-CN.md)保存原始 RPC 结果。繁忙区块应提供全部商户回执。可选商户文件须使用相同锚点和连续区块，可直接给出一次观察对象，也可使用只有 `views` 字段的包装对象，数组中须恰好包含一次观察。多次观察和冲正请通过 [PostgreSQL `--evidence`](../postgres/README.zh-CN.md) 保留完整历史。离线回归命令为 `python3 -BS -m unittest integrations.rpc.test_selection`。
+
 ## 接入自己的系统
 
 | 输入 | 来自哪里 |
 |---|---|
 | `--books DIR` | 只含 `bridge/journal.json`、`merchant/policy.json`、`merchant/journal.csv` 和 `merchant/balances.csv`。从[商户数据库](../postgres/README.zh-CN.md)同一快照导出。请保留真实账务差异。 |
-| `--transactions FILE` | 独立业务登记。参考上面导出的 `transactions.json`。固定 `schema=1`、`source` 和 `destination` 两个交易哈希数组，可另指定 `sourceAnchor` 的整数 `height`、32 字节 `hash` 和目标链观察截止高度 `destinationTip`。两侧各选 1 至 16 个不同交易，具体转账数还受下游限制。 |
+| `--transactions FILE` | 独立业务登记。参考上面导出的 `transactions.json`。固定 `schema=1`、`source` 和 `destination` 两个交易哈希数组，可另指定 `sourceAnchor` 的整数 `height`、32 字节 `hash`，以及两侧的整数截止高度 `sourceTip`、`destinationTip`。两侧各选 1 至 16 个不同交易，具体转账数还受下游限制。 |
 | `--deployment FILE` | 审批过的 [部署和订单映射](../credit/sample/bridge/deployment.json)。源链、目标链、代币、合约和确认条件应在采集前确定。 |
 | `--iris DIR` | 和 `--deployment` 二选一。普通销毁提供[注册路由、源订单和原始响应目录](../credit/sample-iris/iris)。只有 Lean 验证响应消息、证明字节与实际接收交易一致后，才会写入派生的 nonce 对应表。 |
 | `--expect-intent HEX` 与 `--expect-selection HEX` | 前者来自独立审批的单案例计划，ID 为 `credit`，按[审批流程](../ACCEPTANCE.zh-CN.md)生成。后者为交易选择文件原始字节的 SHA-256。两者都在第一次节点请求前核对。 |
+
+两个截止高度均包含该高度的区块。省略某一侧的截止高度时，采集器在该侧最后一笔选定交易之后保留最低要求的后继块。截止点早于最后一笔交易属于输入无效，后继块不足或尚未取得指定高度时暂缓。源链观察比最低要求更长时，提取程序会保留实际截止高度，使第二观察方采集所有确认块。有部署配置且恰好达到最低深度的历史样例继续使用原来的 schema 1 字节和摘要。没有部署深度的纯 RPC 归档会显式保存 `sourceTip`。
 
 由运维在验收进程的环境中提供 `LF_SOURCE_RPC` 和 `LF_DESTINATION_RPC`。只接收无用户信息的 HTTPS URL 或回环地址的 HTTP URL，不跟随重定向。保持端点和任何访问参数在审批计划、命令行与归档之外。下面的路径及摘要取自操作方，只有在已批准的节点上运行。
 
@@ -52,8 +76,8 @@ python3 -BS -m integrations.rpc.reconcile --root "$root" --books "$books" \
 ## 失败时保留什么
 
 * 退出 1 表示已有反证。若 `stage=iris`，保留 `iris-proof/Proof.lean` 与 `unmatched/`。此时没有可用的订单映射，不会生成入账报告。
-* 退出 3 表示待补证据。采集阶段缺回执、未达到指定截止条件或缺最终 Iris 响应时不会发布半成品。已进入验收阶段时按 `collection.json` 查看可用明细。
-* 退出 2 表示输入、节点能力或校验程序错误。端点变链、区块变化、回执位置不符、审批摘要错误均需重新核对。所有重试使用新路径。
+* 退出 3 表示待补证据。采集阶段缺交易或回执（包括数组中的 `null` 结果）、未达到指定截止条件或缺最终 Iris 响应时不会发布半成品。已进入验收阶段时按 `collection.json` 查看可用明细。
+* 退出 2 表示输入、节点能力或校验程序错误。端点变链、区块变化、回执位置不符、审批摘要错误均需重新核对。即使同时缺少记录，已有的重复项、格式错误和共有观察冲突仍会阻止重放。所有重试使用新路径。
 
 使用[子仓本地运行环境](https://github.com/shencebebetterme/lean-cctp)后，`python3 -BS -m integrations.rpc.check --root .. --live` 会在本机启动隔离的 Ganache 链，分别运行钩子及普通 FiatToken 合约路径。实测各执行 52 次 HTTP 只读请求，使用按高度读取。按哈希和批量读取通过离线传输及单元测试覆盖。Iris 使用本地合成响应。示例没有访问主网、Circle 线上接口或真实商户数据。
 

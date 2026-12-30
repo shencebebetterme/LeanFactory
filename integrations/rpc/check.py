@@ -11,7 +11,6 @@ from tempfile import TemporaryDirectory
 from factory.acceptance.protocol import encoded, require, sha
 from factory.acceptance.trees import read_document
 from factory.projects import HERE, Failure, parse_json
-from .__main__ import prepare
 from .reconcile import BOOKS
 
 
@@ -21,8 +20,13 @@ def fixture(source, work):
         target = books / name
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(source / name, target)
-    tx = work / "transactions.json"
-    tx.write_bytes(prepare(source)["transactions.json"])
+    dest = work / "selection"
+    result = subprocess.run([sys.executable, "-EBS", "-m", "integrations.rpc", "selection",
+                             source, "--out", dest], cwd=HERE, capture_output=True, timeout=60, check=True)
+    summary = parse_json(result.stdout, "selection")
+    tx = dest / "transactions.json"
+    require(summary["selectionOnly"] and summary["iris"] == (source / "iris").is_dir()
+            and summary["selectionSHA256"] == sha(tx.read_bytes()), "wrong transaction selection")
     return ["--books", books, "--transactions", tx, "--expect-selection", sha(tx.read_bytes())]
 
 

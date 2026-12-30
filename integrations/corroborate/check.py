@@ -65,11 +65,29 @@ def review(root, src, out, case):
                     item["primary"]["hash"] != item["peer"]["hash"] and
                     all("theorem " + name in source for name in ("primaryBlock", "peerBlock", "location", "refuted")),
                     "unresolved branch divergence")
-    if case in ("agree", "fork"):
+    if case in ("agree", "fork", "extra-confirmation"):
         repeat = checked([*args, "--verify", out, "--expect-intent", status["intentSHA256"],
                           "--expect-plan", status["planSHA256"]], expected)
         require(repeat["replayed"] is True, "evidence did not replay")
     return status
+
+
+def extra_confirmation(root, work, pack, env):
+    # The last burn is at 12. With one successor required a naive peer would stop
+    # at 13, despite block 14 being available and covered by the first observation.
+    primary = work / "extended-window"
+    inventory(BASE.parent / "credit/sample", primary)
+    order = primary / "bridge/deployment.json"
+    order.write_bytes(encoded(dict(read_document(order), sourceDepth=1)))
+    pin = sha(encoded(inventory(primary)))
+    pair = work / "extra-confirmation"
+    checked([*pack, "--primary", primary, "--live", "--out", pair, "--expect-primary", pin], env=env)
+    for role in ("primary", "peer"):
+        source = read_document(pair / role / "bridge/source.json")
+        require([int(b["number"], 16) for b in source["blocks"]] == [11, 12, 13, 14],
+                "lost a source confirmation beyond the minimum depth")
+    review(root, pair, work / "new-extra-confirmation", "extra-confirmation")
+    print("independent Ganache replay kept the extra source confirmation OK", flush=True)
 
 
 def run(root, work, live):
@@ -106,6 +124,8 @@ def run(root, work, live):
             with local_chains(root, kind, tools) as endpoints:
                 checked([*pack, "--primary", sample, "--live", "--out", target, "--expect-primary", pin],
                         env={**tools, **endpoints})
+                if kind == "hook":
+                    extra_confirmation(root, work, pack, {**tools, **endpoints})
             review(root, target, work / ("new-" + kind), kind)
             print("independent Ganache replay", kind, "OK", flush=True)
 

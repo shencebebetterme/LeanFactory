@@ -37,6 +37,8 @@ python3 -BS -m factory.acceptance credit "$work/pair" --root "$root" --out "$wor
 python3 -BS -m factory.acceptance credit "$work/pair" --root "$root" --verify "$work/review"
 ```
 
+For an existing single-cut credit packet, `integrations.corroborate.pack --live` reconstructs the [transaction selection](../rpc/README.md) from the primary. It retains the actual source and destination tip heights even when extra source confirmation blocks were archived. The peer supplies its own headers at those heights. A different hash at the same height is evidence of disagreement. Use `--peer` with two full exports for multiple accounting cuts. Keep any Iris archive identical on both sides.
+
 Alternatively configure only the second provider's `LF_SOURCE_RPC` and `LF_DESTINATION_RPC` in the environment. Re-query the original transactions and cut. Choose `--bulk` for block receipts and `--canonical` for hash-addressed token state independently according to [provider capabilities](../rpc/README.md). Successful collection only stages inputs.
 
 ```sh
@@ -60,3 +62,5 @@ Provider independence, complete exports, anchor selection and the provenance of 
 ```sh
 python3 -BS -m integrations.corroborate.check --root "$root" --live
 ```
+
+The regression also replays a source window longer than the minimum confirmation depth. Burns are at heights 11 and 12. The test policy requires one successor. The first observation includes height 14, so the second node must retain height 14 as well. With `--out` pointing to a new directory, inspect the two credits and joint proof in `new-extra-confirmation/report.html`.

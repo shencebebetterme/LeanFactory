@@ -102,14 +102,29 @@ class Endpoint:
 
 class Replay:
     """Present a saved branch through the same RPC calls without opening a socket."""
-    def __init__(self, data):
+    def __init__(self, data, *, defer_missing=False):
         self.chain = data["chainId"]
         anchor, scale = data["anchor"], data["decimals"]
         self.headers = {quantity(b["number"]): b for b in [anchor, *data["blocks"]]}
         self.by_hash = {word(b["hash"]): n for n, b in self.headers.items()}
         require(len(self.headers) == len(self.by_hash), "reused block hash in one branch")
-        self.txs = {word(tx["hash"]): tx for tx in data["transactions"]}
-        self.receipts = {word(r["transactionHash"]): r for r in data["receipts"]}
+        self.missing = False
+
+        def index(rows, key):
+            require(type(rows) is list, "expected an array of recorded responses")
+            found = {}
+            for row in rows:
+                if row is None:
+                    self.missing = True
+                    continue
+                require(type(row) is dict and key in row, "malformed recorded transaction or receipt")
+                tx = word(row[key])
+                require(tx not in found, "duplicate recorded response")
+                found[tx] = row
+            return found
+
+        self.txs = index(data["transactions"], "hash")
+        self.receipts = index(data["receipts"], "transactionHash")
         # A height-only eth_call replay must never relabel a read from a different fork.
         token = word(scale["token"], 20)
         require(word(scale["blockHash"]) == word(anchor["hash"]), "decimals read outside recorded anchor")
@@ -121,24 +136,33 @@ class Replay:
             require(word(value["token"], 20) == token, "balance read for a different token")
             selector = BALANCE + "0"*24 + word(value["account"], 20)[2:]
             self.words[token, selector, height] = historical_result(value)
-        require(len(self.headers) == 1 + len(data["blocks"]) and len(self.txs) == len(data["transactions"])
-                and len(self.receipts) == len(data["receipts"]) and len(self.words) == 1 + len(data["balances"]),
+        require(len(self.headers) == 1 + len(data["blocks"]) and len(self.words) == 1 + len(data["balances"]),
                 "duplicate recorded response")
+        if self.missing and not defer_missing:
+            self.check_slots()
+            raise Pending("missing recorded transaction or receipt")
+
+    def check_slots(self):
+        """A null elsewhere must not hide a contradictory surviving slot."""
+        for table in (self.txs, self.receipts):
+            for tx, row in table.items():
+                block = self.headers.get(quantity(row["blockNumber"]))
+                pos = quantity(row["transactionIndex"])
+                require(block is not None and word(row["blockHash"]) == word(block["hash"])
+                        and pos < len(block["transactions"]) and word(block["transactions"][pos]) == tx,
+                        "recorded transaction or receipt outside its block slot")
 
     def check_merchant(self, data):
         """Check the shared observations before filling in unrelated receipts."""
-        full = Replay({"transactions": [], **data})
+        full = Replay({"transactions": [], **data}, defer_missing=True)
         require(quantity(self.chain) == quantity(full.chain), "recorded merchant chain ID differs")
-        if self.txs.keys() != self.receipts.keys():
-            raise Pending("incomplete recorded destination transaction or receipt")
         expected = {word(tx) for b in data["blocks"] for tx in b["transactions"]}
 
         def compare(label, direct, observed):
-            require(observed.keys() <= expected, f"recorded {label} outside merchant branch")
-            if observed.keys() != expected:
-                raise Pending(f"missing merchant {label}")
-            for tx, row in direct.items():
-                require(tx in observed and equal_json(row, observed[tx]), f"conflicting recorded {label}")
+            require(direct.keys() <= expected and observed.keys() <= expected,
+                    f"recorded {label} outside merchant branch")
+            for tx in direct.keys() & observed.keys():
+                require(equal_json(direct[tx], observed[tx]), f"conflicting recorded {label}")
 
         compare("receipt", self.receipts, full.receipts)
         if "transactions" in data:
@@ -146,6 +170,11 @@ class Replay:
         # Merchant exports may omit intermediate balances. The endpoints
         # must be present, and every supplied read must match the bridge.
         require(full.words.items() <= self.words.items(), "conflicting historical token reads")
+        if self.missing or full.missing or self.txs.keys() != self.receipts.keys() or (
+                full.receipts.keys() != expected or "transactions" in data and full.txs.keys() != expected):
+            self.check_slots()
+            full.check_slots()
+            raise Pending("incomplete recorded destination or merchant transaction or receipt")
         ends = {min(self.headers), max(self.headers)}
         if any(k[2] in ends and k not in full.words for k in self.words):
             raise Pending("missing opening or closing merchant balance")

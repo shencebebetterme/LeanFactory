@@ -37,6 +37,8 @@ python3 -BS -m factory.acceptance credit "$work/pair" --root "$root" --out "$wor
 python3 -BS -m factory.acceptance credit "$work/pair" --root "$root" --verify "$work/review"
 ```
 
+对于已有的单次观察案例，`integrations.corroborate.pack --live` 从主观察生成[交易清单](../rpc/README.zh-CN.md)，保留两侧实际截止高度，包括源链超过最低确认要求的区块。第二观察方在这些高度独立提供区块头，同高度哈希不同会保留为分歧证据。多次账务观察请用 `--peer` 提供两套完整导出，两侧保留相同的 Iris 归档。
+
 也可在只配置第二提供方 `LF_SOURCE_RPC` 和 `LF_DESTINATION_RPC` 的进程内直接复查。以下命令从第一份导出的交易和截止高度生成只读请求。`--bulk` 要求整块回执，`--canonical` 要求按块哈希读取代币状态。二者均可按[节点能力](../rpc/README.zh-CN.md)独立选择。采集成功只表示数据已写出。
 
 ```sh
@@ -60,3 +62,5 @@ python3 -BS -m factory.acceptance credit "$work/recollected" --root "$root" --ou
 ```sh
 python3 -BS -m integrations.corroborate.check --root "$root" --live
 ```
+
+回归还会复验超过最低确认深度的源链窗口。测试销毁发生在高度 11 和 12，演练策略只要求一个后继块。第一次观察已包含高度 14，第二节点必须保留到 14 才能通过。使用 `--out` 指定新目录时，可在 `new-extra-confirmation/report.html` 检查两笔入账和联合证明。
