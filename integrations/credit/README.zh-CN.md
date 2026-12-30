@@ -1,6 +1,6 @@
 # 从 CCTP 铸币到商户入账
 
-[English](README.md) · [七文件样例](sample) · [联合证明](Binding.lean) · [账务守恒](Contract.lean) · [回执取数](Projection.lean)
+[English](README.md) · [七文件样例](sample) · [联合证明](Binding.lean) · [账务守恒](Contract.lean) · [回执取数](Projection.lean) · [双节点复核](../corroborate/README.zh-CN.md)
 
 [两条链只读取证](../rpc/README.zh-CN.md) · [PostgreSQL 账簿](../postgres/README.zh-CN.md) · [历史防重与重试](../REGISTRY.zh-CN.md)
 

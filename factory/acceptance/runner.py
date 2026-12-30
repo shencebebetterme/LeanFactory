@@ -41,6 +41,8 @@ def prepare(root, selected, jobs, *, clone=False):
 
 
 def module_for(req, folder):
+    if req.family == "credit" and (folder / "nodes.json").is_file():
+        return "integrations.corroborate.run"
     if req.family == "rollout":
         if (folder / "fleet.json").is_file():
             if (folder / "vllm.json").is_file():
@@ -57,6 +59,7 @@ OFFLINE = {
     "fleet": ("check.py", "policy.py", "Fleet.lean"),
     "vllm": ("check.py", "policy.py", "Prefix.lean"),
     "serving": ("check.py", "Serving.lean"),
+    "corroborate": ("proof.py", "Agreement.lean"),
     "iceberg": ("formats.py",),
     "credit": ("runtime.py", "proof.py", "report.py", "receipts.py", "Binding.lean", "Contract.lean",
                "Projection.lean", "Receipts.lean", "Iris.lean"),
@@ -70,6 +73,8 @@ def implementation(modules):
     folders = {m.split(".")[1] for m in modules}
     if "serving" in folders:
         folders.update({"fleet", "vllm"})
+    if "corroborate" in folders:
+        folders.add("credit")
     for folder in sorted(folders):
         for name in ("__init__.py", "run.py", *OFFLINE[folder]):
             sources.append(INTEGRATIONS / folder / name)

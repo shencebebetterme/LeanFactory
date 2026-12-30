@@ -1,6 +1,6 @@
 # CCTP mint to merchant credit
 
-[中文](README.zh-CN.md) · [Seven-file example](sample) · [Joint theorem](Binding.lean) · [Accounting](Contract.lean) · [Projection](Projection.lean)
+[中文](README.zh-CN.md) · [Seven-file example](sample) · [Joint theorem](Binding.lean) · [Accounting](Contract.lean) · [Projection](Projection.lean) · [Two independent observations](../corroborate/README.md)
 
 [Read-only EVM collectors](../rpc/README.md) · [PostgreSQL ledger](../postgres/README.md) · [History and retry](../REGISTRY.md)
 

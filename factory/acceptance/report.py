@@ -120,6 +120,19 @@ def payments(details):
                 ("Registered / 登记地址", row.get("registeredBeneficiary")),
                 ("Recipient / 实际收款", row.get("beneficiary")),
                 ("Tx / 目标交易", row.get("transactionHash")), ("Log / 日志序号", row.get("logIndex"))])
+    if details.get("observers") and "checks" in details:
+        info += table(["Observer / 观察方", "Local review / 单项核验"],
+                      [[details["observers"][role], STATUS[details["checks"][role]["status"]]]
+                       for role in ("primary", "peer")])
+        issue = details.get("first")
+        if issue:
+            header = issue.get("header") or {}
+            lines = [("Field / 字段", issue["kind"]), ("Same credits / 同一组入账", details["claimListsEqual"])]
+            for role in ("primary", "peer"):
+                block = header.get(role)
+                if block:
+                    lines.append((details["observers"][role], f'#{block["height"]} · {block["hash"]}'))
+            info += finding("Providers disagree / 节点观测不一致", lines)
     return info
 
 
@@ -177,7 +190,7 @@ def profile(kind, details):
     if kind == "rollout":
         return details.get("scope") or ("Transformers · TP" if "delivery" in details else "WeightSync · KVCache")
     if kind == "credit":
-        return "CCTP V2 · ERC-20"
+        return "CCTP V2 · ERC-20" + (" · Two providers" if "observers" in details else "")
     return "Iceberg v2"
 
 

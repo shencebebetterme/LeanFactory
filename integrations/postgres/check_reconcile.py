@@ -2,12 +2,9 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
-import re
-import select
 import shutil
 import subprocess
 import sys
@@ -17,30 +14,10 @@ from factory.acceptance.plan import Bundle, Input, intent, snapshot
 from factory.acceptance.protocol import encoded, sha
 from integrations.rpc.__main__ import prepare
 from .check import CREDIT, HUB, clone, mismatches
-from .cluster import HERE, isolated, script
+from .cluster import isolated, script
+from .loopback import local_chains
 from .reconcile import tool_environment
 from .records import require
-
-
-@contextmanager
-def local_chains(root, kind, tools):
-    """Node only receives the tool paths, never a database or production RPC setting."""
-    proc = subprocess.Popen(["node", HERE / "ganache.mjs", root, kind], cwd=HUB, env=tools,
-                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-    try:
-        require(select.select([proc.stdout], [], [], 180)[0], "local Ganache setup timed out")
-        line = proc.stdout.readline()
-        require(line, "local Ganache setup failed, check the pinned contract dependencies")
-        urls = json.loads(line)
-        require(len(urls) == 2 and all(re.fullmatch(r"http://127\.0\.0\.1:\d+", u) for u in urls),
-                "expected two loopback providers")
-        yield {"LF_SOURCE_RPC": urls[0], "LF_DESTINATION_RPC": urls[1]}
-        proc.communicate(timeout=30)
-        require(proc.returncode == 0, "incomplete local RPC exercise")
-    finally:
-        if proc.poll() is None:
-            proc.kill()
-            proc.wait()
 
 
 def invoke(command, env, code):

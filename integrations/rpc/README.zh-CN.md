@@ -1,6 +1,6 @@
 # 从两条 EVM 链只读取证，与商户实际账簿对账
 
-[English](README.md) · [入账判据](../credit/README.zh-CN.md) · [PostgreSQL](../postgres/README.zh-CN.md) · [Circle Iris](../iris/README.zh-CN.md) · [跨批次防重](../REGISTRY.zh-CN.md)
+[English](README.md) · [入账判据](../credit/README.zh-CN.md) · [PostgreSQL](../postgres/README.zh-CN.md) · [Circle Iris](../iris/README.zh-CN.md) · [跨批次防重](../REGISTRY.zh-CN.md) · [双节点复核](../corroborate/README.zh-CN.md)
 
 用 `integrations.rpc.reconcile` 把独立审批的交易范围、两端节点观测、商户订单和实际账簿送进同一轮验收。支持已登记受益人映射的路由，也支持由 Iris 响应核对普通销毁订单。采集器只请求链上已有数据，既不使用私钥，也不发送交易或改写账本。
 

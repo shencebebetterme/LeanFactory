@@ -90,11 +90,13 @@ def intent(frozen):
                     "select release.json or the appropriate fleet.json and/or vllm.json orders")
         elif req.family == "iceberg":
             names = ["batch.json"]
-        elif "iris/" in files:
-            # Nonce links are derived from GET records. Approve the original route and orders.
-            names = ["iris/registration.json", "iris/orders.json", "merchant/policy.json"]
         else:
-            names = ["bridge/deployment.json", "merchant/policy.json"]
+            # The peer must share the primary's exact owner, journal and archive files.
+            paired = "nodes.json" in files
+            base = "primary/" if paired else ""
+            registration = (["iris/registration.json", "iris/orders.json"] if base + "iris/" in files
+                            else ["bridge/deployment.json"])
+            names = (["nodes.json"] if paired else []) + [base + n for n in (*registration, "merchant/policy.json")]
         require(all(name in files and files[name].get("bytes", 0) > 0 for name in names),
                 f"{req.name} requires owner files {', '.join(names)}")
         cases.append({"id": req.name, "direction": req.family, "files": {n: files[n] for n in names}})
