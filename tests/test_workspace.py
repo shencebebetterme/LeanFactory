@@ -56,6 +56,20 @@ class Workspace(unittest.TestCase):
         with self.assertRaisesRegex(Failure, "Absent"):
             audit(self.repo, self.commit())
 
+    def test_multiple_lake_entrypoints_stay_under_the_audited_root(self):
+        lake = (self.repo / "lakefile.toml").read_text()
+        self.write("Tiny/Extra.lean", "theorem extra : True := trivial\n")
+        self.git("add", "Tiny/Extra.lean")
+        for option in ['roots = ["Tiny", "Tiny.Extra"]', 'globs = ["Tiny", "Tiny.Extra"]',
+                       'globs = ["Tiny", "Tiny.+"]']:
+            self.write("lakefile.toml", lake + option + "\n")
+            self.assertEqual(modules(self.repo), ["Tiny", "Tiny.Extra", "Tiny.Inner"])
+        for option in ['roots = ["Other"]', 'roots = ["Tiny", "Other.Side"]',
+                       'globs = ["Tiny", "Tiny.Absent"]', 'globs = ["Tiny", "Tiny.*"]']:
+            self.write("lakefile.toml", lake + option + "\n")
+            with self.assertRaises(Failure):
+                modules(self.repo)
+
     def test_unreferenced_axiom(self):
         self.write("Tiny/Inner.lean", "axiom bad : True\ntheorem good : True := trivial\n")
         with self.assertRaisesRegex(Failure, "axiom declaration"):

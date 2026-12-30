@@ -128,18 +128,31 @@ def modules(folder: Path) -> list[str]:
     lake = tomllib.loads((folder / "lakefile.toml").read_text())
     if lake.get("srcDir", ".") != ".":
         raise Failure("custom package srcDir requires an explicit module list")
-    names = set()
+    names, explicit = set(), set()
     for lib in lake["lean_lib"]:
-        if lib.get("srcDir", ".") != "." or lib.get("roots") or lib.get("globs"):
+        name = lib["name"]
+        if lib.get("srcDir", ".") != ".":
             raise Failure(f"unsupported library layout: {lib}")
-        names.add(lib["name"])
+        names.add(name)
+        # Additional entry points may expose independent readers. Still
+        # audit *all* tracked modules below the library, including imports.
+        for key in ("roots", "globs"):
+            targets = lib.get(key, [name])
+            if type(targets) is not list or name not in targets:
+                raise Failure(f"unsupported library layout: {lib}")
+            for target in targets:
+                if key == "globs" and target == name + ".+":
+                    continue
+                if type(target) is not str or target.split(".", 1)[0] != name or not MODULE.fullmatch(target):
+                    raise Failure(f"unsupported library target in {lib}")
+                explicit.add(target)
     files = command(folder, "git", "ls-files", "-z", "*.lean").split("\0")
     mods = sorted(s[:-5].replace("/", ".") for s in files if s and s[:-5].split("/")[0] in names)
     # The eight standalone AI Labs entrypoints all define "main". Their own
     # package runs each as a separate Lean program, never as a library import.
     if lake["name"] == "lean-ai-labs":
         mods = [m for m in mods if m not in {name + ".Demo" for name in names}]
-    for name in names:
+    for name in explicit:
         if name not in mods:
             raise Failure(f"missing tracked library root {name}.lean")
     if not mods or not all(MODULE.fullmatch(m) for m in mods):
