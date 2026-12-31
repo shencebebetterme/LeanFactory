@@ -129,7 +129,7 @@
   },
   "revisions": {
     "lean-collectives": "bdbca11a4524680da9047789a8194b87769707af",
-    "lean-moe-routing": "1dfb99c121947d89104201c2a5a2b1c347bb621e"
+    "lean-moe-routing": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9"
   },
   "toolchain": "leanprover/lean4:v4.35.0",
   "transportSHA256": "05cfbf0a06706f8733601311ba0371418e510928a36bdb1c01f2d077c35ec3c4",

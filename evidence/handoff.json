@@ -37,9 +37,9 @@
   ],
   "revisions": {
     "lean-dlpack": "0ea83bacdbf1fd0cc48133157af08f76622c1d6e",
-    "lean-moe-routing": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
+    "lean-moe-routing": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9",
     "lean-mxfp4-convert": "adf09eec983af1bf45aac797054413572ec9c729",
-    "lean-quant-audit": "f0189bc9d044d8d8f13e84469170fe7aa7c205be"
+    "lean-quant-audit": "0857e2793bfcd5b00670848fe207c81b99656b3c"
   },
   "rows": [
     {

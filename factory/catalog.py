@@ -20,6 +20,21 @@ from .tour import record
 
 GROUPS = {"new": ("New", "新建"), "extended": ("Extended", "扩展"), "existing": ("Existing", "已有")}
 
+PUBLICATIONS = (
+    ("2612.12386v1", "Exact Scale Selection for MXINT8 with lean-microscaling",
+     ("lean-microscaling",)),
+    ("2612.12388v1", "Optimal Repairs for Saturating Byte Dot Products with lean-quantization and lean-quant-audit",
+     ("lean-quantization", "lean-quant-audit")),
+    ("2612.12390v1", "Exact Robust Capacity for Top-k Expert Routing with lean-moe-routing",
+     ("lean-moe-routing",)),
+    ("2612.12391v1", "Reusing RustCrypto ML-KEM Proofs Across Compiler Builds with lean-ml-kem-ntt",
+     ("lean-ml-kem-ntt",)),
+    ("2612.12392v1", "Exact Timestamp Pruning and Nested Row Provenance with lean-parquet and lean-apache-arrow",
+     ("lean-parquet", "lean-apache-arrow")),
+    ("2612.12393v1", "A Complete Binary Test for Window Rewrites in lean-stablehlo",
+     ("lean-stablehlo",)),
+)
+
 
 def chinese_readme(name: str) -> str:
     if name in ("lean-crypto-tactics", "lean-ml-dsa-codec", "lean-ml-kem-ntt"):
@@ -331,7 +346,20 @@ def homepage(rows: dict, zh: bool) -> str:
                   "[directory.html](directory.html)" if zh else
                   f"[Recapture framework data](evidence/SOURCES.md) · [Download the offline guide]({archive}) "
                   "and open [directory.html](directory.html)", ""])
-    return "\n".join([*lines, END])
+    lines.extend([
+        "## 论文" if zh else "## Publications", "",
+        "以下预印本由 Ce Shen 发布在 Hexagon，均附有 Lean 证明和示例。仓库链接指向 [projects.json](projects.json) 锁定的版本。"
+        if zh else
+        "These Hexagon preprints by Ce Shen include Lean proofs and examples. "
+        "The repository links use the revisions in [projects.json](projects.json).",
+        "",
+        "| 预印本（2026） | 相关仓库 |" if zh else "| Preprint (2026) | Repositories |",
+        "|---|---|",
+    ])
+    for identifier, title, projects in PUBLICATIONS:
+        repos = "<br>".join(link(name) for name in projects)
+        lines.append(f"| [{title}](https://hexagonmath.org/{identifier}) | {repos} |")
+    return "\n".join([*lines, "", END])
 
 
 def directory(rows: dict) -> str:

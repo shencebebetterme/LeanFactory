@@ -16,7 +16,7 @@
     }
   },
   "lean-parquet": {
-    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
+    "revision": "596b55335c4d46d859f77007db90dc3d23ab4c27",
     "proofSHA256": "bf90eda95445bf3ee0620f4816cc838aa8fde2c49970988017ceac9bad7494c1",
     "source": "Parquet.lean",
     "line": 157,
@@ -96,7 +96,7 @@
     }
   },
   "lean-moe-routing": {
-    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
+    "revision": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9",
     "proofSHA256": "27d6ab7c1e3a1f778a2298dcff83689842a4cfc04e0a20d458f6692518e9cc93",
     "source": "Moe/Parallel.lean",
     "line": 119,
@@ -112,7 +112,7 @@
     }
   },
   "lean-stablehlo": {
-    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
+    "revision": "879be2a438140af91371bb5771abf6762b520ca3",
     "proofSHA256": "2c2159c1012948c12d1772e2464d837606cf4a70a20eb1999509a156c4302598",
     "source": "StableHLO/Profile.lean",
     "line": 49,
@@ -192,7 +192,7 @@
     }
   },
   "lean-apache-arrow": {
-    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
+    "revision": "86683d43c5eb6344d6d3114156dee9ab8496c5fb",
     "proofSHA256": "11c27658368affd036f7582f056cb2f4891b6f16e8eca34f08396c2e042ecded",
     "source": "Arrow/Replay.lean",
     "line": 139,
@@ -256,7 +256,7 @@
     }
   },
   "lean-microscaling": {
-    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
+    "revision": "46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2",
     "proofSHA256": "0200512fb02462ab21b9b5202a096972d6a5d1fa5035403d0d52789ca6f77cf8",
     "source": "Microscaling/GGML/Audit.lean",
     "line": 26,
@@ -272,7 +272,7 @@
     }
   },
   "lean-quantization": {
-    "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
+    "revision": "1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687",
     "proofSHA256": "413b8c5565378e42ca3a8002d419b0c7acfd6c80d26dc93fbb1df11b248a71a6",
     "source": "Quantization/MeasuredTrace.lean",
     "line": 90,
@@ -288,7 +288,7 @@
     }
   },
   "lean-quant-audit": {
-    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
+    "revision": "0857e2793bfcd5b00670848fe207c81b99656b3c",
     "proofSHA256": "4bc3833e1e0571c4a2860689822fc77d570fd8d5862431218739f9d46a5ba6df",
     "source": "DeploymentAudit/Capture.lean",
     "line": 32,
@@ -368,7 +368,7 @@
     }
   },
   "lean-ml-kem-ntt": {
-    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
+    "revision": "7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9",
     "proofSHA256": "0dffa9346d5aa9d2ff6c55e05d82bdee7d3d08edc706f430b62eb4ca216b8b39",
     "source": "MlKem/Object/PackingReplay.lean",
     "line": 9,
@@ -640,7 +640,7 @@
     }
   },
   "groups": {
-    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
+    "revision": "596b55335c4d46d859f77007db90dc3d23ab4c27",
     "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
     "source": "ParquetGroups.lean",
     "line": 203,
@@ -720,7 +720,7 @@
     }
   },
   "workers": {
-    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
+    "revision": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9",
     "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
     "source": "Moe/Workers.lean",
     "line": 114,
@@ -800,7 +800,7 @@
     }
   },
   "window": {
-    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
+    "revision": "879be2a438140af91371bb5771abf6762b520ca3",
     "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6",
     "source": "StableHLO/Window.lean",
     "line": 525,
@@ -816,7 +816,7 @@
     }
   },
   "nested": {
-    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
+    "revision": "86683d43c5eb6344d6d3114156dee9ab8496c5fb",
     "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
     "source": "Arrow/Nested.lean",
     "line": 55,
@@ -896,7 +896,7 @@
     }
   },
   "qdq-axis": {
-    "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
+    "revision": "1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687",
     "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710",
     "source": "Quantization/QAxis.lean",
     "line": 41,
@@ -912,7 +912,7 @@
     }
   },
   "vnni": {
-    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
+    "revision": "0857e2793bfcd5b00670848fe207c81b99656b3c",
     "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8",
     "source": "DeploymentAudit/VNNI.lean",
     "line": 55,
@@ -960,7 +960,7 @@
     }
   },
   "narrow": {
-    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
+    "revision": "46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2",
     "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50",
     "source": "Microscaling/Narrow/Dot.lean",
     "line": 75,
@@ -1008,7 +1008,7 @@
     }
   },
   "vectored": {
-    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
+    "revision": "7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9",
     "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8",
     "source": "MlKem/Vectored.lean",
     "line": 84,

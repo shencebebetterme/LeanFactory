@@ -1181,8 +1181,8 @@
     },
     "inputs": 11,
     "project": "lean-parquet",
-    "readbackSHA256": "8d2317751520ebe560a72c034944c0fcb7e12a733e96b27e2d3408f74e9c904e",
-    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303"
+    "readbackSHA256": "900c05efe306de05ebb35c4439fae898bd428834dace703dc84ffeaff16b9cdf",
+    "revision": "596b55335c4d46d859f77007db90dc3d23ab4c27"
   },
   "iceberg": {
     "comparisons": {
@@ -2609,8 +2609,8 @@
     },
     "inputs": 3,
     "project": "lean-microscaling",
-    "readbackSHA256": "a6a5d452ad086b0e5acf439da90d5172388839ed9739769ca6559411426dfcc0",
-    "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480"
+    "readbackSHA256": "7f10a810850ff51b46cf2a2655b0fb2e01f4d6056ab25ef498d9bffd7717cb37",
+    "revision": "46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2"
   },
   "nccl-trace": {
     "comparisons": {
@@ -2871,8 +2871,8 @@
     },
     "inputs": 3,
     "project": "lean-apache-arrow",
-    "readbackSHA256": "cb3d55906275765e30bf13f34f8d07e172a0a4443f42a95066cd8b70ef356381",
-    "revision": "820932ae8be8b2901b7ad816e5bc03951f316969"
+    "readbackSHA256": "c46636c4bc0d6abd7cf7ad316a821206788359d5602955c8f7f7c7241b20059b",
+    "revision": "86683d43c5eb6344d6d3114156dee9ab8496c5fb"
   },
   "overlap": {
     "comparisons": {
@@ -3383,8 +3383,8 @@
     },
     "inputs": 3,
     "project": "lean-quantization",
-    "readbackSHA256": "49c5483f16c7eb325d9b1a61ef9a876a15baa396a4f48a3228c1203c8a967edb",
-    "revision": "a879c06724a2625516683b784b7ccac313d7aac3"
+    "readbackSHA256": "45c17c8aded1e5cd925c512f00219bc6def099a6076c9e791a17264ee261639f",
+    "revision": "1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687"
   },
   "receipt-window": {
     "comparisons": {
@@ -4211,8 +4211,8 @@
     },
     "inputs": 3,
     "project": "lean-ml-kem-ntt",
-    "readbackSHA256": "f6d0bcc43efcdc8eaed85a6da1f8ddd05d1ebb2d51f729f890c887529da6576f",
-    "revision": "738b058da222fd13c5f7d97b96f6639873cb8931"
+    "readbackSHA256": "10ceb0a26b2d447cbed1f49692d65cc48472b5ba1c0d318c94ca1de1abe74a1a",
+    "revision": "7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9"
   },
   "vnni": {
     "comparisons": {
@@ -4297,8 +4297,8 @@
     },
     "inputs": 5,
     "project": "lean-quant-audit",
-    "readbackSHA256": "7f91967c219cf49c1bdffe4520080c099125a198aa7e986220fdb50f2c049ec6",
-    "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be"
+    "readbackSHA256": "3f3f0d6aaba56d4f805da9813ac81ae59ac97e2f7debce1a763155aeaa8a0941",
+    "revision": "0857e2793bfcd5b00670848fe207c81b99656b3c"
   },
   "wallet-delivery": {
     "comparisons": {
@@ -4649,8 +4649,8 @@
     },
     "inputs": 11,
     "project": "lean-stablehlo",
-    "readbackSHA256": "4662a73c8234def13de11e88017699ba7aaaf478b7ce429f1e7b3810ed192ad3",
-    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4"
+    "readbackSHA256": "dd01dfcdb0a36911ca5de92459c1b8f77d9ccb57c757f0b259bf5a2f455594b0",
+    "revision": "879be2a438140af91371bb5771abf6762b520ca3"
   },
   "workers": {
     "comparisons": {
@@ -4794,7 +4794,7 @@
     },
     "inputs": 13,
     "project": "lean-moe-routing",
-    "readbackSHA256": "b2bffff5b32f91309481f6f3394012345fec786b714cd7f08684c23b99a1243a",
-    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e"
+    "readbackSHA256": "bb523c19d8e9f34fce5545f06404a9531507e2ae5fce53b7234b3a9850293b7f",
+    "revision": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9"
   }
 }

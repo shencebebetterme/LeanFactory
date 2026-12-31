@@ -9,7 +9,7 @@
     },
     {
       "name": "lean-parquet",
-      "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
+      "revision": "596b55335c4d46d859f77007db90dc3d23ab4c27",
       "group": "new"
     },
     {
@@ -34,12 +34,12 @@
     },
     {
       "name": "lean-moe-routing",
-      "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
+      "revision": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9",
       "group": "extended"
     },
     {
       "name": "lean-stablehlo",
-      "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
+      "revision": "879be2a438140af91371bb5771abf6762b520ca3",
       "group": "extended"
     },
     {
@@ -64,7 +64,7 @@
     },
     {
       "name": "lean-apache-arrow",
-      "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
+      "revision": "86683d43c5eb6344d6d3114156dee9ab8496c5fb",
       "group": "existing"
     },
     {
@@ -84,17 +84,17 @@
     },
     {
       "name": "lean-microscaling",
-      "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
+      "revision": "46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2",
       "group": "existing"
     },
     {
       "name": "lean-quantization",
-      "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
+      "revision": "1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687",
       "group": "existing"
     },
     {
       "name": "lean-quant-audit",
-      "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
+      "revision": "0857e2793bfcd5b00670848fe207c81b99656b3c",
       "group": "existing"
     },
     {
@@ -119,7 +119,7 @@
     },
     {
       "name": "lean-ml-kem-ntt",
-      "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
+      "revision": "7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9",
       "group": "existing"
     },
     {

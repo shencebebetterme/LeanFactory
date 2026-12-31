@@ -280,7 +280,7 @@
     "pairings": 81,
     "project": "lean-parquet",
     "result": "GroupReplay.result",
-    "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
+    "revision": "596b55335c4d46d859f77007db90dc3d23ab4c27",
     "sources": {
       "examples/groups-alt.json": "cd46d86d9bbb383e14391faaccba1225d7bece1098236fb3ce9646b371ad01e9",
       "examples/groups-safe.json": "bea94bb425305fc1d3353a1396b8483e3a7ab25f350a6183e43126ff8943e455",
@@ -823,7 +823,7 @@
     "pairings": 81,
     "project": "lean-stablehlo",
     "result": "WindowReplay.result",
-    "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
+    "revision": "879be2a438140af91371bb5771abf6762b520ca3",
     "sources": {
       "examples/window/omitted.json": "45595e02660e604eefbde923adf36cab60ef8e1836ad80996a5be4b6ec774417",
       "examples/window/saturated.json": "9c5fb6ebe3513da44b3bc0635f3f31aba059ce77527a6ccde328ce327c33e3ea",
@@ -957,7 +957,7 @@
     "pairings": 81,
     "project": "lean-moe-routing",
     "result": "WorkerReplay.result",
-    "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
+    "revision": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9",
     "sources": {
       "examples/extended/redistributed.json": "39fb69184968b46d9cb749f6d46cb22f965201fe518d641c41cdb9a6389c66d6",
       "examples/workers-alt.json": "8c08510c79a8f72434d085ecc1db30d095c347051ca45807e40dcf79235ec74b",

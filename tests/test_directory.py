@@ -87,6 +87,30 @@ class Directory(unittest.TestCase):
                     f"python3 factory.py --root ../one-checkout certify {spec.project} --profile {label}",
                 ])
 
+    def test_publications_link_the_same_papers_to_pinned_libraries(self):
+        papers = {
+            "2612.12386v1": ("lean-microscaling",),
+            "2612.12388v1": ("lean-quantization", "lean-quant-audit"),
+            "2612.12390v1": ("lean-moe-routing",),
+            "2612.12391v1": ("lean-ml-kem-ntt",),
+            "2612.12392v1": ("lean-parquet", "lean-apache-arrow"),
+            "2612.12393v1": ("lean-stablehlo",),
+        }
+        rows = cards()
+        for file, heading, key in (("README.md", "Publications", "url"),
+                                   ("README.zh-CN.md", "论文", "zhUrl")):
+            doc = (HERE / file).read_text()
+            self.assertIn(f"[{heading}](#{heading.lower()})", doc)
+            section = doc.split(f"## {heading}\n", 1)[1].split("<!-- end generated directory -->", 1)[0]
+            links = [line for line in section.splitlines() if "https://hexagonmath.org/" in line]
+            self.assertEqual(len(links), len(papers))
+            for identifier, names in papers.items():
+                with self.subTest(file=file, paper=identifier):
+                    line, = (s for s in links if f"(https://hexagonmath.org/{identifier})" in s)
+                    self.assertEqual(line.count("https://github.com/"), len(names))
+                    for name in names:
+                        self.assertIn(f"[{name}]({rows[name][key]})", line)
+
     def test_routes_and_topics(self):
         pins = read_lock()
         validate_entries(pins)

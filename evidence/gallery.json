@@ -10,10 +10,10 @@
   },
   "revisions": {
     "lean-lora": "875e25e44dca918b471f59b521c8c7cc9a35cdc0",
-    "lean-quantization": "a879c06724a2625516683b784b7ccac313d7aac3",
+    "lean-quantization": "1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687",
     "lean-resharding": "3a463d860c070260e4dcf848d63b313bfe4921a6",
     "lean-seq-packing": "cd3bff7443a3f9d7897119067fc2aaa8f0211a97",
-    "lean-stablehlo": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
+    "lean-stablehlo": "879be2a438140af91371bb5771abf6762b520ca3",
     "lean-wallet-calls": "c3071bcc39471a8faed146315b0601436099ef97"
   },
   "rounding": {

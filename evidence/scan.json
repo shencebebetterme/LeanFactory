@@ -235,8 +235,8 @@
   "parquetSHA256": "bec7f7129bbcaaa23b5231c01703dbac14cfb448ed4f3a6099b82da349d84d85",
   "proofSourceSHA256": "bd06a4d2880d686256de1cd7577b9fc4067e2d3d4ba57cd93647f57b37495b6f",
   "revisions": {
-    "lean-apache-arrow": "820932ae8be8b2901b7ad816e5bc03951f316969",
-    "lean-parquet": "37e96f3da6a4a5e53770e781884398dc962c0303"
+    "lean-apache-arrow": "86683d43c5eb6344d6d3114156dee9ab8496c5fb",
+    "lean-parquet": "596b55335c4d46d859f77007db90dc3d23ab4c27"
   },
   "toolchain": "leanprover/lean4:v4.35.0"
 }

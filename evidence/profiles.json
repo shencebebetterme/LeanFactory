@@ -1448,7 +1448,7 @@
       "project": "lean-parquet",
       "proofSHA256": "24e247001d8517e6b86e43d05ef10d167d4e1072f8f876800d7f936fc1b558c5",
       "rejection": null,
-      "revision": "37e96f3da6a4a5e53770e781884398dc962c0303",
+      "revision": "596b55335c4d46d859f77007db90dc3d23ab4c27",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -3964,7 +3964,7 @@
       "project": "lean-moe-routing",
       "proofSHA256": "e8997e2eff57f751d9669e7d5ba347207f933ce89a61ef302f6e93da86c9d424",
       "rejection": null,
-      "revision": "1dfb99c121947d89104201c2a5a2b1c347bb621e",
+      "revision": "08b989a71a9d4b2bfc41b4283ff851e002dcd9f9",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -6568,7 +6568,7 @@
       "project": "lean-stablehlo",
       "proofSHA256": "8301a4274964fd6d4a958e7ba05f41133dbb1a0d3d9a54340bfefbd9419df0e6",
       "rejection": null,
-      "revision": "bb7537cd7a202622318a24384e9e1bae26f6a6e4",
+      "revision": "879be2a438140af91371bb5771abf6762b520ca3",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -7016,7 +7016,7 @@
       "project": "lean-apache-arrow",
       "proofSHA256": "8370ebadc26a07bd5b9041c084876e6ab01a4f1b6bbb255db8ce2b04a8a07d35",
       "rejection": null,
-      "revision": "820932ae8be8b2901b7ad816e5bc03951f316969",
+      "revision": "86683d43c5eb6344d6d3114156dee9ab8496c5fb",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -9917,7 +9917,7 @@
       "project": "lean-quantization",
       "proofSHA256": "7580b2a24312f0b36e5d209a848c6875ca7ca6b50f93285a760520688d85c710",
       "rejection": null,
-      "revision": "a879c06724a2625516683b784b7ccac313d7aac3",
+      "revision": "1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -10433,7 +10433,7 @@
       "project": "lean-quant-audit",
       "proofSHA256": "98fc1c17a734fceae5746e79f1cea9c8d60d856f2bb2d4118b2b0f28d9b507f8",
       "rejection": null,
-      "revision": "f0189bc9d044d8d8f13e84469170fe7aa7c205be",
+      "revision": "0857e2793bfcd5b00670848fe207c81b99656b3c",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -11633,7 +11633,7 @@
       "project": "lean-microscaling",
       "proofSHA256": "e292f5d0118f6ec4c8d6ba91df0ca5bda68aa63fbce4fdc5dafc4b63f8dffc50",
       "rejection": null,
-      "revision": "c7a25c9a7d8365453bc904ad194d8243eb923480",
+      "revision": "46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2",
       "stale": 2,
       "standalone": {
         "Compact.lean": {
@@ -12821,7 +12821,7 @@
       "project": "lean-ml-kem-ntt",
       "proofSHA256": "53863d1425b7764b280a3c31ce9b601d3f6f63f95631d9ded7769898eb20cdf8",
       "rejection": null,
-      "revision": "738b058da222fd13c5f7d97b96f6639873cb8931",
+      "revision": "7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9",
       "stale": 2,
       "standalone": {
         "Compact.lean": {

@@ -75,7 +75,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-parquet
 
-[`Parquet.accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/Parquet.lean#L220) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/Parquet.lean#L157) · [`mixed-groups.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/mixed-groups.json)
+[`Parquet.accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/Parquet.lean#L220) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/Parquet.lean#L157) · [`mixed-groups.json`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/examples/mixed-groups.json)
 
 - **Checked premise** (`accepted`) The four-group JSON yields a plan skipping only group 0. Statistics must cover every row and rule out a true predicate in each skipped group.
 - **Result** (`rowIds`) Induction on three-valued SQL predicates justifies exclusion, discarding time-of-day bounds across midnight. Induction over groups then preserves group and row positions, order and multiplicity of matches.
@@ -83,7 +83,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### groups
 
-[`Parquet.Multi.sound`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/ParquetGroups.lean#L237) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/ParquetGroups.lean#L203) · [`groups-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/groups-safe.json)
+[`Parquet.Multi.sound`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/ParquetGroups.lean#L237) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/ParquetGroups.lean#L203) · [`groups-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/examples/groups-safe.json)
 
 - **Checked premise** (`GroupReplay.checked`) Checks cover seven groups, row IDs, statistics, skip reasons, counters and whole-group scan order. DataFusion results are recomputed on their respective inputs and DuckDB is compared directly with the unpruned baseline.
 - **Result** (`GroupReplay.result`) Cumulative group lengths reconstruct IDs and local exclusions prove that either placement of IS TRUE preserves the independently numbered full scan in order. Each ID has one owner and no value covered by skipped statistics can match.
@@ -227,7 +227,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-apache-arrow
 
-[`Arrow.Replay.uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Replay.lean#L186) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Replay.lean#L139) · [`keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/keyed-shuffled.json)
+[`Arrow.Replay.uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Replay.lean#L186) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Replay.lean#L139) · [`keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/examples/keyed-shuffled.json)
 
 - **Checked premise** (`ArrowKeyedCase.checkedTake`) The certificate checks decoded buffers and column lengths, requiring identical sets of unique, non-null integer IDs. Pairing by key and restoring source order yields the checked indices 3, 2, 0, 1.
 - **Result** (`ArrowKeyedCase.uniqueTake`) The pairing gives an in-bounds permutation that recovers the source IDs. Distinct candidate IDs force every index list recovering that sequence to agree position by position.
@@ -235,7 +235,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### nested
 
-[`Arrow.Nested.sound`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Nested.lean#L132) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Nested.lean#L55) · [`nested-safe.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/nested-safe.json)
+[`Arrow.Nested.sound`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Nested.lean#L132) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Nested.lean#L55) · [`nested-safe.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/examples/nested-safe.json)
 
 - **Checked premise** (`NestedReplay.checked`) After validating the PyArrow buffers and lengths, the checker compares columns for the 21-row timestamp mask, four selected IDs, filtered lists, and the owners and values of eight flattened children.
 - **Result** (`NestedReplay.result`) Physical and logical decoding agree. Pairing the separately checked tags and values in order recovers both reference sequences and characterizes child membership in both directions by original group, row and slot.
@@ -315,7 +315,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-stablehlo
 
-[`StableHLO.Profile.Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Profile.lean#L189) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Profile.lean#L49) · [`aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/profile/aligned.json)
+[`StableHLO.Profile.Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Profile.lean#L189) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Profile.lean#L49) · [`aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/examples/profile/aligned.json)
 
 - **Checked premise** (`checked`) The offline JSON supplies export constraints and deployment ranges. At the minimum shape, next width and maximum shape, check batch and block bounds, divisibility, bias broadcasting and prefix slice bounds, explicitly requiring equal source and target layouts.
 - **Result** (`reads`) Divisibility of the first two widths gives divisibility of the step, and monotonicity extends the bounds to all 12 shapes. Expanding the batch stride and reducing the bias index modulo its width proves identical in-bounds data and bias addresses for direct and reshaped indexing at every output position.
@@ -323,7 +323,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### window
 
-[`StableHLO.Window.sound`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Window.lean#L553) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Window.lean#L525) · [`wrapped.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/window/wrapped.json)
+[`StableHLO.Window.sound`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Window.lean#L553) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Window.lean#L525) · [`wrapped.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/examples/window/wrapped.json)
 
 - **Checked premise** (`WindowReplay.checked`) Check fixed matrix sizes, the sampled starts and the conditions for handling negative indices on all four start intervals. Replay the updated cache and slice values and source IDs from JAX CPU against the respective models of the original and transposed graphs.
 - **Result** (`WindowReplay.result`) The interval conditions give equal starts after negative-index handling and clamping. Cancelling the transposes proves equality of both outputs for every allowed start tuple and arbitrary data, while injective source IDs identify a unique in-bounds original or patch coordinate for each observation.
@@ -331,7 +331,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-microscaling
 
-[`MX.GGML.Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/GGML/Replay.lean#L175) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/GGML/Audit.lean#L26) · [`ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/ggml-cpu.json)
+[`MX.GGML.Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/GGML/Replay.lean#L175) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/GGML/Audit.lean#L26) · [`ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/examples/ggml-cpu.json)
 
 - **Checked premise** (`GGMLReplay.verdict`) The GGML CPU trace contains six MXFP4 and Q8_0 block pairs spanning 192 lanes. The checker validates lengths, byte ranges and finite scales, then rounds multiplication and addition separately and compares every FP32 accumulator word.
 - **Result** (`GGMLReplay.evidence`) The round trip preserves all input bytes and observed words. Induction on local rounding bounds proves that each nonempty prefix has a finite accumulator within the computed error bound of the exact dot product of the quantized operands.
@@ -339,7 +339,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### narrow
 
-[`MX.Narrow.Record.sound`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/Narrow/Dot.lean#L143) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/Narrow/Dot.lean#L75) · [`narrow-above.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/narrow-above.json)
+[`MX.Narrow.Record.sound`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/Narrow/Dot.lean#L143) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/Narrow/Dot.lean#L75) · [`narrow-above.json`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/examples/narrow-above.json)
 
 - **Checked premise** (`NarrowReplay.checked`) Each of the three NumPy MXFP4 blocks must report an exact FP32 dot product. The checker validates the FP32 total and FP16 cast, then independently tests the cast and a wider run’s comparison word against the exact total using rounding midpoints.
 - **Result** (`NarrowReplay.result`) The direct rounding check, midpoint test and uniqueness give identical FP16 words with minimum error among finite candidates and ties to even. Exact 14-bit integer multiply-accumulate permits reordering lanes within blocks and permuting blocks.
@@ -347,7 +347,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-quantization
 
-[`Quantization.Measured.Trace.word_at`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/MeasuredTrace.lean#L101) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/MeasuredTrace.lean#L90) · [`fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/measured/fit.json)
+[`Quantization.Measured.Trace.word_at`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/MeasuredTrace.lean#L101) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/MeasuredTrace.lean#L90) · [`fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/examples/measured/fit.json)
 
 - **Checked premise** (`MeasuredReplay.checked`) Build the table from the first 256 ONNX ReferenceEvaluator outputs. Check all 512 INT8 inputs in forward and reverse order, the reference outputs, both ONNX Runtime optimization settings and TOSA outputs, plus the multiplier interval for each code at the chosen shift.
 - **Result** (`MeasuredReplay.deployment`) Agreement among recorded backends is checked directly. The interval constraints and exactness of the 64-bit multiply, add and shift imply that each recorded position equals the signed byte produced by the modeled rescaling and clipping.
@@ -355,7 +355,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### qdq-axis
 
-[`Quantization.QAxis.Trace.sound`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/QAxis.lean#L194) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/QAxis.lean#L41) · [`nchw.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/nchw.json)
+[`Quantization.QAxis.Trace.sound`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/QAxis.lean#L194) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/QAxis.lean#L41) · [`nchw.json`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/examples/axis/nchw.json)
 
 - **Checked premise** (`AxisReplay.checked`) Check that the transpose maps destination axis −1 back to source axis 1 and preserves the ordered channel steps and zero points. For calibration and probe inputs, check ONNX reference and runtime codes and dequantized values against the model for each side.
 - **Result** (`AxisReplay.result`) Decomposing and recombining indices proves a bijection of addresses, identical channels and in-bounds parameter access. Substituting equal channel parameters shows that QDQ before or after the transpose gives identical codes and values for every input on the 1/16 grid.
@@ -363,7 +363,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-quant-audit
 
-[`DeploymentAudit.Capture.agrees`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/Capture.lean#L58) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/Capture.lean#L32) · [`fanout.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.json) · [`fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.repaired.json) · [`rows.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/rows.json) · [`cpu.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/cpu.json)
+[`DeploymentAudit.Capture.agrees`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/Capture.lean#L58) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/Capture.lean#L32) · [`fanout.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/fanout.json) · [`fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/fanout.repaired.json) · [`rows.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/rows.json) · [`cpu.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/cpu.json)
 
 - **Checked premise** (`ProjectionEvidence.sampled`) Check the original and canonical repair for compatible interfaces, split weights, Gather indices and residual cost. Compare all 12 ONNX Runtime CPU outputs of the repaired graph on four rows directly with the original exact dot products.
 - **Result** (`ProjectionEvidence.observations`) Bounds on both passes and the Gather correspondence prove that the 32-bit sum equals the original dot product for every legal U8 row, even with independent permutations of paired elements in each pass. Every recorded cell therefore agrees with every allowed packing.
@@ -371,7 +371,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### vnni
 
-[`DeploymentAudit.VNNI.sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/VNNI.lean#L122) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/VNNI.lean#L55) · [`vnni.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni.json)
+[`DeploymentAudit.VNNI.sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/VNNI.lean#L122) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/VNNI.lean#L55) · [`vnni.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/vnni.json)
 
 - **Checked premise** (`VNNIReplay.checked`) Check that the U8 row and S8 column share a permutation, use their own zero points to pad 37 entries to 48 and use 48 in the cross term. Replay the packed bytes against both register banks after each block, the C kernel’s merge and scalar results, and the independent ONNX Runtime CPU output.
 - **Result** (`VNNIReplay.result`) Induction over blocks yields the dot products modulo 2³² for every prefix and register lane. Joint permutation, padding cancellation and signed bounds give the centered dot product for both observations and for every same-length U8 row under the same packing in the model.
@@ -379,7 +379,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-moe-routing
 
-[`Moe.EP.Trace.restored_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Parallel.lean#L296) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Parallel.lean#L119) · [`ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep.json) · [`ep-transport.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep-transport.json)
+[`Moe.EP.Trace.restored_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Parallel.lean#L296) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Parallel.lean#L119) · [`ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/examples/ep.json) · [`ep-transport.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/examples/ep-transport.json)
 
 - **Checked premise** (`Captured.verdict`) Scores determine the top-k experts. Checks cover padded slots, gates and the blocks and contents of both exchanges, requiring inverse indexing of sent IDs paired with replies to match the indexed restored values.
 - **Result** (`Captured.restored`) Partitioning by source and destination gives a permutation of all job IDs paired with their table values. Each ID identifies one job, so restored scalars match dense table lookups in job order.
@@ -387,7 +387,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### workers
 
-[`Moe.Workers.Trace.sound`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Workers.lean#L494) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Workers.lean#L114) · [`workers.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers.json)
+[`Moe.Workers.Trace.sound`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Workers.lean#L494) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Workers.lean#L114) · [`workers.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/examples/workers.json)
 
 - **Checked premise** (`WorkerReplay.checked`) Checks cover counts, dispatched features, local expert parameters, ReLU activations and scalar projections in each live slot. Tagged replies must be conserved, and checks bind the inverse, gates and combination to recorded restored values.
 - **Result** (`WorkerReplay.result`) Quotient and remainder identify each global expert, and receive offsets track computations. Live runs correspond one-to-one to reference jobs, the inverse covers each reply once, and responses and weighted token sums match the single-process model.
@@ -555,7 +555,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-ml-kem-ntt
 
-[`MlKem.Object.PackingReplay.both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L18) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L9) · [`encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/encoding2.json)
+[`MlKem.Object.PackingReplay.both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Object/PackingReplay.lean#L18) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Object/PackingReplay.lean#L9) · [`encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/examples/encoding2.json)
 
 - **Checked premise** (`Recorded.encoded`) The capture script obtains two rows from the Lean model and the public output from RustCrypto separately. The certificate directly checks that packing 256 values per row according to the specification and appending the 32-byte suffix yields all 800 recorded bytes.
 - **Result** (`Recorded.result`) For two to four rows, the scalar encoder model meets the per-row byte specification and the SSE2 model agrees with it on the same memory. Substituting the checked byte equality shows that both produce this record for any padding bytes.
@@ -563,7 +563,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### vectored
 
-[`MlKem.Vectored.sound`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Vectored.lean#L211) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Vectored.lean#L84) · [`body.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/vectored/body.json)
+[`MlKem.Vectored.sound`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Vectored.lean#L211) · [Check or supporting lemma](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Vectored.lean#L84) · [`body.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/examples/vectored/body.json)
 
 - **Checked premise** (`VectoredReplay.checked`) The checker prefixes the 800-byte payload with a two-byte big-endian length and checks each write’s offset, vectors and return count. An independent file read must match the bytes written, and each read must respect the remaining file length, buffer capacity and unused-space marker.
 - **Result** (`VectoredReplay.result`) Induction over call prefixes places each transferred byte at its position in the original frame. The file and readback therefore equal the full frame, and parsing recovers the payload while preserving any subsequent bytes.

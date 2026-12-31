@@ -75,7 +75,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-parquet
 
-[`Parquet.accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/Parquet.lean#L220) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/Parquet.lean#L157) · [`mixed-groups.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/mixed-groups.json)
+[`Parquet.accepted_preserves_positions`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/Parquet.lean#L220) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/Parquet.lean#L157) · [`mixed-groups.json`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/examples/mixed-groups.json)
 
 - **已核前提** (`accepted`) 证书从四个行组的 JSON 推算出只跳过第 0 组。统计信息须覆盖每行，且每个跳过的组都须排除谓词为真的可能。
 - **推论** (`rowIds`) 对 SQL 三值谓词归纳证明排除条件可靠，遇到跨日区间就放弃日内时间的端点界。再按行组归纳，证明剪枝保留匹配行的组号、组内位置、顺序和重数。
@@ -83,7 +83,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### groups
 
-[`Parquet.Multi.sound`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/ParquetGroups.lean#L237) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/ParquetGroups.lean#L203) · [`groups-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/37e96f3da6a4a5e53770e781884398dc962c0303/examples/groups-safe.json)
+[`Parquet.Multi.sound`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/ParquetGroups.lean#L237) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/ParquetGroups.lean#L203) · [`groups-safe.json`](https://github.com/shencebebetterme/lean-parquet/blob/596b55335c4d46d859f77007db90dc3d23ab4c27/examples/groups-safe.json)
 
 - **已核前提** (`GroupReplay.checked`) 核对七组行号、统计、跳过依据、计数器及整组读取顺序。DataFusion 剪枝与全扫结果各按自己的输入复算，DuckDB 与全扫基线相等是直接检查项。
 - **推论** (`GroupReplay.result`) 按累计组长重建行号并逐组排除漏行，证明 IS TRUE 放在任一子条件时都得到独立全扫的有序结果。还证明行号唯一归属，且跳过组的统计范围内任何值都不能匹配。
@@ -227,7 +227,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-apache-arrow
 
-[`Arrow.Replay.uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Replay.lean#L186) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Replay.lean#L139) · [`keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/keyed-shuffled.json)
+[`Arrow.Replay.uniqueTake`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Replay.lean#L186) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Replay.lean#L139) · [`keyed-shuffled.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/examples/keyed-shuffled.json)
 
 - **已核前提** (`ArrowKeyedCase.checkedTake`) 证书从两张表的缓冲区核对解码值和列长，要求每个 ID 都是非空整数，两边各无重复且集合相同。按键配对并恢复源表顺序后，核对索引为 3、2、0、1。
 - **推论** (`ArrowKeyedCase.uniqueTake`) 配对给出能恢复源 ID 序列的合法排列。候选表的 ID 互异，因此任何恢复该序列的索引列表都必须逐项等于这个排列。
@@ -235,7 +235,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### nested
 
-[`Arrow.Nested.sound`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Nested.lean#L132) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/Arrow/Nested.lean#L55) · [`nested-safe.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/820932ae8be8b2901b7ad816e5bc03951f316969/examples/nested-safe.json)
+[`Arrow.Nested.sound`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Nested.lean#L132) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/Arrow/Nested.lean#L55) · [`nested-safe.json`](https://github.com/shencebebetterme/lean-apache-arrow/blob/86683d43c5eb6344d6d3114156dee9ab8496c5fb/examples/nested-safe.json)
 
 - **已核前提** (`NestedReplay.checked`) 核对 PyArrow 快照的缓冲区和长度，再逐列检查 21 行的时间掩码、4 个选中行号、过滤后的列表以及 8 个展平子项的归属和写回值。
 - **推论** (`NestedReplay.result`) 证明物理解码与逻辑解码一致，再把分别核对的标签和值按序配对，得到与源行参考计算相同的嵌套和展平序列。还刻画了每个子项与原始组、行和槽位的双向对应。
@@ -315,7 +315,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-stablehlo
 
-[`StableHLO.Profile.Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Profile.lean#L189) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Profile.lean#L49) · [`aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/profile/aligned.json)
+[`StableHLO.Profile.Request.same_reads`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Profile.lean#L189) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Profile.lean#L49) · [`aligned.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/examples/profile/aligned.json)
 
 - **已核前提** (`checked`) 离线 JSON 给出导出约束及部署范围。对最小形状、下一档宽度和最大形状检查批量与分块范围、整除、偏置广播、前缀切片边界，并直接要求源和目标布局相同。
 - **推论** (`reads`) 由前两档宽度可整除推出步长可整除，再用单调性覆盖全部 12 种形状。展开批量步长和偏置取模，证明直接索引与重塑后索引在每个输出位置读取相同且不越界的数据和偏置地址。
@@ -323,7 +323,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### window
 
-[`StableHLO.Window.sound`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Window.lean#L553) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/StableHLO/Window.lean#L525) · [`wrapped.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/bb7537cd7a202622318a24384e9e1bae26f6a6e4/examples/window/wrapped.json)
+[`StableHLO.Window.sound`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Window.lean#L553) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/StableHLO/Window.lean#L525) · [`wrapped.json`](https://github.com/shencebebetterme/lean-stablehlo/blob/879be2a438140af91371bb5771abf6762b520ca3/examples/window/wrapped.json)
 
 - **已核前提** (`WindowReplay.checked`) 核对固定二维尺寸、采样起点与四个轴向区间的负索引处理条件。对 JAX CPU 的原图和转置图，分别按各自模型复算更新后缓存和切片的实际值及来源编号。
 - **推论** (`WindowReplay.result`) 按区间证明负索引修正与截断得到相同起点，再消去成对转置，推出所有允许起点和任意数据下两个输出都相同。来源编号的单射性把每个实测值唯一对应到界内的原矩阵或补丁坐标。
@@ -331,7 +331,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-microscaling
 
-[`MX.GGML.Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/GGML/Replay.lean#L175) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/GGML/Audit.lean#L26) · [`ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/ggml-cpu.json)
+[`MX.GGML.Capture.accepted`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/GGML/Replay.lean#L175) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/GGML/Audit.lean#L26) · [`ggml-cpu.json`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/examples/ggml-cpu.json)
 
 - **已核前提** (`GGMLReplay.verdict`) GGML CPU 记录含 6 对 MXFP4 和 Q8_0 块，共 192 个位置。核对长度、字节范围和有限缩放值，按乘加分开舍入的规则逐块重算并直接比对每个 FP32 累加字。
 - **推论** (`GGMLReplay.evidence`) 解码再编码保留全部输入字节和观测字。由逐步舍入误差界归纳推出每个非空前缀的累加值有限，与量化操作数精确点积的误差不超过对应上界。
@@ -339,7 +339,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### narrow
 
-[`MX.Narrow.Record.sound`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/Narrow/Dot.lean#L143) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/Microscaling/Narrow/Dot.lean#L75) · [`narrow-above.json`](https://github.com/shencebebetterme/lean-microscaling/blob/c7a25c9a7d8365453bc904ad194d8243eb923480/examples/narrow-above.json)
+[`MX.Narrow.Record.sound`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/Narrow/Dot.lean#L143) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/Microscaling/Narrow/Dot.lean#L75) · [`narrow-above.json`](https://github.com/shencebebetterme/lean-microscaling/blob/46ee5cfedfd9a4a2ea1918b77f537d89937bbdb2/examples/narrow-above.json)
 
 - **已核前提** (`NarrowReplay.checked`) NumPy 的三块 MXFP4 记录须逐块给出精确 FP32 点积。检查器核对 FP32 总和与 FP16 转换，还将转换结果和较宽精度运行的对照字分别与精确总和做中点比较。
 - **推论** (`NarrowReplay.result`) 单独检查直接舍入后，由中点判据和舍入唯一性推出两个 FP16 字相同，且在全部有限候选中误差最小、平局取偶。精确的 14 位整数乘加允许重排块内通道和块的顺序。
@@ -347,7 +347,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-quantization
 
-[`Quantization.Measured.Trace.word_at`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/MeasuredTrace.lean#L101) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/MeasuredTrace.lean#L90) · [`fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/measured/fit.json)
+[`Quantization.Measured.Trace.word_at`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/MeasuredTrace.lean#L101) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/MeasuredTrace.lean#L90) · [`fit.json`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/examples/measured/fit.json)
 
 - **已核前提** (`MeasuredReplay.checked`) 取 ONNX 参考执行器的前 256 个输出建表。按正反顺序核对全部 512 个 INT8 输入及参考执行、两种优化设置的 ONNX Runtime 和 TOSA 输出，逐码检查所选移位下的乘数区间。
 - **推论** (`MeasuredReplay.deployment`) 各后端记录相等是直接检查项。由区间约束和 64 位乘加移位的精确性，推出每个记录位置都等于模型缩放并裁剪后的有符号字节。
@@ -355,7 +355,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### qdq-axis
 
-[`Quantization.QAxis.Trace.sound`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/QAxis.lean#L194) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/Quantization/QAxis.lean#L41) · [`nchw.json`](https://github.com/shencebebetterme/lean-quantization/blob/a879c06724a2625516683b784b7ccac313d7aac3/examples/axis/nchw.json)
+[`Quantization.QAxis.Trace.sound`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/QAxis.lean#L194) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/Quantization/QAxis.lean#L41) · [`nchw.json`](https://github.com/shencebebetterme/lean-quantization/blob/1cc0b4125c2c6ecf3dc7b3b4fd906bbc06b36687/examples/axis/nchw.json)
 
 - **已核前提** (`AxisReplay.checked`) 核对转置排列将目标轴 −1 映回源轴 1，逐通道步长和零点须按序相同。校准与探测两次输入中，两侧 ONNX 参考和运行时的量化码及反量化值各自对照本侧模型。
 - **推论** (`AxisReplay.result`) 由多维下标的分解与重组证明地址一一对应、通道相同且参数访问不越界。代入相同通道参数，推出对任意 1/16 网格输入，转置前后执行 QDQ 都得到相同的码和值。
@@ -363,7 +363,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-quant-audit
 
-[`DeploymentAudit.Capture.agrees`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/Capture.lean#L58) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/Capture.lean#L32) · [`fanout.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.json) · [`fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/fanout.repaired.json) · [`rows.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/rows.json) · [`cpu.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/cpu.json)
+[`DeploymentAudit.Capture.agrees`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/Capture.lean#L58) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/Capture.lean#L32) · [`fanout.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/fanout.json) · [`fanout.repaired.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/fanout.repaired.json) · [`rows.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/rows.json) · [`cpu.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/cpu.json)
 
 - **已核前提** (`ProjectionEvidence.sampled`) 核对原矩阵与规范修复的接口、拆分权重、Gather 索引和残差代价。将修复图在 ONNX Runtime CPU 上四行输入的 12 个实测值逐个与原矩阵的精确点积比较。
 - **推论** (`ProjectionEvidence.observations`) 由两路的数值界和 Gather 对应关系，证明对任意合法 U8 行，两路各自任意重排配对元素后，32 位结果相加仍等于原点积。因此每个实测值都与所有允许的打包方式一致。
@@ -371,7 +371,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### vnni
 
-[`DeploymentAudit.VNNI.sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/VNNI.lean#L122) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/DeploymentAudit/VNNI.lean#L55) · [`vnni.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/f0189bc9d044d8d8f13e84469170fe7aa7c205be/examples/vnni.json)
+[`DeploymentAudit.VNNI.sound`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/VNNI.lean#L122) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/DeploymentAudit/VNNI.lean#L55) · [`vnni.json`](https://github.com/shencebebetterme/lean-quant-audit/blob/0857e2793bfcd5b00670848fe207c81b99656b3c/examples/vnni.json)
 
 - **已核前提** (`VNNIReplay.checked`) 检查 U8 行和 S8 列按同一排列打包，各用自身零点从 37 项补到 48 项，交叉项计数须为 48。由物理字节重算并核对 C 内核每块的两组寄存器、合并和标量结果，以及独立的 ONNX Runtime CPU 输出。
 - **推论** (`VNNIReplay.result`) 逐块归纳得到每个前缀和每条寄存器通道的模 2³² 点积。利用共同排列、补位抵消和有符号范围界，推出两个实测输出等于中心化点积，且模型对同样打包的任意等长 U8 行都成立。
@@ -379,7 +379,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-moe-routing
 
-[`Moe.EP.Trace.restored_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Parallel.lean#L296) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Parallel.lean#L119) · [`ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep.json) · [`ep-transport.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/ep-transport.json)
+[`Moe.EP.Trace.restored_exact`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Parallel.lean#L296) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Parallel.lean#L119) · [`ep.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/examples/ep.json) · [`ep-transport.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/examples/ep-transport.json)
 
 - **已核前提** (`Captured.verdict`) 按分数重算前 k 个专家，核对含填充的槽位、门权和两次交换的分块与内容。逆索引从发送编号和返回值中选出的配对须匹配恢复序列的编号和值。
 - **推论** (`Captured.restored`) 按来源和目标分桶，证明传输中的编号与响应对构成全部任务及其查表值的一个排列。每个编号唯一确定原任务，因此恢复值逐项等于按原任务顺序查表的结果。
@@ -387,7 +387,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### workers
 
-[`Moe.Workers.Trace.sound`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Workers.lean#L494) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/Moe/Workers.lean#L114) · [`workers.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/1dfb99c121947d89104201c2a5a2b1c347bb621e/examples/workers.json)
+[`Moe.Workers.Trace.sound`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Workers.lean#L494) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/Moe/Workers.lean#L114) · [`workers.json`](https://github.com/shencebebetterme/lean-moe-routing/blob/08b989a71a9d4b2bfc41b4283ff851e002dcd9f9/examples/workers.json)
 
 - **已核前提** (`WorkerReplay.checked`) 核对通信计数、分发特征、局部专家参数、每个有效槽的 ReLU 和标量投影。带编号的回复须守恒，并核对逆索引、门权及用实测恢复值合并的结果。
 - **推论** (`WorkerReplay.result`) 用商和余数将局部专家行对应到全局专家，按接收偏移追踪计算。有效计算与单机任务一一对应，逆索引覆盖每个回包恰好一次，逐任务响应及每个词元的加权和都与单机结果相同。
@@ -555,7 +555,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ## lean-ml-kem-ntt
 
-[`MlKem.Object.PackingReplay.both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L18) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Object/PackingReplay.lean#L9) · [`encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/encoding2.json)
+[`MlKem.Object.PackingReplay.both_encoders`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Object/PackingReplay.lean#L18) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Object/PackingReplay.lean#L9) · [`encoding2.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/examples/encoding2.json)
 
 - **已核前提** (`Recorded.encoded`) 采集脚本分别取得 Lean 模型的两行数据和 RustCrypto 的公开输出。证书直接核对按规范打包每行 256 个值再追加 32 字节后缀，恰好得到记录的 800 字节。
 - **推论** (`Recorded.result`) 对 2 至 4 行，标量编码器模型满足逐行字节规范，SSE2 模型在同一内存上与标量模型等价。代入本例的字节等式，两者对任意填充字节都生成该记录。
@@ -563,7 +563,7 @@ python3 -S -m factory.derivations --root .. --check lean-resharding
 
 ### vectored
 
-[`MlKem.Vectored.sound`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Vectored.lean#L211) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/MlKem/Vectored.lean#L84) · [`body.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/738b058da222fd13c5f7d97b96f6639873cb8931/examples/vectored/body.json)
+[`MlKem.Vectored.sound`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Vectored.lean#L211) · [检查定义或辅助引理](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/MlKem/Vectored.lean#L84) · [`body.json`](https://github.com/shencebebetterme/lean-ml-kem-ntt/blob/7ace4308d2d8d0aba0e7f23794eac4cbcd3cdca9/examples/vectored/body.json)
 
 - **已核前提** (`VectoredReplay.checked`) 检查器给 800 字节载荷加上两字节大端长度头，逐次核对写入偏移、向量和返回计数。独立读回的文件须等于实际写入的字节，每次读取还须符合剩余文件长度、缓冲区容量和未用区标记。
 - **推论** (`VectoredReplay.result`) 对调用前缀归纳可得每段已传输字节都与原帧相应位置一致。由此推出文件和读回结果都等于整帧，解帧会恢复原载荷并保留任意后续字节。
